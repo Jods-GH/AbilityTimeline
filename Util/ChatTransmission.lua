@@ -2,6 +2,7 @@ local appName, app = ...
 ---@class AbilityTimeline
 local private = app
 local AceCom = LibStub("AceComm-3.0")
+local issecretvalue = issecretvalue or function() return false end
 local InChatMessagingLockdown = C_ChatInfo.InChatMessagingLockdown or function() return false end
 local CHAT_LINK_FORMAT = "|cffffff00|Hgarrmission:abilitytimeline-%s:%i:%s|h[Ability Timeline Reminder]|h|r"
 local CHAT_LINK_MESSAGE = "BetterTimeline Reminder: %i %s"
@@ -11,6 +12,12 @@ local CHAT_REQUEST_MESSAGE = CHAT_REQUEST_PREFIX .. "%i:%s"
 local CHAT_REMINDERS_PREFIX = "reminders-"
 -- Format: reminders-dungeonID-journalID-instanceID-encodedData
 local CHAT_REMINDERS_MESSAGE = CHAT_REMINDERS_PREFIX .. "%i-%i-%i-%s"
+-- seconds until the requester is told that nothing came back, requests that are refused are never answered
+local REQUEST_TIMEOUT = 15
+-- what was shared since the last reload, per encounter and difficulty; requests are only answered from here
+local sharedReminders = {}
+-- the encounters requested per player, only their replies are accepted
+local requestedReminders = {}
 private.FindComChannel = function()
     if IsInGroup(LE_PARTY_CATEGORY_INSTANCE) then
         return "INSTANCE_CHAT"
@@ -22,8 +29,7 @@ private.FindComChannel = function()
         return nil
     end
 end
-local ExportToChat = function(reminders, encounterID, target, difficulty)
-    local encodedReminders = private.ImportUtil:ExportAsEncoded(reminders, encounterID, difficulty)
+local ExportToChat = function(exportText, target)
     if InChatMessagingLockdown() then
         private.Debug("ExportToChat: In chat messaging lockdown, cannot send reminders.")
         return
@@ -32,18 +38,6 @@ local ExportToChat = function(reminders, encounterID, target, difficulty)
         return
     end
 
-    local journalEncounterID = private.TIMINGS_EDITOR_WINDOW.journalEncounterID
-    local journalInstanceID = private.TIMINGS_EDITOR_WINDOW.journalInstanceID
-
-
-    if not journalEncounterID or not journalInstanceID then
-        private.Debug("ExportToChat: Cannot send reminders - missing journal metadata for encounter " .. encounterID)
-        private.Debug("ExportToChat: journalEncounterID=" ..
-        tostring(journalEncounterID) .. ", journalInstanceID=" .. tostring(journalInstanceID))
-        return
-    end
-
-    local exportText = CHAT_REMINDERS_MESSAGE:format(encounterID, journalEncounterID, journalInstanceID, encodedReminders)
     AceCom:SendCommMessage(COM_CHAT_PREFIX, exportText,
         "WHISPER",
         target, 'BULK', nil, nil)
@@ -55,21 +49,19 @@ local ChatHandler = function(prefix, message, _, sender)
         private.Debug("ChatHandler: Received reminder request from " .. sender)
         local encounterID, difficulty = string.match(message, CHAT_REQUEST_PREFIX .. "(%d+):?(%a*)")
         encounterID = tonumber(encounterID)
-        difficulty = private.GetDifficultyFromText(difficulty) or private.db.profile.editor.difficulty
         if encounterID then
-            local reminders = private.GetReminders(encounterID, difficulty)
-            if reminders and #reminders > 0 then
-                ExportToChat(reminders, encounterID, sender, difficulty)
+            local shared = sharedReminders[encounterID]
+            local exportText = shared and shared[private.GetDifficultyFromText(difficulty) or shared.latest]
+            if exportText then
+                ExportToChat(exportText, sender)
             else
-                private.Debug("ChatHandler: No reminders found for encounter ID " .. encounterID)
+                private.Debug("ChatHandler: Reminders were not shared this session for encounter ID " .. encounterID)
             end
         else
             private.Debug("ChatHandler: Invalid request format couldn't find encounter ID" .. message)
         end
     elseif string.find(message, CHAT_REMINDERS_PREFIX) then
         local prefix, encounterIDStr, journalIDStr, instanceIDStr, encodedReminders = strsplit("-", message, 5)
-        private.Debug("ChatHandler: Received reminders from " .. sender .. " for encounter ID " .. encounterIDStr)
-
         local encounterID = tonumber(encounterIDStr)
         local journalEncounterID = tonumber(journalIDStr)
         local journalInstanceID = tonumber(instanceIDStr)
@@ -79,14 +71,16 @@ local ChatHandler = function(prefix, message, _, sender)
             return
         end
 
-        if not journalEncounterID or not journalInstanceID then
-            private.Debug("ChatHandler: Invalid reminders data received - missing journal metadata")
+        local requested = requestedReminders[sender]
+        if not requested or not requested[encounterID] then
+            private.Debug("ChatHandler: Ignoring reminders from " .. sender .. " that were not requested")
             return
         end
+        requested[encounterID] = nil
+        private.Debug("ChatHandler: Received reminders from " .. sender .. " for encounter ID " .. encounterIDStr)
 
-        local name = EJ_GetEncounterInfo and EJ_GetEncounterInfo(journalEncounterID)
-        if not name then
-            private.Debug("ChatHandler: Failed to lookup encounter name for journalEncounterID " .. journalEncounterID)
+        if private.IMPORT_DIALOG_WINDOW then
+            private.Print(private.getLocalisation("ReminderRequestImportOpen"):format(sender))
             return
         end
 
@@ -94,11 +88,14 @@ local ChatHandler = function(prefix, message, _, sender)
 
         private.ImportUtil:ParseImportText(encodedReminders)
         local difficulty = private.ImportUtil.lastParsedDifficulty or private.db.profile.editor.difficulty
+        local info = private.GetEncounterInfo(encounterID) or {}
         local params = {
             difficulty = difficulty,
-            journalEncounterID = journalEncounterID,
-            journalInstanceID = journalInstanceID,
+            journalEncounterID = journalEncounterID ~= 0 and journalEncounterID or info.journalEncounterID,
+            journalInstanceID = journalInstanceID ~= 0 and journalInstanceID or info.journalInstanceID,
             dungeonEncounterID = encounterID,
+            name = info.name,
+            instanceName = info.instanceName,
         }
 
         -- Open timings editor and show import dialog with the received data
@@ -116,8 +113,21 @@ private.StartExportingToChat = function(encounterID, difficulty)
         private.Debug("ExportToChat: Not in a group, cannot send reminders.")
         return
     end
-    local name = UnitNameUnmodified("player")
-    local realm = GetNormalizedRealmName()
+    local encodedReminders = private.ImportUtil:ExportAsEncoded(private.GetReminders(encounterID, difficulty),
+        encounterID, difficulty)
+    if encodedReminders == "" then
+        private.Debug("ExportToChat: Failed to encode reminders for encounter ID " .. encounterID)
+        return
+    end
+    -- not every client has the Adventure Guide, 0 stands for no journal id
+    local editor = private.TIMINGS_EDITOR_WINDOW
+    local info = editor and editor.encounterID == encounterID and editor or private.GetEncounterInfo(encounterID) or {}
+    local shared = sharedReminders[encounterID] or {}
+    sharedReminders[encounterID] = shared
+    shared[difficulty] = CHAT_REMINDERS_MESSAGE:format(encounterID, info.journalEncounterID or 0,
+        info.journalInstanceID or 0, encodedReminders)
+    shared.latest = difficulty
+
     local msg = CHAT_LINK_MESSAGE:format(encounterID, difficulty)
     private.Debug("Sending reminder link to " ..
         private.FindComChannel() .. " for encounter ID " .. encounterID .. " link: " .. msg)
@@ -128,25 +138,29 @@ AceCom:RegisterComm(COM_CHAT_PREFIX, ChatHandler)
 
 -- this is inspired by WeakAuras / MDT link handling
 hooksecurefunc("SetItemRef", function(link, text)
-    if InChatMessagingLockdown() then
-        private.Debug("SetItemRef: In chat messaging lockdown, cannot request reminders.")
-        return
-    end
-    if link and link:find("^garrmission:abilitytimeline%-") then
+    if not issecretvalue(link) and link and link:find("^garrmission:abilitytimeline%-") then
+        if InChatMessagingLockdown() then
+            private.Debug("SetItemRef: In chat messaging lockdown, cannot request reminders.")
+            private.Print(private.getLocalisation("ReminderRequestLockdown"))
+            return
+        end
         local sender, encounterIDStr, difficulty = link:match("^garrmission:abilitytimeline%-([^:]+):(%d+):?(%a*)")
         difficulty = private.GetDifficultyFromText(difficulty) or private.db.profile.editor.difficulty
 
         -- If shift-clicked, insert the original message into chat frame for forwarding (only own links)
         if IsShiftKeyDown() and sender and encounterIDStr then
-            local name, realm = string.match(sender, "([^-]+)-(.+)")
             -- Only allow forwarding our own links
-            if name == UnitName("player") and (not realm or realm == GetNormalizedRealmName()) then
+            if Ambiguate(sender, "none") == UnitName("player") then
                 local encounterID = tonumber(encounterIDStr)
+                if not sharedReminders[encounterID] or not sharedReminders[encounterID][difficulty] then
+                    private.Debug("Not forwarding a reminder link that was not shared this session: " .. link)
+                    return
+                end
                 local originalMessage = CHAT_LINK_MESSAGE:format(encounterID, difficulty)
                 local chatFrame = DEFAULT_CHAT_FRAME
                 if chatFrame and chatFrame.editBox then
                     if not chatFrame.editBox:IsShown() then
-                        ChatEdit_ActivateChat(chatFrame.editBox)
+                        ChatFrameUtil.ActivateChat(chatFrame.editBox)
                     end
                     chatFrame.editBox:Insert(originalMessage)
                 end
@@ -155,13 +169,21 @@ hooksecurefunc("SetItemRef", function(link, text)
         end
 
         if sender and encounterIDStr then
-            local name, realm = string.match(sender, "([^-]+)-(.+)")
-            if name == UnitName("player") and (not realm or realm == GetNormalizedRealmName()) then
+            local target = Ambiguate(sender, "none")
+            if target == UnitName("player") then
                 private.Debug("Ignoring reminder link from self: " .. sender)
                 return
             end
             local encounterID = tonumber(encounterIDStr)
             private.Debug("Requesting Reminders from " .. sender .. " for encounter " .. encounterID)
+            requestedReminders[target] = requestedReminders[target] or {}
+            local request = {}
+            requestedReminders[target][encounterID] = request
+            C_Timer.After(REQUEST_TIMEOUT, function()
+                if requestedReminders[target][encounterID] == request then
+                    private.Print(private.getLocalisation("ReminderRequestTimeout"):format(target))
+                end
+            end)
             local requestText = CHAT_REQUEST_MESSAGE:format(encounterID, difficulty)
             AceCom:SendCommMessage(COM_CHAT_PREFIX, requestText,
                 "WHISPER",
@@ -182,16 +204,16 @@ local filterfunc = function(self, event, msg, author, ...)
     end
     return false, msg, author, ...
 end
-ChatFrame_AddMessageEventFilter("CHAT_MSG_CHANNEL", filterfunc)
-ChatFrame_AddMessageEventFilter("CHAT_MSG_GUILD", filterfunc)
-ChatFrame_AddMessageEventFilter("CHAT_MSG_PARTY", filterfunc)
-ChatFrame_AddMessageEventFilter("CHAT_MSG_PARTY_LEADER", filterfunc)
-ChatFrame_AddMessageEventFilter("CHAT_MSG_RAID", filterfunc)
-ChatFrame_AddMessageEventFilter("CHAT_MSG_RAID_LEADER", filterfunc)
-ChatFrame_AddMessageEventFilter("CHAT_MSG_SAY", filterfunc)
-ChatFrame_AddMessageEventFilter("CHAT_MSG_WHISPER", filterfunc)
-ChatFrame_AddMessageEventFilter("CHAT_MSG_WHISPER_INFORM", filterfunc)
-ChatFrame_AddMessageEventFilter("CHAT_MSG_BN_WHISPER", filterfunc)
-ChatFrame_AddMessageEventFilter("CHAT_MSG_BN_WHISPER_INFORM", filterfunc)
-ChatFrame_AddMessageEventFilter("CHAT_MSG_INSTANCE_CHAT", filterfunc)
-ChatFrame_AddMessageEventFilter("CHAT_MSG_INSTANCE_CHAT_LEADER", filterfunc)
+ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_CHANNEL", filterfunc)
+ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_GUILD", filterfunc)
+ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_PARTY", filterfunc)
+ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_PARTY_LEADER", filterfunc)
+ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_RAID", filterfunc)
+ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_RAID_LEADER", filterfunc)
+ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_SAY", filterfunc)
+ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_WHISPER", filterfunc)
+ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_WHISPER_INFORM", filterfunc)
+ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_BN_WHISPER", filterfunc)
+ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_BN_WHISPER_INFORM", filterfunc)
+ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_INSTANCE_CHAT", filterfunc)
+ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_INSTANCE_CHAT_LEADER", filterfunc)
