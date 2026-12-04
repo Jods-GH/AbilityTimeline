@@ -116,7 +116,7 @@ class EditionTests(unittest.TestCase):
         self.assertIn('/1/', hotfixes.discover_article(links, 'Retail'))
         html = '<div class="detail"><p>November 16, 2026</p><p><strong>Dungeons</strong></p><ul><li><strong>Dungeon</strong><ul><li>Boss timer changed</li></ul></li></ul></div>'
         self.assertEqual(set(hotfixes.parse_notes(html, {3445: encounter()}, 'Forever')), {'3445'})
-        with self.assertRaises(ValueError): hotfixes.parse_notes(html, {3445: encounter()}, 'Retail')
+        self.assertEqual(hotfixes.parse_notes(html, {3445: encounter()}, 'Retail'), {})
 
 
 if __name__ == '__main__': unittest.main()

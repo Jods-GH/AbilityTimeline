@@ -31,6 +31,12 @@ def read_json(path, default=None):
     return json.loads(path.read_text(encoding='utf-8-sig')) if path.exists() else default
 
 
+def check_response(response, what):
+    if not response.ok:
+        log.error('%s failed: HTTP %d from %s: %s', what, response.status_code, response.url, response.text[:500])
+    response.raise_for_status()
+
+
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
@@ -91,7 +97,7 @@ class BudgetClient(core.Client):
                 raise ValueError('Set WCL_CLIENT_ID and WCL_CLIENT_SECRET in the environment')
             response = self.session.post(core.TOKEN, auth=(client_id, secret),
                                          data={'grant_type': 'client_credentials'}, timeout=30)
-            response.raise_for_status()
+            check_response(response, 'WCL token request')
             self.token = response.json()['access_token']
         # Charge before sending so crashes, timeouts and errors cannot bypass the budget.
         self.budget['spent'] = self.budget.get('spent', 0) + estimate
@@ -107,7 +113,7 @@ class BudgetClient(core.Client):
             self.budget['blockedUntil'] = time.time() + (max(60, float(retry)) if retry.isdigit() else 3600)
             core.write_json(self.budget_path, self.budget)
             raise BudgetStop('WCL returned 429; cooldown saved without retrying')
-        response.raise_for_status()
+        check_response(response, 'WCL query on ' + self.host)
         result = response.json()
         rate = (result.get('data') or {}).get('rateLimitData')
         if rate:
@@ -120,9 +126,9 @@ class BudgetClient(core.Client):
                      self.requests, self.max_requests, self.budget['spent'], self.max_points,
                      rate['pointsSpentThisHour'], rate['limitPerHour'])
         if result.get('errors'):
-            raise requests.RequestException('WCL GraphQL: ' + '; '.join(e.get('message', 'unknown error') for e in result['errors']))
+            raise requests.RequestException('WCL GraphQL on ' + self.host + ': ' + '; '.join(e.get('message', 'unknown error') for e in result['errors']))
         if not rate:
-            raise requests.RequestException('Missing WCL rate information; refusing further requests')
+            raise requests.RequestException('Missing WCL rate information from ' + self.host + '; refusing further requests')
         self.initialized = True
         data = result['data']
         data.pop('rateLimitData', None)
@@ -388,6 +394,10 @@ def main(argv=None):
     if not 3 <= args.samples <= 100 or args.max_requests < 1 or not 10 <= args.max_points < float('inf') or not 0 <= args.reserve_points < float('inf') or not 1 <= args.request_interval <= 60 or args.max_pages < 1 or args.refresh_days < 0:
         parser.error('Invalid sample count or budget parameters')
     directory = core.external_path(args.state)
+    log.info('%s %s boss timings via %s; state %s', 'Publishing' if args.publish else 'Collecting',
+             args.edition, EDITIONS[args.edition]['host'], directory)
+    if args.edition == 'Forever':
+        log.warning('Forever WCL API support is unverified; failures below may come from the API route itself')
     with state_lock(directory):
         budget_directory = directory
         if args.edition != 'Retail':
@@ -407,9 +417,17 @@ def main(argv=None):
         if args.edition not in ('Retail', 'Forever'):
             hotfixes = {'encounters': {}}
         elif not args.offline and (args.refresh_metadata or time.time() - hotfixes.get('checkedAt', 0) >= 86400):
-            hotfixes = refresh_hotfixes(hotfixes, encounters, args.edition)
-            hotfixes['checkedAt'] = time.time()
-            core.write_json(hotfix_path, hotfixes)
+            try:
+                hotfixes = refresh_hotfixes(hotfixes, encounters, args.edition)
+                hotfixes['checkedAt'] = time.time()
+                core.write_json(hotfix_path, hotfixes)
+            except (ValueError, requests.RequestException) as error:
+                if not hotfixes:
+                    raise
+                # checkedAt stays old, so the next run retries the refresh.
+                log.warning('Hotfix refresh failed, keeping state from %s: %s', time.ctime(hotfixes.get('checkedAt', 0)), error)
+        else:
+            log.info('Using %s hotfix state checked %s', args.edition, time.ctime(hotfixes.get('checkedAt', 0)) if hotfixes.get('checkedAt') else 'never')
         if not hotfixes:
             raise ValueError('No hotfix state; first run must be online')
         client = BudgetClient(directory, args, budget_directory)

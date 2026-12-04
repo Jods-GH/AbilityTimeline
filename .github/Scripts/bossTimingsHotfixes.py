@@ -5,6 +5,7 @@ Only encounter/instance notes are retained. No WCL points are used.
 """
 import hashlib
 import json
+import logging
 import re
 from datetime import datetime, timezone
 
@@ -14,6 +15,7 @@ from bs4 import BeautifulSoup
 SITE = "https://worldofwarcraft.blizzard.com/en-us"
 MONTHS = "January February March April May June July August September October November December".split()
 DATES = re.compile(r"\b(" + "|".join(MONTHS) + r")\s+(\d{1,2}),?\s+(20\d{2})\b")
+log = logging.getLogger('boss-timings')
 
 
 def name_key(text):
@@ -44,7 +46,7 @@ def parse_notes(html, encounters, edition='Retail'):
     by_instance = {}
     for encounter in encounters.values():
         by_instance.setdefault(name_key(encounter['instanceName']), []).append(encounter)
-    result, day, found = {}, None, False
+    result, day, found, sections = {}, None, False, {}
     for child in detail.children:
         if getattr(child, 'name', None) != 'p':
             continue
@@ -52,9 +54,12 @@ def parse_notes(html, encounters, edition='Retail'):
         parsed = date_value(text)
         if parsed and DATES.fullmatch(text.rstrip('.')):
             day = parsed
+            sections[text] = []
             continue
         strong = child.find('strong')
         category = name_key(strong.get_text()) if strong else ''
+        if day is not None and category:
+            sections[list(sections)[-1]].append(category)
         if not (category.startswith('dungeons and raid') or edition == 'Forever' and category in ('dungeons', 'raids')) or day is None:
             continue
         ul = child.find_next_sibling()
@@ -82,8 +87,14 @@ def parse_notes(html, encounters, edition='Retail'):
                 for encounter in affected:
                     key = str(encounter['encounterID'])
                     result.setdefault(key, []).append({'date': day, 'text': text})
+    if not sections:
+        raise ValueError("Blizzard hotfix markup changed: no dated entries in article")
+    newest = next(iter(sections))
+    log.info('Hotfix article: %d dated entries, newest %s (%s)', len(sections), newest, ', '.join(sections[newest]) or 'no sections')
     if not found:
-        raise ValueError("No dated Dungeons and Raids section; keeping existing hotfix state")
+        # Weekly articles often contain no dungeon changes; that is no hotfix, not markup drift.
+        log.info('Hotfix article has no dated dungeon/raid section; no encounter hotfixes announced')
+    log.info('Hotfix notes affect %d tracked encounters: %s', len(result), ', '.join(sorted(result)) or 'none')
     return result
 
 
@@ -93,6 +104,7 @@ def refresh(previous, encounters, edition='Retail'):
         response.raise_for_status()
         return response.text
     article = discover_article(get(SITE + '/news'), edition)
+    log.info('Reading %s hotfixes from %s', edition, article)
     notes = parse_notes(get(article), encounters, edition)
     # Retain older notes when Blizzard rotates its living article. Disappearance
     # is not a new hotfix and must not invalidate every collected encounter.

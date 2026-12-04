@@ -392,10 +392,18 @@ def main():
     log.info("Review the capture, then rerun --publish. Each phase occurrence becomes the next stage. No addon data changed.")
 
 
+class ActionsFormatter(logging.Formatter):
+    """Prefix warnings/errors with GitHub workflow commands so they appear as run annotations."""
+    def format(self, record):
+        return {"WARNING": "::warning::", "ERROR": "::error::"}.get(record.levelname, "") + super().format(record)
+
+
 if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+    handler = logging.StreamHandler()
+    handler.setFormatter((ActionsFormatter if os.environ.get("GITHUB_ACTIONS") else logging.Formatter)("%(levelname)s: %(message)s"))
+    logging.basicConfig(level=logging.INFO, handlers=[handler])
     try:
         main()
     except (ValueError, KeyError, TypeError, OSError, requests.RequestException) as error:
-        log.error("%s", error)
+        log.error("%s: %s", type(error).__name__, error, exc_info=True)
         sys.exit(1)

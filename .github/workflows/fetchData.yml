@@ -84,6 +84,7 @@ jobs:
             editions=(Retail Mists Wrath TBC Vanilla)
             WCL_EDITION="${editions[$(( $(date -u +%s) / 3600 % ${#editions[@]} ))]}"
           fi
+          echo "::notice::Boss timings: edition $WCL_EDITION, $WCL_SAMPLES samples"
           # Restored locks belong to a previous runner, never a live process here.
           rm -f "$RUNNER_TEMP/wcl/collector.lock"
           python -B .github/Scripts/bossTimingsFetcher.py --current --edition "$WCL_EDITION" --samples "$WCL_SAMPLES" --state "$RUNNER_TEMP/wcl"

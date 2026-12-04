@@ -189,6 +189,30 @@ class HotfixTests(unittest.TestCase):
 
     def test_markup_drift_fails(self):
         with self.assertRaises(ValueError):hotfixes.parse_notes('<div>Changed</div>',{})
+        with self.assertRaises(ValueError):hotfixes.parse_notes('<div class="detail"><p><strong>Classes</strong></p></div>',{})
+
+    def test_article_without_dungeon_section_has_no_notes(self):
+        page='''<div class="detail"><p><strong><span>December 2, 2026</span></strong></p><p><strong>Classes</strong></p>
+        <ul><li>Fixed an issue.</li></ul><p><strong>World</strong></p><ul><li>Fixed an issue.</li></ul></div>'''
+        self.assertEqual(hotfixes.parse_notes(page,{3445:encounter()}),{})
+
+    def test_failed_refresh_keeps_existing_state(self):
+        with tempfile.TemporaryDirectory() as folder:
+            old={'checkedAt':1,'encounters':{'3445':{'date':100,'digest':'old'}}}
+            core.write_json(Path(folder)/'hotfixes.json',old)
+            with patch.object(current,'refresh_hotfixes',side_effect=ValueError('markup')),\
+                 patch.object(current,'current_encounters',return_value={3445:encounter()}),\
+                 patch.object(current.core,'external_path',return_value=Path(folder)),\
+                 patch.object(current.BudgetClient,'query',side_effect=current.BudgetStop('stop')):
+                current.main(['--state',folder])
+            self.assertEqual(current.read_json(Path(folder)/'hotfixes.json'),old)
+
+    def test_failed_first_refresh_is_fatal(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with patch.object(current,'refresh_hotfixes',side_effect=ValueError('markup')),\
+                 patch.object(current,'current_encounters',return_value={3445:encounter()}),\
+                 patch.object(current.core,'external_path',return_value=Path(folder)):
+                with self.assertRaisesRegex(ValueError,'markup'):current.main(['--state',folder])
 
     def test_article_rotation_keeps_old_fingerprints(self):
         old={'encounters':{'3445':{'date':100,'digest':'old'}}}
