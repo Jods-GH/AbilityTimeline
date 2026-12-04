@@ -616,5 +616,378 @@
       "revision": 1,
       "status": "complete"
     }
+  },
+  "Mists": {
+    "1577-heroic": {
+      "version": "f31aea55f6e1c38ee96154f8099bd681e4879ae9be12cb78833118cf40c5d9a6",
+      "sampleCount": 10,
+      "completedAt": 1796424346.4211044,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1577-normal": {
+      "version": "df6e971e68cdab814c407e71a22a71ad471d95f8726c2df3f68988117514523f",
+      "sampleCount": 10,
+      "completedAt": 1796424367.5430315,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1575-heroic": {
+      "version": "c1de8ea1e079cc99e40f90e062bd10d61ef95294597e34b88a168310ecd92f61",
+      "sampleCount": 10,
+      "completedAt": 1796424388.597061,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1575-normal": {
+      "version": "c6ffb3c61af9719ddb42d863e099bec8eb200bd81f10918435d1a2b2d037b18b",
+      "sampleCount": 10,
+      "completedAt": 1796424409.5783157,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1570-heroic": {
+      "version": "40335a242c34a5cd1d8551d1594db498622312f35d8389bd6dea59c2b5469493",
+      "sampleCount": 10,
+      "completedAt": 1796424430.633996,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1570-normal": {
+      "version": "c2609fd698b0b9b466e578d7a9713d8207d12ca5600738f7cfea5d52893c7c99",
+      "sampleCount": 10,
+      "completedAt": 1796424451.6372693,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1565-heroic": {
+      "version": "c4a038029f64babad6f7c4fca518490d3f6a3a99761edb50abe1e70d2962ccdb",
+      "sampleCount": 10,
+      "completedAt": 1796424472.635183,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1565-normal": {
+      "version": "284b54b274c641da995a78e76bd670119d631b2ba34b8914ba713f3592ff4a04",
+      "sampleCount": 10,
+      "completedAt": 1796424493.688095,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1578-heroic": {
+      "version": "3610a07f41af047d2c4c97aede8a3415b320648f3b51cf2cb38a2b165c2fcaea",
+      "sampleCount": 10,
+      "completedAt": 1796424514.7405248,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1578-normal": {
+      "version": "4f9b28ad60b2bc6d5cfcd82ad67ac4ec5d813aa89a99ea76e798cfef78a792f6",
+      "sampleCount": 10,
+      "completedAt": 1796424535.7625492,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1573-heroic": {
+      "version": "c6f66d06fd46a5959c55e55ae8f9156c309150d715eb3ca3867f500a75b39f0e",
+      "sampleCount": 10,
+      "completedAt": 1796424557.5145848,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1573-normal": {
+      "version": "1e648307e0421d920c73f5edca854cc9af12ab5757c79770eda0d9e522673e97",
+      "sampleCount": 10,
+      "completedAt": 1796424578.4918845,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1572-heroic": {
+      "version": "b9034f535d835c6443370dea75c4145a2329a65f26210f0d3a49202c883a29ce",
+      "sampleCount": 10,
+      "completedAt": 1796424599.596641,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1572-normal": {
+      "version": "eeaf8004442f69e6ac2e6ecef5da671ab83b10fe488fe3d19aecb01fcf2436de",
+      "sampleCount": 10,
+      "completedAt": 1796424620.5812356,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1574-heroic": {
+      "version": "4573b8f30f284980ee4397753c1ed60a17b2105dfbd8a3dfb3d96947fdf2f300",
+      "sampleCount": 10,
+      "completedAt": 1796424641.5466313,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1574-normal": {
+      "version": "92296769759ed2ad541407e7aae90dace03d47ac2a8c160e3ae47d37d3a31831",
+      "sampleCount": 10,
+      "completedAt": 1796424662.6253958,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1576-heroic": {
+      "version": "dd56c4db748d27bdf4f2efbc62bd73fbe4cfe772e7635a339d7e4b6f6e72012a",
+      "sampleCount": 10,
+      "completedAt": 1796424683.596143,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1576-normal": {
+      "version": "4b6294ac223c30d1691da85cb0fa403d269428ef01c8cba240c5608a4a89ed9e",
+      "sampleCount": 10,
+      "completedAt": 1796424704.6446123,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1559-heroic": {
+      "version": "79e0e8fd58605cec6059435823a907642448c56c02290fa54ce2089b16955fa8",
+      "sampleCount": 10,
+      "completedAt": 1796424725.6886303,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1559-normal": {
+      "version": "26ec1188c9ed828003f55ffcdcea0bc1a50181c6d3311d83d4fa42c57eaaf2e6",
+      "sampleCount": 10,
+      "completedAt": 1796424746.7162104,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1560-heroic": {
+      "version": "775e11b1eeae4494d3a6009c922fc26445de72ed97c6fbf19004cf62143ab507",
+      "sampleCount": 10,
+      "completedAt": 1796424767.6619592,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1560-normal": {
+      "version": "4216cf6c44634505bf64d045d405a33fca1278b67ae06431c344a957e3eee5d9",
+      "sampleCount": 10,
+      "completedAt": 1796424788.728163,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1579-heroic": {
+      "version": "3cdca32edd85eb3ccc61e5dea3ced6785aa7b8ff2e9dbdae09d32e35822da4c5",
+      "sampleCount": 10,
+      "completedAt": 1796424809.8281887,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1579-normal": {
+      "version": "e5aec7836913741251ba32421f9d777514d8594c4e055e8319b41d9866fadf4d",
+      "sampleCount": 10,
+      "completedAt": 1796424830.7759655,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1581-heroic": {
+      "version": "067e5ae854cc0356206d5fadb5e210074239a89e804047a19d7d03cce58f9112",
+      "sampleCount": 10,
+      "completedAt": 1796424851.8442626,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1602-heroic": {
+      "version": "405f39675d0b7b7a73af2d9932522d90df33bfcf26d42441835c472b961f0b2a",
+      "sampleCount": 10,
+      "completedAt": 1796424874.1136918,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1602-normal": {
+      "version": "b6ebb8336860d94ef8351b5944b149c329af8b4c946ab40850218d8ef3bba216",
+      "sampleCount": 10,
+      "completedAt": 1796424895.146291,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1598-heroic": {
+      "version": "2f3f8908af5cbc368ea15d2b5c290691b5caaefb78b791226033cbaca5907fad",
+      "sampleCount": 10,
+      "completedAt": 1796424916.1975849,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1598-normal": {
+      "version": "c99f4d77e6e23086e0550e1001aeafc864d0421f6408d53e8b8653ac406dc5ab",
+      "sampleCount": 10,
+      "completedAt": 1796424937.2198656,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1624-heroic": {
+      "version": "ffa0b04be58dc23ea06c47b8d99279716fc55ef6e490327dd002b0c7d888ccd5",
+      "sampleCount": 10,
+      "completedAt": 1796424958.321607,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1624-normal": {
+      "version": "d3345d59a586e94f2403c5b8f26137f93266487f31c50b2c15fa38960e5012b6",
+      "sampleCount": 10,
+      "completedAt": 1796424979.244249,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1604-heroic": {
+      "version": "b018d26cc822cb8cb49270d8fc373b6613a7dcce0cf38d63d91e6c90bc5cce01",
+      "sampleCount": 10,
+      "completedAt": 1796425000.2523277,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1604-normal": {
+      "version": "5c2e314d39eb11ba4f2b8f59a2510fce131b7ae6b607e5918a862f302272f549",
+      "sampleCount": 10,
+      "completedAt": 1796425021.2984064,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1622-heroic": {
+      "version": "f921eec2a6b55e728afcdfaa9487f5fe58e188146b2637497f35d1ff72b6f959",
+      "sampleCount": 10,
+      "completedAt": 1796425042.298866,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1622-normal": {
+      "version": "a91a9664c61615916d6a8ea8cda465994c5d9b1836353d57baaa526d79bf5d6f",
+      "sampleCount": 10,
+      "completedAt": 1796425063.4114287,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1600-heroic": {
+      "version": "cef37a05a1d6617e7227f9082381c40e6afa680a7b34b0bffa025ccab7661847",
+      "sampleCount": 10,
+      "completedAt": 1796425084.3214338,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1600-normal": {
+      "version": "9f1eb1955f09fed69ba8a4ac99317e5f15ed58025f2a16539cddc261d6b9ca11",
+      "sampleCount": 10,
+      "completedAt": 1796425105.3401847,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1606-heroic": {
+      "version": "a139cff5935f214f2907943756d4fe5f2f45a833c7ce57ebd84c899dfe234698",
+      "sampleCount": 10,
+      "completedAt": 1796425126.4520137,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1606-normal": {
+      "version": "fe20f5eac0f0e8cdfdc4c03a988be0f8f922b293b427e4d74820aee33af2502f",
+      "sampleCount": 10,
+      "completedAt": 1796425147.3529968,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1603-heroic": {
+      "version": "11fa06d0bedf4be8e4fa9eb6339d63ac9b5328462b769e09b3bdac772a0876d7",
+      "sampleCount": 10,
+      "completedAt": 1796425168.4504423,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1603-normal": {
+      "version": "462ef373c391a627e21b162aa6f0be84713c72fb3fec006e72e68566f30839f1",
+      "sampleCount": 10,
+      "completedAt": 1796425189.3929513,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1595-heroic": {
+      "version": "c2d580c37071f05b71e3c6458925b29c699269931bed005a58c02ebf1b1327c8",
+      "sampleCount": 10,
+      "completedAt": 1796425210.5645072,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1595-normal": {
+      "version": "5db31e64942184560f4f85e8fccf03d5a7595bb9394a4af25629111a7c3b1fbf",
+      "sampleCount": 10,
+      "completedAt": 1796425231.4636035,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1594-heroic": {
+      "version": "43f1606cfbd9075f9fa96f0362608c8ec17c512d54ed10c2ce2104dba8260b76",
+      "sampleCount": 10,
+      "completedAt": 1796425252.5196764,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1594-normal": {
+      "version": "5b4e4e97413b707505e0f35a3fc3731e7a1e6b72ff048b94f270924acaaa7d67",
+      "sampleCount": 10,
+      "completedAt": 1796425273.564096,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1599-heroic": {
+      "version": "e8c18a0dd4854c94416872dae4a33d96f3a57aed921d90ab055b2b890ffbbd76",
+      "sampleCount": 10,
+      "completedAt": 1796425294.7216797,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1599-normal": {
+      "version": "bdd0cbea210d37f32326b84f6fa3df158004a1698237d01986e4ab1ec7265337",
+      "sampleCount": 10,
+      "completedAt": 1796425315.559763,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1601-heroic": {
+      "version": "bcc665e8e8183b9377034faf6efe95d93f9bc05a6b67a713b023fce5cb0d0b4b",
+      "sampleCount": 10,
+      "completedAt": 1796425336.6272008,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1601-normal": {
+      "version": "69dd30893362bc7e2c5caa7d7755a1a9a32115027f93ce5ed3b5c86fde1f968c",
+      "sampleCount": 10,
+      "completedAt": 1796425357.6967933,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1593-heroic": {
+      "version": "ca9915cffaa6d7d8c61e4b058b97276267195eaaf727a53f351154c3264b6953",
+      "sampleCount": 10,
+      "completedAt": 1796425378.774657,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1593-normal": {
+      "version": "f883d4942e779bc48a9fe9e88a34e8c427289e9ee1f1d8e0f3d363e937d41a20",
+      "sampleCount": 10,
+      "completedAt": 1796425399.6533213,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1623-heroic": {
+      "version": "bcc1a7fc0d017d63185f0067730edfa00fdf7294165077c6c759251b8fe4dfb3",
+      "sampleCount": 10,
+      "completedAt": 1796425420.8597054,
+      "revision": 1,
+      "status": "complete"
+    },
+    "1623-normal": {
+      "version": "2087ce0b710c26649b6d4690e23a2739a13dbd7779d32793a813cde5e2382758",
+      "sampleCount": 10,
+      "completedAt": 1796425441.7524953,
+      "revision": 1,
+      "status": "complete"
+    }
   }
 }
