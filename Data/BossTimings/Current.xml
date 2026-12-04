@@ -1,6 +1,8 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
   <Script file="Current\2124-mythic.lua"/>
   <Script file="Current\2125-mythic.lua"/>
+  <Script file="Current\2126-mythic.lua"/>
+  <Script file="Current\2127-mythic.lua"/>
   <Script file="Current\2139-mythic.lua"/>
   <Script file="Current\2140-mythic.lua"/>
   <Script file="Current\2142-mythic.lua"/>
@@ -12,7 +14,9 @@
   <Script file="Current\3102-mythic.lua"/>
   <Script file="Current\3103-mythic.lua"/>
   <Script file="Current\3105-mythic.lua"/>
+  <Script file="Current\3159-heroic.lua"/>
   <Script file="Current\3159-mythic.lua"/>
+  <Script file="Current\3159-normal.lua"/>
   <Script file="Current\3176-heroic.lua"/>
   <Script file="Current\3176-mythic.lua"/>
   <Script file="Current\3176-normal.lua"/>
@@ -36,6 +40,7 @@
   <Script file="Current\3182-normal.lua"/>
   <Script file="Current\3183-heroic.lua"/>
   <Script file="Current\3183-mythic.lua"/>
+  <Script file="Current\3183-normal.lua"/>
   <Script file="Current\3199-mythic.lua"/>
   <Script file="Current\3200-mythic.lua"/>
   <Script file="Current\3201-mythic.lua"/>
@@ -47,6 +52,7 @@
   <Script file="Current\3286-mythic.lua"/>
   <Script file="Current\3287-mythic.lua"/>
   <Script file="Current\3306-heroic.lua"/>
+  <Script file="Current\3306-mythic.lua"/>
   <Script file="Current\3306-normal.lua"/>
   <Script file="Current\3379-heroic.lua"/>
   <Script file="Current\3379-mythic.lua"/>
@@ -76,6 +82,7 @@
   <Script file="Current\3492-mythic.lua"/>
   <Script file="Current\3492-normal.lua"/>
   <Script file="Current\3497-heroic.lua"/>
+  <Script file="Current\3497-mythic.lua"/>
   <Script file="Current\3497-normal.lua"/>
   <Script file="Current\3513-heroic.lua"/>
   <Script file="Current\3513-mythic.lua"/>
