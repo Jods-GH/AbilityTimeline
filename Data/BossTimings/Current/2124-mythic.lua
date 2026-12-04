@@ -1,0 +1,838 @@
+-- This project has written permission from Warcraft Logs to aggregate and store this data.
+-- Other projects wishing to use this data should contact Warcraft Logs first
+-- and obtain their own permission.
+-- Generated WCL cast-success observations.
+local _, private = ...
+private.BossTimings = private.BossTimings or {}
+private.BossTimings[2124] = private.BossTimings[2124] or {}
+private.BossTimings[2124]["mythic"] = {
+["schemaVersion"] = 2,
+["source"] = "Warcraft Logs",
+["eventType"] = "cast",
+["actorFilter"] = "boss",
+["stageMode"] = "single-stage-fallback",
+["sampleCount"] = 10,
+["partition"] = 1,
+["captureDigest"] = "4f53c7708147bd2e85073134f57037af1f65aa6a70a14e7d33a935827af8cb62",
+["stages"] = {
+[1] = {
+["duration"] = 250.465,
+["sourcePhaseID"] = 1,
+["sampleCount"] = 10,
+["completedSampleCount"] = 0,
+["casts"] = {
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 1,
+["time"] = 4.302,
+["minTime"] = 4.007,
+["maxTime"] = 4.764,
+["medianTime"] = 4.302,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1289062,
+["name"] = "Gale Force",
+["occurrence"] = 1,
+["time"] = 9.312,
+["minTime"] = 8.67,
+["maxTime"] = 9.855,
+["medianTime"] = 9.312,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 2,
+["time"] = 11.5205,
+["minTime"] = 10.828,
+["maxTime"] = 11.967,
+["medianTime"] = 11.5205,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262530,
+["spellId"] = 1288087,
+["name"] = "Thunder and Lightning",
+["occurrence"] = 1,
+["time"] = 14.0865,
+["minTime"] = 13.803,
+["maxTime"] = 60.627,
+["medianTime"] = 14.0865,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 3,
+["time"] = 15.1555,
+["minTime"] = 14.468,
+["maxTime"] = 15.605,
+["medianTime"] = 15.1555,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 4,
+["time"] = 18.8015,
+["minTime"] = 18.132,
+["maxTime"] = 19.278,
+["medianTime"] = 18.8015,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 5,
+["time"] = 22.438,
+["minTime"] = 21.751,
+["maxTime"] = 22.923,
+["medianTime"] = 22.438,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 6,
+["time"] = 26.079,
+["minTime"] = 25.418,
+["maxTime"] = 26.552,
+["medianTime"] = 26.079,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 7,
+["time"] = 29.73,
+["minTime"] = 29.051,
+["maxTime"] = 30.197,
+["medianTime"] = 29.73,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 8,
+["time"] = 35.787,
+["minTime"] = 35.16,
+["maxTime"] = 36.267,
+["medianTime"] = 35.787,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 9,
+["time"] = 39.432,
+["minTime"] = 38.76,
+["maxTime"] = 39.901,
+["medianTime"] = 39.432,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262530,
+["spellId"] = 1288428,
+["name"] = "Overload",
+["occurrence"] = 1,
+["time"] = 42.7865,
+["minTime"] = 42.127,
+["maxTime"] = 42.998,
+["medianTime"] = 42.7865,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 10,
+["time"] = 43.064,
+["minTime"] = 42.403,
+["maxTime"] = 43.538,
+["medianTime"] = 43.064,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 11,
+["time"] = 46.7115,
+["minTime"] = 46.037,
+["maxTime"] = 47.176,
+["medianTime"] = 46.7115,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 12,
+["time"] = 56.4755,
+["minTime"] = 56.239,
+["maxTime"] = 56.97,
+["medianTime"] = 56.4755,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 13,
+["time"] = 60.108,
+["minTime"] = 59.862,
+["maxTime"] = 60.594,
+["medianTime"] = 60.108,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262530,
+["spellId"] = 1288087,
+["name"] = "Thunder and Lightning",
+["occurrence"] = 2,
+["time"] = 60.1915,
+["minTime"] = 59.944,
+["maxTime"] = 111.622,
+["medianTime"] = 60.1915,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 14,
+["time"] = 63.751,
+["minTime"] = 63.507,
+["maxTime"] = 64.235,
+["medianTime"] = 63.751,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 15,
+["time"] = 67.401,
+["minTime"] = 67.149,
+["maxTime"] = 67.885,
+["medianTime"] = 67.401,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 16,
+["time"] = 71.0465,
+["minTime"] = 70.793,
+["maxTime"] = 71.522,
+["medianTime"] = 71.0465,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 17,
+["time"] = 74.6885,
+["minTime"] = 74.437,
+["maxTime"] = 78.465,
+["medianTime"] = 74.6885,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1289062,
+["name"] = "Gale Force",
+["occurrence"] = 2,
+["time"] = 79.9645,
+["minTime"] = 54.094,
+["maxTime"] = 105.768,
+["medianTime"] = 79.9645,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 18,
+["time"] = 80.763,
+["minTime"] = 80.515,
+["maxTime"] = 84.532,
+["medianTime"] = 80.763,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262530,
+["spellId"] = 1310311,
+["name"] = "Storm Blessed",
+["occurrence"] = 1,
+["time"] = 82.878,
+["minTime"] = 74.104,
+["maxTime"] = 87.302,
+["medianTime"] = 82.878,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 19,
+["time"] = 87.8275,
+["minTime"] = 84.224,
+["maxTime"] = 88.534,
+["medianTime"] = 87.8275,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262530,
+["spellId"] = 1288428,
+["name"] = "Overload",
+["occurrence"] = 2,
+["time"] = 91.462,
+["minTime"] = 91.214,
+["maxTime"] = 91.939,
+["medianTime"] = 91.462,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 20,
+["time"] = 91.6745,
+["minTime"] = 89.02,
+["maxTime"] = 92.15,
+["medianTime"] = 91.6745,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 21,
+["time"] = 95.32,
+["minTime"] = 92.662,
+["maxTime"] = 95.762,
+["medianTime"] = 95.32,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 22,
+["time"] = 107.4465,
+["minTime"] = 96.306,
+["maxTime"] = 107.908,
+["medianTime"] = 107.4465,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 23,
+["time"] = 111.0725,
+["minTime"] = 107.252,
+["maxTime"] = 111.577,
+["medianTime"] = 111.0725,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262530,
+["spellId"] = 1288087,
+["name"] = "Thunder and Lightning",
+["occurrence"] = 3,
+["time"] = 111.16,
+["minTime"] = 110.93,
+["maxTime"] = 162.642,
+["medianTime"] = 111.16,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 24,
+["time"] = 114.724,
+["minTime"] = 110.9,
+["maxTime"] = 115.219,
+["medianTime"] = 114.724,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 25,
+["time"] = 118.3625,
+["minTime"] = 114.551,
+["maxTime"] = 118.862,
+["medianTime"] = 118.3625,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 26,
+["time"] = 122.006,
+["minTime"] = 118.193,
+["maxTime"] = 122.496,
+["medianTime"] = 122.006,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 27,
+["time"] = 125.638,
+["minTime"] = 121.842,
+["maxTime"] = 126.131,
+["medianTime"] = 125.638,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288864,
+["name"] = "Tempest Winds",
+["occurrence"] = 1,
+["time"] = 128.93,
+["minTime"] = 32.961,
+["maxTime"] = 129.558,
+["medianTime"] = 128.93,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 28,
+["time"] = 131.7205,
+["minTime"] = 125.484,
+["maxTime"] = 132.185,
+["medianTime"] = 131.7205,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 29,
+["time"] = 135.3665,
+["minTime"] = 131.574,
+["maxTime"] = 135.824,
+["medianTime"] = 135.3665,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262530,
+["spellId"] = 1288428,
+["name"] = "Overload",
+["occurrence"] = 3,
+["time"] = 138.7925,
+["minTime"] = 138.572,
+["maxTime"] = 139.263,
+["medianTime"] = 138.7925,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 30,
+["time"] = 139.004,
+["minTime"] = 135.194,
+["maxTime"] = 139.463,
+["medianTime"] = 139.004,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 31,
+["time"] = 142.6425,
+["minTime"] = 138.832,
+["maxTime"] = 143.121,
+["medianTime"] = 142.6425,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1289062,
+["name"] = "Gale Force",
+["occurrence"] = 3,
+["time"] = 152.556,
+["minTime"] = 105.064,
+["maxTime"] = 156.104,
+["medianTime"] = 152.556,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1310311,
+["name"] = "Storm Blessed",
+["occurrence"] = 1,
+["time"] = 155.7595,
+["minTime"] = 145.749,
+["maxTime"] = 162.575,
+["medianTime"] = 155.7595,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 32,
+["time"] = 155.924,
+["minTime"] = 142.474,
+["maxTime"] = 158.931,
+["medianTime"] = 155.924,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 33,
+["time"] = 161.252,
+["minTime"] = 158.233,
+["maxTime"] = 162.566,
+["medianTime"] = 161.252,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262530,
+["spellId"] = 1288087,
+["name"] = "Thunder and Lightning",
+["occurrence"] = 4,
+["time"] = 161.917,
+["minTime"] = 158.318,
+["maxTime"] = 162.567,
+["medianTime"] = 161.917,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 34,
+["time"] = 165.721,
+["minTime"] = 161.864,
+["maxTime"] = 166.225,
+["medianTime"] = 165.721,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 35,
+["time"] = 169.3645,
+["minTime"] = 165.522,
+["maxTime"] = 169.851,
+["medianTime"] = 169.3645,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 36,
+["time"] = 173.008,
+["minTime"] = 169.157,
+["maxTime"] = 173.498,
+["medianTime"] = 173.008,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 37,
+["time"] = 176.649,
+["minTime"] = 172.8,
+["maxTime"] = 177.139,
+["medianTime"] = 176.649,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288864,
+["name"] = "Tempest Winds",
+["occurrence"] = 2,
+["time"] = 179.8855,
+["minTime"] = 128.87,
+["maxTime"] = 180.561,
+["medianTime"] = 179.8855,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 38,
+["time"] = 182.7125,
+["minTime"] = 176.443,
+["maxTime"] = 183.206,
+["medianTime"] = 182.7125,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 39,
+["time"] = 186.357,
+["minTime"] = 182.515,
+["maxTime"] = 186.847,
+["medianTime"] = 186.357,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262530,
+["spellId"] = 1288428,
+["name"] = "Overload",
+["occurrence"] = 4,
+["time"] = 189.786,
+["minTime"] = 189.538,
+["maxTime"] = 190.276,
+["medianTime"] = 189.786,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 40,
+["time"] = 190.007,
+["minTime"] = 186.165,
+["maxTime"] = 190.497,
+["medianTime"] = 190.007,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 41,
+["time"] = 193.6375,
+["minTime"] = 189.81,
+["maxTime"] = 194.157,
+["medianTime"] = 193.6375,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1289062,
+["name"] = "Gale Force",
+["occurrence"] = 4,
+["time"] = 203.537,
+["minTime"] = 152.477,
+["maxTime"] = 211.451,
+["medianTime"] = 203.537,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1292035,
+["name"] = "Frenzy",
+["occurrence"] = 1,
+["time"] = 204.262,
+["minTime"] = 196.301,
+["maxTime"] = 213.547,
+["medianTime"] = 204.262,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 42,
+["time"] = 208.161,
+["minTime"] = 193.457,
+["maxTime"] = 216.517,
+["medianTime"] = 208.161,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262530,
+["spellId"] = 1288087,
+["name"] = "Thunder and Lightning",
+["occurrence"] = 5,
+["time"] = 209.555,
+["minTime"] = 209.555,
+["maxTime"] = 209.555,
+["medianTime"] = 209.555,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288864,
+["name"] = "Tempest Winds",
+["occurrence"] = 3,
+["time"] = 215.3745,
+["minTime"] = 178.645,
+["maxTime"] = 226.25,
+["medianTime"] = 215.3745,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 43,
+["time"] = 216.5765,
+["minTime"] = 205.606,
+["maxTime"] = 223.785,
+["medianTime"] = 216.5765,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1289062,
+["name"] = "Gale Force",
+["occurrence"] = 5,
+["time"] = 217.0195,
+["minTime"] = 203.465,
+["maxTime"] = 231.548,
+["medianTime"] = 217.0195,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 44,
+["time"] = 222.429,
+["minTime"] = 211.653,
+["maxTime"] = 227.426,
+["medianTime"] = 222.429,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 45,
+["time"] = 226.924,
+["minTime"] = 215.303,
+["maxTime"] = 231.065,
+["medianTime"] = 226.924,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1289062,
+["name"] = "Gale Force",
+["occurrence"] = 6,
+["time"] = 228.6535,
+["minTime"] = 214.385,
+["maxTime"] = 240.132,
+["medianTime"] = 228.6535,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 46,
+["time"] = 231.909,
+["minTime"] = 218.942,
+["maxTime"] = 237.108,
+["medianTime"] = 231.909,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288864,
+["name"] = "Tempest Winds",
+["occurrence"] = 5,
+["time"] = 232.071,
+["minTime"] = 231.228,
+["maxTime"] = 237.113,
+["medianTime"] = 232.071,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288864,
+["name"] = "Tempest Winds",
+["occurrence"] = 4,
+["time"] = 234.8385,
+["minTime"] = 211.784,
+["maxTime"] = 245.718,
+["medianTime"] = 234.8385,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1289062,
+["name"] = "Gale Force",
+["occurrence"] = 7,
+["time"] = 234.98,
+["minTime"] = 234.98,
+["maxTime"] = 234.98,
+["medianTime"] = 234.98,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 47,
+["time"] = 236.7685,
+["minTime"] = 225.026,
+["maxTime"] = 243.195,
+["medianTime"] = 236.7685,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 48,
+["time"] = 242.679,
+["minTime"] = 231.097,
+["maxTime"] = 246.825,
+["medianTime"] = 242.679,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 262822,
+["spellId"] = 1288457,
+["name"] = "Gust",
+["occurrence"] = 49,
+["time"] = 247.004,
+["minTime"] = 247.004,
+["maxTime"] = 247.004,
+["medianTime"] = 247.004,
+["sampleCount"] = 1
+}
+}
+}
+},
+["collectionFingerprint"] = "256cd7b95e19589d0d1f57b6e153c7a5cbd316ccda2cd5cc4a3c67bcc8c35373",
+["hotfix"] = {
+
+},
+["keystoneLevels"] = {
+["min"] = 24,
+["max"] = 24
+}
+}

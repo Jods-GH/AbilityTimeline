@@ -1,0 +1,735 @@
+-- This project has written permission from Warcraft Logs to aggregate and store this data.
+-- Other projects wishing to use this data should contact Warcraft Logs first
+-- and obtain their own permission.
+-- Generated WCL cast-success observations.
+local _, private = ...
+private.BossTimings = private.BossTimings or {}
+private.BossTimings[3497] = private.BossTimings[3497] or {}
+private.BossTimings[3497]["normal"] = {
+["schemaVersion"] = 2,
+["source"] = "Warcraft Logs",
+["eventType"] = "cast",
+["actorFilter"] = "boss",
+["stageMode"] = "single-stage-fallback",
+["sampleCount"] = 10,
+["partition"] = 2,
+["captureDigest"] = "4ebd5200a779b8b41e3d7c8cd8a27b52ec71b913312ab0327c0fe10245fc7bcb",
+["stages"] = {
+[1] = {
+["duration"] = 99.248,
+["sourcePhaseID"] = 1,
+["sampleCount"] = 10,
+["completedSampleCount"] = 0,
+["casts"] = {
+{
+["npcId"] = 261584,
+["spellId"] = 1297075,
+["name"] = "Final Ascension",
+["occurrence"] = 1,
+["time"] = 0.0055,
+["minTime"] = 0.002,
+["maxTime"] = 0.012,
+["medianTime"] = 0.0055,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1296025,
+["name"] = "Blink Nova",
+["occurrence"] = 1,
+["time"] = 10.0085,
+["minTime"] = 9.96,
+["maxTime"] = 10.06,
+["medianTime"] = 10.0085,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1296021,
+["name"] = "Blink Nova",
+["occurrence"] = 1,
+["time"] = 17.0075,
+["minTime"] = 16.954,
+["maxTime"] = 17.035,
+["medianTime"] = 17.0075,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261835,
+["spellId"] = 1296062,
+["name"] = "Shell Spin",
+["occurrence"] = 1,
+["time"] = 22.024,
+["minTime"] = 21.962,
+["maxTime"] = 22.048,
+["medianTime"] = 22.024,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1291934,
+["name"] = "Throw Junk",
+["occurrence"] = 1,
+["time"] = 23.0045,
+["minTime"] = 22.95,
+["maxTime"] = 23.031,
+["medianTime"] = 23.0045,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1291933,
+["name"] = "Throw Junk",
+["occurrence"] = 1,
+["time"] = 23.0065,
+["minTime"] = 22.951,
+["maxTime"] = 23.031,
+["medianTime"] = 23.0065,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1291934,
+["name"] = "Throw Junk",
+["occurrence"] = 2,
+["time"] = 25.0105,
+["minTime"] = 22.951,
+["maxTime"] = 27.041,
+["medianTime"] = 25.0105,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1291933,
+["name"] = "Throw Junk",
+["occurrence"] = 2,
+["time"] = 27.0165,
+["minTime"] = 26.965,
+["maxTime"] = 27.042,
+["medianTime"] = 27.0165,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1291934,
+["name"] = "Throw Junk",
+["occurrence"] = 3,
+["time"] = 27.0245,
+["minTime"] = 26.964,
+["maxTime"] = 31.029,
+["medianTime"] = 27.0245,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1295854,
+["name"] = "Shredding Shards",
+["occurrence"] = 1,
+["time"] = 30.014,
+["minTime"] = 29.985,
+["maxTime"] = 30.03,
+["medianTime"] = 30.014,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1310616,
+["name"] = "Shredding Shards",
+["occurrence"] = 1,
+["time"] = 30.5165,
+["minTime"] = 30.491,
+["maxTime"] = 30.538,
+["medianTime"] = 30.5165,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1306137,
+["name"] = "Throw Junk",
+["occurrence"] = 1,
+["time"] = 30.999,
+["minTime"] = 30.978,
+["maxTime"] = 31.034,
+["medianTime"] = 30.999,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1306145,
+["name"] = "Throw Junk",
+["occurrence"] = 1,
+["time"] = 30.9995,
+["minTime"] = 30.978,
+["maxTime"] = 31.034,
+["medianTime"] = 30.9995,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1291934,
+["name"] = "Throw Junk",
+["occurrence"] = 4,
+["time"] = 31.0175,
+["minTime"] = 26.965,
+["maxTime"] = 54.038,
+["medianTime"] = 31.0175,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1310616,
+["name"] = "Shredding Shards",
+["occurrence"] = 2,
+["time"] = 31.022,
+["minTime"] = 30.983,
+["maxTime"] = 31.035,
+["medianTime"] = 31.022,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1310616,
+["name"] = "Shredding Shards",
+["occurrence"] = 3,
+["time"] = 31.5185,
+["minTime"] = 31.489,
+["maxTime"] = 31.532,
+["medianTime"] = 31.5185,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1310616,
+["name"] = "Shredding Shards",
+["occurrence"] = 4,
+["time"] = 32.019,
+["minTime"] = 31.989,
+["maxTime"] = 32.026,
+["medianTime"] = 32.019,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1310616,
+["name"] = "Shredding Shards",
+["occurrence"] = 5,
+["time"] = 32.5125,
+["minTime"] = 32.48,
+["maxTime"] = 32.535,
+["medianTime"] = 32.5125,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1310616,
+["name"] = "Shredding Shards",
+["occurrence"] = 6,
+["time"] = 33.0185,
+["minTime"] = 33.004,
+["maxTime"] = 33.04,
+["medianTime"] = 33.0185,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1310616,
+["name"] = "Shredding Shards",
+["occurrence"] = 7,
+["time"] = 33.5165,
+["minTime"] = 33.487,
+["maxTime"] = 33.535,
+["medianTime"] = 33.5165,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261835,
+["spellId"] = 1296062,
+["name"] = "Shell Spin",
+["occurrence"] = 2,
+["time"] = 38.0155,
+["minTime"] = 37.973,
+["maxTime"] = 38.043,
+["medianTime"] = 38.0155,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1296025,
+["name"] = "Blink Nova",
+["occurrence"] = 2,
+["time"] = 41.002,
+["minTime"] = 40.967,
+["maxTime"] = 41.025,
+["medianTime"] = 41.002,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1296021,
+["name"] = "Blink Nova",
+["occurrence"] = 2,
+["time"] = 48.0115,
+["minTime"] = 47.965,
+["maxTime"] = 48.032,
+["medianTime"] = 48.0115,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261835,
+["spellId"] = 1296062,
+["name"] = "Shell Spin",
+["occurrence"] = 3,
+["time"] = 53.023,
+["minTime"] = 52.971,
+["maxTime"] = 53.04,
+["medianTime"] = 53.023,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1291933,
+["name"] = "Throw Junk",
+["occurrence"] = 3,
+["time"] = 54.0165,
+["minTime"] = 53.965,
+["maxTime"] = 54.039,
+["medianTime"] = 54.0165,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1291934,
+["name"] = "Throw Junk",
+["occurrence"] = 5,
+["time"] = 54.026,
+["minTime"] = 30.978,
+["maxTime"] = 58.037,
+["medianTime"] = 54.026,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261584,
+["spellId"] = 1297024,
+["name"] = "Mor'zahi's Command",
+["occurrence"] = 1,
+["time"] = 56.36,
+["minTime"] = 56.36,
+["maxTime"] = 56.36,
+["medianTime"] = 56.36,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1291933,
+["name"] = "Throw Junk",
+["occurrence"] = 4,
+["time"] = 58.0065,
+["minTime"] = 57.97,
+["maxTime"] = 58.037,
+["medianTime"] = 58.0065,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1291934,
+["name"] = "Throw Junk",
+["occurrence"] = 6,
+["time"] = 58.015,
+["minTime"] = 54.011,
+["maxTime"] = 88.38,
+["medianTime"] = 58.015,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 261584,
+["spellId"] = 1296975,
+["name"] = "Mor'zahi's Command",
+["occurrence"] = 1,
+["time"] = 62.537,
+["minTime"] = 59.169,
+["maxTime"] = 65.961,
+["medianTime"] = 62.537,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 261584,
+["spellId"] = 1292779,
+["name"] = "Final Ascension",
+["occurrence"] = 1,
+["time"] = 65.3185,
+["minTime"] = 64.989,
+["maxTime"] = 65.648,
+["medianTime"] = 65.3185,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 261584,
+["spellId"] = 1297022,
+["name"] = "Mor'zahi's Command",
+["occurrence"] = 1,
+["time"] = 67.282,
+["minTime"] = 67.282,
+["maxTime"] = 67.282,
+["medianTime"] = 67.282,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1292104,
+["name"] = "Mushroom Toss",
+["occurrence"] = 1,
+["time"] = 68.401,
+["minTime"] = 68.401,
+["maxTime"] = 68.401,
+["medianTime"] = 68.401,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1292105,
+["name"] = "Mushroom Toss",
+["occurrence"] = 1,
+["time"] = 68.401,
+["minTime"] = 68.401,
+["maxTime"] = 68.401,
+["medianTime"] = 68.401,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1296025,
+["name"] = "Blink Nova",
+["occurrence"] = 3,
+["time"] = 70.0285,
+["minTime"] = 70.028,
+["maxTime"] = 70.029,
+["medianTime"] = 70.0285,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1297625,
+["name"] = "Explosive Surprise",
+["occurrence"] = 1,
+["time"] = 71.437,
+["minTime"] = 71.437,
+["maxTime"] = 71.437,
+["medianTime"] = 71.437,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1291934,
+["name"] = "Throw Junk",
+["occurrence"] = 7,
+["time"] = 73.3145,
+["minTime"] = 57.994,
+["maxTime"] = 91.197,
+["medianTime"] = 73.3145,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 261835,
+["spellId"] = 1296062,
+["name"] = "Shell Spin",
+["occurrence"] = 4,
+["time"] = 75.689,
+["minTime"] = 69.366,
+["maxTime"] = 82.012,
+["medianTime"] = 75.689,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1296021,
+["name"] = "Blink Nova",
+["occurrence"] = 3,
+["time"] = 77.024,
+["minTime"] = 77.024,
+["maxTime"] = 77.024,
+["medianTime"] = 77.024,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 261835,
+["spellId"] = 1296094,
+["name"] = "Mighty Thud",
+["occurrence"] = 1,
+["time"] = 77.176,
+["minTime"] = 74.63,
+["maxTime"] = 81.813,
+["medianTime"] = 77.176,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 261835,
+["spellId"] = 1296135,
+["name"] = "Mighty Thud",
+["occurrence"] = 1,
+["time"] = 77.241,
+["minTime"] = 74.63,
+["maxTime"] = 81.845,
+["medianTime"] = 77.241,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 261835,
+["spellId"] = 1296095,
+["name"] = "Mighty Thud",
+["occurrence"] = 1,
+["time"] = 77.242,
+["minTime"] = 74.63,
+["maxTime"] = 81.845,
+["medianTime"] = 77.242,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 261835,
+["spellId"] = 1296133,
+["name"] = "Mighty Thud",
+["occurrence"] = 1,
+["time"] = 77.849,
+["minTime"] = 75.115,
+["maxTime"] = 82.378,
+["medianTime"] = 77.849,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 261835,
+["spellId"] = 1296095,
+["name"] = "Mighty Thud",
+["occurrence"] = 2,
+["time"] = 79.181,
+["minTime"] = 76.634,
+["maxTime"] = 83.793,
+["medianTime"] = 79.181,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 261835,
+["spellId"] = 1296135,
+["name"] = "Mighty Thud",
+["occurrence"] = 2,
+["time"] = 79.181,
+["minTime"] = 76.634,
+["maxTime"] = 83.792,
+["medianTime"] = 79.181,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 261835,
+["spellId"] = 1296133,
+["name"] = "Mighty Thud",
+["occurrence"] = 2,
+["time"] = 79.78,
+["minTime"] = 77.236,
+["maxTime"] = 84.354,
+["medianTime"] = 79.78,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 261835,
+["spellId"] = 1296095,
+["name"] = "Mighty Thud",
+["occurrence"] = 3,
+["time"] = 81.181,
+["minTime"] = 78.605,
+["maxTime"] = 85.809,
+["medianTime"] = 81.181,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 261835,
+["spellId"] = 1296135,
+["name"] = "Mighty Thud",
+["occurrence"] = 3,
+["time"] = 81.181,
+["minTime"] = 78.605,
+["maxTime"] = 85.809,
+["medianTime"] = 81.181,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1296249,
+["name"] = "Explosive Surprise",
+["occurrence"] = 1,
+["time"] = 81.454,
+["minTime"] = 81.454,
+["maxTime"] = 81.454,
+["medianTime"] = 81.454,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 261835,
+["spellId"] = 1296133,
+["name"] = "Mighty Thud",
+["occurrence"] = 3,
+["time"] = 81.692,
+["minTime"] = 79.139,
+["maxTime"] = 86.358,
+["medianTime"] = 81.692,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1295891,
+["name"] = "Frostfire Volley",
+["occurrence"] = 1,
+["time"] = 83.191,
+["minTime"] = 83.191,
+["maxTime"] = 83.191,
+["medianTime"] = 83.191,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1291934,
+["name"] = "Throw Junk",
+["occurrence"] = 9,
+["time"] = 84.142,
+["minTime"] = 84.142,
+["maxTime"] = 84.142,
+["medianTime"] = 84.142,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1291934,
+["name"] = "Throw Junk",
+["occurrence"] = 8,
+["time"] = 85.6665,
+["minTime"] = 80.135,
+["maxTime"] = 91.198,
+["medianTime"] = 85.6665,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1291933,
+["name"] = "Throw Junk",
+["occurrence"] = 5,
+["time"] = 85.906,
+["minTime"] = 80.135,
+["maxTime"] = 88.38,
+["medianTime"] = 85.906,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 261848,
+["spellId"] = 1291933,
+["name"] = "Throw Junk",
+["occurrence"] = 6,
+["time"] = 88.62,
+["minTime"] = 84.143,
+["maxTime"] = 91.198,
+["medianTime"] = 88.62,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1310616,
+["name"] = "Shredding Shards",
+["occurrence"] = 9,
+["time"] = 90.223,
+["minTime"] = 89.404,
+["maxTime"] = 91.042,
+["medianTime"] = 90.223,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1310616,
+["name"] = "Shredding Shards",
+["occurrence"] = 10,
+["time"] = 90.7145,
+["minTime"] = 89.902,
+["maxTime"] = 91.527,
+["medianTime"] = 90.7145,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1296025,
+["name"] = "Blink Nova",
+["occurrence"] = 4,
+["time"] = 91.113,
+["minTime"] = 91.113,
+["maxTime"] = 91.113,
+["medianTime"] = 91.113,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1310616,
+["name"] = "Shredding Shards",
+["occurrence"] = 11,
+["time"] = 91.225,
+["minTime"] = 90.413,
+["maxTime"] = 92.037,
+["medianTime"] = 91.225,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1295854,
+["name"] = "Shredding Shards",
+["occurrence"] = 2,
+["time"] = 91.615,
+["minTime"] = 88.399,
+["maxTime"] = 94.174,
+["medianTime"] = 91.615,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1310616,
+["name"] = "Shredding Shards",
+["occurrence"] = 12,
+["time"] = 91.7205,
+["minTime"] = 90.905,
+["maxTime"] = 92.536,
+["medianTime"] = 91.7205,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1310616,
+["name"] = "Shredding Shards",
+["occurrence"] = 8,
+["time"] = 92.128,
+["minTime"] = 88.905,
+["maxTime"] = 94.668,
+["medianTime"] = 92.128,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1310616,
+["name"] = "Shredding Shards",
+["occurrence"] = 13,
+["time"] = 92.228,
+["minTime"] = 91.41,
+["maxTime"] = 93.046,
+["medianTime"] = 92.228,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 261843,
+["spellId"] = 1310616,
+["name"] = "Shredding Shards",
+["occurrence"] = 14,
+["time"] = 92.7235,
+["minTime"] = 91.91,
+["maxTime"] = 93.537,
+["medianTime"] = 92.7235,
+["sampleCount"] = 2
+}
+}
+}
+},
+["collectionFingerprint"] = "b7bc8307e593483d5e2a0196fe9f5a8f60632d7328f3bb6dfa72165eb634a8e8",
+["hotfix"] = {
+
+}
+}
