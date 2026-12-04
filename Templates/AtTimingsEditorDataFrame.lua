@@ -429,6 +429,9 @@ local getStages = function(self)
     for stage in pairs(self.extraStages) do
         add(stage)
     end
+    for stage in pairs(self.bossTimings and self.bossTimings.stages or {}) do
+        add(stage)
+    end
     table.sort(stages)
     return stages
 end
@@ -450,6 +453,13 @@ end
 ---@return number -- seconds the open stage's timeline shows
 local getLength = function(self)
     local length = math.max(self.length or 0, variables.minLength)
+    local bossStage = self.bossTimings and self.bossTimings.stages[self.stage]
+    if bossStage then
+        length = math.max(length, bossStage.duration + variables.lengthMargin)
+        for _, cast in ipairs(bossStage.casts) do
+            length = math.max(length, cast.maxTime + variables.lengthMargin)
+        end
+    end
     for _, reminder in ipairs(self.reminders) do
         if stageOf(reminder) == self.stage then
             local stays = tonumber(reminder.CombatTimeDelay) or 0
@@ -858,6 +868,7 @@ local createPin = function(self)
     -- pressing selects, moving the pointer while pressed drags it in time
     pin:SetScript("OnMouseDown", function(_, button)
         if button ~= "LeftButton" then return end
+        if pin.isBoss then return end
         local reminder = pin.reminder
         self.dragging = {
             reminder = reminder,
@@ -876,17 +887,32 @@ local createPin = function(self)
     pin:SetScript("OnMouseUp", function()
         finishDrag(self)
     end)
+    pin:SetScript("OnDoubleClick", function()
+        if pin.isBoss then addReminder(self, pin.reminder.CombatTime, "everyone") end
+    end)
     pin:SetScript("OnEnter", function()
         pin.hover = true
         drawPin(pin)
         if self.dragging then return end
         local reminder = pin.reminder
         GameTooltip:SetOwner(pin, "ANCHOR_TOP")
-        GameTooltip:AddLine(private.GetReminderName(reminder) or L("EditorNewReminder"))
+        if pin.isBoss then
+            GameTooltip:SetSpellByID(reminder.spellId)
+            GameTooltip:AddLine(" ")
+        else
+            GameTooltip:AddLine(private.GetReminderName(reminder) or L("EditorNewReminder"))
+        end
         GameTooltip:AddLine(L("EditorTooltipStage"):format(tostring(stageOf(reminder)), formatTime(reminder.CombatTime or 0)),
             1, 1, 1)
-        GameTooltip:AddLine(L("EditorTooltipFor"):format(displayTag(tagOf(reminder))), 1, 1, 1)
-        GameTooltip:AddLine(L("EditorTooltipDrag"), 0.6, 0.6, 0.6)
+        if pin.isBoss then
+            GameTooltip:AddLine(L("EditorBossTimingRange"):format(formatTime(reminder.minTime),
+                formatTime(reminder.maxTime), reminder.sampleCount), 1, 1, 1)
+            GameTooltip:AddLine(L("EditorBossTimingSource"), 0.6, 0.6, 0.6)
+            GameTooltip:AddLine(L("EditorBossTimingCreate"), 0.6, 0.6, 0.6)
+        else
+            GameTooltip:AddLine(L("EditorTooltipFor"):format(displayTag(tagOf(reminder))), 1, 1, 1)
+            GameTooltip:AddLine(L("EditorTooltipDrag"), 0.6, 0.6, 0.6)
+        end
         GameTooltip:Show()
     end)
     pin:SetScript("OnLeave", function()
@@ -949,14 +975,29 @@ RefreshTimeline = function(self)
             table.insert(stageReminders, reminder)
         end
     end
+    local bossStage = self.bossTimings and self.bossTimings.stages[self.stage]
+    for _, cast in ipairs(bossStage and bossStage.casts or {}) do
+        if not (self.hiddenBossSpells and self.hiddenBossSpells[cast.spellId]) then
+            table.insert(stageReminders, {
+                bossTiming = true, spellId = cast.spellId, CombatTime = cast.time, phase = self.stage,
+                tag = "boss:abilities", spellName = cast.name,
+                minTime = cast.minTime, maxTime = cast.maxTime, sampleCount = cast.sampleCount,
+            })
+        end
+    end
     table.sort(stageReminders, function(a, b)
         return (a.CombatTime or 0) < (b.CombatTime or 0)
     end)
     addRow("everyone")
     for _, reminder in ipairs(stageReminders) do
         local row = addRow(tagOf(reminder))
+        if reminder.bossTiming then
+            row.isBoss = true
+            row.name = L("EditorBossAbilities")
+        end
         local pin = acquire(self.pins, function() return createPin(self) end)
         pin.reminder = reminder
+        pin.isBoss = reminder.bossTiming
         pin.selected = reminder == self.selected
         pin.isText = isTextReminder(reminder)
         pin.Icon:SetShown(not pin.isText)
@@ -981,6 +1022,7 @@ RefreshTimeline = function(self)
         table.insert(row.pins, pin)
     end
     table.sort(rowList, function(a, b)
+        if not not a.isBoss ~= not not b.isBoss then return not not a.isBoss end
         if a.tag == "everyone" or b.tag == "everyone" then
             return a.tag == "everyone" and b.tag ~= "everyone"
         end
@@ -998,8 +1040,8 @@ RefreshTimeline = function(self)
     local top = -self.rowScroll
     for index, row in ipairs(rowList) do
         local height = row.height
-        local dimmed = onlyMine and not private.ImportUtil:DoesTagApplyToPlayer(row.tag)
-        table.insert(self.rowSpans, { tag = row.tag, top = top, bottom = top + height })
+        local dimmed = not row.isBoss and onlyMine and not private.ImportUtil:DoesTagApplyToPlayer(row.tag)
+        table.insert(self.rowSpans, { tag = row.isBoss and "everyone" or row.tag, top = top, bottom = top + height })
         if index % 2 == 0 then
             local band = acquire(self.bands, function() return rowsFrame:CreateTexture(nil, "BACKGROUND", nil, 2) end)
             band:ClearAllPoints()
@@ -1019,8 +1061,9 @@ RefreshTimeline = function(self)
         label:SetPoint("TOPLEFT", labels, "TOPLEFT", variables.padding, -top - variables.rowPadding)
         label:SetPoint("RIGHT", labels, "RIGHT", -6, 0)
         label:SetHeight(variables.laneHeight)
-        label:SetText(displayTag(row.tag))
-        local _, classFile = UnitClass(row.tag)
+        label:SetText(row.name or displayTag(row.tag))
+        local _, classFile
+        if not row.isBoss then _, classFile = UnitClass(row.tag) end
         local classColor = classFile and RAID_CLASS_COLORS[classFile]
         if classColor then
             label:SetTextColor(classColor.r, classColor.g, classColor.b)
@@ -1036,10 +1079,12 @@ RefreshTimeline = function(self)
             pin.Line:SetHeight(height)
             pin.Line:Show()
             local stays = tonumber(pin.reminder.CombatTimeDelay) or 0
+            if pin.isBoss then stays = pin.reminder.maxTime - pin.reminder.minTime end
             pin.Delay:SetShown(stays > 0)
             if stays > 0 then
                 pin.Delay:ClearAllPoints()
-                pin.Delay:SetPoint("TOPLEFT", pin, "BOTTOMLEFT", 0, -1)
+                pin.Delay:SetPoint("TOPLEFT", pin, "BOTTOMLEFT",
+                    pin.isBoss and (pin.reminder.minTime - pin.reminder.CombatTime) * pixelsPerSecond or 0, -1)
                 pin.Delay:SetWidth(stays * pixelsPerSecond)
             end
             drawPin(pin)
@@ -1215,7 +1260,7 @@ local function RefreshTabs(self)
         tab.stage = stage
         tab.selected = self.mode ~= "rules" and stage == self.stage
         -- the first stage always has a tab
-        tab.removable = stage ~= 1
+        tab.removable = stage ~= 1 and not (self.bossTimings and self.bossTimings.stages[stage])
         tab:SetText(L("EditorStage"):format(tostring(stage)))
         tab:ClearAllPoints()
         tab:SetPoint("LEFT", strip, "LEFT", (index - 1) * step - self.tabScroll, 0)
@@ -2022,6 +2067,7 @@ local toggleReplay = function(self)
         speed = private.db.profile.editor.replaySpeed,
         difficulty = self.difficulty,
         everyone = not self.onlyMine:GetValue(),
+        hiddenBossSpells = self.hiddenBossSpells,
     })
 end
 
@@ -2101,8 +2147,39 @@ local function OnRelease(self)
 end
 
 ---@param self AtTimingsEditorDataFrame
+local function refreshBossFilter(self, valuesOnly)
+    local list, order = { all = L("EditorBossSpellsAll"), none = L("EditorBossSpellsNone") }, { "all", "none" }
+    for _, stage in pairs(self.bossTimings and self.bossTimings.stages or {}) do
+        for _, cast in ipairs(stage.casts) do
+            if not list[cast.spellId] then
+                list[cast.spellId] = getSpellName(cast.spellId) or cast.name
+                table.insert(order, cast.spellId)
+            end
+        end
+    end
+    table.sort(order, function(a, b)
+        if type(a) ~= type(b) then return type(a) == "string" end
+        if type(a) == "string" then return a < b end
+        return list[a] == list[b] and a < b or list[a] < list[b]
+    end)
+    if not valuesOnly then self.bossFilter:SetList(list, order) end
+    for _, spellId in ipairs(order) do
+        self.bossFilter:SetItemValue(spellId, type(spellId) == "number" and not self.hiddenBossSpells[spellId])
+    end
+    self.bossFilter:SetDisabled(not self.bossTimings)
+end
+
+---@param self AtTimingsEditorDataFrame
 ---@param encounterID number
 local function LoadReminders(self, encounterID)
+    self.bossTimings = private.GetBossTimings(encounterID, self.difficulty)
+    local editor = private.db.profile.editor
+    editor.hiddenBossSpells = editor.hiddenBossSpells or {}
+    editor.hiddenBossSpells[encounterID] = editor.hiddenBossSpells[encounterID] or {}
+    local hidden = editor.hiddenBossSpells[encounterID]
+    hidden[self.difficulty] = hidden[self.difficulty] or {}
+    self.hiddenBossSpells = hidden[self.difficulty]
+    refreshBossFilter(self)
     local examples = {}
     local protected = {}
     if self.loadedEncounterID == encounterID and self.loadedDifficulty == self.difficulty then
@@ -2398,6 +2475,33 @@ local function Constructor()
         difficultyBar.Buttons[index] = tab
     end
     widget.difficultyBar = difficultyBar
+    local bossFilter = AceGUI:Create("AtDropdown")
+    bossFilter:SetLabel("")
+    bossFilter:SetMultiselect(true)
+    bossFilter:SetWidth(variables.onlyMineWidth + variables.replaySpeedWidth)
+    bossFilter.frame:SetParent(difficultyBar)
+    bossFilter.frame:SetPoint("RIGHT", difficultyBar, "RIGHT")
+    local bossFilterLabel = difficultyBar:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    bossFilterLabel:SetPoint("RIGHT", bossFilter.frame, "LEFT", -gap, 0)
+    bossFilterLabel:SetText(L("EditorBossAbilities"))
+    bossFilter.frame:Show()
+    bossFilter:SetCallback("OnValueChanged", function(_, _, spellId, checked)
+        if isReplaying(widget) then private.stopReminderReplay() end
+        if spellId == "all" or spellId == "none" then
+            wipe(widget.hiddenBossSpells)
+            if spellId == "none" then
+                for _, stage in pairs(widget.bossTimings.stages) do
+                    for _, cast in ipairs(stage.casts) do widget.hiddenBossSpells[cast.spellId] = true end
+                end
+            end
+        else
+            widget.hiddenBossSpells[spellId] = not checked or nil
+        end
+        refreshBossFilter(widget, true)
+        RefreshTimeline(widget)
+    end)
+    addTooltip(bossFilter, "EditorBossSpellsDescription")
+    widget.bossFilter = bossFilter
 
     -- the stage tabs above the timeline, they scroll with the arrows when there are too many
     local tabBar = CreateFrame("Frame", nil, main)

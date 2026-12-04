@@ -3,7 +3,26 @@ name: Gather Data
 on:
   schedule:
     - cron: '0 6 * * WED'
+    - cron: '17 * * * *'
   workflow_dispatch:
+    inputs:
+      collect_boss_timings:
+        description: 'Collect boss timings within the shared budget'
+        type: boolean
+        default: false
+      boss_timing_edition:
+        description: 'Edition to collect (scheduled runs rotate editions)'
+        type: choice
+        options: [Retail, Forever, Mists, Wrath, TBC, Vanilla]
+        default: Retail
+      boss_timing_samples:
+        description: 'Target kills per encounter/difficulty (resumed across runs)'
+        type: number
+        default: 100
+
+concurrency:
+  group: gather-static-data
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -21,15 +40,69 @@ jobs:
           python-version: '3.x'
 
       - name: Install dependencies
-        run: pip install requests
+        run: pip install requests beautifulsoup4
 
       - name: Run encounter fetcher
+        if: github.event.schedule != '17 * * * *'
         run: |
           python .github/Scripts/encounterFetcher.py
 
       - name: Run cooldown fetcher
+        if: github.event.schedule != '17 * * * *'
         run: |
           python .github/Scripts/cooldownFetcher.py
+
+      - name: Check WCL configuration
+        id: wcl
+        if: github.event_name == 'schedule' || inputs.collect_boss_timings
+        env:
+          WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
+          WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
+        run: |
+          if [ -n "$WCL_CLIENT_ID" ] && [ -n "$WCL_CLIENT_SECRET" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Restore WCL collection state
+        if: steps.wcl.outputs.enabled == 'true'
+        uses: actions/cache/restore@v5
+        with:
+          path: ${{ runner.temp }}/wcl
+          key: wcl-retail-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: wcl-retail-v1-
+
+      - name: Collect edition boss timings
+        if: steps.wcl.outputs.enabled == 'true'
+        env:
+          WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
+          WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
+          WCL_EDITION: ${{ inputs.boss_timing_edition }}
+          WCL_SAMPLES: ${{ inputs.boss_timing_samples || 100 }}
+        run: |
+          if [ -z "$WCL_EDITION" ]; then
+            # Forever's API route is unverified; keep it manual until WCL confirms access.
+            editions=(Retail Mists Wrath TBC Vanilla)
+            WCL_EDITION="${editions[$(( $(date -u +%s) / 3600 % ${#editions[@]} ))]}"
+          fi
+          # Restored locks belong to a previous runner, never a live process here.
+          rm -f "$RUNNER_TEMP/wcl/collector.lock"
+          python -B .github/Scripts/bossTimingsFetcher.py --current --edition "$WCL_EDITION" --samples "$WCL_SAMPLES" --state "$RUNNER_TEMP/wcl"
+          python -B .github/Scripts/bossTimingsFetcher.py --current --edition "$WCL_EDITION" --publish --state "$RUNNER_TEMP/wcl"
+
+      - name: Save WCL collection state
+        if: always() && steps.wcl.outputs.enabled == 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: ${{ runner.temp }}/wcl
+          key: wcl-retail-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Upload WCL coverage and captures
+        if: always() && steps.wcl.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: boss-timings
+          path: ${{ runner.temp }}/wcl
+          if-no-files-found: ignore
 
       - name: Configure git user
         run: |
@@ -54,10 +127,10 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: 'chore: update encounter and cooldown data'
+          commit-message: 'chore: update encounter, cooldown and boss timing data'
           branch: update/data-${{ github.run_id }}
           base: main
-          title: "Update encounter and cooldown data"
+          title: "Update encounter, cooldown and boss timing data"
           body: |
-            Automated update of the encounter data and class cooldowns for Reminders.
+            Automated update of the encounter data, class cooldowns and completed boss timing datasets for Reminders.
           labels: automated

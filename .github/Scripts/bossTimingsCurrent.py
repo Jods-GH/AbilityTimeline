@@ -1,0 +1,462 @@
+"""Resumable current-content WCL collection. Run via bossTimingsFetcher.py --current."""
+import argparse
+from contextlib import contextmanager
+import hashlib
+import json
+import logging
+import os
+from pathlib import Path
+import re
+import time
+
+import requests
+import bossTimingsFetcher as core
+from bossTimingsEditions import EDITIONS
+from bossTimingsHotfixes import name_key, refresh as refresh_hotfixes
+
+log = logging.getLogger('boss-timings')
+ALGORITHM = 3
+DATA = core.ROOT / 'Data/BossTimings'
+CONFIG = Path(__file__).with_name('bossTimingsConfig.json')
+CATALOG = ('', 'worldData { zones { id name frozen expansion { id name } '
+           'partitions { id default } difficulties { id name } encounters { id name journalID } } }')
+
+
+class BudgetStop(ValueError):
+    pass
+
+
+
+def read_json(path, default=None):
+    return json.loads(path.read_text(encoding='utf-8-sig')) if path.exists() else default
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+
+@contextmanager
+def state_lock(directory):
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / 'collector.lock'
+    try:
+        handle = path.open('x', encoding='utf-8')
+    except FileExistsError:
+        raise ValueError(f'Another collector owns {path}; after a crash remove it only when no collector is running')
+    try:
+        with handle:
+            handle.write(str(os.getpid()))
+        yield
+    finally:
+        path.unlink()
+
+
+class BudgetClient(core.Client):
+    """Shared durable hourly allowance plus account headroom; no automatic retries."""
+    def __init__(self, directory, args, budget_directory=None):
+        super().__init__(directory / 'cache', args.max_requests, args.max_points, args.offline)
+        self.directory, self.args = directory, args
+        self.budget_path = (budget_directory or directory) / 'budget.json'
+        self.host = EDITIONS[getattr(args, 'edition', 'Retail')]['host']
+        self.budget = read_json(self.budget_path, {})
+        self.last_request = 0
+        self.initialized = False
+        self.namespace = ''
+
+    def query(self, body, variables, cache=True):
+        payload = [body, variables]
+        path = self.directory / 'cache' / self.namespace / (digest(payload) + '.json')
+        if cache and path.exists():
+            return read_json(path)
+        if self.offline:
+            raise ValueError('Offline cache miss')
+        if not self.initialized and body != ('', ''):
+            self.query(('', ''), {}, cache=False)
+        now = time.time()
+        if now < self.budget.get('blockedUntil', 0):
+            raise BudgetStop('WCL cooldown active; rerun after ' + time.ctime(self.budget['blockedUntil']))
+        if now >= self.budget.get('resetAt', 0):
+            self.budget = {'resetAt': now + 3600, 'spent': 0, 'estimate': 10}
+        estimate = max(10, self.budget.get('estimate', 10))
+        if self.requests >= self.max_requests or self.budget.get('spent', 0) + estimate > self.max_points:
+            raise BudgetStop('Shared hourly/request budget reached; progress saved, resume after the reset')
+        if self.initialized and self.budget.get('remaining', float('inf')) < self.args.reserve_points + estimate:
+            raise BudgetStop('WCL account reserve reached; progress saved')
+        delay = max(0, self.args.request_interval - (time.monotonic() - self.last_request))
+        if delay:
+            time.sleep(delay)
+        if not self.token:
+            client_id, secret = os.environ.get('WCL_CLIENT_ID'), os.environ.get('WCL_CLIENT_SECRET')
+            if not client_id or not secret:
+                raise ValueError('Set WCL_CLIENT_ID and WCL_CLIENT_SECRET in the environment')
+            response = self.session.post(core.TOKEN, auth=(client_id, secret),
+                                         data={'grant_type': 'client_credentials'}, timeout=30)
+            response.raise_for_status()
+            self.token = response.json()['access_token']
+        # Charge before sending so crashes, timeouts and errors cannot bypass the budget.
+        self.budget['spent'] = self.budget.get('spent', 0) + estimate
+        core.write_json(self.budget_path, self.budget)
+        self.requests += 1
+        self.last_request = time.monotonic()
+        rate_fields = core.RATE[:-2] + ' currentRequest databaseLimitPerHour databasePointsSpentThisHour }'
+        query = 'query(' + body[0] + '){ ' + rate_fields + ' ' + body[1] + ' }' if body[0] else '{ ' + rate_fields + ' ' + body[1] + ' }'
+        response = self.session.post("https://" + self.host + "/api/v2/client", json={'query': query, 'variables': variables},
+                                     headers={'Authorization': 'Bearer ' + self.token}, timeout=60)
+        if response.status_code == 429:
+            retry = response.headers.get('Retry-After', '')
+            self.budget['blockedUntil'] = time.time() + (max(60, float(retry)) if retry.isdigit() else 3600)
+            core.write_json(self.budget_path, self.budget)
+            raise BudgetStop('WCL returned 429; cooldown saved without retrying')
+        response.raise_for_status()
+        result = response.json()
+        rate = (result.get('data') or {}).get('rateLimitData')
+        if rate:
+            cost = core.finite(rate['currentRequest']['total'])
+            self.budget['spent'] += max(cost, 0) - estimate
+            self.budget['estimate'] = max(estimate, cost * 2)
+            self.budget['remaining'] = rate['limitPerHour'] - rate['pointsSpentThisHour']
+            core.write_json(self.budget_path, self.budget)
+            log.info('WCL requests %d/%d; shared hourly budget %.2f/%.2f; account %.2f/%d',
+                     self.requests, self.max_requests, self.budget['spent'], self.max_points,
+                     rate['pointsSpentThisHour'], rate['limitPerHour'])
+        if result.get('errors'):
+            raise requests.RequestException('WCL GraphQL: ' + '; '.join(e.get('message', 'unknown error') for e in result['errors']))
+        if not rate:
+            raise requests.RequestException('Missing WCL rate information; refusing further requests')
+        self.initialized = True
+        data = result['data']
+        data.pop('rateLimitData', None)
+        if cache:
+            core.write_json(path, data)
+        return data
+
+
+def current_encounters(edition="Retail"):
+    """Read the maintained generated Lua format without executing addon code."""
+    text = (core.ROOT / f'Data/Encounters/{edition}.lua').read_text(encoding='utf-8')
+    instances, rest = text.split('private.Encounters = {', 1)
+    encounter_text, current = rest.split('private.CurrentInstances = {', 1)
+    names = {int(i): json.loads('"' + name + '"') for i, name in
+             re.findall(r'\[(\d+)\] = \{ name = "((?:\\.|[^"\\])*)"', instances)}
+    entries = {}
+    for line in encounter_text.splitlines():
+        match = re.search(r'\[(\d+)\] = \{ name = "((?:\\.|[^"\\])*)", map = (\d+)', line)
+        if match:
+            encounter, name, map_id = match.groups()
+            journal = re.search(r'journalEncounterID = (\d+)', line)
+            entries[int(encounter)] = {'edition': edition, 'encounterID': int(encounter),
+                'name': json.loads('"' + name + '"'), 'mapID': int(map_id),
+                'journalID': int(journal[1]) if journal else 0, 'instanceName': names[int(map_id)]}
+    ids = [int(i) for group in re.findall(r'encounters = \{ ([\d, ]+) \}', current)
+           for i in re.findall(r'\d+', group)]
+    if not ids or any(i not in entries for i in ids):
+        raise ValueError('Unrecognized current encounter data')
+    return {i: entries[i] for i in ids}
+
+
+def targets_from_catalog(encounters, catalog, config):
+    targets, missing = [], []
+    for encounter in encounters.values():
+        override = config.get('encounters', {}).get(str(encounter['encounterID']), {})
+        edition = encounter['edition']
+        settings = EDITIONS[edition]
+        matches = []
+        for zone in catalog['worldData']['zones']:
+            if settings.get('expansion') and name_key((zone.get('expansion') or {}).get('name', '')) != name_key(settings['expansion']):
+                continue
+            if override.get('zoneID') and zone['id'] != override['zoneID']:
+                continue
+            for ranked in zone['encounters'] or []:
+                direct = ranked['id'] == encounter['encounterID'] and ranked['journalID'] in (0, encounter['journalID'])
+                if edition != 'Retail':
+                    direct = direct or name_key(ranked['name']) == name_key(encounter['name'])
+                dungeon = edition == 'Retail' and name_key(ranked['name']) == name_key(encounter['instanceName'])
+                if override.get('rankingID') == ranked['id']:
+                    dungeon = override.get('dungeon', dungeon)
+                    direct = not dungeon
+                if direct or dungeon:
+                    matches.append((zone, ranked, dungeon and not direct))
+        # Multiple seasonal rankings need an explicit choice, never arbitrary cross-season mixing.
+        active = [m for m in matches if not m[0]['frozen']]
+        matches = active or matches
+        if len(matches) != 1:
+            missing.append({'encounterID': encounter['encounterID'], 'name': encounter['name'],
+                            'reason': 'no unique WCL mapping', 'candidateZones': sorted({m[0]['id'] for m in matches})})
+            continue
+        zone, ranked, dungeon = matches[0]
+        partitions = [p['id'] for p in zone['partitions'] or [] if p['default']]
+        if len(partitions) != 1:
+            missing.append({'encounterID': encounter['encounterID'], 'reason': 'no unique default partition'})
+            continue
+        difficulties = []
+        for difficulty in zone['difficulties'] or []:
+            name = name_key(difficulty['name'])
+            mythic_plus = dungeon and difficulty['id'] == 10 and name in ('dungeon', 'mythic+', 'mythic plus', 'challenge mode')
+            key = 'mythic' if mythic_plus else name
+            if edition != 'Retail' and re.fullmatch(r'(10|20|25|40) player', name):
+                key = 'normal'
+            selected = override.get('difficulties', {})
+            if selected and selected.get(key) != difficulty['id']:
+                continue
+            if key in ('normal', 'heroic', 'mythic') and (not dungeon or mythic_plus):
+                difficulties.append((difficulty['id'], key))
+        if not difficulties:
+            missing.append({'encounterID': encounter['encounterID'], 'reason': 'no supported difficulty'})
+        ambiguous = {key for _, key in difficulties if sum(k == key for _, k in difficulties) > 1}
+        if ambiguous:
+            missing.append({'encounterID': encounter['encounterID'], 'reason': 'ambiguous difficulty variants; configure difficulties override'})
+        for difficulty, key in difficulties:
+            if key in ambiguous:
+                continue
+            target = dict(encounter, zoneID=zone['id'], rankingID=ranked['id'], rankingJournalID=ranked['journalID'],
+                          difficultyID=difficulty, difficulty=key, partition=partitions[0],
+                          frozen=zone['frozen'], dungeon=dungeon, revision=override.get('revision', 1))
+            if edition != 'Retail':
+                target['fightEncounterID'] = ranked['id']
+                if override.get('size'):
+                    target['size'] = int(override['size'])
+            targets.append(target)
+    return targets, missing
+
+
+def fingerprint(target, hotfix):
+    fields = {k: v for k, v in target.items() if k not in ('frozen', 'name', 'instanceName')}
+    return digest([ALGORITHM, fields, hotfix.get('digest', '')])
+
+
+def needs_refresh(entry, target, version, samples, now, refresh_days):
+    if target['edition'] not in ('Retail', 'Forever') and entry.get('status') == 'complete' and entry.get('revision', 1) == target.get('revision', 1) and entry.get('sampleCount', 0) >= samples:
+        return False
+    if entry.get('version') != version or entry.get('sampleCount', 0) < samples:
+        return True
+    return bool(not target['frozen'] and refresh_days and now - entry.get('completedAt', 0) >= refresh_days * 86400)
+
+
+def capture_target(client, code, fight_id, target):
+    if not target.get('dungeon'):
+        return core.capture_fight(client, code, fight_id, target)
+    body = ('$code:String!,$ids:[Int]!',
+        'reportData { report(code:$code) { code revision startTime visibility zone { id } '
+        'masterData { gameVersion actors(type:"NPC") { id gameID name type subType } abilities { gameID name } } '
+        'phases { encounterID phases { id } } '
+        'fights(fightIDs:$ids) { id encounterID difficulty kill startTime endTime keystoneLevel '
+        'phaseTransitions { id startTime } dungeonPulls { id encounterID kill startTime endTime } } } }')
+    report = client.query(body, {'code': code, 'ids': [fight_id]})['reportData']['report']
+    if not report or report['visibility'] != 'public' or report['masterData']['gameVersion'] != 1:
+        raise ValueError('Not a public Retail dungeon report')
+    run = next((f for f in report['fights'] if f['id'] == fight_id), None)
+    if not run or not run['kill'] or run['encounterID'] != target['rankingID'] or run['difficulty'] != target['difficultyID']:
+        raise ValueError('Dungeon run does not match ranking target')
+    pulls = [p for p in run['dungeonPulls'] or [] if p['encounterID'] == target['encounterID'] and p['kill']]
+    if len(pulls) != 1:
+        raise ValueError('Dungeon run must contain one successful pull for the requested boss')
+    pull = pulls[0]
+    # Run-level phases describe dungeon boss order, not this boss's internal stages.
+    # ReportDungeonPull has no phase-transition field; normalization uses stage 1.
+    fight = dict(pull, difficulty=run['difficulty'], phaseTransitions=[])
+    events, cursor = [], pull['startTime']
+    while True:
+        part = client.query(('$code:String!,$ids:[Int]!,$start:Float!,$end:Float!',
+            'reportData { report(code:$code) { revision events(fightIDs:$ids,startTime:$start,endTime:$end,'
+            'dataType:Casts,hostilityType:Enemies,limit:1000,useAbilityIDs:true,useActorIDs:true) { data nextPageTimestamp } } }'),
+            {'code': code, 'ids': [fight_id], 'start': cursor, 'end': pull['endTime']})['reportData']['report']
+        if part['revision'] != report['revision']:
+            raise ValueError('Report revision changed; refresh this target')
+        events.extend(part['events']['data'])
+        next_time = part['events']['nextPageTimestamp']
+        if next_time is None:
+            break
+        if not cursor < next_time <= pull['endTime']:
+            raise ValueError('Invalid pagination cursor')
+        cursor = next_time
+    return {'report': report, 'fight': fight, 'events': events, 'keystoneLevel': run['keystoneLevel']}
+
+
+def collect_target(client, target, job, folder, wanted, max_pages, hotfix):
+    samples = job.setdefault('samples', [])
+    rejected = job.setdefault('rejected', [])
+    refs = job.setdefault('refs', [])
+    client.namespace = 'events'
+    while len(samples) < wanted:
+        if not refs:
+            page = job.get('page', 0) + 1
+            if page > max_pages:
+                job['status'] = 'insufficient-samples'
+                return
+            client.namespace = job['cacheGeneration']
+            refs.extend([list(ref) for ref in core.discover(client, target['partition'], page, 100, target)])
+            client.namespace = 'events'
+            job['page'] = page
+            core.write_json(folder / 'job.json', job)
+            if not refs:
+                job['status'] = 'insufficient-samples'
+                return
+        code, fight_id = refs[0]
+        sample_path = folder / (f'{code}-{fight_id}.json')
+        try:
+            sample = capture_target(client, code, fight_id, target)
+            # Day-only hotfix timestamps: require kills after the whole UTC date,
+            # avoiding mixed pre/post-hotfix samples from the announced day.
+            if sample['report']['startTime'] + sample['fight']['startTime'] < (hotfix.get('date', 0) + (86400 if hotfix else 0)) * 1000:
+                raise ValueError('Kill predates the hotfix sampling cutoff')
+            normalized = core.normalize(sample, target)
+            signature = [round((sample['report']['startTime'] + sample['fight']['startTime']) / 1000), round(normalized['duration'], 1)]
+            if signature not in job.setdefault('signatures', []):
+                core.write_json(sample_path, sample)
+                samples.append(sample_path.name)
+                job['signatures'].append(signature)
+        except BudgetStop:
+            raise
+        except (ValueError, KeyError, TypeError) as error:
+            rejected.append({'report': code, 'fight': fight_id, 'reason': str(error)})
+            log.warning('%s: skipping fight: %s', target['name'], error)
+        refs.pop(0)
+        core.write_json(folder / 'job.json', job)
+    capture = {'schemaVersion': 1, 'target': target, 'partition': target['partition'],
+               'samples': [read_json(folder / name) for name in samples]}
+    aggregate = core.aggregate(capture)
+    aggregate['collectionFingerprint'] = job['version']
+    aggregate['hotfix'] = hotfix
+    if target.get('dungeon'):
+        levels = [s['keystoneLevel'] for s in capture['samples']]
+        aggregate['keystoneLevels'] = {'min': min(levels), 'max': max(levels)}
+    core.write_json(folder / 'capture.json', capture)
+    core.write_json(folder / 'aggregate.json', aggregate)
+    job.update(status='complete', sampleCount=aggregate['sampleCount'], completedAt=time.time())
+
+
+def publish(state, directory, edition="Retail"):
+    loader = 'Current' if edition == 'Retail' else edition
+    output = DATA / loader
+    output.mkdir(parents=True, exist_ok=True)
+    count = 0
+    published = read_json(DATA / 'collection.json', {'Retail': {}})
+    published.setdefault(edition, {})
+    for key, entry in state.get('targets', {}).items():
+        folder = directory / entry['folder']
+        if entry.get('status') != 'complete':
+            continue
+        capture = read_json(folder / 'capture.json')
+        dataset = core.aggregate(capture)
+        target = capture['target']
+        if target['edition'] != edition:
+            raise ValueError('Publication edition does not match capture')
+        saved = read_json(folder / 'aggregate.json')
+        for field in ('collectionFingerprint', 'hotfix', 'keystoneLevels'):
+            if field in saved:
+                dataset[field] = saved[field]
+        encounter, difficulty = target['encounterID'], target['difficulty']
+        text = core.PERMISSION_NOTICE + ('-- Generated WCL cast-success observations.\nlocal _, private = ...\n'
+                'private.BossTimings = private.BossTimings or {}\n'
+                f'private.BossTimings[{encounter}] = private.BossTimings[{encounter}] or {{}}\n'
+                f'private.BossTimings[{encounter}]["{difficulty}"] = ' + core.lua(dataset) + '\n')
+        path = output / f'{encounter}-{difficulty}.lua'
+        temporary = path.with_suffix('.lua.tmp')
+        temporary.write_text(text, encoding='utf-8', newline='\n')
+        temporary.replace(path)
+        published[edition][key] = {k: entry[k] for k in ('version', 'sampleCount', 'completedAt', 'revision') if k in entry}
+        published[edition][key]['status'] = 'complete'
+        count += 1
+    core.write_json(DATA / 'collection.json', published)
+    # Keep previous published targets even after cache loss or partial collection.
+    files = sorted(p.name for p in output.glob('*.lua') if re.fullmatch(r'\d+-(normal|heroic|mythic)\.lua', p.name))
+    text = '<Ui xmlns="http://www.blizzard.com/wow/ui/">\n' + ''.join(f'  <Script file="{loader}\\{f}"/>\n' for f in files) + '</Ui>\n'
+    temporary = DATA / (loader + '.xml.tmp')
+    temporary.write_text(text, encoding='utf-8', newline='\n')
+    temporary.replace(DATA / (loader + '.xml'))
+    log.info('Published %d complete targets; retained %d total datasets', count, len(files))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--edition', choices=list(EDITIONS), default='Retail')
+    parser.add_argument('--state', default=str(Path(os.environ.get('LOCALAPPDATA', Path.home() / '.local/share')) / 'AbilityTimeline-WCL'))
+    parser.add_argument('--samples', type=int, default=100)
+    parser.add_argument('--max-requests', type=int, default=100)
+    parser.add_argument('--max-points', type=float, default=100)
+    parser.add_argument('--reserve-points', type=float, default=100)
+    parser.add_argument('--request-interval', type=float, default=1)
+    parser.add_argument('--max-pages', type=int, default=5)
+    parser.add_argument('--refresh-days', type=int, default=0, help='Optional active-content fallback refresh; 0 means changes only')
+    parser.add_argument('--encounter', type=int, action='append')
+    parser.add_argument('--difficulty', choices=['normal','heroic','mythic'], action='append')
+    parser.add_argument('--offline', action='store_true')
+    parser.add_argument('--publish', action='store_true')
+    parser.add_argument('--plan', action='store_true', help='Refresh metadata and show coverage without collecting fights')
+    parser.add_argument('--refresh-metadata', action='store_true')
+    args = parser.parse_args(argv)
+    if not 3 <= args.samples <= 100 or args.max_requests < 1 or not 10 <= args.max_points < float('inf') or not 0 <= args.reserve_points < float('inf') or not 1 <= args.request_interval <= 60 or args.max_pages < 1 or args.refresh_days < 0:
+        parser.error('Invalid sample count or budget parameters')
+    directory = core.external_path(args.state)
+    with state_lock(directory):
+        budget_directory = directory
+        if args.edition != 'Retail':
+            directory = directory / 'editions' / args.edition
+            directory.mkdir(parents=True, exist_ok=True)
+        state_path = directory / 'state.json'
+        state = read_json(state_path, {'targets': {}})
+        if args.publish:
+            publish(state, directory, args.edition)
+            return
+        encounters = current_encounters(args.edition)
+        config = read_json(CONFIG, {})
+        config = config.get('editions', {}).get(args.edition, config if args.edition == 'Retail' else {})
+        published = read_json(DATA / 'collection.json', {}).get(args.edition, {})
+        hotfix_path = directory / 'hotfixes.json'
+        hotfixes = read_json(hotfix_path, {})
+        if args.edition not in ('Retail', 'Forever'):
+            hotfixes = {'encounters': {}}
+        elif not args.offline and (args.refresh_metadata or time.time() - hotfixes.get('checkedAt', 0) >= 86400):
+            hotfixes = refresh_hotfixes(hotfixes, encounters, args.edition)
+            hotfixes['checkedAt'] = time.time()
+            core.write_json(hotfix_path, hotfixes)
+        if not hotfixes:
+            raise ValueError('No hotfix state; first run must be online')
+        client = BudgetClient(directory, args, budget_directory)
+        catalog_path = directory / 'catalog.json'
+        catalog = read_json(catalog_path, {})
+        try:
+            if not catalog or (not args.offline and (args.refresh_metadata or args.edition in ('Retail', 'Forever') and time.time() - catalog['checkedAt'] >= 86400)):
+                catalog = {'checkedAt': time.time(), 'data': client.query(CATALOG, {}, cache=False)}
+                core.write_json(catalog_path, catalog)
+            targets, missing = targets_from_catalog(encounters, catalog['data'], config)
+            core.write_json(directory / 'coverage.json', {'targets': targets, 'unmapped': missing})
+            log.info('Current %s: %d encounters, %d mapped difficulty targets, %d unmapped; see coverage.json', args.edition, len(encounters), len(targets), len(missing))
+            for issue in missing:
+                log.warning('%s: %s', issue.get('name', issue['encounterID']), issue['reason'])
+            if args.plan:
+                return
+            # Resume partially collected targets, but rotate failed targets behind unstarted ones.
+            targets.sort(key=lambda t: state['targets'].get(f"{t['encounterID']}-{t['difficulty']}", {}).get('lastAttempt', 0))
+            for target in targets:
+                if args.encounter and target['encounterID'] not in args.encounter or args.difficulty and target['difficulty'] not in args.difficulty:
+                    continue
+                key = f"{target['encounterID']}-{target['difficulty']}"
+                old = state['targets'].get(key) or published.get(key, {})
+                hotfix = hotfixes['encounters'].get(str(target['encounterID']), {})
+                version = fingerprint(target, hotfix)
+                if not needs_refresh(old, target, version, args.samples, time.time(), args.refresh_days):
+                    log.info('%s: unchanged, skipping', key)
+                    continue
+                if old.get('version') == version and old.get('status') in ('insufficient-samples', 'invalid') and time.time() - old.get('lastAttempt', 0) < 86400:
+                    continue
+                fresh = old.get('version') != version or old.get('status') in ('complete', 'insufficient-samples', 'invalid')
+                generation = str(int(time.time())) if fresh else old.get('generation', str(int(time.time())))
+                folder = directory / 'targets' / key / version / generation
+                job = read_json(folder / 'job.json', {'version': version, 'generation': generation, 'cacheGeneration': 'rankings/' + version + '/' + generation})
+                job.update(revision=target.get('revision', 1), folder=str(folder.relative_to(directory)), lastAttempt=time.time(), status='pending')
+                state['targets'][key] = job
+                try:
+                    collect_target(client, target, job, folder, args.samples, args.max_pages, hotfix)
+                except BudgetStop:
+                    raise
+                except (ValueError, KeyError, TypeError) as error:
+                    job.update(status='invalid', error=str(error))
+                    log.warning('%s: %s', key, error)
+                finally:
+                    core.write_json(folder / 'job.json', job)
+                    core.write_json(state_path, state)
+        except BudgetStop as error:
+            log.info('%s', error)
+        finally:
+            core.write_json(state_path, state)

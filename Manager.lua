@@ -23,6 +23,7 @@ private.manager.SOURCES                        = {
    BigWigs = "BigWigs",
    DBM = "DBM",
    Reminder = "Reminder",
+   BossReplay = "BossReplay",
    Addon = "Addon",
 }
 -- Addon timers with a sourceID are told apart in countdown timer selections

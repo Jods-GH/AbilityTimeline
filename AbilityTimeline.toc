@@ -38,6 +38,13 @@ Data\Encounters\Wrath.lua [AllowLoadGameType wrath][ExcludeLoadGameType standard
 Data\Encounters\TBC.lua [AllowLoadGameType tbc][ExcludeLoadGameType standard, forever, mists, cata, wrath, vanilla]
 Data\Encounters\Vanilla.lua [AllowLoadGameType vanilla][ExcludeLoadGameType standard, forever, mists, cata, wrath, tbc]
 Data\constants.lua
+Data\BossTimings\Retail.lua [AllowLoadGameType standard][ExcludeLoadGameType forever, mists, cata, wrath, tbc, vanilla]
+Data\BossTimings\Current.xml [AllowLoadGameType standard][ExcludeLoadGameType forever, mists, cata, wrath, tbc, vanilla]
+Data\BossTimings\Forever.xml [AllowLoadGameType forever][ExcludeLoadGameType standard, mists, cata, wrath, tbc, vanilla]
+Data\BossTimings\Mists.xml [AllowLoadGameType mists][ExcludeLoadGameType standard, forever, cata, wrath, tbc, vanilla]
+Data\BossTimings\Wrath.xml [AllowLoadGameType wrath][ExcludeLoadGameType standard, forever, mists, cata, tbc, vanilla]
+Data\BossTimings\TBC.xml [AllowLoadGameType tbc][ExcludeLoadGameType standard, forever, mists, cata, wrath, vanilla]
+Data\BossTimings\Vanilla.xml [AllowLoadGameType vanilla][ExcludeLoadGameType standard, forever, mists, cata, wrath, tbc]
 Data\specPosition.lua
 
 #util
@@ -58,6 +65,7 @@ Util\ModernizeSettings.lua
 Util\Tooltip.lua
 Util\EncounterBrowser.lua
 Util\Encounters.lua
+Util\BossTimings.lua
 Util\ImportUtil.lua
 Util\ChatTransmission.lua
 Util\VersionCheck.lua

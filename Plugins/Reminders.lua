@@ -141,6 +141,7 @@ private.stopReminderReplay = function()
     replay = nil
     cancelTimers()
     private.manager.removeAllEvents(private.manager.SOURCES.Reminder)
+    private.manager.removeAllEvents(private.manager.SOURCES.BossReplay)
     if onReplayStop then onReplayStop() end
 end
 
@@ -154,8 +155,28 @@ local function playReplayStage(index)
     end
     cancelTimers()
     private.manager.removeAllEvents(private.manager.SOURCES.Reminder)
+    private.manager.removeAllEvents(private.manager.SOURCES.BossReplay)
     replay.stage, replay.stageStart = stage, GetTime()
-    local finish = 0
+    local bossStage = replay.bossTimings and replay.bossTimings.stages[stage]
+    local finish = bossStage and bossStage.duration or 0
+    for _, cast in ipairs(bossStage and bossStage.casts or {}) do
+        if not (replay.hiddenBossSpells and replay.hiddenBossSpells[cast.spellId]) then
+            local spellInfo = C_Spell.GetSpellInfo(cast.spellId)
+            -- The lead is a preview window, not an observed boss-mod timer duration.
+            local lead = math.min(cast.time, 30)
+            schedule(cast.time - lead, function()
+                private.manager.addEvent({
+                    source = private.manager.SOURCES.BossReplay,
+                    spellID = cast.spellId,
+                    spellName = spellInfo and spellInfo.name or cast.name,
+                    iconFileID = spellInfo and spellInfo.iconID or 134400,
+                    duration = lead,
+                    timeScale = replay.speed,
+                    isApproximate = true,
+                })
+            end)
+        end
+    end
     for _, reminder in ipairs(encounterReminders) do
         if (tonumber(reminder.phase) or 1) == stage then
             finish = math.max(finish, (tonumber(reminder.CombatTime) or 0) + (tonumber(reminder.CombatTimeDelay) or 0))
@@ -163,7 +184,7 @@ local function playReplayStage(index)
     end
     addStageReminders(stage)
     if onReplayStage then onReplayStage(stage) end
-    schedule(finish + 2, function()
+    schedule(finish + (bossStage and 0 or 2), function()
         playReplayStage(index + 1)
     end)
 end
@@ -178,7 +199,12 @@ private.startReminderReplay = function(encounterID, options)
     if private.activeEncounterID then return false end
     local difficulty = options.difficulty or private.db.profile.editor.difficulty
     loadReminders(encounterID, difficulty, options.everyone)
+    local bossTimings = private.GetBossTimings(encounterID, difficulty)
     local stages, seen = {}, {}
+    for stage in pairs(bossTimings and bossTimings.stages or {}) do
+        seen[stage] = true
+        table.insert(stages, stage)
+    end
     for _, reminder in ipairs(encounterReminders) do
         local stage = tonumber(reminder.phase) or 1
         if not seen[stage] then
@@ -192,6 +218,8 @@ private.startReminderReplay = function(encounterID, options)
     replay = {
         encounterID = encounterID,
         difficulty = difficulty,
+        bossTimings = bossTimings,
+        hiddenBossSpells = options.hiddenBossSpells,
         speed = speed > 0 and speed or 1,
         stages = stages,
     }

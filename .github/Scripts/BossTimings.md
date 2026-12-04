@@ -1,0 +1,249 @@
+# Boss timing collection
+
+The Retail collector reads `private.CurrentInstances` from the generated
+`Data/Encounters/Retail.lua`. Raid targets use Normal, Heroic and Mythic where
+WCL lists those difficulties. Dungeons use **Mythic+ only**, displayed in the
+editor's Mythic bucket; normal/heroic dungeon observations are not collected.
+The current catalog maps 48 of 52 current bosses to 88 difficulty targets.
+The four current world bosses have no WCL ranking entry and are reported in
+`coverage.json`, not silently substituted with unrelated encounters.
+
+WCL has granted the maintainer permission to aggregate and store this data.
+Raw reports, tokens and credentials are never shipped with the addon. Tokens
+and credentials are never written to the collection state.
+
+## Editions
+
+Use `--current --edition Retail|Forever|Mists|Wrath|TBC|Vanilla` (default Retail).
+Each reads its own maintained `Data/Encounters/<Edition>.lua` current roster.
+Retail uses `www.warcraftlogs.com`, Vanilla
+`vanilla.warcraftlogs.com`; Mists, Wrath and TBC use the Classic site's catalog,
+restricted to the matching named expansion. Mists metadata discovery has been
+validated: 43 rankable bosses map to 86 difficulty targets; the remaining entry
+is a cosmetic test encounter. Forever's configured
+`https://forever.warcraftlogs.com/api/v2/client` returns HTTP 404 with the current
+credentials. Its API/OAuth route and any separate client requirement remain
+unverified. Forever is excluded from scheduled collection; manual attempts are
+available for validation once WCL confirms the routing. Its loader and hotfix
+parser are implemented, but live collection is not validated. Wrath/TBC use archived Classic
+rankings, not an assumed fresh/anniversary endpoint. Missing or ambiguous
+mappings are reported in coverage and never substituted across editions.
+
+Non-Retail mappings can match an exact boss name when WCL and Blizzard IDs differ;
+the WCL fight ID remains separate from the addon's encounter ID. Captures record
+the selected edition/site; publication verifies this provenance. Documented report
+versions are checked for Retail, Vanilla, TBC and Wrath. WCL's published version
+reference does not enumerate Mists/Forever values: these rely on the selected
+site/catalog/zone and reject mixed report versions rather than guessing IDs.
+
+The editor has one dataset per difficulty, not per raid size. WCL defaults to its
+first valid ranking size. Captures must contain a single raid size; to choose a
+specific one, set `size` in the edition's encounter override. If the catalog has
+multiple size-based difficulty IDs mapping to Normal, collection waits for an
+explicit `difficulties` override instead of merging them. Single size-based
+raid difficulties map to Normal; unrecognized difficulty labels remain unmapped.
+
+```json
+{"editions":{"Wrath":{"encounters":{"123":{"zoneID":1000,"rankingID":2000,"size":25,"difficulties":{"normal":3,"heroic":4},"revision":1}}}}}
+```
+
+This is an illustrative config shape, not verified IDs. Use IDs from coverage
+and the cached catalog. The legacy top-level `encounters` config remains Retail-only.
+
+## Windows CMD
+
+```bat
+python -m pip install requests beautifulsoup4
+set "WCL_CLIENT_ID=your-client-id"
+set "WCL_CLIENT_SECRET=your-client-secret"
+python -B .github\Scripts\bossTimingsFetcher.py --current --plan
+python -B .github\Scripts\bossTimingsFetcher.py --current
+python -B .github\Scripts\bossTimingsFetcher.py --current --publish
+python -B .github\Scripts\bossTimingsFetcher.py --current --edition Mists --plan
+python -B .github\Scripts\bossTimingsFetcher.py --current --edition Mists --samples 3
+python -B .github\Scripts\bossTimingsFetcher.py --current --edition Mists --publish
+```
+
+`--plan` checks current mappings without fetching fights. `--current` aims for
+100 distinct kills per encounter/difficulty, resuming across bounded runs.
+Re-run the collection command after the hourly allowance resets to continue.
+To test a smaller scope, add `--encounter 3445 --difficulty mythic --samples 3`.
+Multiple `--encounter` and `--difficulty` arguments are supported.
+
+The default persistent state directory is `%LOCALAPPDATA%\AbilityTimeline-WCL`
+on Windows and `~/.local/share/AbilityTimeline-WCL` elsewhere. `--state PATH`
+selects a different directory, outside the addon. Keep that directory across
+runs: it contains shared budget state, metadata, coverage, raw captures and
+per-target checkpoints. Use the same directory for collectors sharing a budget.
+Retail retains its existing state paths. Other editions store their catalogs,
+request caches, captures and coverage under `editions/<Edition>/`. All editions
+share the root `budget.json` and `collector.lock`. Changing edition does not grant
+another allowance. The local hourly reset is independent of endpoint reset clocks.
+A lock prevents concurrent local collectors; after a crash, remove
+`collector.lock` only after checking no collector is running.
+
+`--offline` prohibits network access. `--publish` is always offline, revalidates
+completed captures and writes generated `Data/BossTimings/Current/*.lua` files,
+the `Current.xml` loader and `collection.json` freshness metadata. Non-Retail
+publication writes `<Edition>/*.lua` and `<Edition>.xml` instead; TOC guards match
+the existing encounter tables so only the current client's timings load. Incomplete or
+invalid targets leave existing published data intact. The original pilot stays
+loaded, with any newer published target overriding its exact difficulty.
+The tracked publication metadata lets unchanged published targets be skipped
+even after a local cache is lost. `/reload` loads published observations.
+
+## Refresh detection
+
+- Current content membership comes from the existing encounter data collector.
+- WCL metadata is checked at most daily (or with `--refresh-metadata`).
+  Default partition, encounter mapping and configured revision changes invalidate
+  the affected target. Frozen zones do not receive age-based refreshes.
+- The credential-free hotfix detector adapts
+  [Mythistone's collector](https://github.com/MythiStone/mythistone.github.io/blob/main/backend_scripts/fetchHotfixes.py).
+  It discovers the latest **Retail** Blizzard hotfix article, matches dated
+  Dungeons and Raids notes to current instances and bosses, and fingerprints
+  the newest relevant notes. Boss-specific headings invalidate that boss;
+  broader or unrecognized headings invalidate the instance conservatively.
+  Prior notes are retained across article rotation. Parse/fetch failures stop
+  the run without replacing the previous hotfix state.
+- Kills before the end of a relevant hotfix's UTC announcement date are excluded
+  to avoid combining pre/post-change observations when Blizzard gives no exact
+  deployment time. This can temporarily leave too few eligible samples.
+- Unchanged targets with enough samples need no ranking/event requests.
+  By default there is no age-based recollection. `--refresh-days 30` enables an
+  optional fallback for active zones; unpublished/silent changes cannot be
+  detected reliably from public notes alone.
+- `.github/Scripts/bossTimingsConfig.json` supports per-encounter `zoneID` and
+  `rankingID` mapping overrides and a `revision` bump for explicit invalidation.
+  No encounter-specific phase-detection rules are required.
+  Collector algorithm changes also invalidate fingerprints.
+
+Forever discovers only `wow-forever-hotfixes` articles and accepts their dated
+Dungeons/Raids sections; its fingerprints and sampling cutoff are separate from
+Retail. Mists, Wrath, TBC and Vanilla fetch no hotfix articles and reuse cached
+catalogs unless `--refresh-metadata` is requested. Completed Classic targets are
+collected once: partition/algorithm changes and `--refresh-days` do not refresh
+them. Increasing the requested sample count or explicitly bumping the encounter
+`revision` permits recollection. New targets are still collected normally.
+
+## Budget and resume behavior
+
+The current-content defaults are 100 requests per invocation, a **100-point
+shared hourly budget**, a **100-point account reserve**, and at least one second
+between requests. `--max-requests`, `--max-points`, `--reserve-points` and
+`--request-interval` configure them. The shared local budget survives restarts;
+changing `--max-points` intentionally changes that allowance. Separate computers
+must share durable state to share this local allowance; WCL's reported account
+usage still provides the account-level guard.
+
+Before paid work the collector checks WCL's actual account usage. Each request
+reserves at least ten points (or twice the highest observed cost), charges
+before sending, then reconciles against `currentRequest.total`. Failed requests
+remain conservatively charged. Cache hits spend nothing. WCL calculates cost
+server-side: this is conservative headroom, **not a mathematically exact cost
+ceiling for an unknown-cost request**. Concurrent unrelated API clients can
+also change account usage between responses.
+
+A 429 saves a cooldown and stops without retrying. Budget exhaustion checkpoints
+progress and exits normally. There are no reset sleeps or automatic retry loops.
+Transport/schema/rate-data failures stop the invocation. Individual invalid
+reports are recorded in the target job. Missing phase support uses a single-stage fallback rather than rejecting reports. Insufficient samples are retried no more than daily.
+`--max-pages` defaults to five ranking pages per attempt. This is a convenience
+sample of speed rankings, not a representative population estimate.
+
+## Stage model and Mythic+ boundaries
+
+Each chronological source phase occurrence becomes a new stage: `1,2,1,2`
+becomes `1,2,3,4`, with a separate time zero per stage. Matching occurrences must
+have the same source phase ID; earlier kills may end at a shorter prefix.
+If phase boundaries are absent, incomplete or disagree across samples, the
+entire encounter/difficulty aggregate uses stage 1 measured from boss pull.
+The dataset records `stageMode = "single-stage-fallback"`, distinguishing an
+unknown phase structure from an observed single-phase encounter. Malformed
+phase timestamps still fail validation.
+Every observed NPC/spell occurrence is retained, using its median stage-relative
+cast-success time plus minimum/maximum and contributing sample count.
+Only actors with WCL `type = NPC` and `subType = Boss` contribute casts.
+Ordinary NPCs, including trash pulled into the encounter and non-boss adds,
+are excluded even if they cast the same spell as a boss. Multiple classified
+boss NPCs are retained. Missing boss classification fails closed rather than
+including all enemies. Environment actors with game ID zero are excluded.
+The aggregate records `actorFilter = "boss"`. Cast starts are not casts.
+
+Stage duration uses the median of samples ending at the next phase transition;
+kill-truncated samples do not shorten it. If no stage completed, duration uses
+the longest observed duration. Duration always includes the latest median cast.
+Ranges describe the sample, not confidence intervals or cast probabilities.
+
+Mythic+ rankings refer to whole dungeon runs. The collector selects the exact
+successful `dungeonPulls` encounter window and queries only that window's enemy
+casts. Trash and the rest of the run are excluded. Observed keystone level ranges
+are stored with the dataset; no claim is made that all key levels have identical
+timings. WCL dungeon phase metadata can describe boss order in the run, which is
+not the same as a boss's own phases. `ReportDungeonPull` has no within-boss phase-transition field, so current
+Mythic+ boss windows use stage 1. Whole-dungeon transitions are never applied
+to an individual boss. This fallback does not claim the boss has no phases.
+
+The Encounter Journal exposes a descriptive section hierarchy with titles,
+spell IDs and descriptions (`EncounterJournalSectionInfo` in Blizzard's
+API documentation). It does not supply log timestamps or deterministic
+transition triggers. Phase headings can inform presentation, but do not safely
+establish when a recorded cast belongs to a phase; the collector does not parse
+localized prose or hardcode spell triggers to invent boundaries.
+
+## Editor and replay
+
+Boss casts share one compact row using the editor's existing collision lanes,
+pins, ruler and theme. The ability dropdown next to difficulty controls toggles
+individual spells and offers show-all/hide-all. Choices persist per encounter
+and difficulty in editor settings, separate from saved reminders. All stages
+use the same filter. Changing it stops an active editor replay; starting replay
+uses that filter without shortening stages or filtering the user's reminders.
+
+Hover uses the native localized spell tooltip, followed by WCL timing details.
+Double-click adds an ordinary reminder through the existing undo/save path.
+Reference entries are never included in reminder exports or SavedVariables.
+Missing datasets retain reminder-only behavior on every edition.
+
+Replay works without saved reminders and uses `BossReplay` manager events with
+at most 30 seconds of preview lead; this is not an observed boss-mod bar duration.
+Live BigWigs/DBM stage numbering remains a separate integration concern.
+
+## Static-data workflow
+
+`Gather Data` collects a bounded WCL batch hourly and during the weekly static
+refresh when WCL secrets are configured. Scheduled batches rotate through Retail, Mists, Wrath, TBC and Vanilla
+by UTC hour, sharing the same restored budget. Manual runs select one
+edition through `boss_timing_edition` (Retail by default). The encounter/cooldown fetchers remain
+weekly or manual. Manual WCL collection is opt-in. Workflow concurrency prevents
+overlapping runs; cache restore/save retains state, including on failures, and
+an artifact contains coverage/captures for review. Completed datasets enter the
+existing data pull request. Cache eviction can discard unfinished captures but
+tracked published metadata still prevents unnecessary completed-target refreshes.
+
+## Legacy pilot and validation
+
+Without `--current`, the Entombed Sentinels Mythic pilot CLI remains available:
+`--samples 3`, `--report CODE:FIGHT_ID`, `--partition`, `--page`, `--capture`,
+`--cache`, `--offline` and `--publish`. It uses its legacy per-run budget, not the
+current-content shared hourly budget. Avoid mixing pilot and production runs
+when measuring the shared allowance. The pilot accepts WCL journal ID zero as
+unset while retaining the addon's journal ID 2874.
+
+```bat
+python -B -m unittest discover -s .github/Scripts -p "test_boss*.py"
+```
+
+Tests use synthetic data and Lua 5.1 through `lupa`; fixtures are never shipped.
+Real metadata and hotfix parsing also require checking against current services.
+Non-Retail loaders start empty; authenticated `--plan`, a small capture and
+`--publish` are required before their editor/replay has observations.
+
+API references: [authentication](https://www.warcraftlogs.com/api/docs),
+[zones](https://www.warcraftlogs.com/v2-api-docs/warcraft/zone.doc.html),
+[partitions](https://www.warcraftlogs.com/v2-api-docs/warcraft/partition.doc.html),
+[reports](https://www.warcraftlogs.com/v2-api-docs/warcraft/report.doc.html),
+[dungeon pulls](https://www.warcraftlogs.com/v2-api-docs/warcraft/reportdungeonpull.doc.html),
+[rate limits](https://www.warcraftlogs.com/v2-api-docs/warcraft/ratelimitdata.doc.html).
+
+Edition routing references: [Classic authentication](https://ko.classic.warcraftlogs.com/api/docs), [Forever site](https://forever.warcraftlogs.com/), [Vanilla schema](https://vanilla.warcraftlogs.com/v2-api-docs/warcraft/encounter.doc.html), [report game versions](https://www.warcraftlogs.com/scripting-api-docs/warcraft/interfaces/RpgLogs.Report.html).

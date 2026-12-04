@@ -965,5 +965,12 @@ if L then
     L["CountdownCopy"] = "Copy"
     L["CountdownRemove"] = "Remove"
     L["CountdownResetBase"] = "Reset This Display"
+    L["EditorBossAbilities"] = "Boss abilities"
+    L["EditorBossSpellsAll"] = "Show all boss abilities"
+    L["EditorBossSpellsNone"] = "Hide all boss abilities"
+    L["EditorBossSpellsDescription"] = "Choose which boss abilities appear in the editor and its replay. Saved separately for each encounter and difficulty. Changing the filter stops replay."
+    L["EditorBossTimingRange"] = "Observed: %s–%s (%d samples)"
+    L["EditorBossTimingSource"] = "Warcraft Logs cast successes. Reference timings vary between pulls."
+    L["EditorBossTimingCreate"] = "Double-click to add a reminder at this time."
     private.localisation = L
 end

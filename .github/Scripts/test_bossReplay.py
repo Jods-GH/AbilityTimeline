@@ -1,0 +1,198 @@
+"""Compile changed Lua with Lua 5.1 and exercise the real replay module offline."""
+from pathlib import Path
+import unittest
+from lupa.lua51 import LuaRuntime
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class ReplayTests(unittest.TestCase):
+    def runtime(self):
+        lua = LuaRuntime()
+        lua.execute('''
+            now, scheduled, events = 0, {}, {}
+            function GetTime() return now end
+            function wipe(t) for k in pairs(t) do t[k] = nil end end
+            function LibStub() return {} end
+            C_Spell = { GetSpellInfo = function(id) return { name = "Spell " .. id, iconID = 123 } end }
+            C_Timer = { NewTimer = function(delay, callback)
+                local timer = { at = now + delay, callback = callback }
+                function timer:Cancel() self.cancelled = true end
+                table.insert(scheduled, timer)
+                return timer
+            end }
+            function advance(target)
+                while true do
+                    local nextTimer
+                    for _, timer in ipairs(scheduled) do
+                        if not timer.cancelled and timer.at <= target and (not nextTimer or timer.at < nextTimer.at) then
+                            nextTimer = timer
+                        end
+                    end
+                    if not nextTimer then break end
+                    now = nextTimer.at
+                    nextTimer.cancelled = true
+                    nextTimer.callback()
+                end
+                now = target
+            end
+            reminders = {}
+            app = {
+                db = { profile = { editor = { difficulty = "mythic" } } },
+                GetReminders = function(id, difficulty) return reminders[difficulty] or {} end,
+                ImportUtil = { DoesTagApplyToPlayer = function() return true end },
+                manager = { SOURCES = { Reminder = "Reminder", BossReplay = "BossReplay" } },
+                BossTimings = { [3445] = { mythic = { stages = {
+                    [1] = { duration = 60, casts = {
+                        { time = 10, spellId = 123, name = "First" },
+                        { time = 50, spellId = 456, name = "Second" },
+                    } },
+                    [2] = { duration = 20, casts = { { time = 5, spellId = 789, name = "Third" } } },
+                } } } },
+            }
+            function app.manager.addEvent(info) table.insert(events, info) end
+            function app.manager.removeAllEvents(source)
+                for i = #events, 1, -1 do if events[i].source == source then table.remove(events, i) end end
+            end
+        ''')
+        for path in ["Util/BossTimings.lua", "Plugins/Reminders.lua"]:
+            lua.execute('assert(loadstring(...))("AbilityTimeline", app)', (ROOT / path).read_text(encoding="utf-8"))
+        return lua
+
+    def test_lua51_syntax(self):
+        lua = LuaRuntime()
+        for path in ["Util/BossTimings.lua", "Data/BossTimings/Retail.lua", "Plugins/Reminders.lua",
+                     "Templates/AtTimingsEditorDataFrame.lua", "Manager.lua", "Locales/enUS.lua"]:
+            with self.subTest(path=path):
+                lua.execute("assert(loadstring(...))", (ROOT / path).read_text(encoding="utf-8"))
+
+    def test_boss_only_replay_uses_stage_durations_and_speed(self):
+        lua = self.runtime()
+        lua.execute('''
+            assert(app.startReminderReplay(3445, { speed = 2 }))
+            assert(#events == 1 and events[1].source == "BossReplay")
+            assert(events[1].spellID == 123 and events[1].timeScale == 2)
+            advance(10)
+            assert(#events == 2 and events[2].spellID == 456)
+            assert(events[2].duration == 30)
+            advance(29)
+            assert(select(2, app.GetReminderReplayState()) == 1)
+            advance(30)
+            assert(select(2, app.GetReminderReplayState()) == 2)
+            assert(#events == 1 and events[1].spellID == 789)
+            advance(40)
+            assert(not app.GetReminderReplayState() and #events == 0)
+        ''')
+
+    def test_boss_filter_hides_casts_without_changing_stages_or_reminders(self):
+        lua = self.runtime()
+        lua.execute(''' 
+            reminders.mythic = { { CombatTime = 15, phase = 1, spellId = 123 } }
+            assert(app.startReminderReplay(3445, { hiddenBossSpells = { [123] = true, [789] = true } }))
+            assert(#events == 1 and events[1].source == "Reminder")
+            advance(20)
+            assert(#events == 2 and events[2].spellID == 456)
+            advance(60)
+            assert(select(2, app.GetReminderReplayState()) == 2 and #events == 0)
+            advance(80)
+            assert(not app.GetReminderReplayState())
+            assert(#app.BossTimings[3445].mythic.stages[1].casts == 2)
+            assert(#reminders.mythic == 1)
+        ''')
+
+    def test_stop_cancels_future_casts_and_preserves_live_events(self):
+        lua = self.runtime()
+        lua.execute('''
+            table.insert(events, { source = "BigWigs" })
+            app.startReminderReplay(3445)
+            app.stopReminderReplay()
+            advance(100)
+            assert(#events == 1 and events[1].source == "BigWigs")
+        ''')
+
+    def test_real_encounter_stops_replay(self):
+        lua = self.runtime()
+        lua.execute('''
+            app.startReminderReplay(3445)
+            app.createReminders(3445, "mythic")
+            assert(not app.GetReminderReplayState())
+            assert(not app.startReminderReplay(3445))
+            advance(100)
+            assert(#events == 0)
+        ''')
+
+    def test_difficulty_does_not_fall_back_to_boss_data(self):
+        lua = self.runtime()
+        lua.execute('''
+            assert(not app.startReminderReplay(3445, { difficulty = "heroic" }))
+            assert(not app.GetBossTimings(3445, "heroic"))
+            assert(not app.startReminderReplay(1))
+        ''')
+
+    def test_existing_reminder_replay_preserved(self):
+        lua = self.runtime()
+        lua.execute('''
+            reminders.heroic = { { CombatTime = 10, phase = 1, spellId = 123 } }
+            assert(app.startReminderReplay(3445, { difficulty = "heroic" }))
+            assert(#events == 1 and events[1].source == "Reminder")
+            advance(11)
+            assert(app.GetReminderReplayState())
+            advance(12)
+            assert(not app.GetReminderReplayState())
+            assert(#reminders.heroic == 1 and reminders.heroic[1].CombatTime == 10)
+        ''')
+
+    def test_editor_stages_and_extent_include_reference_data(self):
+        lua = self.runtime()
+        lua.execute('''
+            local ace = { RegisterWidgetType = function(_, _, constructor) editorConstructor = constructor end }
+            function LibStub(name) if name == "AceGUI-3.0" then return ace else return {} end end
+            C_AddOns = { IsAddOnLoaded = function() return false end }
+            app.getLocalisation = function(key) return key end
+            function findHelper(fn, wanted, seen)
+                seen = seen or {}
+                if seen[fn] then return end
+                seen[fn] = true
+                local i = 1
+                while true do
+                    local name, value = debug.getupvalue(fn, i)
+                    if not name then return end
+                    if name == wanted then return value end
+                    if type(value) == "function" then
+                        local found = findHelper(value, wanted, seen)
+                        if found then return found end
+                    end
+                    i = i + 1
+                end
+            end
+        ''')
+        lua.execute('assert(loadstring(...))("AbilityTimeline", app)',
+                    (ROOT / "Templates/AtTimingsEditorDataFrame.lua").read_text(encoding="utf-8"))
+        lua.execute('''
+            local stages = assert(findHelper(editorConstructor, "getStages"))
+            local length = assert(findHelper(editorConstructor, "getLength"))
+            local editor = { stage = 1, reminders = {}, extraStages = {}, length = 60,
+                bossTimings = { stages = { [1] = { duration = 100, casts = { { maxTime = 130 } } },
+                                          [2] = { duration = 20, casts = {} } } } }
+            local result = stages(editor)
+            assert(#result == 2 and result[1] == 1 and result[2] == 2)
+            assert(length(editor) == 160)
+            assert(#editor.reminders == 0 and not next(editor.extraStages))
+            local filter = assert(findHelper(editorConstructor, "refreshBossFilter"))
+            local selections = {}
+            editor.bossTimings.stages[1].casts = { { spellId = 123, name = "English" } }
+            editor.bossTimings.stages[2].casts = { { spellId = 123, name = "English" }, { spellId = 456, name = "Other" } }
+            editor.hiddenBossSpells = { [123] = true }
+            editor.bossFilter = {
+                SetList = function(_, list, order) assert(#order == 4 and list[123] == "Spell 123") end,
+                SetItemValue = function(_, id, value) selections[id] = value end,
+                SetDisabled = function(_, disabled) assert(not disabled) end,
+            }
+            filter(editor)
+            assert(selections[123] == false and selections[456] == true)
+            assert(#editor.bossTimings.stages[1].casts == 1)
+        ''')
+
+
+if __name__ == "__main__":
+    unittest.main()
