@@ -1,4 +1,18 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
   <Script file="Current\3159-mythic.lua"/>
+  <Script file="Current\3207-mythic.lua"/>
+  <Script file="Current\3208-mythic.lua"/>
+  <Script file="Current\3209-mythic.lua"/>
+  <Script file="Current\3379-heroic.lua"/>
+  <Script file="Current\3379-mythic.lua"/>
+  <Script file="Current\3379-normal.lua"/>
+  <Script file="Current\3445-heroic.lua"/>
+  <Script file="Current\3445-mythic.lua"/>
+  <Script file="Current\3445-normal.lua"/>
   <Script file="Current\3456-mythic.lua"/>
+  <Script file="Current\3457-mythic.lua"/>
+  <Script file="Current\3458-mythic.lua"/>
+  <Script file="Current\3470-heroic.lua"/>
+  <Script file="Current\3470-mythic.lua"/>
+  <Script file="Current\3470-normal.lua"/>
 </Ui>
