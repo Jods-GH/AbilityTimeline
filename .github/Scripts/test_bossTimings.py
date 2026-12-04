@@ -108,11 +108,34 @@ class CollectorTests(unittest.TestCase):
         casts = fetcher.normalize(item)["stages"][1]["casts"]
         self.assertEqual([cast["npcId"] for cast in casts], [999, 1001])
 
-    def test_missing_boss_classification_does_not_include_all_enemies(self):
+    def test_fixed_boss_filter_does_not_include_other_enemies(self):
         item = sample()
         del item["report"]["masterData"]["actors"][0]["subType"]
         with self.assertRaisesRegex(ValueError, "boss NPC"):
-            fetcher.normalize(item)
+            fetcher.normalize(item, actor_filter="boss")
+
+    def test_caster_fallback_prefers_name_match_over_all_enemies(self):
+        item = sample()
+        actors = item["report"]["masterData"]["actors"]
+        actors[0].update(subType="NPC", name="Galvazzt")
+        actors.append({"id": 3, "gameID": 1000, "type": "NPC", "subType": "NPC", "name": "Storm Adept"})
+        item["events"].append({"type": "cast", "timestamp": 12000, "sourceID": 3, "abilityGameID": 123})
+        target = dict(fetcher.PILOT, name="Galvazzt")
+        named = fetcher.normalize(item, target)
+        self.assertEqual((named["actorFilter"], [c["npcId"] for c in named["stages"][1]["casts"]]), ("boss-or-name", [999]))
+        everyone = fetcher.normalize(item, dict(target, name="Avatar of Sethraliss"))
+        self.assertEqual((everyone["actorFilter"], [c["npcId"] for c in everyone["stages"][1]["casts"]]), ("all-enemies", [999, 1000]))
+        self.assertEqual(fetcher.normalize(sample())["actorFilter"], "boss")
+
+    def test_aggregate_uses_capture_filter_and_old_captures_stay_boss_only(self):
+        raw = capture()
+        self.assertEqual(fetcher.aggregate(raw)["actorFilter"], "boss")
+        for item in raw["samples"]:
+            del item["report"]["masterData"]["actors"][0]["subType"]
+        with self.assertRaises(ValueError):
+            fetcher.aggregate(raw)
+        raw["actorFilter"] = "all-enemies"
+        self.assertEqual(fetcher.aggregate(raw)["actorFilter"], "all-enemies")
 
     def test_missing_phase_evidence_uses_stage_one(self):
         item = sample()

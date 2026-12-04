@@ -195,7 +195,19 @@ def finite(value):
     return value
 
 
-def normalize(sample, target=None, force_phase_one=False):
+# Caster filters from narrowest to widest; each includes the previous one.
+ACTOR_FILTERS = ("boss", "boss-or-name", "all-enemies")
+
+
+def casters(report, target, actor_filter):
+    """WCL Boss NPCs; plus an NPC named like the encounter; plus every enemy NPC."""
+    name = re.sub(r"\s+", " ", target.get("name", "")).strip().casefold()
+    return {a["id"]: a for a in report["masterData"]["actors"] if a["type"] == "NPC" and (
+        a.get("subType") == "Boss" or actor_filter == "all-enemies"
+        or actor_filter == "boss-or-name" and name and re.sub(r"\s+", " ", a.get("name", "")).strip().casefold() == name)}
+
+
+def normalize(sample, target=None, force_phase_one=False, actor_filter=None):
     target = target or PILOT
     fight, report = sample["fight"], sample["report"]
     if report["visibility"] != "public" or not report_matches(report, target):
@@ -229,41 +241,46 @@ def normalize(sample, target=None, force_phase_one=False):
         sequence.append(stage)
         stages[stage] = {"start": phase_start, "end": phase_end, "duration": (phase_end - phase_start) / 1000,
                          "sourcePhaseID": phase["id"], "completed": i + 1 < len(transitions), "casts": []}
-    actors = {a["id"]: a for a in report["masterData"]["actors"]
-              if a["type"] == "NPC" and a.get("subType") == "Boss"}
     abilities = {int(a["gameID"]): a["name"] for a in report["masterData"]["abilities"]}
-    seen = set()
-    for event in sorted(sample["events"], key=lambda e: e["timestamp"]):
-        if event["type"] != "cast" or event.get("isMelee") or event.get("isFake"):
-            continue
-        # This adapter deliberately fails closed when WCL changes its JSON shape.
-        timestamp = finite(event["timestamp"])
-        spell = finite(event["abilityGameID"])
-        if spell != int(spell):
-            raise ValueError("Invalid spell ID")
-        spell = int(spell)
-        actor = actors.get(event["sourceID"])
-        if not actor or actor["gameID"] == 0 or spell <= 0:
-            continue
-        if spell not in abilities:
-            raise ValueError("Cast spell is missing from report master data")
-        key = (timestamp, event["sourceID"], event.get("sourceInstanceID"), spell)
-        if key in seen:
-            continue
-        seen.add(key)
-        for stage in sequence:
-            item = stages[stage]
-            if item["start"] <= timestamp < item["end"]:
-                npc_id = finite(actor["gameID"])
-                if npc_id <= 0 or npc_id != int(npc_id):
-                    raise ValueError("Invalid NPC ID")
-                item["casts"].append({"spellId": spell, "npcId": int(npc_id),
-                                      "name": abilities[spell] or str(spell), "time": (timestamp - item["start"]) / 1000})
-                break
-    if not any(s["casts"] for s in stages.values()):
-        raise ValueError("No usable boss NPC cast successes; inspect actor classifications and cached events")
+    # Without a fixed filter, use the narrowest one that yields casts.
+    for chosen in ([actor_filter] if actor_filter else ACTOR_FILTERS):
+        actors = casters(report, target, chosen)
+        for item in stages.values():
+            item["casts"] = []
+        seen = set()
+        for event in sorted(sample["events"], key=lambda e: e["timestamp"]):
+            if event["type"] != "cast" or event.get("isMelee") or event.get("isFake"):
+                continue
+            # This adapter deliberately fails closed when WCL changes its JSON shape.
+            timestamp = finite(event["timestamp"])
+            spell = finite(event["abilityGameID"])
+            if spell != int(spell):
+                raise ValueError("Invalid spell ID")
+            spell = int(spell)
+            actor = actors.get(event["sourceID"])
+            if not actor or actor["gameID"] == 0 or spell <= 0:
+                continue
+            if spell not in abilities:
+                raise ValueError("Cast spell is missing from report master data")
+            key = (timestamp, event["sourceID"], event.get("sourceInstanceID"), spell)
+            if key in seen:
+                continue
+            seen.add(key)
+            for stage in sequence:
+                item = stages[stage]
+                if item["start"] <= timestamp < item["end"]:
+                    npc_id = finite(actor["gameID"])
+                    if npc_id <= 0 or npc_id != int(npc_id):
+                        raise ValueError("Invalid NPC ID")
+                    item["casts"].append({"spellId": spell, "npcId": int(npc_id),
+                                          "name": abilities[spell] or str(spell), "time": (timestamp - item["start"]) / 1000})
+                    break
+        if any(s["casts"] for s in stages.values()):
+            break
+    else:
+        raise ValueError(f"No usable {actor_filter or 'enemy'} NPC cast successes; inspect actor classifications and cached events")
     return {"stages": stages, "sequence": sequence, "duration": (end - start) / 1000,
-            "phaseFallback": bool(phase_fallback)}
+            "phaseFallback": bool(phase_fallback), "actorFilter": chosen}
 
 
 def aggregate(capture):
@@ -277,7 +294,9 @@ def aggregate(capture):
         raise ValueError("Capture mixes game versions")
     if target["edition"] != "Retail" and len({s["fight"].get("size") for s in capture["samples"]}) != 1:
         raise ValueError("Capture mixes raid sizes; configure an explicit size")
-    observations = [normalize(sample, target) for sample in capture["samples"]]
+    # Captures without a recorded filter predate the fallback and used boss actors only.
+    actor_filter = capture.get("actorFilter", "boss")
+    observations = [normalize(sample, target, actor_filter=actor_filter) for sample in capture["samples"]]
     phase_fallback = any(sample["phaseFallback"] for sample in observations)
     phase_ids = {}
     for sample in observations:
@@ -285,7 +304,7 @@ def aggregate(capture):
             phase_ids.setdefault(stage, set()).add(item["sourcePhaseID"])
     phase_fallback = phase_fallback or any(len(ids) > 1 for ids in phase_ids.values())
     if phase_fallback:
-        observations = [normalize(sample, target, force_phase_one=True) for sample in capture["samples"]]
+        observations = [normalize(sample, target, force_phase_one=True, actor_filter=actor_filter) for sample in capture["samples"]]
     samples, signatures = [], set()
     for sample, normalized in zip(capture["samples"], observations):
         # Coalesce identical observations of the same pull from multiple uploads.
@@ -297,7 +316,7 @@ def aggregate(capture):
     if len(samples) < 3:
         raise ValueError("At least three distinct kills are required to publish the pilot")
     sequence = range(1, max(len(s["sequence"]) for s in samples) + 1)
-    result = {"schemaVersion": 2, "source": "Warcraft Logs", "eventType": "cast", "actorFilter": "boss",
+    result = {"schemaVersion": 2, "source": "Warcraft Logs", "eventType": "cast", "actorFilter": actor_filter,
               "stageMode": "single-stage-fallback" if phase_fallback else "occurrence",
               "sampleCount": len(samples), "partition": capture.get("partition"),
               "captureDigest": hashlib.sha256(json.dumps(capture, sort_keys=True).encode()).hexdigest(), "stages": {}}

@@ -162,8 +162,12 @@ also change account usage between responses.
 
 A 429 saves a cooldown and stops without retrying. Budget exhaustion checkpoints
 progress and exits normally. There are no reset sleeps or automatic retry loops.
-Transport/schema/rate-data failures stop the invocation. Individual invalid
-reports are recorded in the target job. Missing phase support uses a single-stage fallback rather than rejecting reports. Invalid or insufficient-sample targets are retried no more than daily,
+Transport/schema/rate-data failures stop the invocation. A ranked report WCL
+refuses to show (`You do not have permission to view this report`, private or
+deleted) is skipped like any other rejected fight. Individual invalid
+reports are recorded in the target job. After 10 fights in a row are rejected
+for the same reason, the target stops as `invalid` with `stoppedEarly`; this is
+logged and listed in the data pull request. Missing phase support uses a single-stage fallback rather than rejecting reports. Invalid or insufficient-sample targets are retried no more than daily,
 unless the collector code (`bossTimingsCurrent.py`, `bossTimingsFetcher.py`,
 `bossTimingsEditions.py`) changed since the failed attempt; then they retry
 on the next run.
@@ -182,12 +186,21 @@ unknown phase structure from an observed single-phase encounter. Malformed
 phase timestamps still fail validation.
 Every observed NPC/spell occurrence is retained, using its median stage-relative
 cast-success time plus minimum/maximum and contributing sample count.
-Only actors with WCL `type = NPC` and `subType = Boss` contribute casts.
-Ordinary NPCs, including trash pulled into the encounter and non-boss adds,
-are excluded even if they cast the same spell as a boss. Multiple classified
-boss NPCs are retained. Missing boss classification fails closed rather than
-including all enemies. Environment actors with game ID zero are excluded.
-The aggregate records `actorFilter = "boss"`. Cast starts are not casts.
+Casters are chosen by the narrowest filter that yields casts, recorded as
+`actorFilter`:
+- `boss`: actors with WCL `type = NPC` and `subType = Boss`. Ordinary NPCs,
+  trash and non-boss adds are excluded even if they cast the same spell.
+  Multiple classified boss NPCs are retained.
+- `boss-or-name`: also an NPC whose name equals the encounter name, for bosses
+  WCL lists as plain NPCs (Galvazzt).
+- `all-enemies`: every enemy NPC in the boss window, adds included, for fights
+  where the boss never casts (Avatar of Sethraliss is friendly; its adds cast).
+
+The first accepted kill fixes the filter for that target, and every later kill
+and the aggregate use it, so one dataset never mixes filters. Kills that need a
+wider filter than the target's are rejected. Captures without a recorded filter
+use `boss`. Environment actors with game ID zero are always excluded. The pull
+request names every dataset that uses a fallback filter. Cast starts are not casts.
 
 Stage duration uses the median of samples ending at the next phase transition;
 kill-truncated samples do not shorten it. If no stage completed, duration uses

@@ -119,6 +119,46 @@ class CurrentTests(unittest.TestCase):
             with self.assertRaisesRegex(current.requests.RequestException,'rate information'):client.query(('', ''), {}, cache=False)
             self.assertEqual(current.read_json(Path(folder)/'budget.json')['spent'],10)
 
+    def test_private_report_is_skipped_not_fatal(self):
+        with tempfile.TemporaryDirectory() as folder:
+            client=current.BudgetClient(Path(folder),args());client.token='synthetic';client.session=Mock()
+            reply=response();reply.json.return_value['errors']=[{'message':'You do not have permission to view this report.'}]
+            client.session.post.return_value=reply
+            with self.assertRaises(current.ReportUnavailable):client.query(('', 'reportData { report(code:"x") { code } }'), {})
+            reply.json.return_value['errors']=[{'message':'Something else broke'}]
+            with self.assertRaises(current.requests.RequestException):client.query(('', 'reportData { report(code:"y") { code } }'), {})
+            job={'version':'v','cacheGeneration':'g','refs':[['private',1],['synthetic',2],['synthetic',3],['synthetic',4]]}
+            target=dict(encounter(),partition=1)
+            with patch.object(current,'capture_target',side_effect=[current.ReportUnavailable('private'),sample(),sample(100000),sample(200000)]):
+                current.collect_target(Mock(),target,job,Path(folder),3,1,{})
+            self.assertEqual((job['status'],job['rejected'][0]['report']),('complete','private'))
+
+    def test_target_stops_after_ten_same_rejections(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target=dict(encounter(),partition=1)
+            job={'version':'v','cacheGeneration':'g','refs':[['synthetic',i] for i in range(21)]}
+            errors=[ValueError('other')]+[ValueError('No usable enemy NPC cast successes')]*9+[sample()]+[ValueError('No usable enemy NPC cast successes')]*10
+            with patch.object(current,'capture_target',side_effect=errors):
+                current.collect_target(Mock(),target,job,Path(folder),3,1,{})
+            self.assertEqual((job['status'],job['stoppedEarly'],len(job['samples']),len(job['refs'])),('invalid',True,1,0))
+            self.assertIn('10 consecutive fights rejected: No usable enemy',job['error'])
+            state={'targets':{'3445-mythic':dict(job,name='Avatar of Sethraliss',instanceName='Temple of Sethraliss')}}
+            text=current.summary([],current.stopped_targets(state))
+            self.assertIn('- None',text)
+            self.assertIn('- Avatar of Sethraliss (Temple of Sethraliss), Mythic, Retail: Stopped after 10',text)
+
+    def test_first_kill_fixes_the_caster_filter(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target=dict(encounter(),partition=1,name='Galvazzt')
+            named=sample();named['report']['masterData']['actors'][0].update(subType='NPC',name='Galvazzt')
+            boss=sample(100000)
+            job={'version':'v','cacheGeneration':'g','refs':[['synthetic',1],['synthetic',2],['synthetic',3]]}
+            with patch.object(current,'capture_target',side_effect=[named,boss,sample(200000)]):
+                current.collect_target(Mock(),target,job,Path(folder),3,1,{})
+            self.assertEqual((job['actorFilter'],job['status']),('boss-or-name','complete'))
+            self.assertEqual(current.read_json(Path(folder)/'capture.json')['actorFilter'],'boss-or-name')
+            self.assertEqual(current.read_json(Path(folder)/'aggregate.json')['actorFilter'],'boss-or-name')
+
     def test_interrupted_target_resumes_without_losing_samples(self):
         with tempfile.TemporaryDirectory() as folder:
             folder=Path(folder);target=dict(encounter(),partition=1);client=Mock()

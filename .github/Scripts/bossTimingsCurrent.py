@@ -25,8 +25,20 @@ CATALOG = ('','worldData { zones { id name frozen expansion { id name } '
            'partitions { id default } difficulties { id name } encounters { id name journalID } } }')
 
 
+# A target stops once this many fights in a row are rejected for the same reason.
+REJECT_STREAK_LIMIT = 10
+FILTER_NOTES = {
+    'boss-or-name': ' (WCL classifies no caster as Boss; uses the NPC named like the encounter)',
+    'all-enemies': ' (WCL classifies no caster as Boss and no NPC is named like the encounter; uses casts from all enemy NPCs, adds included)',
+}
+
+
 class BudgetStop(ValueError):
     pass
+
+
+class ReportUnavailable(ValueError):
+    """A ranked report that is private or deleted; skip that fight, not the run."""
 
 
 
@@ -131,7 +143,10 @@ class BudgetClient(core.Client):
                      self.requests, self.max_requests, self.budget['spent'], self.max_points,
                      rate['pointsSpentThisHour'], rate['limitPerHour'])
         if result.get('errors'):
-            raise requests.RequestException('WCL GraphQL on ' + self.host + ': ' + '; '.join(e.get('message', 'unknown error') for e in result['errors']))
+            messages = [e.get('message', 'unknown error') for e in result['errors']]
+            if all('permission to view this report' in m for m in messages):
+                raise ReportUnavailable('WCL report unavailable: ' + '; '.join(messages))
+            raise requests.RequestException('WCL GraphQL on ' + self.host + ': ' + '; '.join(messages))
         if not rate:
             raise requests.RequestException('Missing WCL rate information from ' + self.host + '; refusing further requests')
         self.initialized = True
@@ -310,20 +325,36 @@ def collect_target(client, target, job, folder, wanted, max_pages, hotfix):
             # avoiding mixed pre/post-hotfix samples from the announced day.
             if sample['report']['startTime'] + sample['fight']['startTime'] < (hotfix.get('date', 0) + (86400 if hotfix else 0)) * 1000:
                 raise ValueError('Kill predates the hotfix sampling cutoff')
-            normalized = core.normalize(sample, target)
+            # The first accepted kill fixes the caster filter; later kills must fit it.
+            normalized = core.normalize(sample, target, actor_filter=job.get('actorFilter'))
             signature = [round((sample['report']['startTime'] + sample['fight']['startTime']) / 1000), round(normalized['duration'], 1)]
             if signature not in job.setdefault('signatures', []):
                 core.write_json(sample_path, sample)
                 samples.append(sample_path.name)
                 job['signatures'].append(signature)
+                if 'actorFilter' not in job:
+                    job['actorFilter'] = normalized['actorFilter']
+                    if job['actorFilter'] != 'boss':
+                        log.warning('%s: WCL classifies no caster as Boss; using %s casts', target['name'], job['actorFilter'])
+            job['rejectStreak'] = {'reason': '', 'count': 0}
         except BudgetStop:
             raise
         except (ValueError, KeyError, TypeError) as error:
             rejected.append({'report': code, 'fight': fight_id, 'reason': str(error)})
             log.warning('%s: skipping fight: %s', target['name'], error)
+            streak = job.get('rejectStreak') or {'reason': '', 'count': 0}
+            streak = {'reason': str(error), 'count': streak['count'] + 1 if streak['reason'] == str(error) else 1}
+            job['rejectStreak'] = streak
+            if streak['count'] >= REJECT_STREAK_LIMIT:
+                refs.pop(0)
+                job.update(status='invalid', stoppedEarly=True,
+                           error=f'Stopped after {REJECT_STREAK_LIMIT} consecutive fights rejected: {error}')
+                log.warning('%s: %s', target['name'], job['error'])
+                return
         refs.pop(0)
         core.write_json(folder / 'job.json', job)
     capture = {'schemaVersion': 1, 'target': target, 'partition': target['partition'],
+               'actorFilter': job.get('actorFilter', 'boss'),
                'samples': [read_json(folder / name) for name in samples]}
     aggregate = core.aggregate(capture)
     aggregate['collectionFingerprint'] = job['version']
@@ -365,7 +396,8 @@ def publish(state, directory, edition="Retail"):
         if not path.exists() or path.read_bytes() != text.encode('utf-8'):
             name = target.get('name', str(encounter)) + (f" ({target['instanceName']})" if target.get('instanceName') else '')
             changes.append(f"- {'Added' if not path.exists() else 'Updated'}: {name}, "
-                           f"{difficulty.capitalize()}, {edition}: {dataset['sampleCount']} kills")
+                           f"{difficulty.capitalize()}, {edition}: {dataset['sampleCount']} kills"
+                           + FILTER_NOTES.get(dataset['actorFilter'], ''))
         temporary = path.with_suffix('.lua.tmp')
         temporary.write_text(text, encoding='utf-8', newline='\n')
         temporary.replace(path)
@@ -383,6 +415,23 @@ def publish(state, directory, edition="Retail"):
     for line in changes:
         log.info('%s', line[2:])
     return changes
+
+
+def stopped_targets(state, edition="Retail"):
+    lines = []
+    for key, entry in state.get('targets', {}).items():
+        if entry.get('stoppedEarly') and entry.get('status') == 'invalid':
+            name = entry.get('name', key) + (f" ({entry['instanceName']})" if entry.get('instanceName') else '')
+            lines.append(f"- {name}, {key.split('-')[1].capitalize()}, {edition}: {entry['error']}")
+    return lines
+
+
+def summary(changes, stopped):
+    text = 'Boss timing datasets added or updated:\n' + ''.join(line + '\n' for line in changes or ['- None'])
+    if stopped:
+        text += (f'\nBoss timing targets stopped early ({REJECT_STREAK_LIMIT} fights in a row rejected '
+                 'for the same reason; retried after a day or a collector change):\n' + ''.join(line + '\n' for line in stopped))
+    return text
 
 
 def main(argv=None):
@@ -421,10 +470,13 @@ def main(argv=None):
         state = read_json(state_path, {'targets': {}})
         if args.publish:
             changes = publish(state, directory, args.edition)
+            stopped = stopped_targets(state, args.edition)
+            for line in stopped:
+                log.warning('Stopped early: %s', line[2:])
             if args.summary:
-                summary = core.external_path(args.summary)
-                summary.parent.mkdir(parents=True, exist_ok=True)
-                summary.write_text(''.join(line + '\n' for line in changes), encoding='utf-8')
+                path = core.external_path(args.summary)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(summary(changes, stopped), encoding='utf-8')
             return
         encounters = current_encounters(args.edition)
         config = read_json(CONFIG, {})
@@ -481,7 +533,8 @@ def main(argv=None):
                 generation = str(int(time.time())) if fresh else old.get('generation', str(int(time.time())))
                 folder = directory / 'targets' / key / version / generation
                 job = read_json(folder / 'job.json', {'version': version, 'generation': generation, 'cacheGeneration': 'rankings/' + version + '/' + generation})
-                job.update(revision=target.get('revision', 1), folder=str(folder.relative_to(directory)), lastAttempt=time.time(), status='pending', collector=COLLECTOR)
+                job.update(revision=target.get('revision', 1), folder=str(folder.relative_to(directory)), lastAttempt=time.time(), status='pending', collector=COLLECTOR,
+                           name=target['name'], instanceName=target['instanceName'])
                 state['targets'][key] = job
                 try:
                     collect_target(client, target, job, folder, args.samples, args.max_pages, hotfix)

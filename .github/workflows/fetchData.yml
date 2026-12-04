@@ -154,6 +154,5 @@ jobs:
           body: |
             Automated update of the encounter data, class cooldowns and completed boss timing datasets for Reminders.
 
-            Boss timing datasets added or updated:
-            ${{ steps.boss.outputs.summary || '- None' }}
+            ${{ steps.boss.outputs.summary || 'No boss timing collection ran.' }}
           labels: automated
