@@ -1,4 +1,4 @@
-## Interface: 120107, 16001, 50504, 38002, 20506, 11509
+## Interface: 120107, 120200, 16001, 50504, 38002, 20506, 11509
 ## Title: AbilityTimeline
 ## Version: @project-version@
 ## Notes: Adds various improvements to blizzards encounter ability timeline.
