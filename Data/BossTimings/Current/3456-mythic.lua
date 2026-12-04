@@ -11,14 +11,14 @@ private.BossTimings[3456]["mythic"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 3,
+["sampleCount"] = 10,
 ["partition"] = 1,
-["captureDigest"] = "9cd1533d4d00f6321f4e0c4f1247990bf56f4c46d48d4f84776c2e89b0b46107",
+["captureDigest"] = "8621a3b43c7a3d3df9efab30eb17473f516fa642530c6a3fc241083de029e453",
 ["stages"] = {
 [1] = {
-["duration"] = 308.19,
+["duration"] = 306.953,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 3,
+["sampleCount"] = 10,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,263 +26,249 @@ private.BossTimings[3456]["mythic"] = {
 ["spellId"] = 1307894,
 ["name"] = "Ravenous Stomp",
 ["occurrence"] = 1,
-["time"] = 3.037,
-["minTime"] = 3.017,
-["maxTime"] = 3.044,
-["medianTime"] = 3.037,
-["sampleCount"] = 3
+["time"] = 3.024,
+["minTime"] = 2.996,
+["maxTime"] = 3.043,
+["medianTime"] = 3.024,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1296220,
 ["name"] = "Triple Shot",
 ["occurrence"] = 1,
-["time"] = 10.024,
-["minTime"] = 10.009,
-["maxTime"] = 10.029,
-["medianTime"] = 10.024,
-["sampleCount"] = 3
+["time"] = 10.02,
+["minTime"] = 10.003,
+["maxTime"] = 10.037,
+["medianTime"] = 10.02,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1296220,
 ["name"] = "Triple Shot",
 ["occurrence"] = 2,
-["time"] = 44.311,
-["minTime"] = 43.931,
-["maxTime"] = 46.011,
-["medianTime"] = 44.311,
-["sampleCount"] = 3
+["time"] = 44.4445,
+["minTime"] = 42.679,
+["maxTime"] = 46.605,
+["medianTime"] = 44.4445,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1296058,
 ["name"] = "Regurgitate",
 ["occurrence"] = 1,
-["time"] = 50.3,
-["minTime"] = 49.912,
-["maxTime"] = 52.006,
-["medianTime"] = 50.3,
-["sampleCount"] = 3
+["time"] = 50.4535,
+["minTime"] = 48.703,
+["maxTime"] = 52.604,
+["medianTime"] = 50.4535,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1307894,
 ["name"] = "Ravenous Stomp",
 ["occurrence"] = 2,
-["time"] = 60.304,
-["minTime"] = 59.941,
-["maxTime"] = 62.007,
-["medianTime"] = 60.304,
-["sampleCount"] = 3
+["time"] = 60.454,
+["minTime"] = 58.682,
+["maxTime"] = 62.598,
+["medianTime"] = 60.454,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1296220,
 ["name"] = "Triple Shot",
 ["occurrence"] = 3,
-["time"] = 68.314,
-["minTime"] = 67.932,
-["maxTime"] = 70,
-["medianTime"] = 68.314,
-["sampleCount"] = 3
+["time"] = 68.4525,
+["minTime"] = 66.677,
+["maxTime"] = 70.595,
+["medianTime"] = 68.4525,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1296220,
 ["name"] = "Triple Shot",
 ["occurrence"] = 4,
-["time"] = 105.28,
-["minTime"] = 104.472,
-["maxTime"] = 106.322,
-["medianTime"] = 105.28,
-["sampleCount"] = 3
+["time"] = 104.6925,
+["minTime"] = 101.811,
+["maxTime"] = 105.69,
+["medianTime"] = 104.6925,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1296058,
 ["name"] = "Regurgitate",
 ["occurrence"] = 2,
-["time"] = 111.294,
-["minTime"] = 110.474,
-["maxTime"] = 112.339,
-["medianTime"] = 111.294,
-["sampleCount"] = 3
+["time"] = 110.6895,
+["minTime"] = 107.823,
+["maxTime"] = 111.69,
+["medianTime"] = 110.6895,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1307894,
 ["name"] = "Ravenous Stomp",
 ["occurrence"] = 3,
-["time"] = 121.274,
-["minTime"] = 120.471,
-["maxTime"] = 122.31,
-["medianTime"] = 121.274,
-["sampleCount"] = 3
+["time"] = 120.698,
+["minTime"] = 117.818,
+["maxTime"] = 121.679,
+["medianTime"] = 120.698,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1296220,
 ["name"] = "Triple Shot",
 ["occurrence"] = 5,
-["time"] = 129.276,
-["minTime"] = 128.491,
-["maxTime"] = 130.32,
-["medianTime"] = 129.276,
-["sampleCount"] = 3
+["time"] = 128.6825,
+["minTime"] = 125.837,
+["maxTime"] = 129.675,
+["medianTime"] = 128.6825,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1296220,
 ["name"] = "Triple Shot",
 ["occurrence"] = 6,
-["time"] = 166.048,
-["minTime"] = 164.127,
-["maxTime"] = 166.447,
-["medianTime"] = 166.048,
-["sampleCount"] = 3
+["time"] = 163.842,
+["minTime"] = 159.887,
+["maxTime"] = 167.611,
+["medianTime"] = 163.842,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1296058,
 ["name"] = "Regurgitate",
 ["occurrence"] = 3,
-["time"] = 172.046,
-["minTime"] = 170.135,
-["maxTime"] = 172.453,
-["medianTime"] = 172.046,
-["sampleCount"] = 3
+["time"] = 169.8375,
+["minTime"] = 165.882,
+["maxTime"] = 173.591,
+["medianTime"] = 169.8375,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1307894,
 ["name"] = "Ravenous Stomp",
 ["occurrence"] = 4,
-["time"] = 182.033,
-["minTime"] = 180.136,
-["maxTime"] = 182.468,
-["medianTime"] = 182.033,
-["sampleCount"] = 3
+["time"] = 179.8425,
+["minTime"] = 175.874,
+["maxTime"] = 183.588,
+["medianTime"] = 179.8425,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1296220,
 ["name"] = "Triple Shot",
 ["occurrence"] = 7,
-["time"] = 190.054,
-["minTime"] = 188.142,
-["maxTime"] = 190.46,
-["medianTime"] = 190.054,
-["sampleCount"] = 3
+["time"] = 187.857,
+["minTime"] = 183.87,
+["maxTime"] = 191.612,
+["medianTime"] = 187.857,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1296220,
 ["name"] = "Triple Shot",
 ["occurrence"] = 8,
-["time"] = 222.954,
-["minTime"] = 221.403,
-["maxTime"] = 224.617,
-["medianTime"] = 222.954,
-["sampleCount"] = 3
+["time"] = 220.96,
+["minTime"] = 217.198,
+["maxTime"] = 224.818,
+["medianTime"] = 220.96,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1296058,
 ["name"] = "Regurgitate",
 ["occurrence"] = 4,
-["time"] = 228.958,
-["minTime"] = 227.395,
-["maxTime"] = 230.62,
-["medianTime"] = 228.958,
-["sampleCount"] = 3
+["time"] = 226.9785,
+["minTime"] = 223.18,
+["maxTime"] = 230.836,
+["medianTime"] = 226.9785,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1307894,
 ["name"] = "Ravenous Stomp",
 ["occurrence"] = 5,
-["time"] = 238.938,
-["minTime"] = 237.405,
-["maxTime"] = 240.606,
-["medianTime"] = 238.938,
-["sampleCount"] = 3
+["time"] = 236.9765,
+["minTime"] = 233.184,
+["maxTime"] = 240.813,
+["medianTime"] = 236.9765,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1296220,
 ["name"] = "Triple Shot",
 ["occurrence"] = 9,
-["time"] = 246.93,
-["minTime"] = 245.382,
-["maxTime"] = 248.62,
-["medianTime"] = 246.93,
-["sampleCount"] = 3
+["time"] = 244.9655,
+["minTime"] = 241.198,
+["maxTime"] = 248.807,
+["medianTime"] = 244.9655,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1296220,
 ["name"] = "Triple Shot",
 ["occurrence"] = 10,
-["time"] = 283.516,
-["minTime"] = 282.688,
-["maxTime"] = 285.697,
-["medianTime"] = 283.516,
-["sampleCount"] = 3
+["time"] = 280.974,
+["minTime"] = 277.832,
+["maxTime"] = 285.346,
+["medianTime"] = 280.974,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1296058,
 ["name"] = "Regurgitate",
 ["occurrence"] = 5,
-["time"] = 289.523,
-["minTime"] = 288.654,
-["maxTime"] = 291.703,
-["medianTime"] = 289.523,
-["sampleCount"] = 3
+["time"] = 286.712,
+["minTime"] = 283.843,
+["maxTime"] = 288.376,
+["medianTime"] = 286.712,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1307894,
 ["name"] = "Ravenous Stomp",
 ["occurrence"] = 6,
-["time"] = 299.0965,
-["minTime"] = 298.673,
-["maxTime"] = 299.52,
-["medianTime"] = 299.0965,
-["sampleCount"] = 2
+["time"] = 297.142,
+["minTime"] = 294.145,
+["maxTime"] = 298.371,
+["medianTime"] = 297.142,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 259445,
 ["spellId"] = 1296220,
 ["name"] = "Triple Shot",
 ["occurrence"] = 11,
-["time"] = 307.532,
-["minTime"] = 307.532,
-["maxTime"] = 307.532,
-["medianTime"] = 307.532,
-["sampleCount"] = 1
+["time"] = 304.704,
+["minTime"] = 302.164,
+["maxTime"] = 306.358,
+["medianTime"] = 304.704,
+["sampleCount"] = 3
 }
 }
 }
 },
-["collectionFingerprint"] = "01ef326603fce802cd784cdb32fae957719ed4c00c7f5eaaf64c3fcb9b999d4c",
+["collectionFingerprint"] = "5ed03dca5589d105904d9a4eceeb66c0da0f38f0ead6bfa302a94a1f38ac0487",
 ["hotfix"] = {
-["date"] = 1791849600,
-["digest"] = "a621abb77b8e078adfe7661c835a16c777d9ea81d2c14e6f4fec93ae16aa1747",
-["notes"] = {
-"ascendant serpent health reduced by 21%.",
-"bloodletter health reduced by 5%.",
-"high evolutionist evolve now has a more prominent visual effect during channel.",
-"living venom health reduced by 25%. venom burst damage reduced by 50%.",
-"primal serpent piercing hiss damage reduced by 25%. piercing hiss cooldown increased by 10%.",
-"rattling writhe health reduced by 6%. rattle periodic damage reduced by 25%.",
-"rav'i carrion burst periodic damage reduced by 10%.",
-"ravenous descendant health reduced by 9%.",
-"ritual chieftain blood sacrifice healing absorb reduced by 12%.",
-"twinfang harrower health reduced by 6%. paralyzing shot periodic damage reduced by 20%. paralyzing shot duration reduced to 14 seconds (was 20 seconds)."
-},
-["source"] = "https://worldofwarcraft.blizzard.com/en-us/news/24307310/hotfixes-november-6-2026"
+
 },
 ["keystoneLevels"] = {
 ["min"] = 24,
