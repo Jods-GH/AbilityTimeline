@@ -4,3 +4,9 @@ Libs
 tools/
 *.py
 !/.github/**/*.py
+CLAUDE.md
+openwiki/
+.claude
+.codex
+AGENTS.md
+wow ui source
