@@ -145,6 +145,41 @@ class CurrentTests(unittest.TestCase):
             self.assertTrue((data/'Current/3445-mythic.lua').exists())
             self.assertEqual((data/'Retail.lua').read_text(),'-- pilot')
 
+    def test_publish_lists_only_added_or_changed_datasets(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder=Path(folder);data=folder/'data';data.mkdir()
+            target=dict(encounter(),partition=1);raw=capture();raw['target']=target
+            core.write_json(folder/'job/capture.json',raw);core.write_json(folder/'job/aggregate.json',{})
+            state={'targets':{'3445-mythic':{'status':'complete','folder':'job'}}}
+            with patch.object(current,'DATA',data):
+                self.assertEqual(current.publish(state,folder),['- Added: Entombed Sentinels (Dungeon), Mythic, Retail: 3 kills'])
+                self.assertEqual(current.publish(state,folder),[])
+
+    def test_unlimited_local_budget_still_sends(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)
+            core.write_json(path/'budget.json',{'resetAt':10**20,'spent':10**6})
+            client=current.BudgetClient(path,args(max_requests=float('inf'),max_points=float('inf')));client.token='synthetic'
+            client.session=Mock();client.session.post.return_value=response()
+            client.query(('', ''), {}, cache=False)
+            self.assertEqual(client.session.post.call_count,1)
+
+    def test_invalid_targets_retry_after_collector_change(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder);target=dict(encounter(),partition=1,frozen=False)
+            now=current.time.time()
+            core.write_json(path/'hotfixes.json',{'checkedAt':now,'encounters':{}})
+            core.write_json(path/'catalog.json',{'checkedAt':now,'data':{}})
+            old={'version':current.fingerprint(target,{}),'status':'invalid','lastAttempt':current.time.time()}
+            for collector,calls in (('older code',1),(current.COLLECTOR,0)):
+                core.write_json(path/'state.json',{'targets':{'3445-mythic':dict(old,collector=collector)}})
+                with patch.object(current,'current_encounters',return_value={3445:encounter()}),\
+                     patch.object(current,'targets_from_catalog',return_value=([target],[])),\
+                     patch.object(current.core,'external_path',return_value=path),\
+                     patch.object(current,'collect_target') as collect:
+                    current.main(['--state',folder])
+                self.assertEqual(collect.call_count,calls)
+
     def test_dungeon_casts_are_queried_only_within_boss_window(self):
         item=sample()
         run={'id':8,'encounterID':999,'difficulty':10,'kill':True,'startTime':0,'endTime':90000,

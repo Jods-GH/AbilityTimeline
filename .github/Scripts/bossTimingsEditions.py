@@ -15,4 +15,6 @@ def report_matches(report, target):
     version = report['masterData']['gameVersion']
     return (type(version) is int and version > 0
             and ('gameVersion' not in settings or version == settings['gameVersion'])
-            and report['zone']['id'] == target['zoneID'])
+            # A Retail report's zone is its main zone; mixed raid/dungeon logs still hold
+            # verified kills, since fights are checked by encounter and difficulty.
+            and (edition == 'Retail' or report['zone']['id'] == target['zoneID']))

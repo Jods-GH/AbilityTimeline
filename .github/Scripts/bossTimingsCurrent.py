@@ -18,7 +18,10 @@ log = logging.getLogger('boss-timings')
 ALGORITHM = 3
 DATA = core.ROOT / 'Data/BossTimings'
 CONFIG = Path(__file__).with_name('bossTimingsConfig.json')
-CATALOG = ('', 'worldData { zones { id name frozen expansion { id name } '
+# Failed targets wait a day before retrying, unless the collector code changed since.
+COLLECTOR = hashlib.sha256(b''.join(Path(__file__).with_name(name).read_bytes().replace(b'\r\n', b'\n') for name in
+    ('bossTimingsCurrent.py', 'bossTimingsFetcher.py', 'bossTimingsEditions.py'))).hexdigest()
+CATALOG = ('','worldData { zones { id name frozen expansion { id name } '
            'partitions { id default } difficulties { id name } encounters { id name journalID } } }')
 
 
@@ -84,10 +87,12 @@ class BudgetClient(core.Client):
         if now >= self.budget.get('resetAt', 0):
             self.budget = {'resetAt': now + 3600, 'spent': 0, 'estimate': 10}
         estimate = max(10, self.budget.get('estimate', 10))
-        if self.requests >= self.max_requests or self.budget.get('spent', 0) + estimate > self.max_points:
-            raise BudgetStop('Shared hourly/request budget reached; progress saved, resume after the reset')
+        if self.requests >= self.max_requests:
+            raise BudgetStop(f'Request limit {self.max_requests} reached; progress saved')
+        if self.budget.get('spent', 0) + estimate > self.max_points:
+            raise BudgetStop(f'Shared hourly budget reached ({self.budget.get("spent", 0):.2f} spent + {estimate:.2f} reserved > {self.max_points}); progress saved, resume after the reset')
         if self.initialized and self.budget.get('remaining', float('inf')) < self.args.reserve_points + estimate:
-            raise BudgetStop('WCL account reserve reached; progress saved')
+            raise BudgetStop(f'WCL account reserve reached ({self.budget["remaining"]:.2f} points left, keeping {self.args.reserve_points}); progress saved')
         delay = max(0, self.args.request_interval - (time.monotonic() - self.last_request))
         if delay:
             time.sleep(delay)
@@ -122,7 +127,7 @@ class BudgetClient(core.Client):
             self.budget['estimate'] = max(estimate, cost * 2)
             self.budget['remaining'] = rate['limitPerHour'] - rate['pointsSpentThisHour']
             core.write_json(self.budget_path, self.budget)
-            log.info('WCL requests %d/%d; shared hourly budget %.2f/%.2f; account %.2f/%d',
+            log.info('WCL requests %d/%s; shared hourly budget %.2f/%.2f; account %.2f/%d',
                      self.requests, self.max_requests, self.budget['spent'], self.max_points,
                      rate['pointsSpentThisHour'], rate['limitPerHour'])
         if result.get('errors'):
@@ -335,7 +340,7 @@ def publish(state, directory, edition="Retail"):
     loader = 'Current' if edition == 'Retail' else edition
     output = DATA / loader
     output.mkdir(parents=True, exist_ok=True)
-    count = 0
+    count, changes = 0, []
     published = read_json(DATA / 'collection.json', {'Retail': {}})
     published.setdefault(edition, {})
     for key, entry in state.get('targets', {}).items():
@@ -357,6 +362,10 @@ def publish(state, directory, edition="Retail"):
                 f'private.BossTimings[{encounter}] = private.BossTimings[{encounter}] or {{}}\n'
                 f'private.BossTimings[{encounter}]["{difficulty}"] = ' + core.lua(dataset) + '\n')
         path = output / f'{encounter}-{difficulty}.lua'
+        if not path.exists() or path.read_bytes() != text.encode('utf-8'):
+            name = target.get('name', str(encounter)) + (f" ({target['instanceName']})" if target.get('instanceName') else '')
+            changes.append(f"- {'Added' if not path.exists() else 'Updated'}: {name}, "
+                           f"{difficulty.capitalize()}, {edition}: {dataset['sampleCount']} kills")
         temporary = path.with_suffix('.lua.tmp')
         temporary.write_text(text, encoding='utf-8', newline='\n')
         temporary.replace(path)
@@ -371,6 +380,9 @@ def publish(state, directory, edition="Retail"):
     temporary.write_text(text, encoding='utf-8', newline='\n')
     temporary.replace(DATA / (loader + '.xml'))
     log.info('Published %d complete targets; retained %d total datasets', count, len(files))
+    for line in changes:
+        log.info('%s', line[2:])
+    return changes
 
 
 def main(argv=None):
@@ -378,8 +390,9 @@ def main(argv=None):
     parser.add_argument('--edition', choices=list(EDITIONS), default='Retail')
     parser.add_argument('--state', default=str(Path(os.environ.get('LOCALAPPDATA', Path.home() / '.local/share')) / 'AbilityTimeline-WCL'))
     parser.add_argument('--samples', type=int, default=100)
-    parser.add_argument('--max-requests', type=int, default=100)
-    parser.add_argument('--max-points', type=float, default=100)
+    # Unlimited by default: the account limit minus --reserve-points stops the run.
+    parser.add_argument('--max-requests', type=int, default=float('inf'))
+    parser.add_argument('--max-points', type=float, default=float('inf'))
     parser.add_argument('--reserve-points', type=float, default=100)
     parser.add_argument('--request-interval', type=float, default=1)
     parser.add_argument('--max-pages', type=int, default=5)
@@ -388,10 +401,11 @@ def main(argv=None):
     parser.add_argument('--difficulty', choices=['normal','heroic','mythic'], action='append')
     parser.add_argument('--offline', action='store_true')
     parser.add_argument('--publish', action='store_true')
+    parser.add_argument('--summary', help='With --publish, write a Markdown list of added/updated datasets to this file')
     parser.add_argument('--plan', action='store_true', help='Refresh metadata and show coverage without collecting fights')
     parser.add_argument('--refresh-metadata', action='store_true')
     args = parser.parse_args(argv)
-    if not 3 <= args.samples <= 100 or args.max_requests < 1 or not 10 <= args.max_points < float('inf') or not 0 <= args.reserve_points < float('inf') or not 1 <= args.request_interval <= 60 or args.max_pages < 1 or args.refresh_days < 0:
+    if not 3 <= args.samples <= 100 or args.max_requests < 1 or not 10 <= args.max_points or not 0 <= args.reserve_points < float('inf') or not 1 <= args.request_interval <= 60 or args.max_pages < 1 or args.refresh_days < 0:
         parser.error('Invalid sample count or budget parameters')
     directory = core.external_path(args.state)
     log.info('%s %s boss timings via %s; state %s', 'Publishing' if args.publish else 'Collecting',
@@ -406,7 +420,11 @@ def main(argv=None):
         state_path = directory / 'state.json'
         state = read_json(state_path, {'targets': {}})
         if args.publish:
-            publish(state, directory, args.edition)
+            changes = publish(state, directory, args.edition)
+            if args.summary:
+                summary = core.external_path(args.summary)
+                summary.parent.mkdir(parents=True, exist_ok=True)
+                summary.write_text(''.join(line + '\n' for line in changes), encoding='utf-8')
             return
         encounters = current_encounters(args.edition)
         config = read_json(CONFIG, {})
@@ -456,13 +474,14 @@ def main(argv=None):
                 if not needs_refresh(old, target, version, args.samples, time.time(), args.refresh_days):
                     log.info('%s: unchanged, skipping', key)
                     continue
-                if old.get('version') == version and old.get('status') in ('insufficient-samples', 'invalid') and time.time() - old.get('lastAttempt', 0) < 86400:
+                if old.get('version') == version and old.get('status') in ('insufficient-samples', 'invalid') and old.get('collector') == COLLECTOR and time.time() - old.get('lastAttempt', 0) < 86400:
+                    log.info('%s: %s on %s, retrying after a day', key, old['status'], time.ctime(old.get('lastAttempt', 0)))
                     continue
                 fresh = old.get('version') != version or old.get('status') in ('complete', 'insufficient-samples', 'invalid')
                 generation = str(int(time.time())) if fresh else old.get('generation', str(int(time.time())))
                 folder = directory / 'targets' / key / version / generation
                 job = read_json(folder / 'job.json', {'version': version, 'generation': generation, 'cacheGeneration': 'rankings/' + version + '/' + generation})
-                job.update(revision=target.get('revision', 1), folder=str(folder.relative_to(directory)), lastAttempt=time.time(), status='pending')
+                job.update(revision=target.get('revision', 1), folder=str(folder.relative_to(directory)), lastAttempt=time.time(), status='pending', collector=COLLECTOR)
                 state['targets'][key] = job
                 try:
                     collect_target(client, target, job, folder, args.samples, args.max_pages, hotfix)

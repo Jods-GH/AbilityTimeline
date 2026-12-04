@@ -47,6 +47,23 @@ class CollectorTests(unittest.TestCase):
                 fetcher.discover(client, None, 1, 1)
             encounter[field] = original
 
+    def test_retail_report_from_another_main_zone_is_accepted(self):
+        item = sample()
+        item["report"]["zone"] = {"id": 46}
+        self.assertEqual(len(fetcher.normalize(item)["stages"][1]["casts"]), 1)
+        item["fight"]["encounterID"] = 3306
+        with self.assertRaises(ValueError):
+            fetcher.normalize(item)
+
+    def test_discovery_accepts_addon_journal_when_catalog_lists_zero(self):
+        encounter = {"id": 3306, "name": "Chimaerus", "journalID": 2795, "zone": {"id": 46},
+                     "fightRankings": {"rankings": [{"report": {"code": "synthetic", "fightID": 1}}]}}
+        class CachedClient:
+            def query(self, body, variables):
+                return {"worldData": {"encounter": encounter}}
+        target = dict(fetcher.PILOT, encounterID=3306, rankingID=3306, zoneID=46, journalID=2795, rankingJournalID=0)
+        self.assertEqual(fetcher.discover(CachedClient(), None, 1, 1, target), [("synthetic", 1)])
+
     def test_aggregate_keeps_observed_sequence_and_range(self):
         result = fetcher.aggregate(capture())
         cast = result["stages"][1]["casts"][0]

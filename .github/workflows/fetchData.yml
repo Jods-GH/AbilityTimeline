@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       collect_boss_timings:
-        description: 'Collect boss timings within the shared budget'
+        description: 'Collect boss timings from Warcraft Logs'
         type: boolean
         default: false
       boss_timing_edition:
@@ -19,6 +19,14 @@ on:
         description: 'Target kills per encounter/difficulty (resumed across runs)'
         type: number
         default: 100
+      boss_timing_max_points:
+        description: 'Optional cap on WCL points for this run (empty = use the account limit)'
+        type: string
+        default: ''
+      boss_timing_max_requests:
+        description: 'Optional cap on WCL requests for this run (empty = no cap)'
+        type: string
+        default: ''
 
 concurrency:
   group: gather-static-data
@@ -72,23 +80,34 @@ jobs:
           restore-keys: wcl-retail-v1-
 
       - name: Collect edition boss timings
+        id: boss
         if: steps.wcl.outputs.enabled == 'true'
         env:
           WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
           WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
           WCL_EDITION: ${{ inputs.boss_timing_edition }}
           WCL_SAMPLES: ${{ inputs.boss_timing_samples || 100 }}
+          WCL_MAX_POINTS: ${{ inputs.boss_timing_max_points }}
+          WCL_MAX_REQUESTS: ${{ inputs.boss_timing_max_requests }}
         run: |
           if [ -z "$WCL_EDITION" ]; then
             # Forever's API route is unverified; keep it manual until WCL confirms access.
             editions=(Retail Mists Wrath TBC Vanilla)
             WCL_EDITION="${editions[$(( $(date -u +%s) / 3600 % ${#editions[@]} ))]}"
           fi
-          echo "::notice::Boss timings: edition $WCL_EDITION, $WCL_SAMPLES samples"
+          limits=()
+          if [ -n "$WCL_MAX_POINTS" ]; then limits+=(--max-points "$WCL_MAX_POINTS"); fi
+          if [ -n "$WCL_MAX_REQUESTS" ]; then limits+=(--max-requests "$WCL_MAX_REQUESTS"); fi
+          echo "::notice::Boss timings: edition $WCL_EDITION, $WCL_SAMPLES samples, points ${WCL_MAX_POINTS:-account limit}, requests ${WCL_MAX_REQUESTS:-no cap}"
           # Restored locks belong to a previous runner, never a live process here.
           rm -f "$RUNNER_TEMP/wcl/collector.lock"
-          python -B .github/Scripts/bossTimingsFetcher.py --current --edition "$WCL_EDITION" --samples "$WCL_SAMPLES" --state "$RUNNER_TEMP/wcl"
-          python -B .github/Scripts/bossTimingsFetcher.py --current --edition "$WCL_EDITION" --publish --state "$RUNNER_TEMP/wcl"
+          python -B .github/Scripts/bossTimingsFetcher.py --current --edition "$WCL_EDITION" --samples "$WCL_SAMPLES" --state "$RUNNER_TEMP/wcl" "${limits[@]}"
+          python -B .github/Scripts/bossTimingsFetcher.py --current --edition "$WCL_EDITION" --publish --state "$RUNNER_TEMP/wcl" --summary "$RUNNER_TEMP/boss-timings-summary.md"
+          {
+            echo 'summary<<BOSS_TIMINGS_EOF'
+            cat "$RUNNER_TEMP/boss-timings-summary.md"
+            echo 'BOSS_TIMINGS_EOF'
+          } >> "$GITHUB_OUTPUT"
 
       - name: Save WCL collection state
         if: always() && steps.wcl.outputs.enabled == 'true'
@@ -134,4 +153,7 @@ jobs:
           title: "Update encounter, cooldown and boss timing data"
           body: |
             Automated update of the encounter data, class cooldowns and completed boss timing datasets for Reminders.
+
+            Boss timing datasets added or updated:
+            ${{ steps.boss.outputs.summary || '- None' }}
           labels: automated

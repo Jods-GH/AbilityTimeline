@@ -36,6 +36,13 @@ versions are checked for Retail, Vanilla, TBC and Wrath. WCL's published version
 reference does not enumerate Mists/Forever values: these rely on the selected
 site/catalog/zone and reject mixed report versions rather than guessing IDs.
 
+WCL's zone catalog can list journal ID 0 while its encounter query returns the
+real journal ID, so discovery accepts 0, the catalog's ID or the addon's own
+journal ID. A report's zone is its main zone: a Retail log that mixes raid and
+dungeon pulls can carry another zone than the boss. Retail therefore accepts any
+report zone, since every fight is still checked by encounter, difficulty and
+kill. Other editions keep requiring the target zone.
+
 The editor has one dataset per difficulty, not per raid size. WCL defaults to its
 first valid ranking size. Captures must contain a single raid size; to choose a
 specific one, set `size` in the edition's encounter override. If the catalog has
@@ -136,13 +143,14 @@ them. Increasing the requested sample count or explicitly bumping the encounter
 
 ## Budget and resume behavior
 
-The current-content defaults are 100 requests per invocation, a **100-point
-shared hourly budget**, a **100-point account reserve**, and at least one second
-between requests. `--max-requests`, `--max-points`, `--reserve-points` and
-`--request-interval` configure them. The shared local budget survives restarts;
-changing `--max-points` intentionally changes that allowance. Separate computers
-must share durable state to share this local allowance; WCL's reported account
-usage still provides the account-level guard.
+By default a run uses what the WCL account has left: there is no request cap or
+local hourly point cap, and the run stops when WCL's reported remaining hourly
+points fall below the **100-point account reserve** plus the next request's
+estimate. Requests are at least one second apart. `--max-requests` and
+`--max-points` set optional caps (the point cap is a shared local hourly budget
+that survives restarts); `--reserve-points` and `--request-interval` configure
+the rest. Separate computers must share durable state to share a local point cap.
+Each budget stop logs which limit was reached and its numbers.
 
 Before paid work the collector checks WCL's actual account usage. Each request
 reserves at least ten points (or twice the highest observed cost), charges
@@ -155,7 +163,10 @@ also change account usage between responses.
 A 429 saves a cooldown and stops without retrying. Budget exhaustion checkpoints
 progress and exits normally. There are no reset sleeps or automatic retry loops.
 Transport/schema/rate-data failures stop the invocation. Individual invalid
-reports are recorded in the target job. Missing phase support uses a single-stage fallback rather than rejecting reports. Insufficient samples are retried no more than daily.
+reports are recorded in the target job. Missing phase support uses a single-stage fallback rather than rejecting reports. Invalid or insufficient-sample targets are retried no more than daily,
+unless the collector code (`bossTimingsCurrent.py`, `bossTimingsFetcher.py`,
+`bossTimingsEditions.py`) changed since the failed attempt; then they retry
+on the next run.
 `--max-pages` defaults to five ranking pages per attempt. This is a convenience
 sample of speed rankings, not a representative population estimate.
 
@@ -219,8 +230,12 @@ Live BigWigs/DBM stage numbering remains a separate integration concern.
 
 ## Static-data workflow
 
-`Gather Data` collects a bounded WCL batch hourly and during the weekly static
-refresh when WCL secrets are configured. Scheduled batches rotate through Retail, Mists, Wrath, TBC and Vanilla
+`Gather Data` collects a WCL batch hourly and during the weekly static
+refresh when WCL secrets are configured, using the account's remaining points.
+Manual runs can cap a run with `boss_timing_max_points` and
+`boss_timing_max_requests` (empty means no cap). `--publish --summary PATH`
+writes the added or updated datasets (boss, instance, difficulty, edition, kill
+count) as a Markdown list, which the workflow puts into the data pull request body. Scheduled batches rotate through Retail, Mists, Wrath, TBC and Vanilla
 by UTC hour, sharing the same restored budget. Manual runs select one
 edition through `boss_timing_edition` (Retail by default). The encounter/cooldown fetchers remain
 weekly or manual. Manual WCL collection is opt-in. Workflow concurrency prevents
