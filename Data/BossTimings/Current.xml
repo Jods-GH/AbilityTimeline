@@ -1,3 +1,4 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <Script file="Current\3159-mythic.lua"/>
   <Script file="Current\3456-mythic.lua"/>
 </Ui>
