@@ -104,8 +104,16 @@ even after a local cache is lost. `/reload` loads published observations.
   Dungeons and Raids notes to current instances and bosses, and fingerprints
   the newest relevant notes. Boss-specific headings invalidate that boss;
   broader or unrecognized headings invalidate the instance conservatively.
-  Prior notes are retained across article rotation. Parse/fetch failures stop
-  the run without replacing the previous hotfix state.
+  Prior notes are retained across article rotation. An article whose dated
+  entries contain no Dungeons and Raids section announces no encounter hotfix.
+  An article with no dated entries is treated as markup drift. Parse/fetch
+  failures keep the previous hotfix state and log a warning, leaving its check
+  time unchanged so the next run retries; without previous state they stop the run.
+- The collector logs the edition, API host, state directory, chosen hotfix
+  article and its newest sections, and the affected encounters. Failed HTTP
+  responses log their status, URL and the start of the body. Under GitHub
+  Actions, warnings and errors become run annotations and fatal errors include
+  a traceback.
 - Kills before the end of a relevant hotfix's UTC announcement date are excluded
   to avoid combining pre/post-change observations when Blizzard gives no exact
   deployment time. This can temporarily leave too few eligible samples.
