@@ -25,8 +25,12 @@ CATALOG = ('','worldData { zones { id name frozen expansion { id name } '
            'partitions { id default } difficulties { id name } encounters { id name journalID } } }')
 
 
-# A target stops once this many fights in a row are rejected for the same reason.
+# A target stops once this many fights in a row are rejected for the same reason,
+# or REJECT_ANY_LIMIT in a row for any reasons.
 REJECT_STREAK_LIMIT = 10
+REJECT_ANY_LIMIT = 20
+# WCL archives reports after two years; their fights can no longer be read without a subscription.
+ARCHIVE_AGE = 2 * 365 * 86400
 FILTER_NOTES = {
     'boss-or-name': ' (WCL classifies no caster as Boss; uses the NPC named like the encounter)',
     'all-enemies': ' (WCL classifies no caster as Boss and no NPC is named like the encounter; uses casts from all enemy NPCs, adds included)',
@@ -310,7 +314,8 @@ def collect_target(client, target, job, folder, wanted, max_pages, hotfix):
                 job['status'] = 'insufficient-samples'
                 return
             client.namespace = job['cacheGeneration']
-            refs.extend([list(ref) for ref in core.discover(client, target['partition'], page, 100, target)])
+            refs.extend([list(ref) for ref in core.discover(client, target['partition'], page, 100, target,
+                                                            (time.time() - ARCHIVE_AGE) * 1000)])
             client.namespace = 'events'
             job['page'] = page
             core.write_json(folder / 'job.json', job)
@@ -336,19 +341,22 @@ def collect_target(client, target, job, folder, wanted, max_pages, hotfix):
                     job['actorFilter'] = normalized['actorFilter']
                     if job['actorFilter'] != 'boss':
                         log.warning('%s: WCL classifies no caster as Boss; using %s casts', target['name'], job['actorFilter'])
-            job['rejectStreak'] = {'reason': '', 'count': 0}
+            job['rejectStreak'] = {'reason': '', 'count': 0, 'any': 0}
         except BudgetStop:
             raise
         except (ValueError, KeyError, TypeError) as error:
             rejected.append({'report': code, 'fight': fight_id, 'reason': str(error)})
             log.warning('%s: skipping fight: %s', target['name'], error)
             streak = job.get('rejectStreak') or {'reason': '', 'count': 0}
-            streak = {'reason': str(error), 'count': streak['count'] + 1 if streak['reason'] == str(error) else 1}
+            streak = {'reason': str(error), 'count': streak['count'] + 1 if streak['reason'] == str(error) else 1,
+                      'any': streak.get('any', 0) + 1}
             job['rejectStreak'] = streak
-            if streak['count'] >= REJECT_STREAK_LIMIT:
+            if streak['count'] >= REJECT_STREAK_LIMIT or streak['any'] >= REJECT_ANY_LIMIT:
                 refs.pop(0)
-                job.update(status='invalid', stoppedEarly=True,
-                           error=f'Stopped after {REJECT_STREAK_LIMIT} consecutive fights rejected: {error}')
+                job.update(status='invalid', stoppedEarly=True, error=(
+                    f'Stopped after {REJECT_STREAK_LIMIT} consecutive fights rejected: {error}'
+                    if streak['count'] >= REJECT_STREAK_LIMIT else
+                    f'Stopped after {REJECT_ANY_LIMIT} consecutive fights rejected for varying reasons; last: {error}'))
                 log.warning('%s: %s', target['name'], job['error'])
                 return
         refs.pop(0)
@@ -373,7 +381,6 @@ def publish(state, directory, edition="Retail"):
     output.mkdir(parents=True, exist_ok=True)
     count, changes = 0, []
     published = read_json(DATA / 'collection.json', {'Retail': {}})
-    published.setdefault(edition, {})
     for key, entry in state.get('targets', {}).items():
         folder = directory / entry['folder']
         if entry.get('status') != 'complete':
@@ -401,7 +408,7 @@ def publish(state, directory, edition="Retail"):
         temporary = path.with_suffix('.lua.tmp')
         temporary.write_text(text, encoding='utf-8', newline='\n')
         temporary.replace(path)
-        published[edition][key] = {k: entry[k] for k in ('version', 'sampleCount', 'completedAt', 'revision') if k in entry}
+        published.setdefault(edition, {})[key] = {k: entry[k] for k in ('version', 'sampleCount', 'completedAt', 'revision') if k in entry}
         published[edition][key]['status'] = 'complete'
         count += 1
     core.write_json(DATA / 'collection.json', published)
@@ -429,8 +436,8 @@ def stopped_targets(state, edition="Retail"):
 def summary(changes, stopped):
     text = 'Boss timing datasets added or updated:\n' + ''.join(line + '\n' for line in changes or ['- None'])
     if stopped:
-        text += (f'\nBoss timing targets stopped early ({REJECT_STREAK_LIMIT} fights in a row rejected '
-                 'for the same reason; retried after a day or a collector change):\n' + ''.join(line + '\n' for line in stopped))
+        text += (f'\nBoss timing targets stopped early ({REJECT_STREAK_LIMIT} fights in a row rejected for the same reason '
+                 f'or {REJECT_ANY_LIMIT} for any reasons; retried after a day or a collector change):\n' + ''.join(line + '\n' for line in stopped))
     return text
 
 

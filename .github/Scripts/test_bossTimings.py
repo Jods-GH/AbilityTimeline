@@ -47,13 +47,26 @@ class CollectorTests(unittest.TestCase):
                 fetcher.discover(client, None, 1, 1)
             encounter[field] = original
 
-    def test_retail_report_from_another_main_zone_is_accepted(self):
+    def test_report_from_another_main_zone_is_accepted(self):
         item = sample()
         item["report"]["zone"] = {"id": 46}
         self.assertEqual(len(fetcher.normalize(item)["stages"][1]["casts"]), 1)
+        item["report"]["masterData"]["gameVersion"] = 4
+        self.assertTrue(fetcher.report_matches(item["report"], dict(fetcher.PILOT, edition="Wrath")))
         item["fight"]["encounterID"] = 3306
         with self.assertRaises(ValueError):
             fetcher.normalize(item)
+
+    def test_discovery_skips_kills_from_archived_reports(self):
+        encounter = {"id": 3445, "name": "Entombed Sentinels", "journalID": 0,
+                     "zone": {"id": 53}, "fightRankings": {"rankings": [
+                         {"report": {"code": "old", "fightID": 1, "startTime": 1000}},
+                         {"report": {"code": "new", "fightID": 2, "startTime": 5000}}]}}
+        class CachedClient:
+            def query(self, body, variables):
+                return {"worldData": {"encounter": encounter}}
+        self.assertEqual(fetcher.discover(CachedClient(), None, 1, 2, newer_than=2000), [("new", 2)])
+        self.assertEqual(len(fetcher.discover(CachedClient(), None, 1, 2)), 2)
 
     def test_discovery_accepts_addon_journal_when_catalog_lists_zero(self):
         encounter = {"id": 3306, "name": "Chimaerus", "journalID": 2795, "zone": {"id": 46},

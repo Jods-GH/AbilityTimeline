@@ -149,6 +149,16 @@ class CurrentTests(unittest.TestCase):
             self.assertIn('- None',text)
             self.assertIn('- Avatar of Sethraliss (Temple of Sethraliss), Mythic, Retail: Stopped after 10',text)
 
+    def test_target_stops_after_twenty_rejections_with_varying_reasons(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target=dict(encounter(),partition=1)
+            job={'version':'v','cacheGeneration':'g','refs':[['synthetic',i] for i in range(25)]}
+            errors=[current.ReportUnavailable('archived'),ValueError('Report does not match the requested edition/zone')]*10
+            with patch.object(current,'capture_target',side_effect=errors):
+                current.collect_target(Mock(),target,job,Path(folder),3,1,{})
+            self.assertEqual((job['status'],job['stoppedEarly'],len(job['refs'])),('invalid',True,5))
+            self.assertIn('20 consecutive fights rejected for varying reasons; last: Report does not match',job['error'])
+
     def test_first_kill_fixes_the_caster_filter(self):
         with tempfile.TemporaryDirectory() as folder:
             target=dict(encounter(),partition=1,name='Galvazzt')
@@ -196,6 +206,15 @@ class CurrentTests(unittest.TestCase):
             with patch.object(current,'DATA',data):
                 self.assertEqual(current.publish(state,folder),['- Added: Entombed Sentinels (Dungeon), Mythic, Retail: 3 kills'])
                 self.assertEqual(current.publish(state,folder),[])
+
+    def test_publish_without_complete_targets_leaves_collection_unchanged(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder=Path(folder);data=folder/'data';data.mkdir()
+            core.write_json(data/'collection.json',{'Retail':{}})
+            before=(data/'collection.json').read_bytes()
+            with patch.object(current,'DATA',data):
+                self.assertEqual(current.publish({'targets':{'1107-normal':{'status':'invalid','folder':'job'}}},folder,'Wrath'),[])
+            self.assertEqual((data/'collection.json').read_bytes(),before)
 
     def test_unlimited_local_budget_still_sends(self):
         with tempfile.TemporaryDirectory() as folder:

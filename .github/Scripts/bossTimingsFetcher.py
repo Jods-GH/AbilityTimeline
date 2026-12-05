@@ -112,7 +112,7 @@ def report_ref(value):
     return match[1], int(match[2])
 
 
-def discover(client, partition, page, samples, target=None):
+def discover(client, partition, page, samples, target=None, newer_than=None):
     target = target or PILOT
     data = client.query(("$id:Int!,$partition:Int,$page:Int!,$difficulty:Int!,$size:Int",
         "worldData { encounter(id:$id) { id name journalID zone { id } "
@@ -130,13 +130,18 @@ def discover(client, partition, page, samples, target=None):
     rankings = encounter["fightRankings"]
     if not isinstance(rankings, dict) or not isinstance(rankings.get("rankings"), list):
         raise ValueError("Unrecognized ranking JSON; inspect the cached response or pass --report CODE:ID")
-    candidates = []
+    candidates, old = [], 0
     for rank in rankings["rankings"]:
         report = rank.get("report") or {}
+        if newer_than and isinstance(report.get("startTime"), (int, float)) and report["startTime"] < newer_than:
+            old += 1
+            continue
         if isinstance(report.get("code"), str) and isinstance(report.get("fightID"), int):
             ref = report_ref(f'{report["code"]}:{report["fightID"]}')
             if ref not in candidates:
                 candidates.append(ref)
+    if old:
+        log.info("Ranking page %d: skipped %d kills from reports WCL has archived", page, old)
     # Spread the pilot across the requested page, rather than taking its first kills.
     if len(candidates) > samples:
         candidates = [candidates[round(i * (len(candidates) - 1) / max(samples - 1, 1))]

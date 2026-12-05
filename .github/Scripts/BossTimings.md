@@ -39,9 +39,10 @@ site/catalog/zone and reject mixed report versions rather than guessing IDs.
 WCL's zone catalog can list journal ID 0 while its encounter query returns the
 real journal ID, so discovery accepts 0, the catalog's ID or the addon's own
 journal ID. A report's zone is its main zone: a Retail log that mixes raid and
-dungeon pulls can carry another zone than the boss. Retail therefore accepts any
-report zone, since every fight is still checked by encounter, difficulty and
-kill. Other editions keep requiring the target zone.
+dungeon pulls, or a Classic log covering several raids, can carry another zone
+than the boss. Every edition therefore accepts any report zone, since every
+fight is still checked by encounter, difficulty and kill, and the report by game
+version.
 
 The editor has one dataset per difficulty, not per raid size. WCL defaults to its
 first valid ranking size. Captures must contain a single raid size; to choose a
@@ -166,13 +167,20 @@ Transport/schema/rate-data failures stop the invocation. A ranked report WCL
 refuses to show (`You do not have permission to view this report` for private
 or deleted reports, `This report has been archived` for archived ones) is skipped like any other rejected fight. Individual invalid
 reports are recorded in the target job. After 10 fights in a row are rejected
-for the same reason, the target stops as `invalid` with `stoppedEarly`; this is
+for the same reason, or 20 in a row for any reasons, the target stops as
+`invalid` with `stoppedEarly`; this is
 logged and listed in the data pull request. Missing phase support uses a single-stage fallback rather than rejecting reports. Invalid or insufficient-sample targets are retried no more than daily,
 unless the collector code (`bossTimingsCurrent.py`, `bossTimingsFetcher.py`,
 `bossTimingsEditions.py`) changed since the failed attempt; then they retry
 on the next run.
 `--max-pages` defaults to five ranking pages per attempt. This is a convenience
 sample of speed rankings, not a representative population estimate.
+Ranked kills from reports older than two years are dropped during discovery
+without requesting the report: WCL archives such reports, and their fights
+cannot be read without a subscription. A ranking page whose kills are all that
+old leaves the target `insufficient-samples` after one request. Editions whose
+latest ranking partition is that old (Wrath Classic's ends in April 2024) collect
+nothing.
 
 ## Stage model and Mythic+ boundaries
 
