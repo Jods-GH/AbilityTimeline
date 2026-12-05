@@ -163,8 +163,8 @@ also change account usage between responses.
 A 429 saves a cooldown and stops without retrying. Budget exhaustion checkpoints
 progress and exits normally. There are no reset sleeps or automatic retry loops.
 Transport/schema/rate-data failures stop the invocation. A ranked report WCL
-refuses to show (`You do not have permission to view this report`, private or
-deleted) is skipped like any other rejected fight. Individual invalid
+refuses to show (`You do not have permission to view this report` for private
+or deleted reports, `This report has been archived` for archived ones) is skipped like any other rejected fight. Individual invalid
 reports are recorded in the target job. After 10 fights in a row are rejected
 for the same reason, the target stops as `invalid` with `stoppedEarly`; this is
 logged and listed in the data pull request. Missing phase support uses a single-stage fallback rather than rejecting reports. Invalid or insufficient-sample targets are retried no more than daily,

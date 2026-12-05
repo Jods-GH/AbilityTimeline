@@ -125,6 +125,8 @@ class CurrentTests(unittest.TestCase):
             reply=response();reply.json.return_value['errors']=[{'message':'You do not have permission to view this report.'}]
             client.session.post.return_value=reply
             with self.assertRaises(current.ReportUnavailable):client.query(('', 'reportData { report(code:"x") { code } }'), {})
+            reply.json.return_value['errors']=[{'message':'This report has been archived. Subscribing users can access the report content via the /user API endpoint.'}]
+            with self.assertRaises(current.ReportUnavailable):client.query(('', 'reportData { report(code:"a") { code } }'), {})
             reply.json.return_value['errors']=[{'message':'Something else broke'}]
             with self.assertRaises(current.requests.RequestException):client.query(('', 'reportData { report(code:"y") { code } }'), {})
             job={'version':'v','cacheGeneration':'g','refs':[['private',1],['synthetic',2],['synthetic',3],['synthetic',4]]}

@@ -38,7 +38,7 @@ class BudgetStop(ValueError):
 
 
 class ReportUnavailable(ValueError):
-    """A ranked report that is private or deleted; skip that fight, not the run."""
+    """A ranked report that is private, deleted or archived; skip that fight, not the run."""
 
 
 
@@ -144,7 +144,7 @@ class BudgetClient(core.Client):
                      rate['pointsSpentThisHour'], rate['limitPerHour'])
         if result.get('errors'):
             messages = [e.get('message', 'unknown error') for e in result['errors']]
-            if all('permission to view this report' in m for m in messages):
+            if all('permission to view this report' in m or 'report has been archived' in m for m in messages):
                 raise ReportUnavailable('WCL report unavailable: ' + '; '.join(messages))
             raise requests.RequestException('WCL GraphQL on ' + self.host + ': ' + '; '.join(messages))
         if not rate:
