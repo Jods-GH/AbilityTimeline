@@ -11,14 +11,14 @@ private.BossTimings[655]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 1,
-["captureDigest"] = "8092a1c2994be25f25dc4f7b8a5339ebb42efd8e46a05165ab87e9ae1df0375f",
+["captureDigest"] = "6937a163d9293c637656df0877aef255b23408b5d71d33c6e3bd52ec7b261168",
 ["stages"] = {
 [1] = {
-["duration"] = 22.228,
+["duration"] = 29.502,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,44 +26,44 @@ private.BossTimings[655]["normal"] = {
 ["spellId"] = 30769,
 ["name"] = "Pick Red Riding Hood",
 ["occurrence"] = 1,
-["time"] = 1.7735,
-["minTime"] = 0.759,
-["maxTime"] = 3.211,
-["medianTime"] = 1.7735,
-["sampleCount"] = 10
+["time"] = 2.367,
+["minTime"] = 0.019,
+["maxTime"] = 3.508,
+["medianTime"] = 2.367,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 17521,
 ["spellId"] = 30761,
 ["name"] = "Wide Swipe",
 ["occurrence"] = 1,
-["time"] = 9.018,
+["time"] = 11.397,
 ["minTime"] = 4.883,
-["maxTime"] = 15.697,
-["medianTime"] = 9.018,
-["sampleCount"] = 9
+["maxTime"] = 28.963,
+["medianTime"] = 11.397,
+["sampleCount"] = 94
 },
 {
 ["npcId"] = 17521,
 ["spellId"] = 30752,
 ["name"] = "Terrifying Howl",
 ["occurrence"] = 1,
-["time"] = 14.093,
-["minTime"] = 7.42,
-["maxTime"] = 17.551,
-["medianTime"] = 14.093,
-["sampleCount"] = 9
+["time"] = 12.7235,
+["minTime"] = 6.488,
+["maxTime"] = 27.383,
+["medianTime"] = 12.7235,
+["sampleCount"] = 94
 },
 {
 ["npcId"] = 17521,
 ["spellId"] = 30761,
 ["name"] = "Wide Swipe",
 ["occurrence"] = 2,
-["time"] = 18.27,
-["minTime"] = 17.788,
-["maxTime"] = 18.752,
-["medianTime"] = 18.27,
-["sampleCount"] = 2
+["time"] = 24.6075,
+["minTime"] = 17.074,
+["maxTime"] = 28.672,
+["medianTime"] = 24.6075,
+["sampleCount"] = 34
 }
 }
 }

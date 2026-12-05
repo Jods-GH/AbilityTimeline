@@ -11,14 +11,14 @@ private.BossTimings[656]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 1,
-["captureDigest"] = "6f67c95e7ff2494ee656f0953f14ce67c5490a495ae36b3d4b1e333ca15ad6e3",
+["captureDigest"] = "5cd42a88cea802c104d18c7bf0ed0fbe685a62b45cc70372514dd2d64b323049",
 ["stages"] = {
 [1] = {
-["duration"] = 36,
+["duration"] = 47.2,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,11 +26,11 @@ private.BossTimings[656]["normal"] = {
 ["spellId"] = 30403,
 ["name"] = "Arcane Infusion",
 ["occurrence"] = 1,
-["time"] = 30.0535,
+["time"] = 37.248,
 ["minTime"] = 17.806,
-["maxTime"] = 32.275,
-["medianTime"] = 30.0535,
-["sampleCount"] = 10
+["maxTime"] = 42.027,
+["medianTime"] = 37.248,
+["sampleCount"] = 100
 }
 }
 }
