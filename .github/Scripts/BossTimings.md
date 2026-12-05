@@ -17,17 +17,29 @@ and credentials are never written to the collection state.
 Use `--current --edition Retail|Forever|Mists|Wrath|TBC|Vanilla` (default Retail).
 Each reads its own maintained `Data/Encounters/<Edition>.lua` current roster.
 Retail uses `www.warcraftlogs.com`, Vanilla
-`vanilla.warcraftlogs.com`; Mists, Wrath and TBC use the Classic site's catalog,
-restricted to the matching named expansion. Mists metadata discovery has been
+`vanilla.warcraftlogs.com`; Mists uses `classic.warcraftlogs.com`,
+Wrath (WoW Titan) uses `titan.warcraftlogs.com`, and TBC Anniversary uses
+`fresh.warcraftlogs.com`. Each uses `/api/v2/client` on its selected host;
+OAuth still uses the shared `www.warcraftlogs.com/oauth/token` endpoint.
+Mists, Wrath and TBC catalogs are restricted to the matching named expansion. Mists metadata discovery has been
 validated: 43 rankable bosses map to 86 difficulty targets; the remaining entry
 is a cosmetic test encounter. Forever's configured
 `https://forever.warcraftlogs.com/api/v2/client` returns HTTP 404 with the current
 credentials. Its API/OAuth route and any separate client requirement remain
 unverified. Forever is excluded from scheduled collection; manual attempts are
 available for validation once WCL confirms the routing. Its loader and hotfix
-parser are implemented, but live collection is not validated. Wrath/TBC use archived Classic
-rankings, not an assumed fresh/anniversary endpoint. Missing or ambiguous
+parser are implemented, but live collection is not validated. Wrath/TBC target
+the Titan/Anniversary sites; authenticated catalog and capture validation must
+run with the WCL credentials in GitHub Actions. Missing or ambiguous
 mappings are reported in coverage and never substituted across editions.
+
+Wrath/TBC store catalogs, request caches and jobs under
+`editions/<Edition>/<host>/` in the external state directory. Legacy
+`editions/Wrath/` and `editions/TBC/` caches remain untouched and are not reused
+or published. The root lock and hourly budget remain shared. Published collection
+metadata records `apiHost`; completed Wrath/TBC targets with missing or different
+hosts are recollected instead of being skipped by the Classic collect-once rule.
+Existing addon datasets are retained until replacement captures are published.
 
 Non-Retail mappings can match an exact boss name when WCL and Blizzard IDs differ;
 the WCL fight ID remains separate from the addon's encounter ID. Captures record
@@ -178,9 +190,8 @@ sample of speed rankings, not a representative population estimate.
 Ranked kills from reports older than two years are dropped during discovery
 without requesting the report: WCL archives such reports, and their fights
 cannot be read without a subscription. A ranking page whose kills are all that
-old leaves the target `insufficient-samples` after one request. Editions whose
-latest ranking partition is that old (Wrath Classic's ends in April 2024) collect
-nothing.
+old leaves the target `insufficient-samples` after one request. The same cutoff
+applies to Titan and Anniversary; neither falls back to archived Classic rankings.
 
 ## Stage model and Mythic+ boundaries
 
@@ -290,4 +301,4 @@ API references: [authentication](https://www.warcraftlogs.com/api/docs),
 [dungeon pulls](https://www.warcraftlogs.com/v2-api-docs/warcraft/reportdungeonpull.doc.html),
 [rate limits](https://www.warcraftlogs.com/v2-api-docs/warcraft/ratelimitdata.doc.html).
 
-Edition routing references: [Classic authentication](https://ko.classic.warcraftlogs.com/api/docs), [Forever site](https://forever.warcraftlogs.com/), [Vanilla schema](https://vanilla.warcraftlogs.com/v2-api-docs/warcraft/encounter.doc.html), [report game versions](https://www.warcraftlogs.com/scripting-api-docs/warcraft/interfaces/RpgLogs.Report.html).
+Edition routing references: [Classic authentication](https://ko.classic.warcraftlogs.com/api/docs), [Anniversary schema](https://fresh.warcraftlogs.com/v2-api-docs/warcraft/query.doc.html), [Titan schema](https://titan.warcraftlogs.com/v2-api-docs/warcraft/query.doc.html), [Forever site](https://forever.warcraftlogs.com/), [Vanilla schema](https://vanilla.warcraftlogs.com/v2-api-docs/warcraft/encounter.doc.html), [report game versions](https://www.warcraftlogs.com/scripting-api-docs/warcraft/interfaces/RpgLogs.Report.html).

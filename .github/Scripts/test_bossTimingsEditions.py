@@ -55,7 +55,8 @@ class EditionTests(unittest.TestCase):
         self.assertEqual((targets[0]['difficulty'], targets[0]['difficultyID'], targets[0]['size']), ('normal', 2, 25))
 
     def test_classic_collect_once_but_revision_and_more_samples_are_explicit(self):
-        entry = {'status': 'complete', 'version': 'old', 'sampleCount': 100, 'revision': 1}
+        entry = {'status': 'complete', 'version': 'old', 'sampleCount': 100, 'revision': 1,
+                 'apiHost': 'titan.warcraftlogs.com'}
         target = dict(encounter(), edition='Wrath', frozen=False, revision=1)
         self.assertFalse(current.needs_refresh(entry, target, 'new', 100, 10**10, 1))
         self.assertTrue(current.needs_refresh(entry, dict(target, revision=2), 'new', 100, 10**10, 1))
@@ -94,6 +95,51 @@ class EditionTests(unittest.TestCase):
             # Different endpoint reset clocks must not reset the shared local allowance.
             self.assertGreater(other.budget['resetAt'], current.time.time() + 3500)
 
+    def test_anniversary_and_titan_endpoints(self):
+        for edition, host in (('TBC', 'fresh.warcraftlogs.com'), ('Wrath', 'titan.warcraftlogs.com')):
+            with self.subTest(edition=edition), tempfile.TemporaryDirectory() as tmp:
+                client = current.BudgetClient(Path(tmp), args(edition=edition))
+                client.token = 'synthetic'; client.session = Mock()
+                client.session.post.return_value = response()
+                client.query(('', ''), {}, cache=False)
+                self.assertEqual(client.session.post.call_args.args[0], 'https://' + host + '/api/v2/client')
+                raw = edition_capture(edition)
+                raw['samples'][0]['apiHost'] = 'classic.warcraftlogs.com'
+                with self.assertRaisesRegex(ValueError, 'provenance'):
+                    core.aggregate(raw)
+
+    def test_old_classic_publication_does_not_skip_new_sites(self):
+        for edition in ('Wrath', 'TBC'):
+            target = dict(encounter(), edition=edition, frozen=False)
+            entry = {'status': 'complete', 'version': 'same', 'sampleCount': 100}
+            for host in (None, 'classic.warcraftlogs.com'):
+                self.assertTrue(current.needs_refresh(dict(entry, apiHost=host), target, 'same', 100, 0, 0))
+            entry['apiHost'] = EDITIONS[edition]['host']
+            self.assertFalse(current.needs_refresh(entry, target, 'same', 100, 0, 0))
+
+    def test_new_sites_ignore_old_catalog_jobs_and_request_cache(self):
+        for edition in ('Wrath', 'TBC'):
+            with self.subTest(edition=edition), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp); old = root / 'editions' / edition
+                core.write_json(old / 'catalog.json', {'checkedAt': 1, 'data': {'old': True}})
+                core.write_json(old / 'state.json', {'targets': {'old': {'status': 'complete', 'folder': 'old'}}})
+                core.write_json(old / 'cache' / (current.digest([current.CATALOG, {}]) + '.json'), {'old': True})
+                data = catalog()
+                data['worldData']['zones'][0]['expansion']['name'] = EDITIONS[edition]['expansion']
+                with patch.object(current.core, 'external_path', return_value=root), \
+                     patch.object(current, 'current_encounters', return_value={3445: dict(encounter(), edition=edition)}), \
+                     patch.object(current.BudgetClient, 'query', return_value=data) as query:
+                    current.main(['--edition', edition, '--state', tmp, '--plan'])
+                query.assert_called_once_with(current.CATALOG, {}, cache=False)
+                new = old / EDITIONS[edition]['host']
+                self.assertEqual(current.read_json(new / 'catalog.json')['data'], data)
+                self.assertEqual(current.read_json(new / 'state.json')['targets'], {})
+                self.assertTrue(current.read_json(old / 'catalog.json')['data']['old'])
+                with patch.object(current.core, 'external_path', return_value=root), \
+                     patch.object(current, 'publish', return_value=[]) as publish:
+                    current.main(['--edition', edition, '--state', tmp, '--publish'])
+                self.assertEqual(publish.call_args.args, ({'targets': {}}, new, edition))
+
     def test_publication_uses_edition_loader_and_preserves_retail(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp); data = folder / 'data'; data.mkdir()
@@ -107,6 +153,7 @@ class EditionTests(unittest.TestCase):
             self.assertIn('Wrath\\3445-mythic.lua', (data / 'Wrath.xml').read_text())
             self.assertIn(core.PERMISSION_NOTICE, (data / 'Wrath/3445-mythic.lua').read_text())
             self.assertEqual(current.read_json(data / 'collection.json')['Wrath']['3445-mythic']['revision'], 2)
+            self.assertEqual(current.read_json(data / 'collection.json')['Wrath']['3445-mythic']['apiHost'], 'titan.warcraftlogs.com')
             with patch.object(current, 'DATA', data):
                 with self.assertRaisesRegex(ValueError, 'edition'): current.publish(state, folder, 'Vanilla')
 

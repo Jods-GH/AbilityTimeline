@@ -255,6 +255,8 @@ def fingerprint(target, hotfix):
 
 
 def needs_refresh(entry, target, version, samples, now, refresh_days):
+    if target['edition'] in ('Wrath', 'TBC') and entry.get('apiHost') != EDITIONS[target['edition']]['host']:
+        return True
     if target['edition'] not in ('Retail', 'Forever') and entry.get('status') == 'complete' and entry.get('revision', 1) == target.get('revision', 1) and entry.get('sampleCount', 0) >= samples:
         return False
     if entry.get('version') != version or entry.get('sampleCount', 0) < samples:
@@ -410,6 +412,7 @@ def publish(state, directory, edition="Retail"):
         temporary.replace(path)
         published.setdefault(edition, {})[key] = {k: entry[k] for k in ('version', 'sampleCount', 'completedAt', 'revision') if k in entry}
         published[edition][key]['status'] = 'complete'
+        published[edition][key]['apiHost'] = EDITIONS[edition]['host']
         count += 1
     core.write_json(DATA / 'collection.json', published)
     # Keep previous published targets even after cache loss or partial collection.
@@ -472,6 +475,8 @@ def main(argv=None):
         budget_directory = directory
         if args.edition != 'Retail':
             directory = directory / 'editions' / args.edition
+            if args.edition in ('Wrath', 'TBC'):
+                directory = directory / EDITIONS[args.edition]['host']
             directory.mkdir(parents=True, exist_ok=True)
         state_path = directory / 'state.json'
         state = read_json(state_path, {'targets': {}})
@@ -540,7 +545,7 @@ def main(argv=None):
                 generation = str(int(time.time())) if fresh else old.get('generation', str(int(time.time())))
                 folder = directory / 'targets' / key / version / generation
                 job = read_json(folder / 'job.json', {'version': version, 'generation': generation, 'cacheGeneration': 'rankings/' + version + '/' + generation})
-                job.update(revision=target.get('revision', 1), folder=str(folder.relative_to(directory)), lastAttempt=time.time(), status='pending', collector=COLLECTOR,
+                job.update(apiHost=client.host, revision=target.get('revision', 1), folder=str(folder.relative_to(directory)), lastAttempt=time.time(), status='pending', collector=COLLECTOR,
                            name=target['name'], instanceName=target['instanceName'])
                 state['targets'][key] = job
                 try:
