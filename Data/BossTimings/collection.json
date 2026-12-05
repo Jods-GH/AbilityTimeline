@@ -2,85 +2,85 @@
   "Retail": {
     "3456-mythic": {
       "version": "5ed03dca5589d105904d9a4eceeb66c0da0f38f0ead6bfa302a94a1f38ac0487",
-      "sampleCount": 10,
-      "completedAt": 1796417874.114816,
+      "sampleCount": 100,
+      "completedAt": 1796438221.8244948,
       "revision": 1,
       "status": "complete"
     },
     "3159-mythic": {
       "version": "f4f5294d6ee147d1bbff9ec5565de6d99e65d7819265054b226b4f74c571b0c0",
-      "sampleCount": 10,
-      "completedAt": 1796416802.5303476,
+      "sampleCount": 100,
+      "completedAt": 1796438038.229073,
       "revision": 1,
       "status": "complete"
     },
     "3457-mythic": {
       "version": "99a359aefe95c4831cb88fab1ce1b212c9eaa01a43a2f1747fe66df810c0c6e5",
-      "sampleCount": 10,
-      "completedAt": 1796417884.5761902,
+      "sampleCount": 100,
+      "completedAt": 1796438315.5920696,
       "revision": 1,
       "status": "complete"
     },
     "3458-mythic": {
       "version": "8f48db6a1472e4f6af4327d8e6d60cd163022aced0bedf9e4eba2aeab77d93b4",
-      "sampleCount": 10,
-      "completedAt": 1796417895.5722115,
+      "sampleCount": 100,
+      "completedAt": 1796438409.0007527,
       "revision": 1,
       "status": "complete"
     },
     "3379-mythic": {
       "version": "cf0b351ae8bc4834999738a9c26707833ef3bde0aea0724ec2330ea21641b954",
-      "sampleCount": 10,
-      "completedAt": 1796417916.8787627,
+      "sampleCount": 100,
+      "completedAt": 1796438591.371775,
       "revision": 1,
       "status": "complete"
     },
     "3379-heroic": {
       "version": "65188249dbed7269ca256c4ec8c9eef91ab756bb23d1bb4631bf35ff20a8e5d1",
-      "sampleCount": 10,
-      "completedAt": 1796417937.871776,
+      "sampleCount": 100,
+      "completedAt": 1796438773.8154814,
       "revision": 1,
       "status": "complete"
     },
     "3379-normal": {
       "version": "2ce0bc78e448b517b753f4b74a1d8584fe8c14b4c7793560e1e53f7d6757b8e4",
-      "sampleCount": 10,
-      "completedAt": 1796417958.8107488,
+      "sampleCount": 100,
+      "completedAt": 1796438955.803645,
       "revision": 1,
       "status": "complete"
     },
     "3207-mythic": {
       "version": "646e9cee189edfa5cfd37e6667b69176b5203d27f0cc12f69db4e7c6d0b49d4a",
-      "sampleCount": 10,
-      "completedAt": 1796417980.261521,
+      "sampleCount": 100,
+      "completedAt": 1796439143.4120424,
       "revision": 1,
       "status": "complete"
     },
     "3208-mythic": {
       "version": "be4bed5f5836a47803b9878389308920013ccd5aa261106feb0ed89606d7fa70",
-      "sampleCount": 10,
-      "completedAt": 1796417990.6699107,
+      "sampleCount": 100,
+      "completedAt": 1796439240.1260648,
       "revision": 1,
       "status": "complete"
     },
     "3209-mythic": {
       "version": "500c4a327721843dc9945d3a853b3d5b4fa19c34236797cda50addcacad4fa49",
-      "sampleCount": 10,
-      "completedAt": 1796418001.68164,
+      "sampleCount": 100,
+      "completedAt": 1796439336.1799092,
       "revision": 1,
       "status": "complete"
     },
     "3470-mythic": {
       "version": "cfbd24f87215d5f92ce39f532c5c12535b54784bfd158c345336de841120c857",
-      "sampleCount": 10,
-      "completedAt": 1796418022.900198,
+      "sampleCount": 100,
+      "completedAt": 1796439518.469081,
       "revision": 1,
       "status": "complete"
     },
     "3470-heroic": {
       "version": "21b3e0ff6b3d9b36098a1e518ad09bbf4d9f8c537ee670e54422bb2696f8f627",
-      "sampleCount": 10,
-      "completedAt": 1796418043.917044,
+      "sampleCount": 100,
+      "completedAt": 1796439700.505544,
       "revision": 1,
       "status": "complete"
     },

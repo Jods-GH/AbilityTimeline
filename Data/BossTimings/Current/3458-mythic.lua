@@ -11,14 +11,14 @@ private.BossTimings[3458]["mythic"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 1,
-["captureDigest"] = "c4cb3384809225b9fa3d8e477bfb70bfd1537ba12e52e82c1884db5e29ec8de3",
+["captureDigest"] = "17f6bba17636f82d7dceea5f47fb28c5a687a4cf8477d8ce2222c1f7db984b7d",
 ["stages"] = {
 [1] = {
-["duration"] = 292.855,
+["duration"] = 303.393,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,110 +26,110 @@ private.BossTimings[3458]["mythic"] = {
 ["spellId"] = 1300876,
 ["name"] = "Ritual of the Fang",
 ["occurrence"] = 1,
-["time"] = 9.0885,
-["minTime"] = 9.027,
-["maxTime"] = 9.11,
-["medianTime"] = 9.0885,
-["sampleCount"] = 10
+["time"] = 9.076,
+["minTime"] = 8.984,
+["maxTime"] = 9.18,
+["medianTime"] = 9.076,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301111,
 ["name"] = "Axegrinder",
 ["occurrence"] = 1,
-["time"] = 21.0225,
-["minTime"] = 21.006,
-["maxTime"] = 21.04,
-["medianTime"] = 21.0225,
-["sampleCount"] = 10
+["time"] = 21.0155,
+["minTime"] = 20.992,
+["maxTime"] = 21.065,
+["medianTime"] = 21.0155,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301350,
 ["name"] = "Chop Down",
 ["occurrence"] = 1,
-["time"] = 31.509,
-["minTime"] = 31.503,
-["maxTime"] = 31.531,
-["medianTime"] = 31.509,
-["sampleCount"] = 10
+["time"] = 31.5155,
+["minTime"] = 31.48,
+["maxTime"] = 31.542,
+["medianTime"] = 31.5155,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301413,
 ["name"] = "Boneslicer",
 ["occurrence"] = 1,
-["time"] = 41.014,
-["minTime"] = 41,
-["maxTime"] = 41.029,
-["medianTime"] = 41.014,
-["sampleCount"] = 10
+["time"] = 41.018,
+["minTime"] = 40.97,
+["maxTime"] = 57.019,
+["medianTime"] = 41.018,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301413,
 ["name"] = "Boneslicer",
 ["occurrence"] = 2,
-["time"] = 57.017,
-["minTime"] = 57,
-["maxTime"] = 106.048,
-["medianTime"] = 57.017,
-["sampleCount"] = 10
+["time"] = 57.0185,
+["minTime"] = 56.991,
+["maxTime"] = 106.06,
+["medianTime"] = 57.0185,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301350,
 ["name"] = "Chop Down",
 ["occurrence"] = 2,
-["time"] = 61.511,
-["minTime"] = 61.499,
-["maxTime"] = 61.539,
-["medianTime"] = 61.511,
-["sampleCount"] = 10
+["time"] = 61.516,
+["minTime"] = 61.475,
+["maxTime"] = 61.545,
+["medianTime"] = 61.516,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1300876,
 ["name"] = "Ritual of the Fang",
 ["occurrence"] = 2,
-["time"] = 74.082,
-["minTime"] = 74.032,
-["maxTime"] = 74.188,
-["medianTime"] = 74.082,
-["sampleCount"] = 10
+["time"] = 74.0945,
+["minTime"] = 74.02,
+["maxTime"] = 74.19,
+["medianTime"] = 74.0945,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301111,
 ["name"] = "Axegrinder",
 ["occurrence"] = 2,
-["time"] = 86.0325,
-["minTime"] = 86.008,
-["maxTime"] = 86.069,
-["medianTime"] = 86.0325,
-["sampleCount"] = 10
+["time"] = 86.029,
+["minTime"] = 85.992,
+["maxTime"] = 86.073,
+["medianTime"] = 86.029,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301350,
 ["name"] = "Chop Down",
 ["occurrence"] = 3,
-["time"] = 96.5385,
-["minTime"] = 96.511,
+["time"] = 96.532,
+["minTime"] = 96.497,
 ["maxTime"] = 96.563,
-["medianTime"] = 96.5385,
-["sampleCount"] = 10
+["medianTime"] = 96.532,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301413,
 ["name"] = "Boneslicer",
 ["occurrence"] = 3,
-["time"] = 106.0415,
-["minTime"] = 106.02,
-["maxTime"] = 122.047,
-["medianTime"] = 106.0415,
-["sampleCount"] = 10
+["time"] = 106.0345,
+["minTime"] = 106.001,
+["maxTime"] = 122.052,
+["medianTime"] = 106.0345,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
@@ -137,21 +137,21 @@ private.BossTimings[3458]["mythic"] = {
 ["name"] = "Boneslicer",
 ["occurrence"] = 4,
 ["time"] = 122.0365,
-["minTime"] = 122.017,
-["maxTime"] = 171.049,
+["minTime"] = 121.993,
+["maxTime"] = 171.092,
 ["medianTime"] = 122.0365,
-["sampleCount"] = 10
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301350,
 ["name"] = "Chop Down",
 ["occurrence"] = 4,
-["time"] = 126.529,
-["minTime"] = 126.505,
-["maxTime"] = 126.555,
-["medianTime"] = 126.529,
-["sampleCount"] = 10
+["time"] = 126.5305,
+["minTime"] = 126.489,
+["maxTime"] = 126.57,
+["medianTime"] = 126.5305,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
@@ -159,153 +159,153 @@ private.BossTimings[3458]["mythic"] = {
 ["name"] = "Ritual of the Fang",
 ["occurrence"] = 3,
 ["time"] = 139.0965,
-["minTime"] = 139.065,
-["maxTime"] = 139.151,
+["minTime"] = 139.031,
+["maxTime"] = 139.176,
 ["medianTime"] = 139.0965,
-["sampleCount"] = 10
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301111,
 ["name"] = "Axegrinder",
 ["occurrence"] = 3,
-["time"] = 151.051,
-["minTime"] = 151.031,
+["time"] = 151.05,
+["minTime"] = 151.001,
 ["maxTime"] = 151.082,
-["medianTime"] = 151.051,
-["sampleCount"] = 10
+["medianTime"] = 151.05,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301350,
 ["name"] = "Chop Down",
 ["occurrence"] = 5,
-["time"] = 161.5605,
-["minTime"] = 161.526,
-["maxTime"] = 161.581,
-["medianTime"] = 161.5605,
-["sampleCount"] = 10
+["time"] = 161.547,
+["minTime"] = 161.508,
+["maxTime"] = 161.594,
+["medianTime"] = 161.547,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301413,
 ["name"] = "Boneslicer",
 ["occurrence"] = 5,
-["time"] = 171.059,
-["minTime"] = 171.026,
-["maxTime"] = 236.05,
-["medianTime"] = 171.059,
-["sampleCount"] = 10
+["time"] = 171.053,
+["minTime"] = 171.013,
+["maxTime"] = 236.073,
+["medianTime"] = 171.053,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301413,
 ["name"] = "Boneslicer",
 ["occurrence"] = 6,
-["time"] = 187.051,
-["minTime"] = 187.019,
-["maxTime"] = 252.065,
-["medianTime"] = 187.051,
-["sampleCount"] = 10
+["time"] = 187.0495,
+["minTime"] = 187.012,
+["maxTime"] = 252.078,
+["medianTime"] = 187.0495,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301350,
 ["name"] = "Chop Down",
 ["occurrence"] = 6,
-["time"] = 191.5515,
-["minTime"] = 191.522,
-["maxTime"] = 191.573,
-["medianTime"] = 191.5515,
-["sampleCount"] = 10
+["time"] = 191.549,
+["minTime"] = 191.506,
+["maxTime"] = 191.591,
+["medianTime"] = 191.549,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1300876,
 ["name"] = "Ritual of the Fang",
 ["occurrence"] = 4,
-["time"] = 204.141,
+["time"] = 204.114,
 ["minTime"] = 204.045,
-["maxTime"] = 204.182,
-["medianTime"] = 204.141,
-["sampleCount"] = 10
+["maxTime"] = 204.221,
+["medianTime"] = 204.114,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301111,
 ["name"] = "Axegrinder",
 ["occurrence"] = 4,
-["time"] = 216.0605,
-["minTime"] = 216.024,
-["maxTime"] = 216.089,
-["medianTime"] = 216.0605,
-["sampleCount"] = 10
+["time"] = 216.066,
+["minTime"] = 216.011,
+["maxTime"] = 216.123,
+["medianTime"] = 216.066,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301350,
 ["name"] = "Chop Down",
 ["occurrence"] = 7,
-["time"] = 226.567,
-["minTime"] = 226.521,
-["maxTime"] = 226.587,
-["medianTime"] = 226.567,
-["sampleCount"] = 10
+["time"] = 226.565,
+["minTime"] = 226.515,
+["maxTime"] = 226.615,
+["medianTime"] = 226.565,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301413,
 ["name"] = "Boneslicer",
 ["occurrence"] = 7,
-["time"] = 236.0725,
+["time"] = 236.069,
 ["minTime"] = 236.012,
-["maxTime"] = 236.085,
-["medianTime"] = 236.0725,
-["sampleCount"] = 8
+["maxTime"] = 252.084,
+["medianTime"] = 236.069,
+["sampleCount"] = 94
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301413,
 ["name"] = "Boneslicer",
 ["occurrence"] = 8,
-["time"] = 252.066,
-["minTime"] = 252.027,
-["maxTime"] = 252.072,
-["medianTime"] = 252.066,
-["sampleCount"] = 8
+["time"] = 252.063,
+["minTime"] = 252.023,
+["maxTime"] = 252.11,
+["medianTime"] = 252.063,
+["sampleCount"] = 85
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301350,
 ["name"] = "Chop Down",
 ["occurrence"] = 8,
-["time"] = 256.555,
-["minTime"] = 256.549,
-["maxTime"] = 256.603,
-["medianTime"] = 256.555,
-["sampleCount"] = 10
+["time"] = 256.5605,
+["minTime"] = 256.526,
+["maxTime"] = 256.608,
+["medianTime"] = 256.5605,
+["sampleCount"] = 90
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1300876,
 ["name"] = "Ritual of the Fang",
 ["occurrence"] = 5,
-["time"] = 269.179,
-["minTime"] = 269.1,
-["maxTime"] = 269.256,
-["medianTime"] = 269.179,
-["sampleCount"] = 9
+["time"] = 269.1395,
+["minTime"] = 269.058,
+["maxTime"] = 269.315,
+["medianTime"] = 269.1395,
+["sampleCount"] = 64
 },
 {
 ["npcId"] = 259447,
 ["spellId"] = 1301111,
 ["name"] = "Axegrinder",
 ["occurrence"] = 5,
-["time"] = 281.082,
-["minTime"] = 281.047,
+["time"] = 281.078,
+["minTime"] = 281.039,
 ["maxTime"] = 281.167,
-["medianTime"] = 281.082,
-["sampleCount"] = 8
+["medianTime"] = 281.078,
+["sampleCount"] = 44
 },
 {
 ["npcId"] = 259447,
@@ -313,9 +313,20 @@ private.BossTimings[3458]["mythic"] = {
 ["name"] = "Chop Down",
 ["occurrence"] = 9,
 ["time"] = 291.57,
-["minTime"] = 291.57,
-["maxTime"] = 291.57,
+["minTime"] = 291.538,
+["maxTime"] = 291.62,
 ["medianTime"] = 291.57,
+["sampleCount"] = 17
+},
+{
+["npcId"] = 259447,
+["spellId"] = 1301413,
+["name"] = "Boneslicer",
+["occurrence"] = 9,
+["time"] = 301.077,
+["minTime"] = 301.077,
+["maxTime"] = 301.077,
+["medianTime"] = 301.077,
 ["sampleCount"] = 1
 }
 }
@@ -326,7 +337,7 @@ private.BossTimings[3458]["mythic"] = {
 
 },
 ["keystoneLevels"] = {
-["min"] = 24,
+["min"] = 23,
 ["max"] = 24
 }
 }
