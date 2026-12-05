@@ -31,13 +31,13 @@ class EditionTests(unittest.TestCase):
             self.assertEqual({e['edition'] for e in entries.values()}, {edition})
 
     def test_classic_name_mapping_requires_matching_expansion(self):
-        entry = dict(encounter(), edition='Wrath')
+        entry = dict(encounter(), edition='Mists')
         data = catalog()
         zone = data['worldData']['zones'][0]
         zone['encounters'][0]['id'] = 9001
-        zone['expansion']['name'] = 'Mists of Pandaria'
+        zone['expansion']['name'] = 'The Burning Crusade'
         self.assertFalse(current.targets_from_catalog({3445: entry}, data, {})[0])
-        zone['expansion']['name'] = 'Wrath of the Lich King'
+        zone['expansion']['name'] = 'Mists of Pandaria'
         targets, missing = current.targets_from_catalog({3445: entry}, data, {})
         self.assertFalse(missing)
         self.assertEqual(targets[0]['encounterID'], 3445)
@@ -128,9 +128,9 @@ class EditionTests(unittest.TestCase):
                 data['worldData']['zones'][0]['expansion']['name'] = EDITIONS[edition]['expansion']
                 with patch.object(current.core, 'external_path', return_value=root), \
                      patch.object(current, 'current_encounters', return_value={3445: dict(encounter(), edition=edition)}), \
-                     patch.object(current.BudgetClient, 'query', return_value=data) as query:
+                     patch.object(current, 'fetch_catalog', return_value=data) as query:
                     current.main(['--edition', edition, '--state', tmp, '--plan'])
-                query.assert_called_once_with(current.CATALOG, {}, cache=False)
+                self.assertEqual(query.call_args.args[1], edition)
                 new = old / EDITIONS[edition]['host']
                 self.assertEqual(current.read_json(new / 'catalog.json')['data'], data)
                 self.assertEqual(current.read_json(new / 'state.json')['targets'], {})
@@ -156,6 +156,65 @@ class EditionTests(unittest.TestCase):
             self.assertEqual(current.read_json(data / 'collection.json')['Wrath']['3445-mythic']['apiHost'], 'titan.warcraftlogs.com')
             with patch.object(current, 'DATA', data):
                 with self.assertRaisesRegex(ValueError, 'edition'): current.publish(state, folder, 'Vanilla')
+
+    def test_dynamic_discovery_filters_archived_ptr_and_foreign_expansions(self):
+        for edition in ('Wrath', 'TBC'):
+            with self.subTest(edition=edition):
+                zone = catalog()['worldData']['zones'][0]
+                zone['expansion'] = {'id': 42, 'name': EDITIONS[edition]['expansion']}
+                archived = dict(zone, id=900, frozen=True)
+                ptr = dict(zone, id=901, name='New Raid (PTR)')
+                new = copy.deepcopy(zone); new['id'] = 9999
+                new['encounters'][0].update(id=9001, name='New boss')
+                client = Mock()
+                client.query.return_value = {'worldData': {'expansions': [
+                    {'id': 1, 'name': 'Other expansion', 'zones': [archived]},
+                    {'id': 42, 'name': EDITIONS[edition]['expansion'], 'zones': [zone, archived, ptr, new]}]}}
+                data = current.fetch_catalog(client, edition)
+                self.assertEqual([z['id'] for z in data['worldData']['zones']], [53, 9999])
+                targets, missing = current.targets_from_catalog({123: dict(encounter(), encounterID=123, edition=edition, name='New boss')}, data, {})
+                self.assertFalse(missing)
+                self.assertEqual({t['zoneID'] for t in targets}, {9999})
+                self.assertEqual({t['fightEncounterID'] for t in targets}, {9001})
+                for excluded in (archived, ptr):
+                    self.assertFalse(current.targets_from_catalog({3445: dict(encounter(), edition=edition)},
+                        {'worldData': {'zones': [excluded]}}, {})[0])
+
+    def test_dynamic_catalog_requires_unique_matching_expansion_and_live_zones(self):
+        name = EDITIONS['Wrath']['expansion']
+        zone = catalog()['worldData']['zones'][0]
+        zone['expansion'] = {'id': 42, 'name': name}
+        expansion = {'id': 42, 'name': name, 'zones': [zone]}
+        for expansions in ([], [expansion, expansion], [dict(expansion, zones=[])],
+                           [dict(expansion, zones=[dict(zone, frozen=True)])],
+                           [dict(expansion, zones=[dict(zone, expansion={'id': 1, 'name': 'Wrong'})])]):
+            client = Mock(); client.query.return_value = {'worldData': {'expansions': expansions}}
+            with self.assertRaises(ValueError):
+                current.fetch_catalog(client, 'Wrath')
+            client.query.assert_called_once()
+
+    def test_catalog_migration_daily_refresh_and_offline_reuse(self):
+        for edition in ('Wrath', 'TBC'):
+            with self.subTest(edition=edition), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                folder = root / 'editions' / edition / EDITIONS[edition]['host']
+                zone = catalog()['worldData']['zones'][0]
+                zone['expansion'] = {'id': 42, 'name': EDITIONS[edition]['expansion']}
+                payload = {'worldData': {'expansions': [dict(zone['expansion'], zones=[zone])]}}
+                core.write_json(folder / 'catalog.json', {'checkedAt': current.time.time(), 'zoneIDs': [53], 'data': catalog()})
+                with patch.object(current.core, 'external_path', return_value=root), \
+                     patch.object(current, 'current_encounters', return_value={3445: dict(encounter(), edition=edition)}), \
+                     patch.object(current.BudgetClient, 'query', return_value=payload) as query:
+                    current.main(['--edition', edition, '--state', tmp, '--plan'])
+                    self.assertEqual(query.call_count, 1)
+                    saved = current.read_json(folder / 'catalog.json')
+                    self.assertEqual(saved['source'], 'expansion-zones-v1')
+                    current.main(['--edition', edition, '--state', tmp, '--plan', '--offline'])
+                    self.assertEqual(query.call_count, 1)
+                    saved['checkedAt'] = 0
+                    core.write_json(folder / 'catalog.json', saved)
+                    current.main(['--edition', edition, '--state', tmp, '--plan'])
+                    self.assertEqual(query.call_count, 2)
 
     def test_forever_discovery_and_dungeons_are_separate(self):
         links = '<a href="/news/1/hotfixes-november-16-2026"></a><a href="/news/2/wow-forever-hotfixes-november-16-2026"></a>'

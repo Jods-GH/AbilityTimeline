@@ -3,7 +3,7 @@ EDITIONS = {
     'Retail': {'host': 'www.warcraftlogs.com', 'gameVersion': 1},
     'Forever': {'host': 'forever.warcraftlogs.com'},
     'Mists': {'host': 'classic.warcraftlogs.com', 'expansion': 'Mists of Pandaria'},
-    'Wrath': {'host': 'titan.warcraftlogs.com', 'expansion': 'Wrath of the Lich King', 'gameVersion': 4},
+    'Wrath': {'host': 'titan.warcraftlogs.com', 'expansion': 'Titan Reforged', 'gameVersion': 4},
     'TBC': {'host': 'fresh.warcraftlogs.com', 'expansion': 'The Burning Crusade', 'gameVersion': 3},
     'Vanilla': {'host': 'vanilla.warcraftlogs.com', 'gameVersion': 2},
 }

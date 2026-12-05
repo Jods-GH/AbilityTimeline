@@ -21,8 +21,9 @@ CONFIG = Path(__file__).with_name('bossTimingsConfig.json')
 # Failed targets wait a day before retrying, unless the collector code changed since.
 COLLECTOR = hashlib.sha256(b''.join(Path(__file__).with_name(name).read_bytes().replace(b'\r\n', b'\n') for name in
     ('bossTimingsCurrent.py', 'bossTimingsFetcher.py', 'bossTimingsEditions.py'))).hexdigest()
-CATALOG = ('','worldData { zones { id name frozen expansion { id name } '
-           'partitions { id default } difficulties { id name } encounters { id name journalID } } }')
+ZONE_FIELDS = ('id name frozen expansion { id name } partitions { id default } '
+               'difficulties { id name } encounters { id name journalID }')
+CATALOG = ('', 'worldData { zones { ' + ZONE_FIELDS + ' } }')
 
 
 # A target stops once this many fights in a row are rejected for the same reason,
@@ -184,6 +185,35 @@ def current_encounters(edition="Retail"):
     return {i: entries[i] for i in ids}
 
 
+def live_edition_zone(zone):
+    return not zone['frozen'] and not re.search(r'\bPTR\b', zone['name'], re.IGNORECASE)
+
+
+def fetch_catalog(client, edition):
+    if edition not in ('Wrath', 'TBC'):
+        return client.query(CATALOG, {}, cache=False)
+    # Nested expansion zones include the current sites omitted by worldData.zones.
+    data = client.query(('', 'worldData { expansions { id name zones { ' + ZONE_FIELDS + ' } } }'),
+                        {}, cache=False)['worldData']
+    name = EDITIONS[edition]['expansion']
+    expansions = [e for e in data['expansions'] or [] if name_key(e['name']) == name_key(name)]
+    if len(expansions) != 1:
+        raise ValueError(f'{edition}: no unique WCL expansion {name}; refusing archived catalog fallback')
+    expansion = expansions[0]
+    zones = []
+    for zone in expansion['zones'] or []:
+        if zone['expansion']['id'] != expansion['id'] or name_key(zone['expansion']['name']) != name_key(name):
+            raise ValueError(f'{edition}: WCL returned a zone from another expansion')
+        if not live_edition_zone(zone):
+            continue
+        zones.append(zone)
+        log.info('%s catalog: %s (zone %d), default partitions %s', edition, zone['name'], zone['id'],
+                 [p['id'] for p in zone['partitions'] or [] if p['default']])
+    if not zones:
+        raise ValueError(f'{edition}: no active non-PTR zones in {name}; refusing archived catalog fallback')
+    return {'worldData': {'zones': zones}}
+
+
 def targets_from_catalog(encounters, catalog, config):
     targets, missing = [], []
     for encounter in encounters.values():
@@ -192,6 +222,8 @@ def targets_from_catalog(encounters, catalog, config):
         settings = EDITIONS[edition]
         matches = []
         for zone in catalog['worldData']['zones']:
+            if edition in ('Wrath', 'TBC') and not live_edition_zone(zone):
+                continue
             if settings.get('expansion') and name_key((zone.get('expansion') or {}).get('name', '')) != name_key(settings['expansion']):
                 continue
             if override.get('zoneID') and zone['id'] != override['zoneID']:
@@ -515,9 +547,14 @@ def main(argv=None):
         client = BudgetClient(directory, args, budget_directory)
         catalog_path = directory / 'catalog.json'
         catalog = read_json(catalog_path, {})
+        catalog_source = 'expansion-zones-v1' if args.edition in ('Wrath', 'TBC') else None
+        if catalog_source and catalog.get('source') != catalog_source:
+            if args.offline:
+                raise ValueError('Edition catalog changed; run online once to refresh metadata')
+            catalog = {}
         try:
-            if not catalog or (not args.offline and (args.refresh_metadata or args.edition in ('Retail', 'Forever') and time.time() - catalog['checkedAt'] >= 86400)):
-                catalog = {'checkedAt': time.time(), 'data': client.query(CATALOG, {}, cache=False)}
+            if not catalog or (not args.offline and (args.refresh_metadata or args.edition in ('Retail', 'Forever', 'Wrath', 'TBC') and time.time() - catalog['checkedAt'] >= 86400)):
+                catalog = {'checkedAt': time.time(), 'source': catalog_source, 'data': fetch_catalog(client, args.edition)}
                 core.write_json(catalog_path, catalog)
             targets, missing = targets_from_catalog(encounters, catalog['data'], config)
             core.write_json(directory / 'coverage.json', {'targets': targets, 'unmapped': missing})
@@ -532,6 +569,8 @@ def main(argv=None):
                 if args.encounter and target['encounterID'] not in args.encounter or args.difficulty and target['difficulty'] not in args.difficulty:
                     continue
                 key = f"{target['encounterID']}-{target['difficulty']}"
+                log.info('%s: %s, %s; zone %d, ranking %d, partition %d', args.edition, target['name'],
+                         target['difficulty'], target['zoneID'], target.get('rankingID', target['encounterID']), target['partition'])
                 old = state['targets'].get(key) or published.get(key, {})
                 hotfix = hotfixes['encounters'].get(str(target['encounterID']), {})
                 version = fingerprint(target, hotfix)

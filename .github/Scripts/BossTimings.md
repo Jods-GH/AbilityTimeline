@@ -21,7 +21,23 @@ Retail uses `www.warcraftlogs.com`, Vanilla
 Wrath (WoW Titan) uses `titan.warcraftlogs.com`, and TBC Anniversary uses
 `fresh.warcraftlogs.com`. Each uses `/api/v2/client` on its selected host;
 OAuth still uses the shared `www.warcraftlogs.com/oauth/token` endpoint.
-Mists, Wrath and TBC catalogs are restricted to the matching named expansion. Mists metadata discovery has been
+Mists and TBC match their named expansions; Wrath matches `Titan Reforged`.
+The unfiltered `worldData.zones` response on Titan and Anniversary returns the
+Classic progression catalog. These editions instead query
+`worldData.expansions { id name zones { ... } }`, select the unique matching
+expansion by name and validate each zone's expansion. Frozen zones and names
+containing the word `PTR` are excluded; there is no archived catalog fallback.
+Zone, encounter, difficulty and partition IDs come from the API, with no maintained
+zone-ID list or captured-catalog fixture. Only bosses in the maintained edition
+roster are mapped. Missing or ambiguous mappings remain explicit in coverage.
+The nested query was verified by a maintainer-run authenticated probe.
+Titan/Anniversary catalogs refresh daily or with `--refresh-metadata`, discovering
+new raids without code changes. Existing catalogs without source
+`expansion-zones-v1` refresh automatically online; offline planning requires a
+refreshed catalog. Logs identify boss, difficulty, zone, ranking ID and partition.
+Synthetic regression tests cover discovery of previously unknown zone IDs,
+archive/PTR exclusion, expansion validation, migration and daily refresh.
+Mists metadata discovery has been
 validated: 43 rankable bosses map to 86 difficulty targets; the remaining entry
 is a cosmetic test encounter. Forever's configured
 `https://forever.warcraftlogs.com/api/v2/client` returns HTTP 404 with the current
@@ -29,8 +45,9 @@ credentials. Its API/OAuth route and any separate client requirement remain
 unverified. Forever is excluded from scheduled collection; manual attempts are
 available for validation once WCL confirms the routing. Its loader and hotfix
 parser are implemented, but live collection is not validated. Wrath/TBC target
-the Titan/Anniversary sites; authenticated catalog and capture validation must
-run with the WCL credentials in GitHub Actions. Missing or ambiguous
+the Titan/Anniversary sites; authenticated direct-zone discovery, one ranking page and report metadata per
+edition have been verified with a maintainer-run probe. Full cast capture and
+publication still require a collection run in GitHub Actions. Missing or ambiguous
 mappings are reported in coverage and never substituted across editions.
 
 Wrath/TBC store catalogs, request caches and jobs under
