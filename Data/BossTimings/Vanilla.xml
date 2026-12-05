@@ -1,2 +1,12 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <Script file="Vanilla\3185-normal.lua"/>
+  <Script file="Vanilla\3186-normal.lua"/>
+  <Script file="Vanilla\3187-normal.lua"/>
+  <Script file="Vanilla\3188-normal.lua"/>
+  <Script file="Vanilla\3189-normal.lua"/>
+  <Script file="Vanilla\3190-normal.lua"/>
+  <Script file="Vanilla\3196-normal.lua"/>
+  <Script file="Vanilla\3197-normal.lua"/>
+  <Script file="Vanilla\614-normal.lua"/>
+  <Script file="Vanilla\615-normal.lua"/>
 </Ui>
