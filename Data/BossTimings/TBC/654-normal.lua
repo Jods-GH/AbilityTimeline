@@ -11,14 +11,14 @@ private.BossTimings[654]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 1,
-["captureDigest"] = "618a1d4a29e6ebb3ecbc6a7652289c27e4ab803abd579cbabffbf6813e677f37",
+["captureDigest"] = "464b679600dadd61928d3a8a7af1b701d19302188d4b79c4216e88d9353c0387",
 ["stages"] = {
 [1] = {
-["duration"] = 18.113,
+["duration"] = 24.942,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,22 +26,33 @@ private.BossTimings[654]["normal"] = {
 ["spellId"] = 29522,
 ["name"] = "Holy Fire",
 ["occurrence"] = 1,
-["time"] = 9.089,
-["minTime"] = 5.848,
-["maxTime"] = 13.615,
-["medianTime"] = 9.089,
-["sampleCount"] = 10
+["time"] = 10.459,
+["minTime"] = 5.834,
+["maxTime"] = 20.448,
+["medianTime"] = 10.459,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 16457,
 ["spellId"] = 29522,
 ["name"] = "Holy Fire",
 ["occurrence"] = 2,
-["time"] = 17.0455,
-["minTime"] = 14.298,
-["maxTime"] = 17.187,
-["medianTime"] = 17.0455,
-["sampleCount"] = 4
+["time"] = 18.489,
+["minTime"] = 13.897,
+["maxTime"] = 24.386,
+["medianTime"] = 18.489,
+["sampleCount"] = 51
+},
+{
+["npcId"] = 16457,
+["spellId"] = 29522,
+["name"] = "Holy Fire",
+["occurrence"] = 3,
+["time"] = 21.253,
+["minTime"] = 20.429,
+["maxTime"] = 22.077,
+["medianTime"] = 21.253,
+["sampleCount"] = 2
 }
 }
 }
