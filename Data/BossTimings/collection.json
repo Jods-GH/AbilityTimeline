@@ -1061,5 +1061,295 @@
       "revision": 1,
       "status": "complete"
     }
+  },
+  "Wrath": {
+    "1107-normal": {
+      "version": "3cc7e77eac2bb6fac0c009426eee498be51a9c16ec38c58ca6f9eaeb71d475e5",
+      "sampleCount": 10,
+      "completedAt": 1796461178.0914202,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "1110-normal": {
+      "version": "7c9975dd0bbed66d3a925bc2058a692bf9ea07e497aa148948cf469abc521ecc",
+      "sampleCount": 10,
+      "completedAt": 1796461199.0669155,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "1116-normal": {
+      "version": "1103aa84e197858f5ce50976a411f8c3d0f21cd4905a38b46344b15bc0ef984a",
+      "sampleCount": 10,
+      "completedAt": 1796461220.061859,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "1117-normal": {
+      "version": "7dec529611a0ffa9e96914145861abcd444fb12a86c8c2d10b05af431f88b647",
+      "sampleCount": 10,
+      "completedAt": 1796461241.218294,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "1112-normal": {
+      "version": "995a3d9e67ce9939074e785b8544b9d6c8115ec0dee23a633338b354ab0639ce",
+      "sampleCount": 10,
+      "completedAt": 1796461262.134145,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "1115-normal": {
+      "version": "bb893b89ee6f997462dc792db2b2d3cd67e96b644a05427c6a81354fb82794f1",
+      "sampleCount": 10,
+      "completedAt": 1796461283.168351,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "1113-normal": {
+      "version": "b78942323b89b7e59927e80d7dcbfd11fdfafe3dcf11dd8e09edf41c8b12b7c5",
+      "sampleCount": 10,
+      "completedAt": 1796461304.1523545,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "1109-normal": {
+      "version": "fbd9fda1f7f689b705c485352857337fb97ff95fe3b74d9e8297139d6341e4c8",
+      "sampleCount": 10,
+      "completedAt": 1796461325.2362726,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "1121-normal": {
+      "version": "540bfd3c99ab53621bac532a85f7d1d345e1f3f5a8d2169008cdf8b9126e741a",
+      "sampleCount": 10,
+      "completedAt": 1796461346.1655385,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "1118-normal": {
+      "version": "087a2f4f4749a1760f223837536fe0a665361d62dac70790aa4c976df3ddb925",
+      "sampleCount": 10,
+      "completedAt": 1796461367.2677646,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "1111-normal": {
+      "version": "5cab53e21ed67f1123fbd3542baa38f26b6daea1a6c17115e4c07281d0282b23",
+      "sampleCount": 10,
+      "completedAt": 1796461388.278893,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "1108-normal": {
+      "version": "5d8863f51e22fb6e1713c89890cc80fbef1db581b2f61ad9cf389e561327924c",
+      "sampleCount": 10,
+      "completedAt": 1796461409.2829301,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "1120-normal": {
+      "version": "a2a93ee255ccef30ff000c4e3e4d61ed33966ff7cd974c7c521c60216b2b16d2",
+      "sampleCount": 10,
+      "completedAt": 1796461430.317056,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "1119-normal": {
+      "version": "73f641cec094504a8fc8e0bfeb91f78b7dd6283bef7696c393b7cbb0212f69cc",
+      "sampleCount": 10,
+      "completedAt": 1796461451.2571347,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "1114-normal": {
+      "version": "2017d82d66a7f6b457e214a435bcb1e9f739788269544fdf3df84bf7dc6950bc",
+      "sampleCount": 10,
+      "completedAt": 1796461472.5036404,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "744-normal": {
+      "version": "19c531a36114b3ec2425ff07b209874693813c78014006ad287c6ba43f67327d",
+      "sampleCount": 10,
+      "completedAt": 1796461493.306153,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "745-normal": {
+      "version": "fc06babe483e93f93795d9018c7a788d3be50fe37cd083afd2ee3e38225d68c3",
+      "sampleCount": 10,
+      "completedAt": 1796461514.709463,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "746-normal": {
+      "version": "a9e892dee6bced8e04270f0214f188c3ddac5b920b19f24fb1ec0a209eeb5ce8",
+      "sampleCount": 10,
+      "completedAt": 1796461535.7563956,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "747-normal": {
+      "version": "b68dc309d20feed09d054b1ae81ec9dfdb3082887d59268e6d3762da358a73f0",
+      "sampleCount": 10,
+      "completedAt": 1796461556.921246,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "748-normal": {
+      "version": "f6fc236450916fe0502ecac20441470fa425be977ff5cfea07f190a5884ec9e8",
+      "sampleCount": 10,
+      "completedAt": 1796461577.8189898,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "749-normal": {
+      "version": "b7624801ab55029bd5fa2518acc58fb57713d5614b5e137691d75c0f963030d5",
+      "sampleCount": 10,
+      "completedAt": 1796461608.7428272,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "750-normal": {
+      "version": "b2ed8ba7e9272e3581ef69463aed5b096fbb7fbc4931b9598b7b196046d0d68b",
+      "sampleCount": 10,
+      "completedAt": 1796461659.9156628,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "751-normal": {
+      "version": "6bbfdaedbdcad7bcf6e5cc859bee0a7ac81f917be37e616b4854adf050945d61",
+      "sampleCount": 10,
+      "completedAt": 1796461684.9555364,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "752-normal": {
+      "version": "9d981d70204c45092e8fdecfd8929b4695c2158e297658a3d514347213a2cf75",
+      "sampleCount": 10,
+      "completedAt": 1796461706.0686927,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "753-normal": {
+      "version": "e196bb3c2e792989611a25669bd6ab06191759940e9169a803ba1f4750452213",
+      "sampleCount": 10,
+      "completedAt": 1796461727.011846,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "754-normal": {
+      "version": "7feb662d1c6c3e69d50fac88487297fcae47af067c6b535512171728b9fcbcc7",
+      "sampleCount": 10,
+      "completedAt": 1796461748.1556458,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "755-normal": {
+      "version": "cbb9329fdfd4b3d4d87f60f9c84804154b9c687090b40a0e4a2026db077c2832",
+      "sampleCount": 10,
+      "completedAt": 1796461769.170261,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "756-normal": {
+      "version": "4ac4ad608c74cfbe84bf23c2a9075964a93ab5446cffa0412aa52776357adbc5",
+      "sampleCount": 10,
+      "completedAt": 1796461790.1826806,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "757-normal": {
+      "version": "34d6f1ed0491a8cdffcb3fbddc1deba69b49b78912267fd3ab369280e485caba",
+      "sampleCount": 10,
+      "completedAt": 1796461811.208892,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "742-normal": {
+      "version": "f07a0c32173184fb004c11727eba69b2f0d2e191479dea4c85ac702a0e05150f",
+      "sampleCount": 10,
+      "completedAt": 1796461832.1442237,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "734-normal": {
+      "version": "a1416f2d144c50aa4ea207a301ddd8e1a346b02fd3471876501aed9eb90e1555",
+      "sampleCount": 10,
+      "completedAt": 1796461853.2091444,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "629-normal": {
+      "version": "83a8f0b89b2b6643512b4ec7713ed96313916d1c90bbc77e0afacb943e524fa9",
+      "sampleCount": 10,
+      "completedAt": 1796461874.561741,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "633-normal": {
+      "version": "07afba494461882fa86238bf818e944ddd2e4d23773bdcfa2f4ec46820938229",
+      "sampleCount": 10,
+      "completedAt": 1796461896.0543504,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "637-normal": {
+      "version": "f992beea72970a1fc8794f81399d0f2ca2e2aba7d005fd9e66fb4439e859c992",
+      "sampleCount": 10,
+      "completedAt": 1796461917.1748157,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "641-normal": {
+      "version": "556ca3467e658e8be2be03045908b4a9b9184be7bf0adff51676a98fcfa074af",
+      "sampleCount": 10,
+      "completedAt": 1796461938.2891273,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    },
+    "645-normal": {
+      "version": "0206b64480465d60203a06daeb6fad93efcaa69a2af9b2ee7d93d3ff3d679c59",
+      "sampleCount": 10,
+      "completedAt": 1796461961.2406228,
+      "revision": 1,
+      "status": "complete",
+      "apiHost": "titan.warcraftlogs.com"
+    }
   }
 }
