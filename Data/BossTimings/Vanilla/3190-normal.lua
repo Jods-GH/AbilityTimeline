@@ -11,14 +11,14 @@ private.BossTimings[3190]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 1,
-["captureDigest"] = "af57581df341d7f18562f17044f6501f1f26a352a8ff2f2bcd0856b66e2ec3bb",
+["captureDigest"] = "67f14dc4a316cbcfd1a3dab54b49db1cd5d9cbaea511cf6a61359af3bc778cdc",
 ["stages"] = {
 [1] = {
-["duration"] = 88.872,
+["duration"] = 123.881,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,253 +26,374 @@ private.BossTimings[3190]["normal"] = {
 ["spellId"] = 1232190,
 ["name"] = "Debilitating Strike",
 ["occurrence"] = 1,
-["time"] = 8.371,
+["time"] = 9.094,
 ["minTime"] = 7.006,
-["maxTime"] = 10.975,
-["medianTime"] = 8.371,
-["sampleCount"] = 10
+["maxTime"] = 14.09,
+["medianTime"] = 9.094,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232191,
 ["name"] = "Debilitating Strike",
 ["occurrence"] = 1,
-["time"] = 8.3785,
+["time"] = 9.116,
 ["minTime"] = 7.021,
-["maxTime"] = 10.989,
-["medianTime"] = 8.3785,
-["sampleCount"] = 10
+["maxTime"] = 14.114,
+["medianTime"] = 9.116,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232192,
 ["name"] = "Debilitate",
 ["occurrence"] = 1,
-["time"] = 8.3785,
+["time"] = 9.1435,
 ["minTime"] = 7.021,
-["maxTime"] = 10.989,
-["medianTime"] = 8.3785,
-["sampleCount"] = 10
+["maxTime"] = 14.115,
+["medianTime"] = 9.1435,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232191,
 ["name"] = "Debilitating Strike",
 ["occurrence"] = 2,
-["time"] = 8.9745,
+["time"] = 9.709,
 ["minTime"] = 7.616,
-["maxTime"] = 11.591,
-["medianTime"] = 8.9745,
-["sampleCount"] = 10
+["maxTime"] = 14.694,
+["medianTime"] = 9.709,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232192,
 ["name"] = "Debilitate",
 ["occurrence"] = 2,
-["time"] = 8.9745,
+["time"] = 9.709,
 ["minTime"] = 7.616,
-["maxTime"] = 11.592,
-["medianTime"] = 8.9745,
-["sampleCount"] = 10
+["maxTime"] = 14.694,
+["medianTime"] = 9.709,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232190,
 ["name"] = "Debilitating Strike",
 ["occurrence"] = 2,
-["time"] = 27.7845,
+["time"] = 28.5175,
 ["minTime"] = 23.607,
-["maxTime"] = 36.911,
-["medianTime"] = 27.7845,
-["sampleCount"] = 10
+["maxTime"] = 36.928,
+["medianTime"] = 28.5175,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232191,
 ["name"] = "Debilitating Strike",
 ["occurrence"] = 3,
-["time"] = 27.7955,
+["time"] = 28.5305,
 ["minTime"] = 23.648,
 ["maxTime"] = 36.931,
-["medianTime"] = 27.7955,
-["sampleCount"] = 10
+["medianTime"] = 28.5305,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232192,
 ["name"] = "Debilitate",
 ["occurrence"] = 3,
-["time"] = 27.7955,
+["time"] = 28.5305,
 ["minTime"] = 23.648,
 ["maxTime"] = 36.931,
-["medianTime"] = 27.7955,
-["sampleCount"] = 10
+["medianTime"] = 28.5305,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232191,
 ["name"] = "Debilitating Strike",
 ["occurrence"] = 4,
-["time"] = 28.371,
+["time"] = 29.1305,
 ["minTime"] = 24.231,
 ["maxTime"] = 37.537,
-["medianTime"] = 28.371,
-["sampleCount"] = 10
+["medianTime"] = 29.1305,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232192,
 ["name"] = "Debilitate",
 ["occurrence"] = 4,
-["time"] = 28.371,
+["time"] = 29.131,
 ["minTime"] = 24.231,
 ["maxTime"] = 37.537,
-["medianTime"] = 28.371,
-["sampleCount"] = 10
+["medianTime"] = 29.131,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1233847,
 ["name"] = "Scarlet Grasp",
 ["occurrence"] = 1,
-["time"] = 34.667,
-["minTime"] = 34.575,
-["maxTime"] = 35.063,
-["medianTime"] = 34.667,
-["sampleCount"] = 10
+["time"] = 34.7105,
+["minTime"] = 34.324,
+["maxTime"] = 36.689,
+["medianTime"] = 34.7105,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232190,
 ["name"] = "Debilitating Strike",
 ["occurrence"] = 3,
-["time"] = 46.235,
-["minTime"] = 44.609,
+["time"] = 47.9005,
+["minTime"] = 43.029,
 ["maxTime"] = 57.933,
-["medianTime"] = 46.235,
-["sampleCount"] = 10
+["medianTime"] = 47.9005,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232191,
 ["name"] = "Debilitating Strike",
 ["occurrence"] = 5,
-["time"] = 46.2445,
-["minTime"] = 44.611,
+["time"] = 47.92,
+["minTime"] = 43.029,
 ["maxTime"] = 57.948,
-["medianTime"] = 46.2445,
-["sampleCount"] = 10
+["medianTime"] = 47.92,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232192,
 ["name"] = "Debilitate",
 ["occurrence"] = 5,
-["time"] = 46.245,
-["minTime"] = 44.611,
+["time"] = 47.9205,
+["minTime"] = 43.029,
 ["maxTime"] = 57.948,
-["medianTime"] = 46.245,
-["sampleCount"] = 10
+["medianTime"] = 47.9205,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232191,
 ["name"] = "Debilitating Strike",
 ["occurrence"] = 6,
-["time"] = 46.84,
-["minTime"] = 45.186,
+["time"] = 48.514,
+["minTime"] = 43.624,
 ["maxTime"] = 58.589,
-["medianTime"] = 46.84,
-["sampleCount"] = 10
+["medianTime"] = 48.514,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232192,
 ["name"] = "Debilitate",
 ["occurrence"] = 6,
-["time"] = 46.84,
-["minTime"] = 45.186,
+["time"] = 48.5145,
+["minTime"] = 43.625,
 ["maxTime"] = 58.589,
-["medianTime"] = 46.84,
-["sampleCount"] = 10
+["medianTime"] = 48.5145,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1233847,
 ["name"] = "Scarlet Grasp",
 ["occurrence"] = 2,
-["time"] = 65.4135,
-["minTime"] = 65.341,
-["maxTime"] = 65.791,
-["medianTime"] = 65.4135,
-["sampleCount"] = 10
+["time"] = 65.443,
+["minTime"] = 65.035,
+["maxTime"] = 67.443,
+["medianTime"] = 65.443,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232190,
 ["name"] = "Debilitating Strike",
 ["occurrence"] = 4,
-["time"] = 67.281,
-["minTime"] = 67.191,
-["maxTime"] = 70.889,
-["medianTime"] = 67.281,
-["sampleCount"] = 9
+["time"] = 67.448,
+["minTime"] = 61.274,
+["maxTime"] = 78.386,
+["medianTime"] = 67.448,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232191,
 ["name"] = "Debilitating Strike",
 ["occurrence"] = 7,
-["time"] = 67.296,
-["minTime"] = 67.194,
-["maxTime"] = 70.899,
-["medianTime"] = 67.296,
-["sampleCount"] = 9
+["time"] = 67.463,
+["minTime"] = 61.275,
+["maxTime"] = 78.428,
+["medianTime"] = 67.463,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232192,
 ["name"] = "Debilitate",
 ["occurrence"] = 7,
-["time"] = 67.296,
-["minTime"] = 67.194,
-["maxTime"] = 70.899,
-["medianTime"] = 67.296,
-["sampleCount"] = 9
+["time"] = 67.464,
+["minTime"] = 61.275,
+["maxTime"] = 78.429,
+["medianTime"] = 67.464,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232191,
 ["name"] = "Debilitating Strike",
 ["occurrence"] = 8,
-["time"] = 67.888,
-["minTime"] = 67.795,
-["maxTime"] = 71.497,
-["medianTime"] = 67.888,
-["sampleCount"] = 9
+["time"] = 68.068,
+["minTime"] = 61.868,
+["maxTime"] = 79.021,
+["medianTime"] = 68.068,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1232192,
 ["name"] = "Debilitate",
 ["occurrence"] = 8,
-["time"] = 67.888,
-["minTime"] = 67.796,
-["maxTime"] = 71.497,
-["medianTime"] = 67.888,
-["sampleCount"] = 9
+["time"] = 68.068,
+["minTime"] = 61.868,
+["maxTime"] = 79.021,
+["medianTime"] = 68.068,
+["sampleCount"] = 99
+},
+{
+["npcId"] = 243021,
+["spellId"] = 1232190,
+["name"] = "Debilitating Strike",
+["occurrence"] = 5,
+["time"] = 86.847,
+["minTime"] = 77.461,
+["maxTime"] = 98.347,
+["medianTime"] = 86.847,
+["sampleCount"] = 82
+},
+{
+["npcId"] = 243021,
+["spellId"] = 1232191,
+["name"] = "Debilitating Strike",
+["occurrence"] = 9,
+["time"] = 86.8925,
+["minTime"] = 77.519,
+["maxTime"] = 98.347,
+["medianTime"] = 86.8925,
+["sampleCount"] = 82
+},
+{
+["npcId"] = 243021,
+["spellId"] = 1232192,
+["name"] = "Debilitate",
+["occurrence"] = 9,
+["time"] = 86.893,
+["minTime"] = 77.519,
+["maxTime"] = 98.348,
+["medianTime"] = 86.893,
+["sampleCount"] = 82
+},
+{
+["npcId"] = 243021,
+["spellId"] = 1232191,
+["name"] = "Debilitating Strike",
+["occurrence"] = 10,
+["time"] = 87.4735,
+["minTime"] = 78.077,
+["maxTime"] = 98.956,
+["medianTime"] = 87.4735,
+["sampleCount"] = 82
+},
+{
+["npcId"] = 243021,
+["spellId"] = 1232192,
+["name"] = "Debilitate",
+["occurrence"] = 10,
+["time"] = 87.474,
+["minTime"] = 78.077,
+["maxTime"] = 98.956,
+["medianTime"] = 87.474,
+["sampleCount"] = 82
+},
+{
+["npcId"] = 243021,
+["spellId"] = 1233847,
+["name"] = "Scarlet Grasp",
+["occurrence"] = 3,
+["time"] = 96.2065,
+["minTime"] = 95.799,
+["maxTime"] = 98.125,
+["medianTime"] = 96.2065,
+["sampleCount"] = 70
 },
 {
 ["npcId"] = 243021,
 ["spellId"] = 1234595,
 ["name"] = "Vanish",
 ["occurrence"] = 1,
-["time"] = 81.073,
+["time"] = 107.614,
 ["minTime"] = 73.909,
-["maxTime"] = 88.841,
-["medianTime"] = 81.073,
-["sampleCount"] = 10
+["maxTime"] = 123.83,
+["medianTime"] = 107.614,
+["sampleCount"] = 99
+},
+{
+["npcId"] = 243021,
+["spellId"] = 1232190,
+["name"] = "Debilitating Strike",
+["occurrence"] = 6,
+["time"] = 107.695,
+["minTime"] = 98.541,
+["maxTime"] = 110.963,
+["medianTime"] = 107.695,
+["sampleCount"] = 29
+},
+{
+["npcId"] = 243021,
+["spellId"] = 1232191,
+["name"] = "Debilitating Strike",
+["occurrence"] = 11,
+["time"] = 107.71,
+["minTime"] = 98.542,
+["maxTime"] = 110.991,
+["medianTime"] = 107.71,
+["sampleCount"] = 29
+},
+{
+["npcId"] = 243021,
+["spellId"] = 1232192,
+["name"] = "Debilitate",
+["occurrence"] = 11,
+["time"] = 107.71,
+["minTime"] = 98.542,
+["maxTime"] = 110.991,
+["medianTime"] = 107.71,
+["sampleCount"] = 29
+},
+{
+["npcId"] = 243021,
+["spellId"] = 1232191,
+["name"] = "Debilitating Strike",
+["occurrence"] = 12,
+["time"] = 108.311,
+["minTime"] = 99.129,
+["maxTime"] = 111.578,
+["medianTime"] = 108.311,
+["sampleCount"] = 29
+},
+{
+["npcId"] = 243021,
+["spellId"] = 1232192,
+["name"] = "Debilitate",
+["occurrence"] = 12,
+["time"] = 108.311,
+["minTime"] = 99.13,
+["maxTime"] = 111.578,
+["medianTime"] = 108.311,
+["sampleCount"] = 29
 }
 }
 }

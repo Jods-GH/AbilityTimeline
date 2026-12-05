@@ -11,14 +11,14 @@ private.BossTimings[3187]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 1,
-["captureDigest"] = "ee06350fcdb4686b1450389f886c61278e00cfe8a9f0b47635497ba69ec4de60",
+["captureDigest"] = "2dc7741745b92d58c0c1a5935ee4fbf964190f93ccb31171342c2949da1ea6e9",
 ["stages"] = {
 [1] = {
-["duration"] = 128.086,
+["duration"] = 159.579,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,55 +26,88 @@ private.BossTimings[3187]["normal"] = {
 ["spellId"] = 1232389,
 ["name"] = "Unwavering Blade",
 ["occurrence"] = 1,
-["time"] = 87.3875,
-["minTime"] = 80.134,
-["maxTime"] = 97.565,
-["medianTime"] = 87.3875,
-["sampleCount"] = 10
+["time"] = 92.815,
+["minTime"] = 76.188,
+["maxTime"] = 111.648,
+["medianTime"] = 92.815,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 240812,
 ["spellId"] = 1232390,
 ["name"] = "Rose's Thorn",
 ["occurrence"] = 1,
-["time"] = 95.8825,
-["minTime"] = 88.18,
-["maxTime"] = 105.61,
-["medianTime"] = 95.8825,
-["sampleCount"] = 10
+["time"] = 101.0585,
+["minTime"] = 84.256,
+["maxTime"] = 119.71,
+["medianTime"] = 101.0585,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 240812,
 ["spellId"] = 1232389,
 ["name"] = "Unwavering Blade",
 ["occurrence"] = 2,
-["time"] = 103.559,
-["minTime"] = 96.306,
-["maxTime"] = 113.732,
-["medianTime"] = 103.559,
-["sampleCount"] = 10
+["time"] = 108.794,
+["minTime"] = 92.373,
+["maxTime"] = 127.873,
+["medianTime"] = 108.794,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 240812,
 ["spellId"] = 1232637,
 ["name"] = "Stock Break",
 ["occurrence"] = 1,
-["time"] = 117.6615,
-["minTime"] = 113.11,
-["maxTime"] = 121.17,
-["medianTime"] = 117.6615,
-["sampleCount"] = 4
+["time"] = 125.716,
+["minTime"] = 109.19,
+["maxTime"] = 144.198,
+["medianTime"] = 125.716,
+["sampleCount"] = 85
 },
 {
 ["npcId"] = 240812,
 ["spellId"] = 1232389,
 ["name"] = "Unwavering Blade",
 ["occurrence"] = 3,
-["time"] = 121.1965,
-["minTime"] = 115.199,
-["maxTime"] = 122.54,
-["medianTime"] = 121.1965,
-["sampleCount"] = 4
+["time"] = 126.67,
+["minTime"] = 110.225,
+["maxTime"] = 145.663,
+["medianTime"] = 126.67,
+["sampleCount"] = 91
+},
+{
+["npcId"] = 240812,
+["spellId"] = 1232389,
+["name"] = "Unwavering Blade",
+["occurrence"] = 4,
+["time"] = 139.914,
+["minTime"] = 126.428,
+["maxTime"] = 157.08,
+["medianTime"] = 139.914,
+["sampleCount"] = 44
+},
+{
+["npcId"] = 240812,
+["spellId"] = 1232390,
+["name"] = "Rose's Thorn",
+["occurrence"] = 2,
+["time"] = 143.981,
+["minTime"] = 132.888,
+["maxTime"] = 152.537,
+["medianTime"] = 143.981,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 240812,
+["spellId"] = 1232389,
+["name"] = "Unwavering Blade",
+["occurrence"] = 5,
+["time"] = 154.163,
+["minTime"] = 142.609,
+["maxTime"] = 157.712,
+["medianTime"] = 154.163,
+["sampleCount"] = 11
 }
 }
 }
