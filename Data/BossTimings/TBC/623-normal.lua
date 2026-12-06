@@ -11,92 +11,125 @@ private.BossTimings[623]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 2,
-["captureDigest"] = "13d7b279922dd01a23cd0a497ceb32e32e42b59d084d55f9584b91fb0381eadc",
+["captureDigest"] = "b5997e2d8957564d99ac65d59d112cd45f54b5a159f4c319b855d774f3d5108a",
 ["stages"] = {
 [1] = {
-["duration"] = 57.815,
+["duration"] = 73.077,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
-{
-["npcId"] = 21216,
-["spellId"] = 38215,
-["name"] = "Mark of Hydross",
-["occurrence"] = 1,
-["time"] = 16.206,
-["minTime"] = 16.16,
-["maxTime"] = 16.694,
-["medianTime"] = 16.206,
-["sampleCount"] = 10
-},
 {
 ["npcId"] = 21216,
 ["spellId"] = 38235,
 ["name"] = "Water Tomb",
 ["occurrence"] = 1,
-["time"] = 17.793,
+["time"] = 14.57,
 ["minTime"] = 8.093,
-["maxTime"] = 25.918,
-["medianTime"] = 17.793,
-["sampleCount"] = 10
+["maxTime"] = 46.871,
+["medianTime"] = 14.57,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 21216,
-["spellId"] = 38216,
+["spellId"] = 38215,
 ["name"] = "Mark of Hydross",
 ["occurrence"] = 1,
-["time"] = 30.799,
-["minTime"] = 30.687,
-["maxTime"] = 31.275,
-["medianTime"] = 30.799,
-["sampleCount"] = 10
+["time"] = 16.1425,
+["minTime"] = 14.995,
+["maxTime"] = 16.694,
+["medianTime"] = 16.1425,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 21216,
 ["spellId"] = 38235,
 ["name"] = "Water Tomb",
 ["occurrence"] = 2,
-["time"] = 32.3355,
-["minTime"] = 24.324,
-["maxTime"] = 40.542,
-["medianTime"] = 32.3355,
-["sampleCount"] = 10
+["time"] = 29.112,
+["minTime"] = 20.724,
+["maxTime"] = 69.445,
+["medianTime"] = 29.112,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 21216,
-["spellId"] = 38217,
+["spellId"] = 38216,
 ["name"] = "Mark of Hydross",
 ["occurrence"] = 1,
-["time"] = 45.38,
-["minTime"] = 45.258,
-["maxTime"] = 45.862,
-["medianTime"] = 45.38,
-["sampleCount"] = 10
+["time"] = 30.7575,
+["minTime"] = 30.273,
+["maxTime"] = 31.567,
+["medianTime"] = 30.7575,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 21216,
 ["spellId"] = 38235,
 ["name"] = "Water Tomb",
 ["occurrence"] = 3,
-["time"] = 49.408,
-["minTime"] = 40.42,
-["maxTime"] = 55.066,
-["medianTime"] = 49.408,
-["sampleCount"] = 8
+["time"] = 43.411,
+["minTime"] = 31.058,
+["maxTime"] = 64.95,
+["medianTime"] = 43.411,
+["sampleCount"] = 95
+},
+{
+["npcId"] = 21216,
+["spellId"] = 38217,
+["name"] = "Mark of Hydross",
+["occurrence"] = 1,
+["time"] = 45.3685,
+["minTime"] = 44.885,
+["maxTime"] = 46.602,
+["medianTime"] = 45.3685,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 21216,
 ["spellId"] = 38235,
 ["name"] = "Water Tomb",
 ["occurrence"] = 4,
-["time"] = 55.119,
-["minTime"] = 55.119,
-["maxTime"] = 55.119,
-["medianTime"] = 55.119,
-["sampleCount"] = 1
+["time"] = 56.1625,
+["minTime"] = 45.266,
+["maxTime"] = 69.34,
+["medianTime"] = 56.1625,
+["sampleCount"] = 70
+},
+{
+["npcId"] = 21216,
+["spellId"] = 38218,
+["name"] = "Mark of Hydross",
+["occurrence"] = 1,
+["time"] = 61.343,
+["minTime"] = 59.976,
+["maxTime"] = 61.827,
+["medianTime"] = 61.343,
+["sampleCount"] = 85
+},
+{
+["npcId"] = 21216,
+["spellId"] = 38235,
+["name"] = "Water Tomb",
+["occurrence"] = 5,
+["time"] = 65.8,
+["minTime"] = 57.152,
+["maxTime"] = 71.318,
+["medianTime"] = 65.8,
+["sampleCount"] = 26
+},
+{
+["npcId"] = 21216,
+["spellId"] = 38235,
+["name"] = "Water Tomb",
+["occurrence"] = 6,
+["time"] = 70.666,
+["minTime"] = 70.117,
+["maxTime"] = 71.215,
+["medianTime"] = 70.666,
+["sampleCount"] = 2
 }
 }
 }

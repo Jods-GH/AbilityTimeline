@@ -11,14 +11,14 @@ private.BossTimings[620]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 3,
-["captureDigest"] = "3a040f95bbda909d01f691294236805c325ae8a075ed136fbcd02573b9aa9297",
+["captureDigest"] = "c123c0bdc535c8328ab351b414cc9c8e7bea71e256eeb9514b588533a1ed05f1",
 ["stages"] = {
 [1] = {
-["duration"] = 64.676,
+["duration"] = 81.63,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,131 +26,186 @@ private.BossTimings[620]["normal"] = {
 ["spellId"] = 31436,
 ["name"] = "Malevolent Cleave",
 ["occurrence"] = 1,
-["time"] = 8.27,
-["minTime"] = 7.699,
-["maxTime"] = 26.285,
-["medianTime"] = 8.27,
-["sampleCount"] = 10
+["time"] = 9.6855,
+["minTime"] = 6.023,
+["maxTime"] = 69.169,
+["medianTime"] = 9.6855,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 17888,
 ["spellId"] = 31480,
 ["name"] = "War Stomp",
 ["occurrence"] = 1,
-["time"] = 16.3345,
-["minTime"] = 12.901,
-["maxTime"] = 56.961,
-["medianTime"] = 16.3345,
-["sampleCount"] = 10
+["time"] = 24.245,
+["minTime"] = 11.297,
+["maxTime"] = 69.754,
+["medianTime"] = 24.245,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 17888,
 ["spellId"] = 31436,
 ["name"] = "Malevolent Cleave",
 ["occurrence"] = 2,
-["time"] = 20.995,
-["minTime"] = 14.557,
-["maxTime"] = 50.497,
-["medianTime"] = 20.995,
-["sampleCount"] = 10
+["time"] = 25.794,
+["minTime"] = 14.479,
+["maxTime"] = 64.718,
+["medianTime"] = 25.794,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 17888,
 ["spellId"] = 31477,
 ["name"] = "Cripple",
 ["occurrence"] = 1,
-["time"] = 21.3915,
-["minTime"] = 14.927,
-["maxTime"] = 48.913,
-["medianTime"] = 21.3915,
-["sampleCount"] = 10
+["time"] = 25.823,
+["minTime"] = 11.319,
+["maxTime"] = 64.7,
+["medianTime"] = 25.823,
+["sampleCount"] = 97
 },
 {
 ["npcId"] = 17888,
 ["spellId"] = 31436,
 ["name"] = "Malevolent Cleave",
 ["occurrence"] = 3,
-["time"] = 30.699,
+["time"] = 38.861,
 ["minTime"] = 21.048,
-["maxTime"] = 52.182,
-["medianTime"] = 30.699,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 17888,
-["spellId"] = 31477,
-["name"] = "Cripple",
-["occurrence"] = 2,
-["time"] = 42.84,
-["minTime"] = 35.988,
-["maxTime"] = 56.688,
-["medianTime"] = 42.84,
-["sampleCount"] = 8
+["maxTime"] = 74.346,
+["medianTime"] = 38.861,
+["sampleCount"] = 95
 },
 {
 ["npcId"] = 17888,
 ["spellId"] = 31480,
 ["name"] = "War Stomp",
 ["occurrence"] = 2,
-["time"] = 43.622,
+["time"] = 42.24,
 ["minTime"] = 25.884,
-["maxTime"] = 61.539,
-["medianTime"] = 43.622,
-["sampleCount"] = 9
+["maxTime"] = 76.065,
+["medianTime"] = 42.24,
+["sampleCount"] = 84
 },
 {
 ["npcId"] = 17888,
 ["spellId"] = 31447,
 ["name"] = "Mark of Kaz'rogal",
 ["occurrence"] = 1,
-["time"] = 46.496,
-["minTime"] = 46.243,
-["maxTime"] = 47.948,
-["medianTime"] = 46.496,
-["sampleCount"] = 10
+["time"] = 46.316,
+["minTime"] = 45.952,
+["maxTime"] = 48.112,
+["medianTime"] = 46.316,
+["sampleCount"] = 100
+},
+{
+["npcId"] = 17888,
+["spellId"] = 31477,
+["name"] = "Cripple",
+["occurrence"] = 2,
+["time"] = 48.504,
+["minTime"] = 29.102,
+["maxTime"] = 78.136,
+["medianTime"] = 48.504,
+["sampleCount"] = 81
 },
 {
 ["npcId"] = 17888,
 ["spellId"] = 31436,
 ["name"] = "Malevolent Cleave",
 ["occurrence"] = 4,
-["time"] = 48.139,
+["time"] = 53.027,
 ["minTime"] = 35.2,
-["maxTime"] = 61.905,
-["medianTime"] = 48.139,
-["sampleCount"] = 7
-},
-{
-["npcId"] = 17888,
-["spellId"] = 31436,
-["name"] = "Malevolent Cleave",
-["occurrence"] = 5,
-["time"] = 48.527,
-["minTime"] = 48.527,
-["maxTime"] = 48.527,
-["medianTime"] = 48.527,
-["sampleCount"] = 1
+["maxTime"] = 77.678,
+["medianTime"] = 53.027,
+["sampleCount"] = 77
 },
 {
 ["npcId"] = 17888,
 ["spellId"] = 31480,
 ["name"] = "War Stomp",
 ["occurrence"] = 3,
-["time"] = 51.9215,
+["time"] = 58.208,
 ["minTime"] = 42.077,
-["maxTime"] = 58.168,
-["medianTime"] = 51.9215,
-["sampleCount"] = 4
+["maxTime"] = 79.306,
+["medianTime"] = 58.208,
+["sampleCount"] = 59
+},
+{
+["npcId"] = 17888,
+["spellId"] = 31477,
+["name"] = "Cripple",
+["occurrence"] = 3,
+["time"] = 61.543,
+["minTime"] = 48.487,
+["maxTime"] = 79.206,
+["medianTime"] = 61.543,
+["sampleCount"] = 41
+},
+{
+["npcId"] = 17888,
+["spellId"] = 31436,
+["name"] = "Malevolent Cleave",
+["occurrence"] = 5,
+["time"] = 64.356,
+["minTime"] = 43.683,
+["maxTime"] = 77.701,
+["medianTime"] = 64.356,
+["sampleCount"] = 49
+},
+{
+["npcId"] = 17888,
+["spellId"] = 31436,
+["name"] = "Malevolent Cleave",
+["occurrence"] = 6,
+["time"] = 67.944,
+["minTime"] = 53.718,
+["maxTime"] = 80.901,
+["medianTime"] = 67.944,
+["sampleCount"] = 26
 },
 {
 ["npcId"] = 17888,
 ["spellId"] = 31480,
 ["name"] = "War Stomp",
 ["occurrence"] = 4,
-["time"] = 58.229,
+["time"] = 69.5625,
 ["minTime"] = 58.229,
-["maxTime"] = 58.229,
-["medianTime"] = 58.229,
+["maxTime"] = 77.666,
+["medianTime"] = 69.5625,
+["sampleCount"] = 16
+},
+{
+["npcId"] = 17888,
+["spellId"] = 31477,
+["name"] = "Cripple",
+["occurrence"] = 4,
+["time"] = 71.233,
+["minTime"] = 68.394,
+["maxTime"] = 76.1,
+["medianTime"] = 71.233,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 17888,
+["spellId"] = 31436,
+["name"] = "Malevolent Cleave",
+["occurrence"] = 7,
+["time"] = 74.946,
+["minTime"] = 63.135,
+["maxTime"] = 79.25,
+["medianTime"] = 74.946,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 17888,
+["spellId"] = 31480,
+["name"] = "War Stomp",
+["occurrence"] = 5,
+["time"] = 80.881,
+["minTime"] = 80.881,
+["maxTime"] = 80.881,
+["medianTime"] = 80.881,
 ["sampleCount"] = 1
 }
 }

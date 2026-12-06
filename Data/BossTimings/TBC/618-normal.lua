@@ -11,14 +11,14 @@ private.BossTimings[618]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 3,
-["captureDigest"] = "c064ced467431ad8003ebe0e84e16fbe1399981251c64afdc77fcf0cb9bbd207",
+["captureDigest"] = "277193763f716f43a671f0d54612555652b152cb74c88bae051d01d1787b6602",
 ["stages"] = {
 [1] = {
-["duration"] = 62.158,
+["duration"] = 76.6,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,99 +26,154 @@ private.BossTimings[618]["normal"] = {
 ["spellId"] = 31249,
 ["name"] = "Icebolt",
 ["occurrence"] = 1,
-["time"] = 11.738,
-["minTime"] = 6.434,
-["maxTime"] = 22.6,
-["medianTime"] = 11.738,
-["sampleCount"] = 10
+["time"] = 8.07,
+["minTime"] = 2.873,
+["maxTime"] = 24.639,
+["medianTime"] = 8.07,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 17767,
 ["spellId"] = 31249,
 ["name"] = "Icebolt",
 ["occurrence"] = 2,
-["time"] = 20.558,
-["minTime"] = 12.91,
-["maxTime"] = 32.391,
-["medianTime"] = 20.558,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 17767,
-["spellId"] = 31250,
-["name"] = "Frost Nova",
-["occurrence"] = 1,
-["time"] = 26.0405,
-["minTime"] = 22.661,
-["maxTime"] = 48.55,
-["medianTime"] = 26.0405,
-["sampleCount"] = 8
+["time"] = 16.549,
+["minTime"] = 7.69,
+["maxTime"] = 59.791,
+["medianTime"] = 16.549,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 17767,
 ["spellId"] = 31249,
 ["name"] = "Icebolt",
 ["occurrence"] = 3,
-["time"] = 35.572,
-["minTime"] = 21.37,
-["maxTime"] = 55.033,
-["medianTime"] = 35.572,
-["sampleCount"] = 9
+["time"] = 27.462,
+["minTime"] = 12.903,
+["maxTime"] = 66.273,
+["medianTime"] = 27.462,
+["sampleCount"] = 95
 },
 {
 ["npcId"] = 17767,
-["spellId"] = 31258,
-["name"] = "Death & Decay",
+["spellId"] = 31250,
+["name"] = "Frost Nova",
 ["occurrence"] = 1,
-["time"] = 39.3515,
-["minTime"] = 36.812,
-["maxTime"] = 57.959,
-["medianTime"] = 39.3515,
-["sampleCount"] = 8
+["time"] = 28.317,
+["minTime"] = 20.969,
+["maxTime"] = 71.556,
+["medianTime"] = 28.317,
+["sampleCount"] = 96
 },
 {
 ["npcId"] = 17767,
 ["spellId"] = 31249,
 ["name"] = "Icebolt",
 ["occurrence"] = 4,
-["time"] = 45.286,
-["minTime"] = 34.296,
-["maxTime"] = 59.866,
-["medianTime"] = 45.286,
-["sampleCount"] = 5
+["time"] = 37.4,
+["minTime"] = 21,
+["maxTime"] = 74.888,
+["medianTime"] = 37.4,
+["sampleCount"] = 78
+},
+{
+["npcId"] = 17767,
+["spellId"] = 31258,
+["name"] = "Death & Decay",
+["occurrence"] = 1,
+["time"] = 41.4155,
+["minTime"] = 31.332,
+["maxTime"] = 73.362,
+["medianTime"] = 41.4155,
+["sampleCount"] = 96
 },
 {
 ["npcId"] = 17767,
 ["spellId"] = 31256,
 ["name"] = "Frost Armor",
 ["occurrence"] = 1,
-["time"] = 48.549,
-["minTime"] = 37.18,
-["maxTime"] = 55.374,
-["medianTime"] = 48.549,
-["sampleCount"] = 9
+["time"] = 50.534,
+["minTime"] = 35.547,
+["maxTime"] = 71.181,
+["medianTime"] = 50.534,
+["sampleCount"] = 97
 },
 {
 ["npcId"] = 17767,
 ["spellId"] = 31249,
 ["name"] = "Icebolt",
 ["occurrence"] = 5,
-["time"] = 54.553,
-["minTime"] = 53.731,
-["maxTime"] = 55.375,
-["medianTime"] = 54.553,
-["sampleCount"] = 2
+["time"] = 56.2095,
+["minTime"] = 27.508,
+["maxTime"] = 74.849,
+["medianTime"] = 56.2095,
+["sampleCount"] = 56
 },
 {
 ["npcId"] = 17767,
 ["spellId"] = 31250,
 ["name"] = "Frost Nova",
 ["occurrence"] = 2,
-["time"] = 56.669,
-["minTime"] = 46.903,
-["maxTime"] = 56.991,
-["medianTime"] = 56.669,
-["sampleCount"] = 3
+["time"] = 60.295,
+["minTime"] = 45.309,
+["maxTime"] = 73.232,
+["medianTime"] = 60.295,
+["sampleCount"] = 60
+},
+{
+["npcId"] = 17767,
+["spellId"] = 31249,
+["name"] = "Icebolt",
+["occurrence"] = 6,
+["time"] = 61.3195,
+["minTime"] = 40.788,
+["maxTime"] = 74.562,
+["medianTime"] = 61.3195,
+["sampleCount"] = 26
+},
+{
+["npcId"] = 17767,
+["spellId"] = 31249,
+["name"] = "Icebolt",
+["occurrence"] = 7,
+["time"] = 67.5,
+["minTime"] = 61.462,
+["maxTime"] = 71.572,
+["medianTime"] = 67.5,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 17767,
+["spellId"] = 31249,
+["name"] = "Icebolt",
+["occurrence"] = 8,
+["time"] = 70.7485,
+["minTime"] = 66.305,
+["maxTime"] = 71.622,
+["medianTime"] = 70.7485,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 17767,
+["spellId"] = 31258,
+["name"] = "Death & Decay",
+["occurrence"] = 2,
+["time"] = 70.89,
+["minTime"] = 63.652,
+["maxTime"] = 73.841,
+["medianTime"] = 70.89,
+["sampleCount"] = 13
+},
+{
+["npcId"] = 17767,
+["spellId"] = 31250,
+["name"] = "Frost Nova",
+["occurrence"] = 3,
+["time"] = 71.229,
+["minTime"] = 71.229,
+["maxTime"] = 71.229,
+["medianTime"] = 71.229,
+["sampleCount"] = 1
 }
 }
 }
