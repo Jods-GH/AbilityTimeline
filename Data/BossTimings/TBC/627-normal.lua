@@ -11,14 +11,14 @@ private.BossTimings[627]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 2,
-["captureDigest"] = "cad4358b45f16893f50b27f494a5358b665ffe95599a7131f08171e8158b48aa",
+["captureDigest"] = "e76ab063bcdaa5de88f97469394faa3375a876d6303856e958d98a46bc383af2",
 ["stages"] = {
 [1] = {
-["duration"] = 115.349,
+["duration"] = 140.609,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,88 +26,110 @@ private.BossTimings[627]["normal"] = {
 ["spellId"] = 37730,
 ["name"] = "Tidal Wave",
 ["occurrence"] = 1,
-["time"] = 18.0865,
-["minTime"] = 13.241,
-["maxTime"] = 32.774,
-["medianTime"] = 18.0865,
-["sampleCount"] = 10
+["time"] = 18.1125,
+["minTime"] = 13.148,
+["maxTime"] = 74.696,
+["medianTime"] = 18.1125,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 21213,
 ["spellId"] = 38028,
 ["name"] = "Watery Grave",
 ["occurrence"] = 1,
-["time"] = 21.7685,
-["minTime"] = 17.724,
-["maxTime"] = 29.05,
-["medianTime"] = 21.7685,
-["sampleCount"] = 10
+["time"] = 25.811,
+["minTime"] = 16.039,
+["maxTime"] = 69.552,
+["medianTime"] = 25.811,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 21213,
 ["spellId"] = 37764,
 ["name"] = "Earthquake",
 ["occurrence"] = 1,
-["time"] = 43.622,
-["minTime"] = 33.991,
-["maxTime"] = 71.22,
-["medianTime"] = 43.622,
-["sampleCount"] = 10
+["time"] = 45.208,
+["minTime"] = 32.255,
+["maxTime"] = 90.646,
+["medianTime"] = 45.208,
+["sampleCount"] = 98
 },
 {
 ["npcId"] = 21213,
 ["spellId"] = 37730,
 ["name"] = "Tidal Wave",
 ["occurrence"] = 2,
-["time"] = 45.6165,
-["minTime"] = 37.496,
-["maxTime"] = 66.732,
-["medianTime"] = 45.6165,
-["sampleCount"] = 10
+["time"] = 52.086,
+["minTime"] = 35.986,
+["maxTime"] = 137.754,
+["medianTime"] = 52.086,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 21213,
 ["spellId"] = 38028,
 ["name"] = "Watery Grave",
 ["occurrence"] = 2,
-["time"] = 63.047,
-["minTime"] = 50.112,
-["maxTime"] = 74.461,
-["medianTime"] = 63.047,
-["sampleCount"] = 10
+["time"] = 64.667,
+["minTime"] = 50.077,
+["maxTime"] = 93.772,
+["medianTime"] = 64.667,
+["sampleCount"] = 94
 },
 {
 ["npcId"] = 21213,
 ["spellId"] = 37730,
 ["name"] = "Tidal Wave",
 ["occurrence"] = 3,
-["time"] = 79.637,
-["minTime"] = 71.642,
-["maxTime"] = 99.045,
-["medianTime"] = 79.637,
-["sampleCount"] = 9
+["time"] = 86.855,
+["minTime"] = 66.916,
+["maxTime"] = 129.833,
+["medianTime"] = 86.855,
+["sampleCount"] = 96
 },
 {
 ["npcId"] = 21213,
-["spellId"] = 37764,
-["name"] = "Earthquake",
-["occurrence"] = 2,
-["time"] = 85.686,
-["minTime"] = 85.686,
-["maxTime"] = 85.686,
-["medianTime"] = 85.686,
-["sampleCount"] = 1
+["spellId"] = 38028,
+["name"] = "Watery Grave",
+["occurrence"] = 3,
+["time"] = 92.893,
+["minTime"] = 84.119,
+["maxTime"] = 106.597,
+["medianTime"] = 92.893,
+["sampleCount"] = 16
 },
 {
 ["npcId"] = 21213,
 ["spellId"] = 37730,
 ["name"] = "Tidal Wave",
 ["occurrence"] = 4,
-["time"] = 107.931,
-["minTime"] = 105.51,
-["maxTime"] = 110.352,
-["medianTime"] = 107.931,
-["sampleCount"] = 2
+["time"] = 118.215,
+["minTime"] = 94.207,
+["maxTime"] = 136.227,
+["medianTime"] = 118.215,
+["sampleCount"] = 67
+},
+{
+["npcId"] = 21213,
+["spellId"] = 37764,
+["name"] = "Earthquake",
+["occurrence"] = 2,
+["time"] = 127.736,
+["minTime"] = 82.535,
+["maxTime"] = 139.29,
+["medianTime"] = 127.736,
+["sampleCount"] = 45
+},
+{
+["npcId"] = 21213,
+["spellId"] = 37730,
+["name"] = "Tidal Wave",
+["occurrence"] = 5,
+["time"] = 128.1715,
+["minTime"] = 118.463,
+["maxTime"] = 133.038,
+["medianTime"] = 128.1715,
+["sampleCount"] = 4
 }
 }
 }

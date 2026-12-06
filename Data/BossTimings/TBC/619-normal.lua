@@ -11,14 +11,14 @@ private.BossTimings[619]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 3,
-["captureDigest"] = "27035961df487d7716dfe3426ccdcacc6dc7a8fa973406c2ab39b3f4e3ac002d",
+["captureDigest"] = "80a6eb471b7a35a2700ff7507d66aec172d3ab1877ad514bc6d820b49236f074",
 ["stages"] = {
 [1] = {
-["duration"] = 64.21,
+["duration"] = 76.979,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,87 +26,131 @@ private.BossTimings[619]["normal"] = {
 ["spellId"] = 31306,
 ["name"] = "Carrion Swarm",
 ["occurrence"] = 1,
-["time"] = 11.5395,
-["minTime"] = 10.106,
-["maxTime"] = 21.051,
-["medianTime"] = 11.5395,
-["sampleCount"] = 10
+["time"] = 12.8705,
+["minTime"] = 10.035,
+["maxTime"] = 33.541,
+["medianTime"] = 12.8705,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 17808,
 ["spellId"] = 31298,
 ["name"] = "Sleep",
 ["occurrence"] = 1,
-["time"] = 17.794,
-["minTime"] = 14.492,
-["maxTime"] = 41.637,
-["medianTime"] = 17.794,
-["sampleCount"] = 10
+["time"] = 19.421,
+["minTime"] = 12.905,
+["maxTime"] = 54.943,
+["medianTime"] = 19.421,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 17808,
 ["spellId"] = 31306,
 ["name"] = "Carrion Swarm",
 ["occurrence"] = 2,
-["time"] = 26.7005,
-["minTime"] = 22.173,
-["maxTime"] = 42.041,
-["medianTime"] = 26.7005,
-["sampleCount"] = 10
+["time"] = 29.9585,
+["minTime"] = 21.01,
+["maxTime"] = 53.411,
+["medianTime"] = 29.9585,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 17808,
 ["spellId"] = 31299,
 ["name"] = "Inferno",
 ["occurrence"] = 1,
-["time"] = 31.8145,
-["minTime"] = 19.689,
-["maxTime"] = 54.097,
-["medianTime"] = 31.8145,
-["sampleCount"] = 10
+["time"] = 30.989,
+["minTime"] = 19.673,
+["maxTime"] = 60.112,
+["medianTime"] = 30.989,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 17808,
 ["spellId"] = 31306,
 ["name"] = "Carrion Swarm",
 ["occurrence"] = 3,
-["time"] = 38.42,
-["minTime"] = 33.484,
-["maxTime"] = 48.572,
-["medianTime"] = 38.42,
-["sampleCount"] = 9
+["time"] = 43.8785,
+["minTime"] = 32.35,
+["maxTime"] = 64.746,
+["medianTime"] = 43.8785,
+["sampleCount"] = 98
 },
 {
 ["npcId"] = 17808,
 ["spellId"] = 31298,
 ["name"] = "Sleep",
 ["occurrence"] = 2,
-["time"] = 42.0895,
-["minTime"] = 38.794,
-["maxTime"] = 61.879,
-["medianTime"] = 42.0895,
-["sampleCount"] = 6
+["time"] = 48.555,
+["minTime"] = 34.355,
+["maxTime"] = 71.278,
+["medianTime"] = 48.555,
+["sampleCount"] = 90
 },
 {
 ["npcId"] = 17808,
 ["spellId"] = 31306,
 ["name"] = "Carrion Swarm",
 ["occurrence"] = 4,
-["time"] = 54.59,
+["time"] = 58.224,
 ["minTime"] = 44.809,
-["maxTime"] = 61.527,
-["medianTime"] = 54.59,
-["sampleCount"] = 7
+["maxTime"] = 74.022,
+["medianTime"] = 58.224,
+["sampleCount"] = 81
+},
+{
+["npcId"] = 17808,
+["spellId"] = 31298,
+["name"] = "Sleep",
+["occurrence"] = 3,
+["time"] = 66.0875,
+["minTime"] = 53.723,
+["maxTime"] = 73.088,
+["medianTime"] = 66.0875,
+["sampleCount"] = 34
 },
 {
 ["npcId"] = 17808,
 ["spellId"] = 31306,
 ["name"] = "Carrion Swarm",
 ["occurrence"] = 5,
-["time"] = 60.301,
-["minTime"] = 60.301,
-["maxTime"] = 60.301,
-["medianTime"] = 60.301,
+["time"] = 67,
+["minTime"] = 58.194,
+["maxTime"] = 75.595,
+["medianTime"] = 67,
+["sampleCount"] = 36
+},
+{
+["npcId"] = 17808,
+["spellId"] = 31298,
+["name"] = "Sleep",
+["occurrence"] = 4,
+["time"] = 73.15,
+["minTime"] = 73.15,
+["maxTime"] = 73.15,
+["medianTime"] = 73.15,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 17808,
+["spellId"] = 31306,
+["name"] = "Carrion Swarm",
+["occurrence"] = 6,
+["time"] = 73.5615,
+["minTime"] = 72.706,
+["maxTime"] = 74.48,
+["medianTime"] = 73.5615,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 17808,
+["spellId"] = 31299,
+["name"] = "Inferno",
+["occurrence"] = 2,
+["time"] = 74.657,
+["minTime"] = 74.657,
+["maxTime"] = 74.657,
+["medianTime"] = 74.657,
 ["sampleCount"] = 1
 }
 }

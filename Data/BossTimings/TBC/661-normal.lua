@@ -11,14 +11,14 @@ private.BossTimings[661]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 1,
-["captureDigest"] = "f7b1b277d9b4024295ee897394c6b85888d27633ce8fbc97027926b5a72e4c91",
+["captureDigest"] = "96a3184e4e70b5227317fa8a81a70f8952b2bfbc469db4846769a7ad495e2763",
 ["stages"] = {
 [1] = {
-["duration"] = 59.008,
+["duration"] = 84.311,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,99 +26,165 @@ private.BossTimings[661]["normal"] = {
 ["spellId"] = 30854,
 ["name"] = "Shadow Word: Pain",
 ["occurrence"] = 1,
-["time"] = 11.3185,
-["minTime"] = 11.297,
-["maxTime"] = 11.35,
-["medianTime"] = 11.3185,
-["sampleCount"] = 10
+["time"] = 11.3175,
+["minTime"] = 10.108,
+["maxTime"] = 11.566,
+["medianTime"] = 11.3175,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 15690,
 ["spellId"] = 30843,
 ["name"] = "Enfeeble",
 ["occurrence"] = 1,
-["time"] = 30.7235,
-["minTime"] = 30.668,
-["maxTime"] = 30.778,
-["medianTime"] = 30.7235,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 15690,
-["spellId"] = 3391,
-["name"] = "Thrash",
-["occurrence"] = 1,
-["time"] = 35.6045,
-["minTime"] = 32.309,
-["maxTime"] = 38.9,
-["medianTime"] = 35.6045,
-["sampleCount"] = 2
+["time"] = 30.724,
+["minTime"] = 30.291,
+["maxTime"] = 31.151,
+["medianTime"] = 30.724,
+["sampleCount"] = 65
 },
 {
 ["npcId"] = 15690,
 ["spellId"] = 30852,
 ["name"] = "Shadow Nova",
 ["occurrence"] = 1,
-["time"] = 37.59,
-["minTime"] = 37.515,
-["maxTime"] = 37.666,
-["medianTime"] = 37.59,
-["sampleCount"] = 7
+["time"] = 37.616,
+["minTime"] = 37.067,
+["maxTime"] = 79.617,
+["medianTime"] = 37.616,
+["sampleCount"] = 91
 },
 {
 ["npcId"] = 15690,
 ["spellId"] = 30901,
 ["name"] = "Sunder Armor",
 ["occurrence"] = 1,
-["time"] = 40.45,
+["time"] = 43.71,
 ["minTime"] = 30.723,
-["maxTime"] = 40.535,
-["medianTime"] = 40.45,
-["sampleCount"] = 3
+["maxTime"] = 58.185,
+["medianTime"] = 43.71,
+["sampleCount"] = 73
+},
+{
+["npcId"] = 15690,
+["spellId"] = 3391,
+["name"] = "Thrash",
+["occurrence"] = 1,
+["time"] = 46.729,
+["minTime"] = 29.075,
+["maxTime"] = 56.695,
+["medianTime"] = 46.729,
+["sampleCount"] = 74
+},
+{
+["npcId"] = 15690,
+["spellId"] = 30901,
+["name"] = "Sunder Armor",
+["occurrence"] = 2,
+["time"] = 51.62,
+["minTime"] = 48.166,
+["maxTime"] = 61.524,
+["medianTime"] = 51.62,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 15690,
+["spellId"] = 3391,
+["name"] = "Thrash",
+["occurrence"] = 2,
+["time"] = 51.764,
+["minTime"] = 48.535,
+["maxTime"] = 58.251,
+["medianTime"] = 51.764,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 15690,
+["spellId"] = 3391,
+["name"] = "Thrash",
+["occurrence"] = 3,
+["time"] = 58.649,
+["minTime"] = 58.649,
+["maxTime"] = 58.649,
+["medianTime"] = 58.649,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 15690,
+["spellId"] = 30843,
+["name"] = "Enfeeble",
+["occurrence"] = 2,
+["time"] = 61.4315,
+["minTime"] = 61.34,
+["maxTime"] = 61.523,
+["medianTime"] = 61.4315,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 15690,
 ["spellId"] = 30854,
 ["name"] = "Shadow Word: Pain",
 ["occurrence"] = 2,
-["time"] = 50.9325,
-["minTime"] = 46.875,
-["maxTime"] = 55.088,
-["medianTime"] = 50.9325,
-["sampleCount"] = 8
+["time"] = 64.58,
+["minTime"] = 38.372,
+["maxTime"] = 77.731,
+["medianTime"] = 64.58,
+["sampleCount"] = 98
 },
 {
 ["npcId"] = 15690,
 ["spellId"] = 39095,
 ["name"] = "Amplify Damage",
 ["occurrence"] = 1,
-["time"] = 51.799,
+["time"] = 65.999,
 ["minTime"] = 38.797,
-["maxTime"] = 53.473,
-["medianTime"] = 51.799,
-["sampleCount"] = 9
+["maxTime"] = 76.1,
+["medianTime"] = 65.999,
+["sampleCount"] = 98
 },
 {
 ["npcId"] = 15690,
 ["spellId"] = 30898,
 ["name"] = "Shadow Word: Pain",
 ["occurrence"] = 1,
-["time"] = 53.416,
+["time"] = 69.393,
 ["minTime"] = 51.617,
-["maxTime"] = 56.709,
-["medianTime"] = 53.416,
-["sampleCount"] = 7
+["maxTime"] = 77.651,
+["medianTime"] = 69.393,
+["sampleCount"] = 97
+},
+{
+["npcId"] = 15690,
+["spellId"] = 30854,
+["name"] = "Shadow Word: Pain",
+["occurrence"] = 3,
+["time"] = 72.809,
+["minTime"] = 69.682,
+["maxTime"] = 77.623,
+["medianTime"] = 72.809,
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 15690,
 ["spellId"] = 30852,
 ["name"] = "Shadow Nova",
 ["occurrence"] = 2,
-["time"] = 58.481,
+["time"] = 73.229,
 ["minTime"] = 58.481,
-["maxTime"] = 58.481,
-["medianTime"] = 58.481,
-["sampleCount"] = 1
+["maxTime"] = 82.961,
+["medianTime"] = 73.229,
+["sampleCount"] = 54
+},
+{
+["npcId"] = 15690,
+["spellId"] = 39095,
+["name"] = "Amplify Damage",
+["occurrence"] = 2,
+["time"] = 76.133,
+["minTime"] = 67.998,
+["maxTime"] = 82.673,
+["medianTime"] = 76.133,
+["sampleCount"] = 40
 }
 }
 }

@@ -11,14 +11,14 @@ private.BossTimings[621]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 3,
-["captureDigest"] = "8b96fe2354586a8dec7a17a50676c0aa9d0a6469ed975310df5f926d80f02cb4",
+["captureDigest"] = "e1974fe2e653de879c9f916e56be05247dd2f07aeb75aa61a95d6ce55f6dcc54",
 ["stages"] = {
 [1] = {
-["duration"] = 66.992,
+["duration"] = 88.692,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,99 +26,143 @@ private.BossTimings[621]["normal"] = {
 ["spellId"] = 31345,
 ["name"] = "Cleave",
 ["occurrence"] = 1,
-["time"] = 14.123,
+["time"] = 11.475,
 ["minTime"] = 6.761,
-["maxTime"] = 23.131,
-["medianTime"] = 14.123,
-["sampleCount"] = 10
+["maxTime"] = 28.131,
+["medianTime"] = 11.475,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 17842,
 ["spellId"] = 31344,
 ["name"] = "Howl of Azgalor",
 ["occurrence"] = 1,
-["time"] = 21.836,
-["minTime"] = 16.109,
-["maxTime"] = 38.819,
-["medianTime"] = 21.836,
-["sampleCount"] = 10
+["time"] = 21.041,
+["minTime"] = 15.764,
+["maxTime"] = 44.034,
+["medianTime"] = 21.041,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 17842,
 ["spellId"] = 31345,
 ["name"] = "Cleave",
 ["occurrence"] = 2,
-["time"] = 27.951,
-["minTime"] = 20.524,
-["maxTime"] = 37.54,
-["medianTime"] = 27.951,
-["sampleCount"] = 10
+["time"] = 25.922,
+["minTime"] = 14.895,
+["maxTime"] = 61.863,
+["medianTime"] = 25.922,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 17842,
 ["spellId"] = 31345,
 ["name"] = "Cleave",
 ["occurrence"] = 3,
-["time"] = 41.0575,
-["minTime"] = 34.944,
-["maxTime"] = 56.391,
-["medianTime"] = 41.0575,
-["sampleCount"] = 8
-},
-{
-["npcId"] = 17842,
-["spellId"] = 31344,
-["name"] = "Howl of Azgalor",
-["occurrence"] = 2,
-["time"] = 46.135,
-["minTime"] = 40.394,
-["maxTime"] = 65.161,
-["medianTime"] = 46.135,
-["sampleCount"] = 8
+["time"] = 39.37,
+["minTime"] = 23.723,
+["maxTime"] = 87.844,
+["medianTime"] = 39.37,
+["sampleCount"] = 96
 },
 {
 ["npcId"] = 17842,
 ["spellId"] = 31347,
 ["name"] = "Doom",
 ["occurrence"] = 1,
-["time"] = 47.9435,
-["minTime"] = 46.263,
-["maxTime"] = 57.649,
-["medianTime"] = 47.9435,
-["sampleCount"] = 10
+["time"] = 49.489,
+["minTime"] = 46.016,
+["maxTime"] = 64.251,
+["medianTime"] = 49.489,
+["sampleCount"] = 100
+},
+{
+["npcId"] = 17842,
+["spellId"] = 31344,
+["name"] = "Howl of Azgalor",
+["occurrence"] = 2,
+["time"] = 50.1505,
+["minTime"] = 32.737,
+["maxTime"] = 82.433,
+["medianTime"] = 50.1505,
+["sampleCount"] = 94
 },
 {
 ["npcId"] = 17842,
 ["spellId"] = 31345,
 ["name"] = "Cleave",
 ["occurrence"] = 4,
-["time"] = 51.858,
-["minTime"] = 47.461,
-["maxTime"] = 58.777,
-["medianTime"] = 51.858,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 17842,
-["spellId"] = 31345,
-["name"] = "Cleave",
-["occurrence"] = 5,
-["time"] = 57.357,
-["minTime"] = 57.357,
-["maxTime"] = 57.357,
-["medianTime"] = 57.357,
-["sampleCount"] = 1
+["time"] = 57.161,
+["minTime"] = 31.721,
+["maxTime"] = 75.156,
+["medianTime"] = 57.161,
+["sampleCount"] = 87
 },
 {
 ["npcId"] = 17842,
 ["spellId"] = 31344,
 ["name"] = "Howl of Azgalor",
 ["occurrence"] = 3,
-["time"] = 64.674,
-["minTime"] = 64.674,
-["maxTime"] = 64.674,
-["medianTime"] = 64.674,
+["time"] = 67.95,
+["minTime"] = 50.514,
+["maxTime"] = 86.185,
+["medianTime"] = 67.95,
+["sampleCount"] = 59
+},
+{
+["npcId"] = 17842,
+["spellId"] = 31345,
+["name"] = "Cleave",
+["occurrence"] = 5,
+["time"] = 68.633,
+["minTime"] = 41.577,
+["maxTime"] = 87.782,
+["medianTime"] = 68.633,
+["sampleCount"] = 65
+},
+{
+["npcId"] = 17842,
+["spellId"] = 31345,
+["name"] = "Cleave",
+["occurrence"] = 6,
+["time"] = 74.6625,
+["minTime"] = 58.28,
+["maxTime"] = 86.912,
+["medianTime"] = 74.6625,
+["sampleCount"] = 38
+},
+{
+["npcId"] = 17842,
+["spellId"] = 31344,
+["name"] = "Howl of Azgalor",
+["occurrence"] = 4,
+["time"] = 76.238,
+["minTime"] = 69.963,
+["maxTime"] = 85.787,
+["medianTime"] = 76.238,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 17842,
+["spellId"] = 31345,
+["name"] = "Cleave",
+["occurrence"] = 8,
+["time"] = 79.59,
+["minTime"] = 79.59,
+["maxTime"] = 79.59,
+["medianTime"] = 79.59,
 ["sampleCount"] = 1
+},
+{
+["npcId"] = 17842,
+["spellId"] = 31345,
+["name"] = "Cleave",
+["occurrence"] = 7,
+["time"] = 82.2025,
+["minTime"] = 69.84,
+["maxTime"] = 87.945,
+["medianTime"] = 82.2025,
+["sampleCount"] = 8
 }
 }
 }
