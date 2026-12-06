@@ -11,14 +11,14 @@ private.BossTimings[1110]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 5,
-["captureDigest"] = "3373c96300fe3f42b741c42e04035013141bbbd9a927bdcf6b9fdb671725adc4",
+["captureDigest"] = "f5436b74f8efc15feb0b9e69e1a138cc31afe2960922a632a6bb72bcf18ad4d8",
 ["stages"] = {
 [1] = {
-["duration"] = 65.39,
+["duration"] = 73.531,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,77 +26,99 @@ private.BossTimings[1110]["normal"] = {
 ["spellId"] = 54098,
 ["name"] = "Poison Bolt Volley",
 ["occurrence"] = 1,
-["time"] = 18.3685,
-["minTime"] = 15.454,
-["maxTime"] = 24.614,
-["medianTime"] = 18.3685,
-["sampleCount"] = 10
+["time"] = 17.18,
+["minTime"] = 15.39,
+["maxTime"] = 28.14,
+["medianTime"] = 17.18,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 15953,
 ["spellId"] = 54098,
 ["name"] = "Poison Bolt Volley",
 ["occurrence"] = 2,
-["time"] = 28.535,
-["minTime"] = 23.925,
-["maxTime"] = 35.53,
-["medianTime"] = 28.535,
-["sampleCount"] = 10
+["time"] = 26.72,
+["minTime"] = 17.779,
+["maxTime"] = 44.563,
+["medianTime"] = 26.72,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 15953,
 ["spellId"] = 54098,
 ["name"] = "Poison Bolt Volley",
 ["occurrence"] = 3,
-["time"] = 39.306,
-["minTime"] = 33.062,
-["maxTime"] = 49.847,
-["medianTime"] = 39.306,
-["sampleCount"] = 10
+["time"] = 37.393,
+["minTime"] = 28.323,
+["maxTime"] = 62.891,
+["medianTime"] = 37.393,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 15953,
 ["spellId"] = 54098,
 ["name"] = "Poison Bolt Volley",
 ["occurrence"] = 4,
-["time"] = 47.1905,
-["minTime"] = 41.46,
-["maxTime"] = 60.629,
-["medianTime"] = 47.1905,
-["sampleCount"] = 10
+["time"] = 46.333,
+["minTime"] = 37.337,
+["maxTime"] = 65.168,
+["medianTime"] = 46.333,
+["sampleCount"] = 98
 },
 {
 ["npcId"] = 15953,
 ["spellId"] = 54098,
 ["name"] = "Poison Bolt Volley",
 ["occurrence"] = 5,
-["time"] = 54.4195,
-["minTime"] = 51.154,
-["maxTime"] = 55.503,
-["medianTime"] = 54.4195,
-["sampleCount"] = 6
+["time"] = 54.962,
+["minTime"] = 47.024,
+["maxTime"] = 70.118,
+["medianTime"] = 54.962,
+["sampleCount"] = 87
 },
 {
 ["npcId"] = 15953,
 ["spellId"] = 54100,
 ["name"] = "Frenzy",
 ["occurrence"] = 1,
-["time"] = 60.9095,
-["minTime"] = 60.628,
-["maxTime"] = 63.205,
-["medianTime"] = 60.9095,
-["sampleCount"] = 4
+["time"] = 61.884,
+["minTime"] = 57.47,
+["maxTime"] = 70.375,
+["medianTime"] = 61.884,
+["sampleCount"] = 87
 },
 {
 ["npcId"] = 15953,
 ["spellId"] = 54098,
 ["name"] = "Poison Bolt Volley",
 ["occurrence"] = 6,
-["time"] = 60.968,
-["minTime"] = 58.434,
-["maxTime"] = 61.516,
-["medianTime"] = 60.968,
-["sampleCount"] = 3
+["time"] = 62.0865,
+["minTime"] = 54.314,
+["maxTime"] = 72.487,
+["medianTime"] = 62.0865,
+["sampleCount"] = 62
+},
+{
+["npcId"] = 15953,
+["spellId"] = 54098,
+["name"] = "Poison Bolt Volley",
+["occurrence"] = 7,
+["time"] = 68.8045,
+["minTime"] = 61.602,
+["maxTime"] = 72.597,
+["medianTime"] = 68.8045,
+["sampleCount"] = 18
+},
+{
+["npcId"] = 15953,
+["spellId"] = 54098,
+["name"] = "Poison Bolt Volley",
+["occurrence"] = 8,
+["time"] = 68.869,
+["minTime"] = 68.869,
+["maxTime"] = 68.869,
+["medianTime"] = 68.869,
+["sampleCount"] = 1
 }
 }
 }

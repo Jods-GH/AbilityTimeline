@@ -1075,56 +1075,56 @@
   "Wrath": {
     "1107-normal": {
       "version": "3cc7e77eac2bb6fac0c009426eee498be51a9c16ec38c58ca6f9eaeb71d475e5",
-      "sampleCount": 10,
-      "completedAt": 1796461178.0914202,
+      "sampleCount": 100,
+      "completedAt": 1796589384.960717,
       "revision": 1,
       "status": "complete",
       "apiHost": "titan.warcraftlogs.com"
     },
     "1110-normal": {
       "version": "7c9975dd0bbed66d3a925bc2058a692bf9ea07e497aa148948cf469abc521ecc",
-      "sampleCount": 10,
-      "completedAt": 1796461199.0669155,
+      "sampleCount": 100,
+      "completedAt": 1796589572.878657,
       "revision": 1,
       "status": "complete",
       "apiHost": "titan.warcraftlogs.com"
     },
     "1116-normal": {
       "version": "1103aa84e197858f5ce50976a411f8c3d0f21cd4905a38b46344b15bc0ef984a",
-      "sampleCount": 10,
-      "completedAt": 1796461220.061859,
+      "sampleCount": 100,
+      "completedAt": 1796589758.0515933,
       "revision": 1,
       "status": "complete",
       "apiHost": "titan.warcraftlogs.com"
     },
     "1117-normal": {
       "version": "7dec529611a0ffa9e96914145861abcd444fb12a86c8c2d10b05af431f88b647",
-      "sampleCount": 10,
-      "completedAt": 1796461241.218294,
+      "sampleCount": 100,
+      "completedAt": 1796589943.0967364,
       "revision": 1,
       "status": "complete",
       "apiHost": "titan.warcraftlogs.com"
     },
     "1112-normal": {
       "version": "995a3d9e67ce9939074e785b8544b9d6c8115ec0dee23a633338b354ab0639ce",
-      "sampleCount": 10,
-      "completedAt": 1796461262.134145,
+      "sampleCount": 100,
+      "completedAt": 1796590128.4358604,
       "revision": 1,
       "status": "complete",
       "apiHost": "titan.warcraftlogs.com"
     },
     "1115-normal": {
       "version": "bb893b89ee6f997462dc792db2b2d3cd67e96b644a05427c6a81354fb82794f1",
-      "sampleCount": 10,
-      "completedAt": 1796461283.168351,
+      "sampleCount": 100,
+      "completedAt": 1796590313.8088982,
       "revision": 1,
       "status": "complete",
       "apiHost": "titan.warcraftlogs.com"
     },
     "1113-normal": {
       "version": "b78942323b89b7e59927e80d7dcbfd11fdfafe3dcf11dd8e09edf41c8b12b7c5",
-      "sampleCount": 10,
-      "completedAt": 1796461304.1523545,
+      "sampleCount": 100,
+      "completedAt": 1796590498.9717839,
       "revision": 1,
       "status": "complete",
       "apiHost": "titan.warcraftlogs.com"

@@ -11,14 +11,14 @@ private.BossTimings[1117]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 5,
-["captureDigest"] = "68f8a4c66846c86524268a3048a13d030c385f02049a587e2aaddec48c0ffe32",
+["captureDigest"] = "994488e009dcadda4fbe222cf1d5174191aa6807bea7ea106d3ad62e79b2c3e2",
 ["stages"] = {
 [1] = {
-["duration"] = 76.002,
+["duration"] = 87.469,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,77 +26,88 @@ private.BossTimings[1117]["normal"] = {
 ["spellId"] = 54835,
 ["name"] = "Curse of the Plaguebringer",
 ["occurrence"] = 1,
-["time"] = 12.76,
+["time"] = 11.8745,
 ["minTime"] = 8.225,
-["maxTime"] = 16.978,
-["medianTime"] = 12.76,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 15954,
-["spellId"] = 29208,
-["name"] = "Blink",
-["occurrence"] = 1,
-["time"] = 30.124,
-["minTime"] = 30.03,
-["maxTime"] = 30.218,
-["medianTime"] = 30.124,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 15954,
-["spellId"] = 29209,
-["name"] = "Blink",
-["occurrence"] = 1,
-["time"] = 31.19,
-["minTime"] = 30.351,
-["maxTime"] = 37.216,
-["medianTime"] = 31.19,
-["sampleCount"] = 3
+["maxTime"] = 39.133,
+["medianTime"] = 11.8745,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 15954,
 ["spellId"] = 54814,
 ["name"] = "Cripple",
 ["occurrence"] = 1,
-["time"] = 32.63,
-["minTime"] = 30.028,
-["maxTime"] = 42.417,
-["medianTime"] = 32.63,
-["sampleCount"] = 10
+["time"] = 33.3055,
+["minTime"] = 30.002,
+["maxTime"] = 53.792,
+["medianTime"] = 33.3055,
+["sampleCount"] = 100
+},
+{
+["npcId"] = 15954,
+["spellId"] = 29208,
+["name"] = "Blink",
+["occurrence"] = 1,
+["time"] = 34.57,
+["minTime"] = 30.03,
+["maxTime"] = 79.214,
+["medianTime"] = 34.57,
+["sampleCount"] = 32
+},
+{
+["npcId"] = 15954,
+["spellId"] = 29209,
+["name"] = "Blink",
+["occurrence"] = 1,
+["time"] = 35.125,
+["minTime"] = 30.163,
+["maxTime"] = 81.552,
+["medianTime"] = 35.125,
+["sampleCount"] = 37
 },
 {
 ["npcId"] = 15954,
 ["spellId"] = 29211,
 ["name"] = "Blink",
 ["occurrence"] = 1,
-["time"] = 33.7435,
-["minTime"] = 31.758,
-["maxTime"] = 34.028,
-["medianTime"] = 33.7435,
-["sampleCount"] = 4
+["time"] = 38.616,
+["minTime"] = 30.003,
+["maxTime"] = 87.276,
+["medianTime"] = 38.616,
+["sampleCount"] = 40
 },
 {
 ["npcId"] = 15954,
 ["spellId"] = 29210,
 ["name"] = "Blink",
 ["occurrence"] = 1,
-["time"] = 42.419,
-["minTime"] = 42.419,
-["maxTime"] = 42.419,
-["medianTime"] = 42.419,
-["sampleCount"] = 1
+["time"] = 42.765,
+["minTime"] = 30.04,
+["maxTime"] = 82.468,
+["medianTime"] = 42.765,
+["sampleCount"] = 44
 },
 {
 ["npcId"] = 15954,
 ["spellId"] = 54835,
 ["name"] = "Curse of the Plaguebringer",
 ["occurrence"] = 2,
-["time"] = 65.525,
-["minTime"] = 62.81,
-["maxTime"] = 73.968,
-["medianTime"] = 65.525,
-["sampleCount"] = 9
+["time"] = 66.471,
+["minTime"] = 60.661,
+["maxTime"] = 85.18,
+["medianTime"] = 66.471,
+["sampleCount"] = 96
+},
+{
+["npcId"] = 15954,
+["spellId"] = 29210,
+["name"] = "Blink",
+["occurrence"] = 2,
+["time"] = 70.329,
+["minTime"] = 70.094,
+["maxTime"] = 76.48,
+["medianTime"] = 70.329,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 15954,
@@ -104,32 +115,43 @@ private.BossTimings[1117]["normal"] = {
 ["name"] = "Blink",
 ["occurrence"] = 2,
 ["time"] = 72.793,
-["minTime"] = 72.793,
-["maxTime"] = 72.793,
+["minTime"] = 69.203,
+["maxTime"] = 81.138,
 ["medianTime"] = 72.793,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 15954,
-["spellId"] = 54814,
-["name"] = "Cripple",
-["occurrence"] = 2,
-["time"] = 72.8,
-["minTime"] = 72.791,
-["maxTime"] = 72.809,
-["medianTime"] = 72.8,
-["sampleCount"] = 2
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 15954,
 ["spellId"] = 29211,
 ["name"] = "Blink",
 ["occurrence"] = 2,
-["time"] = 72.81,
-["minTime"] = 72.81,
-["maxTime"] = 72.81,
-["medianTime"] = 72.81,
-["sampleCount"] = 1
+["time"] = 72.904,
+["minTime"] = 71.108,
+["maxTime"] = 79.286,
+["medianTime"] = 72.904,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 15954,
+["spellId"] = 54814,
+["name"] = "Cripple",
+["occurrence"] = 2,
+["time"] = 73.105,
+["minTime"] = 67.862,
+["maxTime"] = 87.275,
+["medianTime"] = 73.105,
+["sampleCount"] = 77
+},
+{
+["npcId"] = 15954,
+["spellId"] = 29208,
+["name"] = "Blink",
+["occurrence"] = 2,
+["time"] = 75.193,
+["minTime"] = 69.502,
+["maxTime"] = 80.102,
+["medianTime"] = 75.193,
+["sampleCount"] = 5
 }
 }
 }
