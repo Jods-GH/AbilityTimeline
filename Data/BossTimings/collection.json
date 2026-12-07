@@ -1541,80 +1541,80 @@
     },
     "730-normal": {
       "version": "79e07001d6d732bb617699101109ee5c4cc1eb64123a2a68ce1c72c1685d9590",
-      "sampleCount": 10,
-      "completedAt": 1796462634.890062,
+      "sampleCount": 100,
+      "completedAt": 1796611059.6402595,
       "revision": 1,
       "status": "complete",
       "apiHost": "fresh.warcraftlogs.com"
     },
     "731-normal": {
       "version": "e493984685acdcfbebf5fab0090f0b7318057634b31ab3c454df0b4a443a4965",
-      "sampleCount": 10,
-      "completedAt": 1796462655.9806645,
+      "sampleCount": 100,
+      "completedAt": 1796611241.710805,
       "revision": 1,
       "status": "complete",
       "apiHost": "fresh.warcraftlogs.com"
     },
     "732-normal": {
       "version": "94abd12e43fc1f4f09e5e26d5d509dd8dc463f86fca7eab833ec9599b47d63af",
-      "sampleCount": 10,
-      "completedAt": 1796462676.845251,
+      "sampleCount": 100,
+      "completedAt": 1796611423.890744,
       "revision": 1,
       "status": "complete",
       "apiHost": "fresh.warcraftlogs.com"
     },
     "733-normal": {
       "version": "ab6ead738f49fbd26e894298f7794d23d47ff6b049b9c3d9ff7128707dc6a6ec",
-      "sampleCount": 10,
-      "completedAt": 1796462697.889136,
+      "sampleCount": 100,
+      "completedAt": 1796611608.990638,
       "revision": 1,
       "status": "complete",
       "apiHost": "fresh.warcraftlogs.com"
     },
     "601-normal": {
       "version": "e8b137a37842372de1c923065792d74549744849b433e86de7da2c0d732669b4",
-      "sampleCount": 10,
-      "completedAt": 1796462719.1912591,
+      "sampleCount": 100,
+      "completedAt": 1796611794.109709,
       "revision": 1,
       "status": "complete",
       "apiHost": "fresh.warcraftlogs.com"
     },
     "602-normal": {
       "version": "7b2a669fddc08053895914ed35f5801a31904a8ae032af0fc3afe61e6d1e320f",
-      "sampleCount": 10,
-      "completedAt": 1796462740.0011487,
+      "sampleCount": 100,
+      "completedAt": 1796611979.237252,
       "revision": 1,
       "status": "complete",
       "apiHost": "fresh.warcraftlogs.com"
     },
     "603-normal": {
       "version": "301e085c298e9abb49c438cf3467c4ce76247b5b9100db849afa7bee616cc9f4",
-      "sampleCount": 10,
-      "completedAt": 1796462760.9142518,
+      "sampleCount": 100,
+      "completedAt": 1796612161.3452132,
       "revision": 1,
       "status": "complete",
       "apiHost": "fresh.warcraftlogs.com"
     },
     "604-normal": {
       "version": "d62e652b537aeaec1e5dc0e166e02df6277fb3fd3b53e85df6089e377a8bec0a",
-      "sampleCount": 10,
-      "completedAt": 1796462781.8950098,
+      "sampleCount": 100,
+      "completedAt": 1796612346.6086044,
       "revision": 1,
       "status": "complete",
       "apiHost": "fresh.warcraftlogs.com"
     },
     "605-normal": {
       "version": "6e4d8a685d4d1daef110a84af56444245a8bb28ff79eed628fb50a9f40973761",
-      "sampleCount": 10,
-      "completedAt": 1796462802.917914,
+      "sampleCount": 100,
+      "completedAt": 1796612528.8561609,
       "revision": 1,
       "status": "complete",
       "apiHost": "fresh.warcraftlogs.com"
     },
     "606-normal": {
       "version": "a29d883040f97abe4e09d3e7a1c1d11458542704dae7d462e0a114a6b3f6fdda",
-      "sampleCount": 10,
-      "completedAt": 1796462824.0419555,
+      "sampleCount": 100,
+      "completedAt": 1796612712.795924,
       "revision": 1,
       "status": "complete",
       "apiHost": "fresh.warcraftlogs.com"

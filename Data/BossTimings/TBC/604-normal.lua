@@ -11,14 +11,14 @@ private.BossTimings[604]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 3,
-["captureDigest"] = "7c27438f9be141146818d921fdf6880c8b2e21af337cd3ab525d22e0db2f224c",
+["captureDigest"] = "437207cb4d5d6581f2280685767ca1ae577dba3ae5ce8d9965ed295446610c36",
 ["stages"] = {
 [1] = {
-["duration"] = 78.473,
+["duration"] = 95.173,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,110 +26,165 @@ private.BossTimings[604]["normal"] = {
 ["spellId"] = 40251,
 ["name"] = "Shadow of Death",
 ["occurrence"] = 1,
-["time"] = 14.1725,
+["time"] = 14.0545,
 ["minTime"] = 9.316,
-["maxTime"] = 19.321,
-["medianTime"] = 14.1725,
-["sampleCount"] = 10
+["maxTime"] = 38.333,
+["medianTime"] = 14.0545,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 22871,
 ["spellId"] = 40239,
 ["name"] = "Incinerate",
 ["occurrence"] = 1,
-["time"] = 22.605,
-["minTime"] = 11.046,
-["maxTime"] = 45.283,
-["medianTime"] = 22.605,
-["sampleCount"] = 10
+["time"] = 23.3895,
+["minTime"] = 6.4,
+["maxTime"] = 84.108,
+["medianTime"] = 23.3895,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 22871,
 ["spellId"] = 40243,
 ["name"] = "Crushing Shadows",
 ["occurrence"] = 1,
-["time"] = 25.78,
-["minTime"] = 15.91,
-["maxTime"] = 72.82,
-["medianTime"] = 25.78,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 22871,
-["spellId"] = 40239,
-["name"] = "Incinerate",
-["occurrence"] = 2,
-["time"] = 34.1335,
-["minTime"] = 19.257,
-["maxTime"] = 58.177,
-["medianTime"] = 34.1335,
-["sampleCount"] = 10
+["time"] = 27.049,
+["minTime"] = 15.887,
+["maxTime"] = 77.588,
+["medianTime"] = 27.049,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 22950,
 ["spellId"] = 41478,
 ["name"] = "Dampen Magic",
 ["occurrence"] = 1,
-["time"] = 44.833,
-["minTime"] = 23.382,
-["maxTime"] = 66.284,
-["medianTime"] = 44.833,
-["sampleCount"] = 2
+["time"] = 38.0035,
+["minTime"] = 2.027,
+["maxTime"] = 87.782,
+["medianTime"] = 38.0035,
+["sampleCount"] = 28
+},
+{
+["npcId"] = 22871,
+["spellId"] = 40239,
+["name"] = "Incinerate",
+["occurrence"] = 2,
+["time"] = 42.506,
+["minTime"] = 16.406,
+["maxTime"] = 85.792,
+["medianTime"] = 42.506,
+["sampleCount"] = 92
 },
 {
 ["npcId"] = 22871,
 ["spellId"] = 40251,
 ["name"] = "Shadow of Death",
 ["occurrence"] = 2,
-["time"] = 50.641,
+["time"] = 50.079,
 ["minTime"] = 41.653,
-["maxTime"] = 53.296,
-["medianTime"] = 50.641,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 22871,
-["spellId"] = 40239,
-["name"] = "Incinerate",
-["occurrence"] = 3,
-["time"] = 55.032,
-["minTime"] = 30.573,
-["maxTime"] = 69.499,
-["medianTime"] = 55.032,
-["sampleCount"] = 9
+["maxTime"] = 72.342,
+["medianTime"] = 50.079,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 22871,
 ["spellId"] = 40243,
 ["name"] = "Crushing Shadows",
 ["occurrence"] = 2,
-["time"] = 58.247,
-["minTime"] = 42.051,
-["maxTime"] = 72.401,
-["medianTime"] = 58.247,
-["sampleCount"] = 9
+["time"] = 56.6485,
+["minTime"] = 32.279,
+["maxTime"] = 88.895,
+["medianTime"] = 56.6485,
+["sampleCount"] = 92
+},
+{
+["npcId"] = 22871,
+["spellId"] = 40239,
+["name"] = "Incinerate",
+["occurrence"] = 3,
+["time"] = 63.157,
+["minTime"] = 28.737,
+["maxTime"] = 92.182,
+["medianTime"] = 63.157,
+["sampleCount"] = 79
 },
 {
 ["npcId"] = 22871,
 ["spellId"] = 40243,
 ["name"] = "Crushing Shadows",
 ["occurrence"] = 3,
-["time"] = 61.512,
-["minTime"] = 61.512,
-["maxTime"] = 61.512,
-["medianTime"] = 61.512,
-["sampleCount"] = 1
+["time"] = 68.621,
+["minTime"] = 51.71,
+["maxTime"] = 93.745,
+["medianTime"] = 68.621,
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 22871,
 ["spellId"] = 40239,
 ["name"] = "Incinerate",
 ["occurrence"] = 4,
-["time"] = 66.263,
-["minTime"] = 50.163,
-["maxTime"] = 74.025,
-["medianTime"] = 66.263,
-["sampleCount"] = 6
+["time"] = 71.195,
+["minTime"] = 42.104,
+["maxTime"] = 92.216,
+["medianTime"] = 71.195,
+["sampleCount"] = 43
+},
+{
+["npcId"] = 22871,
+["spellId"] = 40239,
+["name"] = "Incinerate",
+["occurrence"] = 5,
+["time"] = 73.078,
+["minTime"] = 56.638,
+["maxTime"] = 90.509,
+["medianTime"] = 73.078,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 22871,
+["spellId"] = 40243,
+["name"] = "Crushing Shadows",
+["occurrence"] = 4,
+["time"] = 82.4605,
+["minTime"] = 69.519,
+["maxTime"] = 90.569,
+["medianTime"] = 82.4605,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 22871,
+["spellId"] = 40251,
+["name"] = "Shadow of Death",
+["occurrence"] = 3,
+["time"] = 83.72,
+["minTime"] = 74.418,
+["maxTime"] = 91.949,
+["medianTime"] = 83.72,
+["sampleCount"] = 58
+},
+{
+["npcId"] = 22871,
+["spellId"] = 40243,
+["name"] = "Crushing Shadows",
+["occurrence"] = 5,
+["time"] = 85.725,
+["minTime"] = 85.725,
+["maxTime"] = 85.725,
+["medianTime"] = 85.725,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 22871,
+["spellId"] = 40239,
+["name"] = "Incinerate",
+["occurrence"] = 6,
+["time"] = 91.6135,
+["minTime"] = 89.277,
+["maxTime"] = 93.95,
+["medianTime"] = 91.6135,
+["sampleCount"] = 2
 }
 }
 }
