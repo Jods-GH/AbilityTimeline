@@ -11,14 +11,14 @@ private.BossTimings[1189]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 3,
-["captureDigest"] = "3beaddba10ea41bcb31f2c5a7b8dddad7749179a700b7b0dab542536d0c7c017",
+["captureDigest"] = "73d1026c6d83fb6ac6a7a24479d44897fd29a8783bed9c1aae9df5f8f6aff304",
 ["stages"] = {
 [1] = {
-["duration"] = 76.963,
+["duration"] = 100.562,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,65 +26,142 @@ private.BossTimings[1189]["normal"] = {
 ["spellId"] = 43661,
 ["name"] = "Call Lightning",
 ["occurrence"] = 1,
-["time"] = 25.8435,
-["minTime"] = 9.638,
-["maxTime"] = 51.724,
-["medianTime"] = 25.8435,
-["sampleCount"] = 10
+["time"] = 18.155,
+["minTime"] = 7.731,
+["maxTime"] = 72.834,
+["medianTime"] = 18.155,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 23574,
 ["spellId"] = 43621,
 ["name"] = "Gust of Wind",
 ["occurrence"] = 1,
-["time"] = 30.447,
-["minTime"] = 11.25,
-["maxTime"] = 33.72,
-["medianTime"] = 30.447,
-["sampleCount"] = 9
+["time"] = 22.584,
+["minTime"] = 8.205,
+["maxTime"] = 82.197,
+["medianTime"] = 22.584,
+["sampleCount"] = 97
 },
 {
 ["npcId"] = 23574,
 ["spellId"] = 43661,
 ["name"] = "Call Lightning",
 ["occurrence"] = 2,
-["time"] = 40.409,
-["minTime"] = 23.969,
-["maxTime"] = 71.21,
-["medianTime"] = 40.409,
-["sampleCount"] = 7
+["time"] = 37.772,
+["minTime"] = 19.341,
+["maxTime"] = 95.525,
+["medianTime"] = 37.772,
+["sampleCount"] = 86
 },
 {
 ["npcId"] = 23574,
 ["spellId"] = 43621,
 ["name"] = "Gust of Wind",
 ["occurrence"] = 2,
-["time"] = 45.101,
-["minTime"] = 45.101,
-["maxTime"] = 45.101,
-["medianTime"] = 45.101,
-["sampleCount"] = 1
+["time"] = 40.2675,
+["minTime"] = 19.528,
+["maxTime"] = 97.112,
+["medianTime"] = 40.2675,
+["sampleCount"] = 66
 },
 {
 ["npcId"] = 23574,
 ["spellId"] = 43648,
 ["name"] = "Electrical Storm",
 ["occurrence"] = 1,
-["time"] = 48.348,
-["minTime"] = 45.18,
-["maxTime"] = 61.192,
-["medianTime"] = 48.348,
-["sampleCount"] = 10
+["time"] = 48.4815,
+["minTime"] = 45.089,
+["maxTime"] = 77.299,
+["medianTime"] = 48.4815,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 23574,
 ["spellId"] = 43661,
 ["name"] = "Call Lightning",
 ["occurrence"] = 3,
-["time"] = 66.03,
-["minTime"] = 66.03,
-["maxTime"] = 66.03,
-["medianTime"] = 66.03,
+["time"] = 68.605,
+["minTime"] = 33.725,
+["maxTime"] = 95.402,
+["medianTime"] = 68.605,
+["sampleCount"] = 66
+},
+{
+["npcId"] = 23574,
+["spellId"] = 43621,
+["name"] = "Gust of Wind",
+["occurrence"] = 3,
+["time"] = 75.937,
+["minTime"] = 35.477,
+["maxTime"] = 95.289,
+["medianTime"] = 75.937,
+["sampleCount"] = 35
+},
+{
+["npcId"] = 23574,
+["spellId"] = 43661,
+["name"] = "Call Lightning",
+["occurrence"] = 4,
+["time"] = 77.381,
+["minTime"] = 46.765,
+["maxTime"] = 95.229,
+["medianTime"] = 77.381,
+["sampleCount"] = 38
+},
+{
+["npcId"] = 23574,
+["spellId"] = 43621,
+["name"] = "Gust of Wind",
+["occurrence"] = 4,
+["time"] = 86.5775,
+["minTime"] = 74.574,
+["maxTime"] = 95.069,
+["medianTime"] = 86.5775,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 23574,
+["spellId"] = 43661,
+["name"] = "Call Lightning",
+["occurrence"] = 5,
+["time"] = 87.865,
+["minTime"] = 77.478,
+["maxTime"] = 96.429,
+["medianTime"] = 87.865,
+["sampleCount"] = 16
+},
+{
+["npcId"] = 23574,
+["spellId"] = 43621,
+["name"] = "Gust of Wind",
+["occurrence"] = 5,
+["time"] = 91.97,
+["minTime"] = 91.97,
+["maxTime"] = 91.97,
+["medianTime"] = 91.97,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 23574,
+["spellId"] = 43661,
+["name"] = "Call Lightning",
+["occurrence"] = 6,
+["time"] = 93.716,
+["minTime"] = 91.837,
+["maxTime"] = 98.506,
+["medianTime"] = 93.716,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 23574,
+["spellId"] = 43648,
+["name"] = "Electrical Storm",
+["occurrence"] = 2,
+["time"] = 98.567,
+["minTime"] = 98.567,
+["maxTime"] = 98.567,
+["medianTime"] = 98.567,
 ["sampleCount"] = 1
 }
 }

@@ -11,14 +11,14 @@ private.BossTimings[650]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 1,
-["captureDigest"] = "79760d12a17f4e63bfdbda3e1d3786c7c667ab0c98e0c839e9b9e97d17f7190c",
+["captureDigest"] = "b6d1aa6da8df55b2aa856ae9b61a52bc7db1dce32038cb94bf9ce47b2f4f6374",
 ["stages"] = {
 [1] = {
-["duration"] = 83.671,
+["duration"] = 100.784,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,132 +26,176 @@ private.BossTimings[650]["normal"] = {
 ["spellId"] = 36240,
 ["name"] = "Cave In",
 ["occurrence"] = 1,
-["time"] = 10.162,
-["minTime"] = 7.605,
+["time"] = 9.671,
+["minTime"] = 7.604,
 ["maxTime"] = 12.713,
-["medianTime"] = 10.162,
-["sampleCount"] = 10
+["medianTime"] = 9.671,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 19044,
 ["spellId"] = 36240,
 ["name"] = "Cave In",
 ["occurrence"] = 2,
-["time"] = 18.762,
+["time"] = 18.2455,
 ["minTime"] = 16.107,
 ["maxTime"] = 21.212,
-["medianTime"] = 18.762,
-["sampleCount"] = 10
+["medianTime"] = 18.2455,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 19044,
 ["spellId"] = 36240,
 ["name"] = "Cave In",
 ["occurrence"] = 3,
-["time"] = 27.459,
-["minTime"] = 25.828,
-["maxTime"] = 29.297,
-["medianTime"] = 27.459,
-["sampleCount"] = 10
+["time"] = 26.724,
+["minTime"] = 24.259,
+["maxTime"] = 30.003,
+["medianTime"] = 26.724,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 19044,
 ["spellId"] = 36300,
 ["name"] = "Growth",
 ["occurrence"] = 1,
-["time"] = 30.994,
-["minTime"] = 30.043,
-["maxTime"] = 31.527,
-["medianTime"] = 30.994,
-["sampleCount"] = 10
+["time"] = 30.7575,
+["minTime"] = 29.983,
+["maxTime"] = 32.232,
+["medianTime"] = 30.7575,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 19044,
 ["spellId"] = 36240,
 ["name"] = "Cave In",
 ["occurrence"] = 4,
-["time"] = 36.094,
-["minTime"] = 34.317,
+["time"] = 35.584,
+["minTime"] = 32.746,
 ["maxTime"] = 54.188,
-["medianTime"] = 36.094,
-["sampleCount"] = 10
+["medianTime"] = 35.584,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 19044,
 ["spellId"] = 33525,
 ["name"] = "Ground Slam",
 ["occurrence"] = 1,
-["time"] = 43.354,
-["minTime"] = 35.573,
+["time"] = 42.482,
+["minTime"] = 32.929,
 ["maxTime"] = 76.594,
-["medianTime"] = 43.354,
-["sampleCount"] = 9
+["medianTime"] = 42.482,
+["sampleCount"] = 98
 },
 {
 ["npcId"] = 19044,
 ["spellId"] = 33654,
 ["name"] = "Shatter",
 ["occurrence"] = 1,
-["time"] = 52.17,
-["minTime"] = 45.298,
-["maxTime"] = 70.169,
-["medianTime"] = 52.17,
-["sampleCount"] = 7
+["time"] = 52.607,
+["minTime"] = 42.633,
+["maxTime"] = 73.417,
+["medianTime"] = 52.607,
+["sampleCount"] = 96
 },
 {
 ["npcId"] = 19044,
 ["spellId"] = 36240,
 ["name"] = "Cave In",
 ["occurrence"] = 5,
-["time"] = 57.51,
-["minTime"] = 42.824,
+["time"] = 57.126,
+["minTime"] = 40.831,
 ["maxTime"] = 64.73,
-["medianTime"] = 57.51,
-["sampleCount"] = 10
+["medianTime"] = 57.126,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 19044,
 ["spellId"] = 36300,
 ["name"] = "Growth",
 ["occurrence"] = 2,
-["time"] = 61.9805,
-["minTime"] = 61.224,
+["time"] = 61.888,
+["minTime"] = 60.709,
 ["maxTime"] = 70.771,
-["medianTime"] = 61.9805,
-["sampleCount"] = 8
+["medianTime"] = 61.888,
+["sampleCount"] = 98
 },
 {
 ["npcId"] = 19044,
 ["spellId"] = 36240,
 ["name"] = "Cave In",
 ["occurrence"] = 6,
-["time"] = 66.007,
-["minTime"] = 51.33,
+["time"] = 66.3045,
+["minTime"] = 49.751,
 ["maxTime"] = 74.434,
-["medianTime"] = 66.007,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 19044,
-["spellId"] = 36240,
-["name"] = "Cave In",
-["occurrence"] = 8,
-["time"] = 75.1825,
-["minTime"] = 67.888,
-["maxTime"] = 82.477,
-["medianTime"] = 75.1825,
-["sampleCount"] = 2
+["medianTime"] = 66.3045,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 19044,
 ["spellId"] = 36240,
 ["name"] = "Cave In",
 ["occurrence"] = 7,
-["time"] = 75.43,
-["minTime"] = 59.419,
-["maxTime"] = 79.152,
-["medianTime"] = 75.43,
-["sampleCount"] = 7
+["time"] = 74.949,
+["minTime"] = 57.858,
+["maxTime"] = 81.678,
+["medianTime"] = 74.949,
+["sampleCount"] = 97
+},
+{
+["npcId"] = 19044,
+["spellId"] = 36240,
+["name"] = "Cave In",
+["occurrence"] = 8,
+["time"] = 82.938,
+["minTime"] = 67.521,
+["maxTime"] = 88.494,
+["medianTime"] = 82.938,
+["sampleCount"] = 87
+},
+{
+["npcId"] = 19044,
+["spellId"] = 36240,
+["name"] = "Cave In",
+["occurrence"] = 9,
+["time"] = 90.984,
+["minTime"] = 75.596,
+["maxTime"] = 97.42,
+["medianTime"] = 90.984,
+["sampleCount"] = 65
+},
+{
+["npcId"] = 19044,
+["spellId"] = 36240,
+["name"] = "Cave In",
+["occurrence"] = 11,
+["time"] = 92.584,
+["minTime"] = 92.584,
+["maxTime"] = 92.584,
+["medianTime"] = 92.584,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 19044,
+["spellId"] = 36300,
+["name"] = "Growth",
+["occurrence"] = 3,
+["time"] = 92.748,
+["minTime"] = 91.424,
+["maxTime"] = 97.915,
+["medianTime"] = 92.748,
+["sampleCount"] = 59
+},
+{
+["npcId"] = 19044,
+["spellId"] = 36240,
+["name"] = "Cave In",
+["occurrence"] = 10,
+["time"] = 97.2615,
+["minTime"] = 84.079,
+["maxTime"] = 99.517,
+["medianTime"] = 97.2615,
+["sampleCount"] = 12
 }
 }
 }
