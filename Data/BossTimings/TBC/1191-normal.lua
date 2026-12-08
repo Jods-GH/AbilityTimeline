@@ -11,14 +11,14 @@ private.BossTimings[1191]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 3,
-["captureDigest"] = "af63b41ce16c858f6b73f440541f06724e1d9f52275fbbe0928485ea90f851f5",
+["captureDigest"] = "9495cb59d534f9a5db2226baa765a7315ddf4f4b2ec6d637ff1a244503c90da6",
 ["stages"] = {
 [1] = {
-["duration"] = 65.192,
+["duration"] = 92.604,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,66 +26,88 @@ private.BossTimings[1191]["normal"] = {
 ["spellId"] = 43140,
 ["name"] = "Flame Breath",
 ["occurrence"] = 1,
-["time"] = 11.6765,
-["minTime"] = 8.858,
-["maxTime"] = 20.576,
-["medianTime"] = 11.6765,
-["sampleCount"] = 10
+["time"] = 11.07,
+["minTime"] = 8.763,
+["maxTime"] = 31.676,
+["medianTime"] = 11.07,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 23578,
 ["spellId"] = 43140,
 ["name"] = "Flame Breath",
 ["occurrence"] = 2,
-["time"] = 26.0855,
-["minTime"] = 18.73,
-["maxTime"] = 38.374,
-["medianTime"] = 26.0855,
-["sampleCount"] = 10
+["time"] = 23.697,
+["minTime"] = 16.867,
+["maxTime"] = 51.098,
+["medianTime"] = 23.697,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 23578,
 ["spellId"] = 43140,
 ["name"] = "Flame Breath",
 ["occurrence"] = 3,
-["time"] = 39.0035,
-["minTime"] = 26.808,
-["maxTime"] = 50.944,
-["medianTime"] = 39.0035,
-["sampleCount"] = 10
+["time"] = 36.537,
+["minTime"] = 25.252,
+["maxTime"] = 54.438,
+["medianTime"] = 36.537,
+["sampleCount"] = 98
 },
 {
 ["npcId"] = 23578,
 ["spellId"] = 43140,
 ["name"] = "Flame Breath",
 ["occurrence"] = 4,
-["time"] = 43.106,
-["minTime"] = 36.526,
-["maxTime"] = 44.744,
-["medianTime"] = 43.106,
-["sampleCount"] = 5
+["time"] = 46.333,
+["minTime"] = 33.571,
+["maxTime"] = 77.027,
+["medianTime"] = 46.333,
+["sampleCount"] = 89
 },
 {
 ["npcId"] = 23578,
 ["spellId"] = 44779,
 ["name"] = "Frenzy",
 ["occurrence"] = 1,
-["time"] = 45.223,
+["time"] = 63.0555,
 ["minTime"] = 40.456,
-["maxTime"] = 53.16,
-["medianTime"] = 45.223,
-["sampleCount"] = 10
+["maxTime"] = 79.186,
+["medianTime"] = 63.0555,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 23578,
 ["spellId"] = 43140,
 ["name"] = "Flame Breath",
 ["occurrence"] = 5,
-["time"] = 49.5555,
-["minTime"] = 47.917,
-["maxTime"] = 51.194,
-["medianTime"] = 49.5555,
-["sampleCount"] = 2
+["time"] = 72.172,
+["minTime"] = 43.05,
+["maxTime"] = 83.494,
+["medianTime"] = 72.172,
+["sampleCount"] = 66
+},
+{
+["npcId"] = 23578,
+["spellId"] = 43140,
+["name"] = "Flame Breath",
+["occurrence"] = 6,
+["time"] = 78.571,
+["minTime"] = 52.768,
+["maxTime"] = 86.669,
+["medianTime"] = 78.571,
+["sampleCount"] = 41
+},
+{
+["npcId"] = 23578,
+["spellId"] = 43140,
+["name"] = "Flame Breath",
+["occurrence"] = 7,
+["time"] = 83.861,
+["minTime"] = 80.373,
+["maxTime"] = 86.744,
+["medianTime"] = 83.861,
+["sampleCount"] = 9
 }
 }
 }
