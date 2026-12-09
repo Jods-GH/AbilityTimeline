@@ -11,59 +11,59 @@ private.BossTimings[3420]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 2,
-["captureDigest"] = "a0cfd9239c3b6cdc49af8b236b43a29ca2e6884ba336b0ec75a66db2121662dd",
+["captureDigest"] = "19e4346e39e6813712911dfa5c435d5b0ea4b98312d2754bf5c8fc927c80f599",
 ["stages"] = {
 [1] = {
-["duration"] = 125.0155,
+["duration"] = 125.01,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 100,
+["completedSampleCount"] = 100,
 ["casts"] = {
 {
 ["npcId"] = 257347,
 ["spellId"] = 1277101,
 ["name"] = "Ravage",
 ["occurrence"] = 1,
-["time"] = 9.2745,
-["minTime"] = 9.191,
-["maxTime"] = 9.304,
-["medianTime"] = 9.2745,
-["sampleCount"] = 10
+["time"] = 9.27,
+["minTime"] = 9.185,
+["maxTime"] = 9.593,
+["medianTime"] = 9.27,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1277002,
 ["name"] = "Ravage",
 ["occurrence"] = 1,
-["time"] = 9.2755,
-["minTime"] = 9.192,
-["maxTime"] = 9.304,
-["medianTime"] = 9.2755,
-["sampleCount"] = 10
+["time"] = 9.2705,
+["minTime"] = 9.185,
+["maxTime"] = 9.594,
+["medianTime"] = 9.2705,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1277027,
 ["name"] = "Mutilate",
 ["occurrence"] = 1,
-["time"] = 13.2775,
-["minTime"] = 13.177,
-["maxTime"] = 13.303,
-["medianTime"] = 13.2775,
-["sampleCount"] = 10
+["time"] = 13.267,
+["minTime"] = 13.174,
+["maxTime"] = 13.558,
+["medianTime"] = 13.267,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1277031,
 ["name"] = "Mutilate",
 ["occurrence"] = 1,
-["time"] = 13.2775,
-["minTime"] = 13.176,
-["maxTime"] = 13.303,
-["medianTime"] = 13.2775,
-["sampleCount"] = 10
+["time"] = 13.267,
+["minTime"] = 13.174,
+["maxTime"] = 13.558,
+["medianTime"] = 13.267,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
@@ -71,373 +71,384 @@ private.BossTimings[3420]["normal"] = {
 ["name"] = "Tempest",
 ["occurrence"] = 1,
 ["time"] = 17.7655,
-["minTime"] = 17.68,
-["maxTime"] = 17.796,
+["minTime"] = 17.679,
+["maxTime"] = 18.069,
 ["medianTime"] = 17.7655,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 257347,
-["spellId"] = 1277002,
-["name"] = "Ravage",
-["occurrence"] = 2,
-["time"] = 21.7695,
-["minTime"] = 21.681,
-["maxTime"] = 21.796,
-["medianTime"] = 21.7695,
-["sampleCount"] = 10
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1277101,
 ["name"] = "Ravage",
 ["occurrence"] = 2,
-["time"] = 21.7695,
-["minTime"] = 21.68,
-["maxTime"] = 21.796,
-["medianTime"] = 21.7695,
-["sampleCount"] = 10
+["time"] = 21.765,
+["minTime"] = 21.665,
+["maxTime"] = 22.078,
+["medianTime"] = 21.765,
+["sampleCount"] = 100
+},
+{
+["npcId"] = 257347,
+["spellId"] = 1277002,
+["name"] = "Ravage",
+["occurrence"] = 2,
+["time"] = 21.766,
+["minTime"] = 21.666,
+["maxTime"] = 22.078,
+["medianTime"] = 21.766,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1277027,
 ["name"] = "Mutilate",
 ["occurrence"] = 2,
-["time"] = 25.763,
-["minTime"] = 25.686,
-["maxTime"] = 25.802,
-["medianTime"] = 25.763,
-["sampleCount"] = 10
+["time"] = 25.7645,
+["minTime"] = 25.674,
+["maxTime"] = 26.077,
+["medianTime"] = 25.7645,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1277031,
 ["name"] = "Mutilate",
 ["occurrence"] = 2,
-["time"] = 25.763,
-["minTime"] = 25.685,
-["maxTime"] = 25.802,
-["medianTime"] = 25.763,
-["sampleCount"] = 10
+["time"] = 25.7645,
+["minTime"] = 25.674,
+["maxTime"] = 26.077,
+["medianTime"] = 25.7645,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1305959,
 ["name"] = "Venomous Surge",
 ["occurrence"] = 1,
-["time"] = 36.261,
+["time"] = 36.254,
 ["minTime"] = 36.16,
-["maxTime"] = 36.285,
-["medianTime"] = 36.261,
-["sampleCount"] = 10
+["maxTime"] = 36.558,
+["medianTime"] = 36.254,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1285425,
 ["name"] = "Raging Crosswinds",
 ["occurrence"] = 1,
-["time"] = 49.5145,
+["time"] = 49.507,
 ["minTime"] = 49.416,
-["maxTime"] = 49.537,
-["medianTime"] = 49.5145,
-["sampleCount"] = 10
+["maxTime"] = 49.83,
+["medianTime"] = 49.507,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1285453,
 ["name"] = "Raging Crosswinds",
 ["occurrence"] = 1,
-["time"] = 49.5145,
+["time"] = 49.507,
 ["minTime"] = 49.416,
-["maxTime"] = 49.537,
-["medianTime"] = 49.5145,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 257347,
-["spellId"] = 1285425,
-["name"] = "Raging Crosswinds",
-["occurrence"] = 2,
-["time"] = 49.619,
-["minTime"] = 49.506,
-["maxTime"] = 49.634,
-["medianTime"] = 49.619,
-["sampleCount"] = 10
+["maxTime"] = 49.83,
+["medianTime"] = 49.507,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1285453,
 ["name"] = "Raging Crosswinds",
 ["occurrence"] = 2,
-["time"] = 49.619,
+["time"] = 49.609,
 ["minTime"] = 49.506,
-["maxTime"] = 49.634,
-["medianTime"] = 49.619,
-["sampleCount"] = 10
+["maxTime"] = 49.925,
+["medianTime"] = 49.609,
+["sampleCount"] = 100
+},
+{
+["npcId"] = 257347,
+["spellId"] = 1285425,
+["name"] = "Raging Crosswinds",
+["occurrence"] = 2,
+["time"] = 49.6095,
+["minTime"] = 49.506,
+["maxTime"] = 49.925,
+["medianTime"] = 49.6095,
+["sampleCount"] = 100
+},
+{
+["npcId"] = 257347,
+["spellId"] = 1285425,
+["name"] = "Raging Crosswinds",
+["occurrence"] = 3,
+["time"] = 49.7305,
+["minTime"] = 49.609,
+["maxTime"] = 108.282,
+["medianTime"] = 49.7305,
+["sampleCount"] = 100
+},
+{
+["npcId"] = 257347,
+["spellId"] = 1285453,
+["name"] = "Raging Crosswinds",
+["occurrence"] = 3,
+["time"] = 49.7305,
+["minTime"] = 49.609,
+["maxTime"] = 108.282,
+["medianTime"] = 49.7305,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1277002,
 ["name"] = "Ravage",
 ["occurrence"] = 3,
-["time"] = 68.0175,
+["time"] = 68.018,
 ["minTime"] = 67.937,
-["maxTime"] = 68.04,
-["medianTime"] = 68.0175,
-["sampleCount"] = 10
+["maxTime"] = 68.326,
+["medianTime"] = 68.018,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1277101,
 ["name"] = "Ravage",
 ["occurrence"] = 3,
-["time"] = 68.0175,
+["time"] = 68.018,
 ["minTime"] = 67.936,
-["maxTime"] = 68.04,
-["medianTime"] = 68.0175,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 257347,
-["spellId"] = 1277031,
-["name"] = "Mutilate",
-["occurrence"] = 3,
-["time"] = 72.0195,
-["minTime"] = 71.956,
-["maxTime"] = 72.042,
-["medianTime"] = 72.0195,
-["sampleCount"] = 10
+["maxTime"] = 68.325,
+["medianTime"] = 68.018,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1277027,
 ["name"] = "Mutilate",
 ["occurrence"] = 3,
-["time"] = 72.02,
-["minTime"] = 71.957,
-["maxTime"] = 72.042,
-["medianTime"] = 72.02,
-["sampleCount"] = 10
+["time"] = 72.0155,
+["minTime"] = 71.936,
+["maxTime"] = 72.338,
+["medianTime"] = 72.0155,
+["sampleCount"] = 100
+},
+{
+["npcId"] = 257347,
+["spellId"] = 1277031,
+["name"] = "Mutilate",
+["occurrence"] = 3,
+["time"] = 72.0155,
+["minTime"] = 71.936,
+["maxTime"] = 72.337,
+["medianTime"] = 72.0155,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1287072,
 ["name"] = "Tempest",
 ["occurrence"] = 2,
-["time"] = 76.512,
+["time"] = 76.5125,
 ["minTime"] = 76.416,
-["maxTime"] = 76.537,
-["medianTime"] = 76.512,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 257347,
-["spellId"] = 1285425,
-["name"] = "Raging Crosswinds",
-["occurrence"] = 3,
-["time"] = 78.986,
-["minTime"] = 49.609,
-["maxTime"] = 108.281,
-["medianTime"] = 78.986,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 257347,
-["spellId"] = 1285453,
-["name"] = "Raging Crosswinds",
-["occurrence"] = 3,
-["time"] = 78.986,
-["minTime"] = 49.609,
-["maxTime"] = 108.281,
-["medianTime"] = 78.986,
-["sampleCount"] = 10
+["maxTime"] = 76.836,
+["medianTime"] = 76.5125,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1277101,
 ["name"] = "Ravage",
-["occurrence"] = 4,
-["time"] = 80.5235,
-["minTime"] = 80.415,
-["maxTime"] = 80.533,
-["medianTime"] = 80.5235,
-["sampleCount"] = 10
+["occurrence"] = 5,
+["time"] = 80.5045,
+["minTime"] = 80.504,
+["maxTime"] = 80.505,
+["medianTime"] = 80.5045,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1277002,
 ["name"] = "Ravage",
 ["occurrence"] = 4,
-["time"] = 80.524,
+["time"] = 80.5115,
 ["minTime"] = 80.416,
-["maxTime"] = 80.534,
-["medianTime"] = 80.524,
-["sampleCount"] = 10
+["maxTime"] = 80.82,
+["medianTime"] = 80.5115,
+["sampleCount"] = 100
+},
+{
+["npcId"] = 257347,
+["spellId"] = 1277101,
+["name"] = "Ravage",
+["occurrence"] = 4,
+["time"] = 80.5115,
+["minTime"] = 80.415,
+["maxTime"] = 80.819,
+["medianTime"] = 80.5115,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1277031,
 ["name"] = "Mutilate",
 ["occurrence"] = 4,
-["time"] = 84.524,
+["time"] = 84.513,
 ["minTime"] = 84.428,
-["maxTime"] = 84.553,
-["medianTime"] = 84.524,
-["sampleCount"] = 10
+["maxTime"] = 84.829,
+["medianTime"] = 84.513,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1277027,
 ["name"] = "Mutilate",
 ["occurrence"] = 4,
-["time"] = 84.5245,
+["time"] = 84.5145,
 ["minTime"] = 84.428,
-["maxTime"] = 84.553,
-["medianTime"] = 84.5245,
-["sampleCount"] = 10
+["maxTime"] = 84.829,
+["medianTime"] = 84.5145,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1305959,
 ["name"] = "Venomous Surge",
 ["occurrence"] = 2,
-["time"] = 95.0135,
+["time"] = 95.0025,
 ["minTime"] = 94.919,
-["maxTime"] = 95.042,
-["medianTime"] = 95.0135,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 257347,
-["spellId"] = 1285425,
-["name"] = "Raging Crosswinds",
-["occurrence"] = 5,
-["time"] = 108.279,
-["minTime"] = 49.902,
-["maxTime"] = 108.383,
-["medianTime"] = 108.279,
-["sampleCount"] = 5
-},
-{
-["npcId"] = 257347,
-["spellId"] = 1285453,
-["name"] = "Raging Crosswinds",
-["occurrence"] = 5,
-["time"] = 108.279,
-["minTime"] = 49.902,
-["maxTime"] = 108.383,
-["medianTime"] = 108.279,
-["sampleCount"] = 5
+["maxTime"] = 95.297,
+["medianTime"] = 95.0025,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1285425,
 ["name"] = "Raging Crosswinds",
 ["occurrence"] = 4,
-["time"] = 108.315,
+["time"] = 108.273,
 ["minTime"] = 49.718,
-["maxTime"] = 108.375,
-["medianTime"] = 108.315,
-["sampleCount"] = 10
+["maxTime"] = 108.576,
+["medianTime"] = 108.273,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1285453,
 ["name"] = "Raging Crosswinds",
 ["occurrence"] = 4,
-["time"] = 108.315,
+["time"] = 108.273,
 ["minTime"] = 49.718,
-["maxTime"] = 108.375,
-["medianTime"] = 108.315,
-["sampleCount"] = 10
+["maxTime"] = 108.576,
+["medianTime"] = 108.273,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1285425,
 ["name"] = "Raging Crosswinds",
-["occurrence"] = 7,
-["time"] = 108.376,
-["minTime"] = 108.355,
-["maxTime"] = 108.49,
-["medianTime"] = 108.376,
-["sampleCount"] = 3
+["occurrence"] = 5,
+["time"] = 108.3445,
+["minTime"] = 49.902,
+["maxTime"] = 108.677,
+["medianTime"] = 108.3445,
+["sampleCount"] = 56
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1285453,
 ["name"] = "Raging Crosswinds",
-["occurrence"] = 7,
-["time"] = 108.376,
-["minTime"] = 108.355,
-["maxTime"] = 108.49,
-["medianTime"] = 108.376,
-["sampleCount"] = 3
+["occurrence"] = 5,
+["time"] = 108.3445,
+["minTime"] = 49.902,
+["maxTime"] = 108.677,
+["medianTime"] = 108.3445,
+["sampleCount"] = 56
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1285425,
 ["name"] = "Raging Crosswinds",
 ["occurrence"] = 6,
-["time"] = 108.386,
+["time"] = 108.445,
 ["minTime"] = 108.268,
-["maxTime"] = 108.488,
-["medianTime"] = 108.386,
-["sampleCount"] = 5
+["maxTime"] = 108.788,
+["medianTime"] = 108.445,
+["sampleCount"] = 56
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1285453,
 ["name"] = "Raging Crosswinds",
 ["occurrence"] = 6,
-["time"] = 108.386,
+["time"] = 108.445,
 ["minTime"] = 108.268,
-["maxTime"] = 108.488,
-["medianTime"] = 108.386,
-["sampleCount"] = 5
+["maxTime"] = 108.788,
+["medianTime"] = 108.445,
+["sampleCount"] = 56
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1285425,
 ["name"] = "Raging Crosswinds",
-["occurrence"] = 9,
-["time"] = 108.571,
-["minTime"] = 108.571,
-["maxTime"] = 108.571,
-["medianTime"] = 108.571,
-["sampleCount"] = 1
+["occurrence"] = 7,
+["time"] = 108.454,
+["minTime"] = 108.355,
+["maxTime"] = 108.49,
+["medianTime"] = 108.454,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1285453,
 ["name"] = "Raging Crosswinds",
-["occurrence"] = 9,
-["time"] = 108.571,
-["minTime"] = 108.571,
-["maxTime"] = 108.571,
-["medianTime"] = 108.571,
-["sampleCount"] = 1
+["occurrence"] = 7,
+["time"] = 108.454,
+["minTime"] = 108.355,
+["maxTime"] = 108.49,
+["medianTime"] = 108.454,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1285425,
 ["name"] = "Raging Crosswinds",
 ["occurrence"] = 8,
-["time"] = 108.585,
+["time"] = 108.55,
 ["minTime"] = 108.47,
 ["maxTime"] = 108.635,
-["medianTime"] = 108.585,
-["sampleCount"] = 3
+["medianTime"] = 108.55,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 257347,
 ["spellId"] = 1285453,
 ["name"] = "Raging Crosswinds",
 ["occurrence"] = 8,
-["time"] = 108.585,
+["time"] = 108.55,
 ["minTime"] = 108.47,
 ["maxTime"] = 108.636,
-["medianTime"] = 108.585,
-["sampleCount"] = 3
+["medianTime"] = 108.55,
+["sampleCount"] = 13
+},
+{
+["npcId"] = 257347,
+["spellId"] = 1285425,
+["name"] = "Raging Crosswinds",
+["occurrence"] = 9,
+["time"] = 108.571,
+["minTime"] = 108.571,
+["maxTime"] = 108.571,
+["medianTime"] = 108.571,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 257347,
+["spellId"] = 1285453,
+["name"] = "Raging Crosswinds",
+["occurrence"] = 9,
+["time"] = 108.571,
+["minTime"] = 108.571,
+["maxTime"] = 108.571,
+["medianTime"] = 108.571,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 257347,
@@ -464,10 +475,10 @@ private.BossTimings[3420]["normal"] = {
 }
 },
 [2] = {
-["duration"] = 7.0015,
+["duration"] = 20.0425,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 100,
+["completedSampleCount"] = 100,
 ["casts"] = {
 {
 ["npcId"] = 257347,
@@ -476,16 +487,16 @@ private.BossTimings[3420]["normal"] = {
 ["occurrence"] = 1,
 ["time"] = 0,
 ["minTime"] = 0,
-["maxTime"] = 0,
+["maxTime"] = 0.001,
 ["medianTime"] = 0,
-["sampleCount"] = 10
+["sampleCount"] = 100
 }
 }
 },
 [3] = {
-["duration"] = 0.04,
+["duration"] = 1.797,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 
