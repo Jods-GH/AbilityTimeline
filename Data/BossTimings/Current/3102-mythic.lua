@@ -11,14 +11,14 @@ private.BossTimings[3102]["mythic"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 1,
-["captureDigest"] = "a1f5c006079e234d85d9e9a0df183baaf224d9b0c2769b7693f65149613fbd91",
+["captureDigest"] = "db39f22a11e6b82b5b5c08abc711cb14e5383a7c3d37013e7f1751ee3243ab39",
 ["stages"] = {
 [1] = {
-["duration"] = 233.841,
+["duration"] = 256.229,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,44 +26,44 @@ private.BossTimings[3102]["mythic"] = {
 ["spellId"] = 474478,
 ["name"] = "Killing Spree",
 ["occurrence"] = 1,
-["time"] = 8.012,
-["minTime"] = 7.997,
-["maxTime"] = 8.03,
-["medianTime"] = 8.012,
-["sampleCount"] = 10
+["time"] = 8.0095,
+["minTime"] = 7.961,
+["maxTime"] = 8.039,
+["medianTime"] = 8.0095,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1214357,
 ["name"] = "Fire Bomb",
 ["occurrence"] = 1,
-["time"] = 18.0125,
-["minTime"] = 17.995,
-["maxTime"] = 18.033,
-["medianTime"] = 18.0125,
-["sampleCount"] = 10
+["time"] = 18.013,
+["minTime"] = 17.966,
+["maxTime"] = 18.038,
+["medianTime"] = 18.013,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1217123,
 ["name"] = "Fire Bomb",
 ["occurrence"] = 1,
-["time"] = 18.0125,
-["minTime"] = 17.995,
-["maxTime"] = 18.033,
-["medianTime"] = 18.0125,
-["sampleCount"] = 10
+["time"] = 18.013,
+["minTime"] = 17.966,
+["maxTime"] = 18.038,
+["medianTime"] = 18.013,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1222795,
 ["name"] = "Envenom",
 ["occurrence"] = 1,
-["time"] = 29.0175,
-["minTime"] = 28.997,
-["maxTime"] = 29.041,
-["medianTime"] = 29.0175,
-["sampleCount"] = 10
+["time"] = 29.018,
+["minTime"] = 28.97,
+["maxTime"] = 29.091,
+["medianTime"] = 29.018,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
@@ -71,21 +71,21 @@ private.BossTimings[3102]["mythic"] = {
 ["name"] = "Murder in a Row",
 ["occurrence"] = 1,
 ["time"] = 36.01,
-["minTime"] = 36.004,
+["minTime"] = 35.964,
 ["maxTime"] = 36.058,
 ["medianTime"] = 36.01,
-["sampleCount"] = 10
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1218347,
 ["name"] = "Murder in a Row",
 ["occurrence"] = 1,
-["time"] = 36.522,
-["minTime"] = 36.436,
-["maxTime"] = 36.723,
-["medianTime"] = 36.522,
-["sampleCount"] = 10
+["time"] = 36.501,
+["minTime"] = 36.223,
+["maxTime"] = 36.848,
+["medianTime"] = 36.501,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
@@ -93,109 +93,109 @@ private.BossTimings[3102]["mythic"] = {
 ["name"] = "Killing Spree",
 ["occurrence"] = 2,
 ["time"] = 50.0275,
-["minTime"] = 50.012,
-["maxTime"] = 50.058,
+["minTime"] = 49.982,
+["maxTime"] = 50.062,
 ["medianTime"] = 50.0275,
-["sampleCount"] = 10
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1217123,
 ["name"] = "Fire Bomb",
 ["occurrence"] = 2,
-["time"] = 60.0235,
-["minTime"] = 18.016,
-["maxTime"] = 60.052,
-["medianTime"] = 60.0235,
-["sampleCount"] = 10
+["time"] = 60.023,
+["minTime"] = 17.987,
+["maxTime"] = 60.055,
+["medianTime"] = 60.023,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1214357,
 ["name"] = "Fire Bomb",
 ["occurrence"] = 2,
-["time"] = 60.028,
-["minTime"] = 60.007,
-["maxTime"] = 60.052,
-["medianTime"] = 60.028,
-["sampleCount"] = 10
+["time"] = 60.0265,
+["minTime"] = 59.962,
+["maxTime"] = 60.094,
+["medianTime"] = 60.0265,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1222795,
 ["name"] = "Envenom",
 ["occurrence"] = 2,
-["time"] = 71.031,
-["minTime"] = 71.014,
-["maxTime"] = 71.057,
-["medianTime"] = 71.031,
-["sampleCount"] = 10
+["time"] = 71.0305,
+["minTime"] = 70.98,
+["maxTime"] = 71.075,
+["medianTime"] = 71.0305,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 734276,
 ["name"] = "Murder in a Row",
 ["occurrence"] = 2,
-["time"] = 78.028,
-["minTime"] = 78.009,
-["maxTime"] = 78.053,
-["medianTime"] = 78.028,
-["sampleCount"] = 10
+["time"] = 78.0255,
+["minTime"] = 77.986,
+["maxTime"] = 78.055,
+["medianTime"] = 78.0255,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1218347,
 ["name"] = "Murder in a Row",
 ["occurrence"] = 2,
-["time"] = 78.501,
+["time"] = 78.538,
 ["minTime"] = 78.222,
-["maxTime"] = 78.685,
-["medianTime"] = 78.501,
-["sampleCount"] = 10
+["maxTime"] = 78.781,
+["medianTime"] = 78.538,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 474478,
 ["name"] = "Killing Spree",
 ["occurrence"] = 3,
-["time"] = 92.0365,
-["minTime"] = 92.013,
-["maxTime"] = 92.076,
-["medianTime"] = 92.0365,
-["sampleCount"] = 10
+["time"] = 92.043,
+["minTime"] = 91.985,
+["maxTime"] = 92.079,
+["medianTime"] = 92.043,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1217123,
 ["name"] = "Fire Bomb",
 ["occurrence"] = 3,
-["time"] = 102.0395,
-["minTime"] = 60.036,
+["time"] = 102.034,
+["minTime"] = 59.992,
 ["maxTime"] = 102.11,
-["medianTime"] = 102.0395,
-["sampleCount"] = 10
+["medianTime"] = 102.034,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1214357,
 ["name"] = "Fire Bomb",
 ["occurrence"] = 3,
-["time"] = 102.0435,
-["minTime"] = 102.019,
+["time"] = 102.043,
+["minTime"] = 101.961,
 ["maxTime"] = 102.11,
-["medianTime"] = 102.0435,
-["sampleCount"] = 10
+["medianTime"] = 102.043,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1222795,
 ["name"] = "Envenom",
 ["occurrence"] = 3,
-["time"] = 113.044,
-["minTime"] = 113.029,
-["maxTime"] = 113.078,
-["medianTime"] = 113.044,
-["sampleCount"] = 10
+["time"] = 113.048,
+["minTime"] = 112.98,
+["maxTime"] = 113.118,
+["medianTime"] = 113.048,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
@@ -203,186 +203,241 @@ private.BossTimings[3102]["mythic"] = {
 ["name"] = "Murder in a Row",
 ["occurrence"] = 3,
 ["time"] = 120.043,
-["minTime"] = 120.027,
-["maxTime"] = 120.064,
+["minTime"] = 119.985,
+["maxTime"] = 120.085,
 ["medianTime"] = 120.043,
-["sampleCount"] = 10
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1218347,
 ["name"] = "Murder in a Row",
 ["occurrence"] = 3,
-["time"] = 120.5135,
+["time"] = 120.581,
 ["minTime"] = 120.23,
-["maxTime"] = 120.617,
-["medianTime"] = 120.5135,
-["sampleCount"] = 10
+["maxTime"] = 120.853,
+["medianTime"] = 120.581,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 474478,
 ["name"] = "Killing Spree",
 ["occurrence"] = 4,
-["time"] = 134.054,
-["minTime"] = 134.027,
-["maxTime"] = 134.089,
-["medianTime"] = 134.054,
-["sampleCount"] = 10
+["time"] = 134.061,
+["minTime"] = 133.986,
+["maxTime"] = 134.099,
+["medianTime"] = 134.061,
+["sampleCount"] = 100
+},
+{
+["npcId"] = 234649,
+["spellId"] = 1217123,
+["name"] = "Fire Bomb",
+["occurrence"] = 4,
+["time"] = 144.0485,
+["minTime"] = 60.035,
+["maxTime"] = 144.102,
+["medianTime"] = 144.0485,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1214357,
 ["name"] = "Fire Bomb",
 ["occurrence"] = 4,
-["time"] = 144.061,
-["minTime"] = 144.034,
-["maxTime"] = 144.089,
-["medianTime"] = 144.061,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 234649,
-["spellId"] = 1217123,
-["name"] = "Fire Bomb",
-["occurrence"] = 4,
-["time"] = 144.061,
-["minTime"] = 102.031,
-["maxTime"] = 144.088,
-["medianTime"] = 144.061,
-["sampleCount"] = 10
+["time"] = 144.0595,
+["minTime"] = 143.978,
+["maxTime"] = 144.106,
+["medianTime"] = 144.0595,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1222795,
 ["name"] = "Envenom",
 ["occurrence"] = 4,
-["time"] = 155.06,
-["minTime"] = 155.041,
-["maxTime"] = 155.099,
-["medianTime"] = 155.06,
-["sampleCount"] = 10
+["time"] = 155.063,
+["minTime"] = 154.987,
+["maxTime"] = 155.109,
+["medianTime"] = 155.063,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 734276,
 ["name"] = "Murder in a Row",
 ["occurrence"] = 4,
-["time"] = 162.0555,
-["minTime"] = 162.044,
-["maxTime"] = 162.081,
-["medianTime"] = 162.0555,
-["sampleCount"] = 10
+["time"] = 162.055,
+["minTime"] = 161.975,
+["maxTime"] = 162.1,
+["medianTime"] = 162.055,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1218347,
 ["name"] = "Murder in a Row",
 ["occurrence"] = 4,
-["time"] = 162.611,
-["minTime"] = 162.428,
-["maxTime"] = 162.757,
-["medianTime"] = 162.611,
-["sampleCount"] = 10
+["time"] = 162.566,
+["minTime"] = 162.227,
+["maxTime"] = 162.803,
+["medianTime"] = 162.566,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 474478,
 ["name"] = "Killing Spree",
 ["occurrence"] = 5,
-["time"] = 176.0725,
-["minTime"] = 176.058,
-["maxTime"] = 176.095,
-["medianTime"] = 176.0725,
-["sampleCount"] = 10
+["time"] = 176.073,
+["minTime"] = 175.995,
+["maxTime"] = 176.129,
+["medianTime"] = 176.073,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1217123,
 ["name"] = "Fire Bomb",
 ["occurrence"] = 5,
-["time"] = 186.054,
-["minTime"] = 144.035,
-["maxTime"] = 186.093,
-["medianTime"] = 186.054,
-["sampleCount"] = 10
+["time"] = 186.051,
+["minTime"] = 102.043,
+["maxTime"] = 186.11,
+["medianTime"] = 186.051,
+["sampleCount"] = 99
+},
+{
+["npcId"] = 234649,
+["spellId"] = 1214357,
+["name"] = "Fire Bomb",
+["occurrence"] = 5,
+["time"] = 186.075,
+["minTime"] = 185.982,
+["maxTime"] = 186.188,
+["medianTime"] = 186.075,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1217123,
 ["name"] = "Fire Bomb",
 ["occurrence"] = 6,
-["time"] = 186.069,
-["minTime"] = 186.062,
-["maxTime"] = 228.1,
-["medianTime"] = 186.069,
-["sampleCount"] = 7
+["time"] = 186.076,
+["minTime"] = 144.041,
+["maxTime"] = 228.133,
+["medianTime"] = 186.076,
+["sampleCount"] = 58
 },
 {
 ["npcId"] = 234649,
-["spellId"] = 1214357,
+["spellId"] = 1217123,
 ["name"] = "Fire Bomb",
-["occurrence"] = 5,
-["time"] = 186.0805,
-["minTime"] = 186.062,
-["maxTime"] = 186.093,
-["medianTime"] = 186.0805,
-["sampleCount"] = 10
+["occurrence"] = 7,
+["time"] = 186.097,
+["minTime"] = 186.042,
+["maxTime"] = 228.105,
+["medianTime"] = 186.097,
+["sampleCount"] = 15
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1222795,
 ["name"] = "Envenom",
 ["occurrence"] = 5,
-["time"] = 197.0735,
-["minTime"] = 197.051,
-["maxTime"] = 197.099,
-["medianTime"] = 197.0735,
-["sampleCount"] = 10
+["time"] = 197.077,
+["minTime"] = 196.991,
+["maxTime"] = 197.147,
+["medianTime"] = 197.077,
+["sampleCount"] = 93
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 734276,
 ["name"] = "Murder in a Row",
 ["occurrence"] = 5,
-["time"] = 204.074,
-["minTime"] = 204.056,
-["maxTime"] = 204.09,
-["medianTime"] = 204.074,
-["sampleCount"] = 8
+["time"] = 204.075,
+["minTime"] = 203.982,
+["maxTime"] = 204.122,
+["medianTime"] = 204.075,
+["sampleCount"] = 79
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 1218347,
 ["name"] = "Murder in a Row",
 ["occurrence"] = 5,
-["time"] = 204.6665,
-["minTime"] = 204.362,
+["time"] = 204.61,
+["minTime"] = 204.239,
 ["maxTime"] = 204.916,
-["medianTime"] = 204.6665,
-["sampleCount"] = 8
+["medianTime"] = 204.61,
+["sampleCount"] = 78
 },
 {
 ["npcId"] = 234649,
 ["spellId"] = 474478,
 ["name"] = "Killing Spree",
 ["occurrence"] = 6,
-["time"] = 218.116,
-["minTime"] = 218.09,
+["time"] = 218.09,
+["minTime"] = 218.044,
 ["maxTime"] = 218.134,
-["medianTime"] = 218.116,
+["medianTime"] = 218.09,
+["sampleCount"] = 47
+},
+{
+["npcId"] = 234649,
+["spellId"] = 1214357,
+["name"] = "Fire Bomb",
+["occurrence"] = 6,
+["time"] = 228.087,
+["minTime"] = 228.025,
+["maxTime"] = 228.133,
+["medianTime"] = 228.087,
+["sampleCount"] = 18
+},
+{
+["npcId"] = 234649,
+["spellId"] = 1217123,
+["name"] = "Fire Bomb",
+["occurrence"] = 8,
+["time"] = 228.095,
+["minTime"] = 186.108,
+["maxTime"] = 228.101,
+["medianTime"] = 228.095,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 234649,
+["spellId"] = 1222795,
+["name"] = "Envenom",
+["occurrence"] = 6,
+["time"] = 239.102,
+["minTime"] = 239.078,
+["maxTime"] = 239.13,
+["medianTime"] = 239.102,
 ["sampleCount"] = 5
 },
 {
 ["npcId"] = 234649,
-["spellId"] = 1214357,
-["name"] = "Fire Bomb",
+["spellId"] = 734276,
+["name"] = "Murder in a Row",
 ["occurrence"] = 6,
-["time"] = 228.1,
-["minTime"] = 228.1,
-["maxTime"] = 228.1,
-["medianTime"] = 228.1,
-["sampleCount"] = 1
+["time"] = 246.0925,
+["minTime"] = 246.077,
+["maxTime"] = 246.1,
+["medianTime"] = 246.0925,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 234649,
+["spellId"] = 1218347,
+["name"] = "Murder in a Row",
+["occurrence"] = 6,
+["time"] = 246.6115,
+["minTime"] = 246.379,
+["maxTime"] = 246.621,
+["medianTime"] = 246.6115,
+["sampleCount"] = 4
 }
 }
 }
