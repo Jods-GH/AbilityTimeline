@@ -425,6 +425,10 @@ private.Encounters = {
     [3600] = { name = "Vitrix", map = 3001, order = 7500 },
     [3644] = { name = "Highland Horror", map = 2998, order = 1500 },
     [3676] = { name = "Miner Johnson", map = 36, order = 1500 },
+    [3758] = { name = "Theldren", map = 230, order = 3500 },
+    [3759] = { name = "Isalien", map = 429, order = 3250 },
+    [3760] = { name = "Jarien and Sothos", map = 329, order = 19000 },
+    [3761] = { name = "Mor Grayhoof", map = 229, order = 14000 },
 }
 -- the instances of the current content and their encounters, in order
 private.CurrentInstances = {
