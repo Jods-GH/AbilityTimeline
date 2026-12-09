@@ -19,6 +19,7 @@ private.Cooldowns = {
     [417141] = { class = "DRUID", cooldown = 180, specs = { 1484 } }, -- Berserk
     [439748] = { class = "DRUID", cooldown = 90, specs = { 1484 } }, -- Starfall
     [1499] = { class = "HUNTER", cooldown = 30, specs = { 1485 } }, -- Freezing Trap
+    [1510] = { class = "HUNTER", cooldown = 30, specs = { 1485 } }, -- Volley
     [1513] = { class = "HUNTER", cooldown = 30, specs = { 1485 } }, -- Scare Beast
     [3045] = { class = "HUNTER", cooldown = 300, specs = { 1485 } }, -- Rapid Fire
     [5384] = { class = "HUNTER", cooldown = 30, specs = { 1485 } }, -- Feign Death
@@ -105,7 +106,7 @@ private.Cooldowns = {
     [14185] = { class = "ROGUE", cooldown = 600, specs = { 1488 } }, -- Preparation
     [556] = { class = "SHAMAN", cooldown = 900, specs = { 1489 } }, -- Astral Recall
     [5730] = { class = "SHAMAN", cooldown = 30, specs = { 1489 } }, -- Stoneclaw Totem
-    [16166] = { class = "SHAMAN", cooldown = 180, specs = { 1489 } }, -- Lightning Mastery
+    [16166] = { class = "SHAMAN", cooldown = 120, specs = { 1489 } }, -- Lightning Mastery
     [16188] = { class = "SHAMAN", cooldown = 180, specs = { 1489 } }, -- Nature's Swiftness
     [16190] = { class = "SHAMAN", cooldown = 300, specs = { 1489 } }, -- Mana Tide Totem
     [21169] = { class = "SHAMAN", cooldown = 3600, specs = { 1489 } }, -- Reincarnation
