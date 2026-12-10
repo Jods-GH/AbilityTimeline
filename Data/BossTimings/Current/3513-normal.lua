@@ -11,77 +11,99 @@ private.BossTimings[3513]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 2,
-["captureDigest"] = "7846531fdadcd96caca4e300dae9216b3d432482dc279de204cbc2728ee038a5",
+["captureDigest"] = "122c1a95d5644513eb54b2ce46f687c388c13ee772d17045eaba7b9642ed4fd8",
 ["stages"] = {
 [1] = {
-["duration"] = 87.853,
+["duration"] = 108.84,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 100,
+["completedSampleCount"] = 100,
 ["casts"] = {
 {
 ["npcId"] = 267861,
 ["spellId"] = 1304930,
 ["name"] = "Dark Devastation",
 ["occurrence"] = 1,
-["time"] = 25.9805,
-["minTime"] = 25.945,
+["time"] = 25.999,
+["minTime"] = 25.639,
 ["maxTime"] = 26.042,
-["medianTime"] = 25.9805,
-["sampleCount"] = 10
+["medianTime"] = 25.999,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 267861,
 ["spellId"] = 1304424,
 ["name"] = "Extinguish",
 ["occurrence"] = 1,
-["time"] = 39.994,
-["minTime"] = 39.954,
-["maxTime"] = 40.036,
-["medianTime"] = 39.994,
-["sampleCount"] = 10
+["time"] = 40.0035,
+["minTime"] = 39.629,
+["maxTime"] = 40.445,
+["medianTime"] = 40.0035,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 267861,
 ["spellId"] = 1304930,
 ["name"] = "Dark Devastation",
 ["occurrence"] = 2,
-["time"] = 48.9815,
-["minTime"] = 48.942,
-["maxTime"] = 49.035,
-["medianTime"] = 48.9815,
-["sampleCount"] = 10
+["time"] = 48.999,
+["minTime"] = 48.593,
+["maxTime"] = 49.039,
+["medianTime"] = 48.999,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 267861,
 ["spellId"] = 1302951,
 ["name"] = "Suffocating Darkness",
 ["occurrence"] = 1,
-["time"] = 61.994,
-["minTime"] = 61.959,
-["maxTime"] = 62.035,
-["medianTime"] = 61.994,
-["sampleCount"] = 9
+["time"] = 61.996,
+["minTime"] = 61.613,
+["maxTime"] = 62.047,
+["medianTime"] = 61.996,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 267861,
 ["spellId"] = 1304930,
 ["name"] = "Dark Devastation",
 ["occurrence"] = 3,
-["time"] = 70.9785,
-["minTime"] = 70.958,
-["maxTime"] = 71.025,
-["medianTime"] = 70.9785,
-["sampleCount"] = 8
+["time"] = 70.9995,
+["minTime"] = 70.614,
+["maxTime"] = 71.042,
+["medianTime"] = 70.9995,
+["sampleCount"] = 98
+},
+{
+["npcId"] = 267861,
+["spellId"] = 1304930,
+["name"] = "Dark Devastation",
+["occurrence"] = 4,
+["time"] = 90.992,
+["minTime"] = 90.623,
+["maxTime"] = 91.03,
+["medianTime"] = 90.992,
+["sampleCount"] = 85
+},
+{
+["npcId"] = 267861,
+["spellId"] = 1304424,
+["name"] = "Extinguish",
+["occurrence"] = 2,
+["time"] = 102.0025,
+["minTime"] = 101.618,
+["maxTime"] = 102.357,
+["medianTime"] = 102.0025,
+["sampleCount"] = 42
 }
 }
 },
 [2] = {
-["duration"] = 20.978,
+["duration"] = 25.222,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -93,18 +115,18 @@ private.BossTimings[3513]["normal"] = {
 ["minTime"] = 0,
 ["maxTime"] = 0,
 ["medianTime"] = 0,
-["sampleCount"] = 10
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 267861,
 ["spellId"] = 1318467,
 ["name"] = "Negation",
 ["occurrence"] = 1,
-["time"] = 12.0075,
-["minTime"] = 11.996,
-["maxTime"] = 12.045,
-["medianTime"] = 12.0075,
-["sampleCount"] = 10
+["time"] = 12.0195,
+["minTime"] = 11.916,
+["maxTime"] = 12.051,
+["medianTime"] = 12.0195,
+["sampleCount"] = 100
 }
 }
 }

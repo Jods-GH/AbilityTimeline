@@ -11,14 +11,14 @@ private.BossTimings[3200]["mythic"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 1,
-["captureDigest"] = "2538be7bb9a885c1222ddbd89541b87013ff70f90b6fe4237e8c4b19ab74ef37",
+["captureDigest"] = "71f81690cd08c995667f529c02c1b875e00b2035c1f0490c6db16eb0998c28c4",
 ["stages"] = {
 [1] = {
-["duration"] = 274.926,
+["duration"] = 302.347,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,197 +26,219 @@ private.BossTimings[3200]["mythic"] = {
 ["spellId"] = 1236746,
 ["name"] = "Verdant Stomp",
 ["occurrence"] = 1,
-["time"] = 9.9755,
+["time"] = 9.906,
 ["minTime"] = 8.998,
 ["maxTime"] = 12.135,
-["medianTime"] = 9.9755,
-["sampleCount"] = 10
+["medianTime"] = 9.906,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 244887,
 ["spellId"] = 1236709,
 ["name"] = "Thorncaller Roar",
 ["occurrence"] = 1,
-["time"] = 24.9085,
-["minTime"] = 24.745,
+["time"] = 24.7925,
+["minTime"] = 24.004,
 ["maxTime"] = 26.925,
-["medianTime"] = 24.9085,
-["sampleCount"] = 10
+["medianTime"] = 24.7925,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 244887,
 ["spellId"] = 1236746,
 ["name"] = "Verdant Stomp",
 ["occurrence"] = 2,
-["time"] = 39.1465,
-["minTime"] = 38.165,
+["time"] = 39.123,
+["minTime"] = 38.133,
 ["maxTime"] = 41.31,
-["medianTime"] = 39.1465,
-["sampleCount"] = 10
+["medianTime"] = 39.123,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 244887,
 ["spellId"] = 1253410,
 ["name"] = "Bloodthirsty Gaze",
 ["occurrence"] = 1,
-["time"] = 54.8195,
-["minTime"] = 54.645,
+["time"] = 54.744,
+["minTime"] = 53.996,
 ["maxTime"] = 56.871,
-["medianTime"] = 54.8195,
-["sampleCount"] = 10
+["medianTime"] = 54.744,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 244887,
 ["spellId"] = 1236746,
 ["name"] = "Verdant Stomp",
 ["occurrence"] = 3,
-["time"] = 74.365,
-["minTime"] = 67.958,
+["time"] = 74.277,
+["minTime"] = 66.058,
 ["maxTime"] = 76.549,
-["medianTime"] = 74.365,
-["sampleCount"] = 10
+["medianTime"] = 74.277,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 244887,
 ["spellId"] = 1236709,
 ["name"] = "Thorncaller Roar",
 ["occurrence"] = 2,
-["time"] = 89.2785,
-["minTime"] = 89.096,
+["time"] = 89.1905,
+["minTime"] = 80.032,
 ["maxTime"] = 91.348,
-["medianTime"] = 89.2785,
-["sampleCount"] = 10
+["medianTime"] = 89.1905,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 244887,
 ["spellId"] = 1236746,
 ["name"] = "Verdant Stomp",
 ["occurrence"] = 4,
-["time"] = 103.534,
-["minTime"] = 98.787,
+["time"] = 103.431,
+["minTime"] = 95.211,
 ["maxTime"] = 105.706,
-["medianTime"] = 103.534,
-["sampleCount"] = 10
+["medianTime"] = 103.431,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 244887,
 ["spellId"] = 1253410,
 ["name"] = "Bloodthirsty Gaze",
 ["occurrence"] = 2,
-["time"] = 119.1795,
-["minTime"] = 118.993,
+["time"] = 119.1385,
+["minTime"] = 110.807,
 ["maxTime"] = 121.301,
-["medianTime"] = 119.1795,
-["sampleCount"] = 10
+["medianTime"] = 119.1385,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 244887,
 ["spellId"] = 1236746,
 ["name"] = "Verdant Stomp",
 ["occurrence"] = 5,
-["time"] = 138.776,
-["minTime"] = 132.227,
+["time"] = 138.72,
+["minTime"] = 130.818,
 ["maxTime"] = 140.971,
-["medianTime"] = 138.776,
-["sampleCount"] = 10
+["medianTime"] = 138.72,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 244887,
 ["spellId"] = 1237073,
 ["name"] = "Lightcrazed Frenzy",
 ["occurrence"] = 1,
-["time"] = 144.628,
-["minTime"] = 130.655,
-["maxTime"] = 151.325,
-["medianTime"] = 144.628,
-["sampleCount"] = 10
+["time"] = 141.625,
+["minTime"] = 130.571,
+["maxTime"] = 170.07,
+["medianTime"] = 141.625,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 244887,
 ["spellId"] = 1236709,
 ["name"] = "Thorncaller Roar",
 ["occurrence"] = 3,
-["time"] = 153.6215,
-["minTime"] = 153.436,
+["time"] = 153.653,
+["minTime"] = 145.199,
 ["maxTime"] = 155.784,
-["medianTime"] = 153.6215,
-["sampleCount"] = 10
+["medianTime"] = 153.653,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 244887,
 ["spellId"] = 1236746,
 ["name"] = "Verdant Stomp",
 ["occurrence"] = 6,
-["time"] = 167.913,
-["minTime"] = 163.155,
-["maxTime"] = 170.134,
-["medianTime"] = 167.913,
-["sampleCount"] = 10
+["time"] = 167.8695,
+["minTime"] = 161.051,
+["maxTime"] = 170.229,
+["medianTime"] = 167.8695,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 244887,
 ["spellId"] = 1253410,
 ["name"] = "Bloodthirsty Gaze",
 ["occurrence"] = 3,
-["time"] = 183.545,
-["minTime"] = 183.318,
+["time"] = 183.5865,
+["minTime"] = 175.112,
 ["maxTime"] = 185.72,
-["medianTime"] = 183.545,
-["sampleCount"] = 10
+["medianTime"] = 183.5865,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 244887,
 ["spellId"] = 1236746,
 ["name"] = "Verdant Stomp",
 ["occurrence"] = 7,
-["time"] = 203.1415,
-["minTime"] = 196.61,
+["time"] = 203.018,
+["minTime"] = 194.38,
 ["maxTime"] = 205.39,
-["medianTime"] = 203.1415,
-["sampleCount"] = 10
+["medianTime"] = 203.018,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 244887,
 ["spellId"] = 1236709,
 ["name"] = "Thorncaller Roar",
 ["occurrence"] = 4,
-["time"] = 217.9805,
-["minTime"] = 217.768,
+["time"] = 217.971,
+["minTime"] = 209.522,
 ["maxTime"] = 220.189,
-["medianTime"] = 217.9805,
-["sampleCount"] = 10
+["medianTime"] = 217.971,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 244887,
 ["spellId"] = 1236746,
 ["name"] = "Verdant Stomp",
 ["occurrence"] = 8,
-["time"] = 232.277,
-["minTime"] = 227.496,
+["time"] = 232.166,
+["minTime"] = 223.508,
 ["maxTime"] = 234.544,
-["medianTime"] = 232.277,
-["sampleCount"] = 10
+["medianTime"] = 232.166,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 244887,
 ["spellId"] = 1253410,
 ["name"] = "Bloodthirsty Gaze",
 ["occurrence"] = 4,
-["time"] = 247.865,
-["minTime"] = 247.678,
+["time"] = 247.9065,
+["minTime"] = 239.452,
 ["maxTime"] = 250.125,
-["medianTime"] = 247.865,
-["sampleCount"] = 9
+["medianTime"] = 247.9065,
+["sampleCount"] = 90
 },
 {
 ["npcId"] = 244887,
 ["spellId"] = 1236746,
 ["name"] = "Verdant Stomp",
 ["occurrence"] = 9,
-["time"] = 267.292,
-["minTime"] = 267.292,
-["maxTime"] = 267.292,
-["medianTime"] = 267.292,
+["time"] = 267.166,
+["minTime"] = 253.284,
+["maxTime"] = 268.061,
+["medianTime"] = 267.166,
+["sampleCount"] = 43
+},
+{
+["npcId"] = 244887,
+["spellId"] = 1236709,
+["name"] = "Thorncaller Roar",
+["occurrence"] = 5,
+["time"] = 281.8235,
+["minTime"] = 274.81,
+["maxTime"] = 282.84,
+["medianTime"] = 281.8235,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 244887,
+["spellId"] = 1236746,
+["name"] = "Verdant Stomp",
+["occurrence"] = 10,
+["time"] = 297.168,
+["minTime"] = 297.168,
+["maxTime"] = 297.168,
+["medianTime"] = 297.168,
 ["sampleCount"] = 1
 }
 }
