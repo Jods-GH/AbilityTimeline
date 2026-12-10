@@ -11,14 +11,14 @@ private.BossTimings[3202]["mythic"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 1,
-["captureDigest"] = "c5ce5c7bfe9cb180598415e8f84bd9e433bef9010b622db32697bde6ae766518",
+["captureDigest"] = "a401d08b8564c6b260a392859bdb372a571b15dc1915ba079f4d4b553169fb70",
 ["stages"] = {
 [1] = {
-["duration"] = 235.558,
+["duration"] = 261.477,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -27,10 +27,10 @@ private.BossTimings[3202]["mythic"] = {
 ["name"] = "Awaken the Lightbloom",
 ["occurrence"] = 1,
 ["time"] = 7.02,
-["minTime"] = 6.994,
+["minTime"] = 6.988,
 ["maxTime"] = 7.041,
 ["medianTime"] = 7.02,
-["sampleCount"] = 10
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 247676,
@@ -38,196 +38,218 @@ private.BossTimings[3202]["mythic"] = {
 ["name"] = "Lightbloom's Essence",
 ["occurrence"] = 1,
 ["time"] = 16.019,
-["minTime"] = 15.986,
+["minTime"] = 15.983,
 ["maxTime"] = 16.045,
 ["medianTime"] = 16.019,
-["sampleCount"] = 10
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 247676,
 ["spellId"] = 1247685,
 ["name"] = "Thornspike",
 ["occurrence"] = 1,
-["time"] = 29.0165,
-["minTime"] = 29.001,
-["maxTime"] = 29.035,
-["medianTime"] = 29.0165,
-["sampleCount"] = 10
+["time"] = 29.0155,
+["minTime"] = 28.984,
+["maxTime"] = 29.044,
+["medianTime"] = 29.0155,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 247676,
 ["spellId"] = 1246607,
 ["name"] = "Concentrated Lightbeam",
 ["occurrence"] = 1,
-["time"] = 45.007,
-["minTime"] = 44.99,
-["maxTime"] = 45.03,
-["medianTime"] = 45.007,
-["sampleCount"] = 10
+["time"] = 45.0165,
+["minTime"] = 44.97,
+["maxTime"] = 45.094,
+["medianTime"] = 45.0165,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 247676,
 ["spellId"] = 1246372,
 ["name"] = "Awaken the Lightbloom",
 ["occurrence"] = 2,
-["time"] = 57.0125,
-["minTime"] = 56.999,
-["maxTime"] = 57.037,
-["medianTime"] = 57.0125,
-["sampleCount"] = 10
+["time"] = 57.0155,
+["minTime"] = 56.976,
+["maxTime"] = 57.041,
+["medianTime"] = 57.0155,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 247676,
 ["spellId"] = 1246858,
 ["name"] = "Lightbloom's Essence",
 ["occurrence"] = 2,
-["time"] = 66.0225,
-["minTime"] = 65.997,
-["maxTime"] = 66.03,
-["medianTime"] = 66.0225,
-["sampleCount"] = 10
+["time"] = 66.02,
+["minTime"] = 65.976,
+["maxTime"] = 66.045,
+["medianTime"] = 66.02,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 247676,
 ["spellId"] = 1247685,
 ["name"] = "Thornspike",
 ["occurrence"] = 2,
-["time"] = 79.0055,
-["minTime"] = 78.995,
-["maxTime"] = 79.036,
-["medianTime"] = 79.0055,
-["sampleCount"] = 10
+["time"] = 79.017,
+["minTime"] = 78.99,
+["maxTime"] = 128.981,
+["medianTime"] = 79.017,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 247676,
 ["spellId"] = 1246607,
 ["name"] = "Concentrated Lightbeam",
 ["occurrence"] = 2,
-["time"] = 95.019,
-["minTime"] = 94.987,
-["maxTime"] = 95.04,
-["medianTime"] = 95.019,
-["sampleCount"] = 10
+["time"] = 95.017,
+["minTime"] = 94.986,
+["maxTime"] = 95.054,
+["medianTime"] = 95.017,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 247676,
 ["spellId"] = 1246372,
 ["name"] = "Awaken the Lightbloom",
 ["occurrence"] = 3,
-["time"] = 107.019,
-["minTime"] = 106.994,
-["maxTime"] = 107.042,
-["medianTime"] = 107.019,
-["sampleCount"] = 10
+["time"] = 107.018,
+["minTime"] = 106.97,
+["maxTime"] = 107.058,
+["medianTime"] = 107.018,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 247676,
 ["spellId"] = 1246858,
 ["name"] = "Lightbloom's Essence",
 ["occurrence"] = 3,
-["time"] = 116.0155,
-["minTime"] = 116.01,
-["maxTime"] = 116.041,
-["medianTime"] = 116.0155,
-["sampleCount"] = 10
+["time"] = 116.016,
+["minTime"] = 115.984,
+["maxTime"] = 116.072,
+["medianTime"] = 116.016,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 247676,
 ["spellId"] = 1247685,
 ["name"] = "Thornspike",
 ["occurrence"] = 3,
-["time"] = 129.018,
-["minTime"] = 128.994,
-["maxTime"] = 129.027,
-["medianTime"] = 129.018,
-["sampleCount"] = 10
+["time"] = 129.014,
+["minTime"] = 128.983,
+["maxTime"] = 178.992,
+["medianTime"] = 129.014,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 247676,
 ["spellId"] = 1246607,
 ["name"] = "Concentrated Lightbeam",
 ["occurrence"] = 3,
-["time"] = 145.007,
-["minTime"] = 144.998,
-["maxTime"] = 145.03,
-["medianTime"] = 145.007,
-["sampleCount"] = 10
+["time"] = 145.0125,
+["minTime"] = 144.986,
+["maxTime"] = 145.046,
+["medianTime"] = 145.0125,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 247676,
 ["spellId"] = 1246372,
 ["name"] = "Awaken the Lightbloom",
 ["occurrence"] = 4,
-["time"] = 157.0145,
+["time"] = 157.016,
 ["minTime"] = 154.939,
-["maxTime"] = 157.043,
-["medianTime"] = 157.0145,
-["sampleCount"] = 10
+["maxTime"] = 157.063,
+["medianTime"] = 157.016,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 247676,
 ["spellId"] = 1246858,
 ["name"] = "Lightbloom's Essence",
 ["occurrence"] = 4,
-["time"] = 166.014,
+["time"] = 166.0165,
 ["minTime"] = 163.94,
-["maxTime"] = 166.033,
-["medianTime"] = 166.014,
-["sampleCount"] = 10
+["maxTime"] = 166.06,
+["medianTime"] = 166.0165,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 247676,
 ["spellId"] = 1247685,
 ["name"] = "Thornspike",
 ["occurrence"] = 4,
-["time"] = 179.015,
+["time"] = 179.014,
 ["minTime"] = 176.94,
-["maxTime"] = 179.032,
-["medianTime"] = 179.015,
-["sampleCount"] = 10
+["maxTime"] = 179.057,
+["medianTime"] = 179.014,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 247676,
 ["spellId"] = 1246607,
 ["name"] = "Concentrated Lightbeam",
 ["occurrence"] = 4,
-["time"] = 195.013,
+["time"] = 195.012,
 ["minTime"] = 192.952,
-["maxTime"] = 195.034,
-["medianTime"] = 195.013,
-["sampleCount"] = 10
+["maxTime"] = 195.063,
+["medianTime"] = 195.012,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 247676,
 ["spellId"] = 1246372,
 ["name"] = "Awaken the Lightbloom",
 ["occurrence"] = 5,
-["time"] = 207.0125,
+["time"] = 207.015,
 ["minTime"] = 204.934,
-["maxTime"] = 207.035,
-["medianTime"] = 207.0125,
-["sampleCount"] = 10
+["maxTime"] = 207.059,
+["medianTime"] = 207.015,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 247676,
 ["spellId"] = 1246858,
 ["name"] = "Lightbloom's Essence",
 ["occurrence"] = 5,
-["time"] = 216.015,
+["time"] = 216.019,
 ["minTime"] = 213.937,
-["maxTime"] = 216.032,
-["medianTime"] = 216.015,
-["sampleCount"] = 10
+["maxTime"] = 216.055,
+["medianTime"] = 216.019,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 247676,
 ["spellId"] = 1247685,
 ["name"] = "Thornspike",
 ["occurrence"] = 5,
-["time"] = 229.016,
-["minTime"] = 229.013,
-["maxTime"] = 229.035,
-["medianTime"] = 229.016,
+["time"] = 229.015,
+["minTime"] = 228.986,
+["maxTime"] = 229.095,
+["medianTime"] = 229.015,
+["sampleCount"] = 59
+},
+{
+["npcId"] = 247676,
+["spellId"] = 1246607,
+["name"] = "Concentrated Lightbeam",
+["occurrence"] = 5,
+["time"] = 245.0095,
+["minTime"] = 244.986,
+["maxTime"] = 245.035,
+["medianTime"] = 245.0095,
+["sampleCount"] = 16
+},
+{
+["npcId"] = 247676,
+["spellId"] = 1246372,
+["name"] = "Awaken the Lightbloom",
+["occurrence"] = 6,
+["time"] = 257.0115,
+["minTime"] = 256.997,
+["maxTime"] = 257.04,
+["medianTime"] = 257.0115,
 ["sampleCount"] = 4
 }
 }

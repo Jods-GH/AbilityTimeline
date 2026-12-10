@@ -11,14 +11,14 @@ private.BossTimings[3287]["mythic"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 1,
-["captureDigest"] = "627b74c97adbd96b3b18faf5faff12e78707176acd543210656b3f1f7db5c383",
+["captureDigest"] = "2e3c8d5e1739f41610fa1a711ad30a0f2c6052f98780c60d92d8202cbeafdfb7",
 ["stages"] = {
 [1] = {
-["duration"] = 263.936,
+["duration"] = 276.927,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,99 +26,99 @@ private.BossTimings[3287]["mythic"] = {
 ["spellId"] = 1227197,
 ["name"] = "Cosmic Crash",
 ["occurrence"] = 1,
-["time"] = 21.817,
-["minTime"] = 21.804,
+["time"] = 21.819,
+["minTime"] = 21.184,
 ["maxTime"] = 21.845,
-["medianTime"] = 21.817,
-["sampleCount"] = 10
+["medianTime"] = 21.819,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1310025,
 ["name"] = "Gravitic Orbs",
 ["occurrence"] = 1,
-["time"] = 32.0325,
-["minTime"] = 32.013,
-["maxTime"] = 32.043,
-["medianTime"] = 32.0325,
-["sampleCount"] = 10
+["time"] = 32.023,
+["minTime"] = 31.366,
+["maxTime"] = 32.051,
+["medianTime"] = 32.023,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1311923,
 ["name"] = "Dark Waves",
 ["occurrence"] = 1,
-["time"] = 39.0175,
-["minTime"] = 39.008,
-["maxTime"] = 39.033,
-["medianTime"] = 39.0175,
-["sampleCount"] = 10
+["time"] = 39.016,
+["minTime"] = 38.374,
+["maxTime"] = 39.046,
+["medianTime"] = 39.016,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1227247,
 ["name"] = "Void Cascade",
 ["occurrence"] = 1,
-["time"] = 49.0265,
-["minTime"] = 49,
-["maxTime"] = 49.034,
-["medianTime"] = 49.0265,
-["sampleCount"] = 10
+["time"] = 49.017,
+["minTime"] = 48.37,
+["maxTime"] = 102.031,
+["medianTime"] = 49.017,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1227197,
 ["name"] = "Cosmic Crash",
 ["occurrence"] = 2,
-["time"] = 74.833,
-["minTime"] = 74.811,
-["maxTime"] = 74.861,
-["medianTime"] = 74.833,
-["sampleCount"] = 10
+["time"] = 74.831,
+["minTime"] = 74.166,
+["maxTime"] = 74.875,
+["medianTime"] = 74.831,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1310025,
 ["name"] = "Gravitic Orbs",
 ["occurrence"] = 2,
-["time"] = 85.031,
-["minTime"] = 85.014,
-["maxTime"] = 85.07,
-["medianTime"] = 85.031,
-["sampleCount"] = 10
+["time"] = 85.033,
+["minTime"] = 84.373,
+["maxTime"] = 85.077,
+["medianTime"] = 85.033,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1311923,
 ["name"] = "Dark Waves",
 ["occurrence"] = 2,
-["time"] = 92.0285,
-["minTime"] = 92.009,
-["maxTime"] = 92.074,
-["medianTime"] = 92.0285,
-["sampleCount"] = 10
+["time"] = 92.0315,
+["minTime"] = 91.384,
+["maxTime"] = 92.251,
+["medianTime"] = 92.0315,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1227247,
 ["name"] = "Void Cascade",
 ["occurrence"] = 2,
-["time"] = 102.022,
-["minTime"] = 102.009,
-["maxTime"] = 102.065,
-["medianTime"] = 102.022,
-["sampleCount"] = 10
+["time"] = 102.0285,
+["minTime"] = 101.371,
+["maxTime"] = 208.029,
+["medianTime"] = 102.0285,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1227197,
 ["name"] = "Cosmic Crash",
 ["occurrence"] = 3,
-["time"] = 127.8495,
-["minTime"] = 127.813,
-["maxTime"] = 127.883,
-["medianTime"] = 127.8495,
-["sampleCount"] = 10
+["time"] = 127.8515,
+["minTime"] = 127.197,
+["maxTime"] = 127.894,
+["medianTime"] = 127.8515,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 239167,
@@ -126,120 +126,120 @@ private.BossTimings[3287]["mythic"] = {
 ["name"] = "Gravitic Orbs",
 ["occurrence"] = 3,
 ["time"] = 138.051,
-["minTime"] = 138.015,
-["maxTime"] = 138.075,
+["minTime"] = 137.384,
+["maxTime"] = 138.087,
 ["medianTime"] = 138.051,
-["sampleCount"] = 10
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1311923,
 ["name"] = "Dark Waves",
 ["occurrence"] = 3,
-["time"] = 145.0515,
-["minTime"] = 145.018,
+["time"] = 145.051,
+["minTime"] = 144.409,
 ["maxTime"] = 145.087,
-["medianTime"] = 145.0515,
-["sampleCount"] = 10
+["medianTime"] = 145.051,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1227247,
 ["name"] = "Void Cascade",
 ["occurrence"] = 3,
-["time"] = 155.0565,
-["minTime"] = 155.016,
-["maxTime"] = 155.094,
-["medianTime"] = 155.0565,
-["sampleCount"] = 10
+["time"] = 155.047,
+["minTime"] = 154.377,
+["maxTime"] = 208.045,
+["medianTime"] = 155.047,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1227197,
 ["name"] = "Cosmic Crash",
 ["occurrence"] = 4,
-["time"] = 180.866,
-["minTime"] = 180.82,
+["time"] = 180.86,
+["minTime"] = 180.223,
 ["maxTime"] = 180.95,
-["medianTime"] = 180.866,
-["sampleCount"] = 10
+["medianTime"] = 180.86,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1310025,
 ["name"] = "Gravitic Orbs",
 ["occurrence"] = 4,
-["time"] = 191.073,
-["minTime"] = 191.034,
-["maxTime"] = 191.121,
-["medianTime"] = 191.073,
-["sampleCount"] = 10
+["time"] = 191.063,
+["minTime"] = 190.42,
+["maxTime"] = 191.134,
+["medianTime"] = 191.063,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1311923,
 ["name"] = "Dark Waves",
 ["occurrence"] = 4,
-["time"] = 198.0575,
-["minTime"] = 198.01,
-["maxTime"] = 198.101,
-["medianTime"] = 198.0575,
-["sampleCount"] = 10
+["time"] = 198.063,
+["minTime"] = 197.446,
+["maxTime"] = 198.114,
+["medianTime"] = 198.063,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1227247,
 ["name"] = "Void Cascade",
 ["occurrence"] = 4,
-["time"] = 208.068,
-["minTime"] = 208.021,
-["maxTime"] = 208.095,
-["medianTime"] = 208.068,
-["sampleCount"] = 10
+["time"] = 208.061,
+["minTime"] = 208.014,
+["maxTime"] = 208.101,
+["medianTime"] = 208.061,
+["sampleCount"] = 95
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1227197,
 ["name"] = "Cosmic Crash",
 ["occurrence"] = 5,
-["time"] = 233.872,
-["minTime"] = 233.844,
-["maxTime"] = 233.913,
-["medianTime"] = 233.872,
-["sampleCount"] = 8
+["time"] = 233.874,
+["minTime"] = 233.826,
+["maxTime"] = 233.928,
+["medianTime"] = 233.874,
+["sampleCount"] = 63
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1310025,
 ["name"] = "Gravitic Orbs",
 ["occurrence"] = 5,
-["time"] = 244.065,
-["minTime"] = 244.048,
-["maxTime"] = 244.092,
-["medianTime"] = 244.065,
-["sampleCount"] = 4
+["time"] = 244.0765,
+["minTime"] = 244.034,
+["maxTime"] = 244.123,
+["medianTime"] = 244.0765,
+["sampleCount"] = 44
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1311923,
 ["name"] = "Dark Waves",
 ["occurrence"] = 5,
-["time"] = 251.05,
-["minTime"] = 251.05,
-["maxTime"] = 251.055,
-["medianTime"] = 251.05,
-["sampleCount"] = 3
+["time"] = 251.0745,
+["minTime"] = 251.047,
+["maxTime"] = 251.114,
+["medianTime"] = 251.0745,
+["sampleCount"] = 30
 },
 {
 ["npcId"] = 239167,
 ["spellId"] = 1227247,
 ["name"] = "Void Cascade",
 ["occurrence"] = 5,
-["time"] = 261.044,
+["time"] = 261.086,
 ["minTime"] = 261.043,
-["maxTime"] = 261.045,
-["medianTime"] = 261.044,
-["sampleCount"] = 2
+["maxTime"] = 261.118,
+["medianTime"] = 261.086,
+["sampleCount"] = 9
 }
 }
 }
@@ -249,7 +249,7 @@ private.BossTimings[3287]["mythic"] = {
 
 },
 ["keystoneLevels"] = {
-["min"] = 24,
+["min"] = 23,
 ["max"] = 24
 }
 }
