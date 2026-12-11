@@ -11,14 +11,14 @@ private.BossTimings[2606]["mythic"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["partition"] = 1,
-["captureDigest"] = "e744c8ea238af88b13617a5a2a9c3935591f9e0612432204905b842570bbb78e",
+["captureDigest"] = "03de7af826dd69ba9549cfd10bf81f0a873aaca81aa8a772676ab3021f7eaaf4",
 ["stages"] = {
 [1] = {
-["duration"] = 290.138,
+["duration"] = 328.259,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 100,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,275 +26,275 @@ private.BossTimings[2606]["mythic"] = {
 ["spellId"] = 372863,
 ["name"] = "Ritual of Blazebinding",
 ["occurrence"] = 1,
-["time"] = 13.1685,
-["minTime"] = 13.111,
-["maxTime"] = 14.051,
-["medianTime"] = 13.1685,
-["sampleCount"] = 10
+["time"] = 13.4655,
+["minTime"] = 13.065,
+["maxTime"] = 14.197,
+["medianTime"] = 13.4655,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372107,
 ["name"] = "Molten Boulder",
 ["occurrence"] = 1,
-["time"] = 21.684,
-["minTime"] = 21.516,
-["maxTime"] = 22.472,
-["medianTime"] = 21.684,
-["sampleCount"] = 10
+["time"] = 21.857,
+["minTime"] = 21.494,
+["maxTime"] = 22.62,
+["medianTime"] = 21.857,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372858,
 ["name"] = "Searing Blows",
 ["occurrence"] = 1,
-["time"] = 28.825,
-["minTime"] = 28.482,
-["maxTime"] = 29.185,
-["medianTime"] = 28.825,
-["sampleCount"] = 10
+["time"] = 28.854,
+["minTime"] = 28.034,
+["maxTime"] = 30.302,
+["medianTime"] = 28.854,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372107,
 ["name"] = "Molten Boulder",
 ["occurrence"] = 2,
-["time"] = 42.394,
-["minTime"] = 42.158,
+["time"] = 42.5365,
+["minTime"] = 42.013,
 ["maxTime"] = 43.529,
-["medianTime"] = 42.394,
-["sampleCount"] = 10
+["medianTime"] = 42.5365,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372863,
 ["name"] = "Ritual of Blazebinding",
 ["occurrence"] = 2,
-["time"] = 53.4105,
-["minTime"] = 53.162,
-["maxTime"] = 54.617,
-["medianTime"] = 53.4105,
-["sampleCount"] = 10
+["time"] = 53.628,
+["minTime"] = 53.143,
+["maxTime"] = 54.814,
+["medianTime"] = 53.628,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372107,
 ["name"] = "Molten Boulder",
 ["occurrence"] = 3,
-["time"] = 63.056,
-["minTime"] = 62.817,
+["time"] = 63.221,
+["minTime"] = 62.598,
 ["maxTime"] = 64.141,
-["medianTime"] = 63.056,
-["sampleCount"] = 10
+["medianTime"] = 63.221,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372858,
 ["name"] = "Searing Blows",
 ["occurrence"] = 2,
-["time"] = 68.952,
-["minTime"] = 68.807,
-["maxTime"] = 70.102,
-["medianTime"] = 68.952,
-["sampleCount"] = 10
+["time"] = 69.032,
+["minTime"] = 68.079,
+["maxTime"] = 70.361,
+["medianTime"] = 69.032,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372107,
 ["name"] = "Molten Boulder",
 ["occurrence"] = 4,
-["time"] = 83.583,
-["minTime"] = 83.47,
+["time"] = 83.868,
+["minTime"] = 83.255,
 ["maxTime"] = 84.754,
-["medianTime"] = 83.583,
-["sampleCount"] = 10
+["medianTime"] = 83.868,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372863,
 ["name"] = "Ritual of Blazebinding",
 ["occurrence"] = 3,
-["time"] = 93.47,
-["minTime"] = 93.255,
+["time"] = 93.729,
+["minTime"] = 93.253,
 ["maxTime"] = 95.736,
-["medianTime"] = 93.47,
-["sampleCount"] = 10
+["medianTime"] = 93.729,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372107,
 ["name"] = "Molten Boulder",
 ["occurrence"] = 5,
-["time"] = 104.2465,
-["minTime"] = 104.11,
+["time"] = 104.512,
+["minTime"] = 103.913,
 ["maxTime"] = 105.358,
-["medianTime"] = 104.2465,
-["sampleCount"] = 10
+["medianTime"] = 104.512,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372858,
 ["name"] = "Searing Blows",
 ["occurrence"] = 3,
-["time"] = 109.0135,
-["minTime"] = 108.907,
+["time"] = 109.1245,
+["minTime"] = 108.183,
 ["maxTime"] = 110.591,
-["medianTime"] = 109.0135,
-["sampleCount"] = 10
+["medianTime"] = 109.1245,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372107,
 ["name"] = "Molten Boulder",
 ["occurrence"] = 6,
-["time"] = 125.078,
-["minTime"] = 124.726,
+["time"] = 125.1785,
+["minTime"] = 124.527,
 ["maxTime"] = 126.039,
-["medianTime"] = 125.078,
-["sampleCount"] = 10
+["medianTime"] = 125.1785,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372863,
 ["name"] = "Ritual of Blazebinding",
 ["occurrence"] = 4,
-["time"] = 133.789,
+["time"] = 133.837,
 ["minTime"] = 133.305,
-["maxTime"] = 136.049,
-["medianTime"] = 133.789,
-["sampleCount"] = 10
+["maxTime"] = 136.258,
+["medianTime"] = 133.837,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372107,
 ["name"] = "Molten Boulder",
 ["occurrence"] = 7,
-["time"] = 145.795,
-["minTime"] = 145.405,
-["maxTime"] = 146.669,
-["medianTime"] = 145.795,
-["sampleCount"] = 10
+["time"] = 145.869,
+["minTime"] = 145.181,
+["maxTime"] = 146.695,
+["medianTime"] = 145.869,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372858,
 ["name"] = "Searing Blows",
 ["occurrence"] = 4,
-["time"] = 149.3615,
-["minTime"] = 148.969,
-["maxTime"] = 150.692,
-["medianTime"] = 149.3615,
-["sampleCount"] = 10
+["time"] = 149.298,
+["minTime"] = 148.237,
+["maxTime"] = 151.031,
+["medianTime"] = 149.298,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372107,
 ["name"] = "Molten Boulder",
 ["occurrence"] = 8,
-["time"] = 166.4315,
-["minTime"] = 166.025,
-["maxTime"] = 167.271,
-["medianTime"] = 166.4315,
-["sampleCount"] = 10
+["time"] = 166.5045,
+["minTime"] = 165.807,
+["maxTime"] = 167.44,
+["medianTime"] = 166.5045,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372863,
 ["name"] = "Ritual of Blazebinding",
 ["occurrence"] = 5,
-["time"] = 173.889,
+["time"] = 173.9735,
 ["minTime"] = 173.366,
-["maxTime"] = 176.119,
-["medianTime"] = 173.889,
-["sampleCount"] = 10
+["maxTime"] = 176.766,
+["medianTime"] = 173.9735,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372107,
 ["name"] = "Molten Boulder",
 ["occurrence"] = 9,
-["time"] = 187.1365,
-["minTime"] = 186.639,
-["maxTime"] = 187.966,
-["medianTime"] = 187.1365,
-["sampleCount"] = 10
+["time"] = 187.1515,
+["minTime"] = 186.459,
+["maxTime"] = 188.101,
+["medianTime"] = 187.1515,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372858,
 ["name"] = "Searing Blows",
 ["occurrence"] = 5,
-["time"] = 189.485,
-["minTime"] = 188.993,
-["maxTime"] = 190.951,
-["medianTime"] = 189.485,
-["sampleCount"] = 10
+["time"] = 189.4155,
+["minTime"] = 188.295,
+["maxTime"] = 191.051,
+["medianTime"] = 189.4155,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372107,
 ["name"] = "Molten Boulder",
 ["occurrence"] = 10,
-["time"] = 207.764,
-["minTime"] = 207.269,
-["maxTime"] = 208.604,
-["medianTime"] = 207.764,
-["sampleCount"] = 10
+["time"] = 207.828,
+["minTime"] = 207.103,
+["maxTime"] = 208.723,
+["medianTime"] = 207.828,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372863,
 ["name"] = "Ritual of Blazebinding",
 ["occurrence"] = 6,
-["time"] = 213.966,
+["time"] = 214.075,
 ["minTime"] = 213.413,
-["maxTime"] = 216.577,
-["medianTime"] = 213.966,
-["sampleCount"] = 10
+["maxTime"] = 216.87,
+["medianTime"] = 214.075,
+["sampleCount"] = 100
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372107,
 ["name"] = "Molten Boulder",
 ["occurrence"] = 11,
-["time"] = 228.427,
-["minTime"] = 227.894,
-["maxTime"] = 229.201,
-["medianTime"] = 228.427,
-["sampleCount"] = 10
+["time"] = 228.473,
+["minTime"] = 227.758,
+["maxTime"] = 229.208,
+["medianTime"] = 228.473,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372858,
 ["name"] = "Searing Blows",
 ["occurrence"] = 6,
-["time"] = 229.676,
-["minTime"] = 229.038,
+["time"] = 229.738,
+["minTime"] = 228.895,
 ["maxTime"] = 231.827,
-["medianTime"] = 229.676,
-["sampleCount"] = 10
+["medianTime"] = 229.738,
+["sampleCount"] = 99
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372107,
 ["name"] = "Molten Boulder",
 ["occurrence"] = 12,
-["time"] = 249.091,
-["minTime"] = 248.549,
-["maxTime"] = 249.867,
-["medianTime"] = 249.091,
-["sampleCount"] = 10
+["time"] = 249.0915,
+["minTime"] = 248.365,
+["maxTime"] = 249.993,
+["medianTime"] = 249.0915,
+["sampleCount"] = 96
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372863,
 ["name"] = "Ritual of Blazebinding",
 ["occurrence"] = 7,
-["time"] = 254.6925,
-["minTime"] = 254.192,
+["time"] = 254.779,
+["minTime"] = 254.181,
 ["maxTime"] = 257.497,
-["medianTime"] = 254.6925,
-["sampleCount"] = 10
+["medianTime"] = 254.779,
+["sampleCount"] = 93
 },
 {
 ["npcId"] = 189232,
@@ -302,21 +302,65 @@ private.BossTimings[2606]["mythic"] = {
 ["name"] = "Molten Boulder",
 ["occurrence"] = 13,
 ["time"] = 269.745,
-["minTime"] = 269.195,
+["minTime"] = 268.976,
 ["maxTime"] = 270.551,
 ["medianTime"] = 269.745,
-["sampleCount"] = 7
+["sampleCount"] = 77
 },
 {
 ["npcId"] = 189232,
 ["spellId"] = 372858,
 ["name"] = "Searing Blows",
 ["occurrence"] = 7,
-["time"] = 271.111,
-["minTime"] = 270.328,
-["maxTime"] = 271.919,
-["medianTime"] = 271.111,
-["sampleCount"] = 7
+["time"] = 270.9725,
+["minTime"] = 270.114,
+["maxTime"] = 272.228,
+["medianTime"] = 270.9725,
+["sampleCount"] = 74
+},
+{
+["npcId"] = 189232,
+["spellId"] = 372107,
+["name"] = "Molten Boulder",
+["occurrence"] = 14,
+["time"] = 290.404,
+["minTime"] = 289.955,
+["maxTime"] = 291.194,
+["medianTime"] = 290.404,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 189232,
+["spellId"] = 372863,
+["name"] = "Ritual of Blazebinding",
+["occurrence"] = 8,
+["time"] = 295.9655,
+["minTime"] = 295.488,
+["maxTime"] = 297.796,
+["medianTime"] = 295.9655,
+["sampleCount"] = 16
+},
+{
+["npcId"] = 189232,
+["spellId"] = 372107,
+["name"] = "Molten Boulder",
+["occurrence"] = 15,
+["time"] = 311.155,
+["minTime"] = 310.829,
+["maxTime"] = 311.862,
+["medianTime"] = 311.155,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 189232,
+["spellId"] = 372858,
+["name"] = "Searing Blows",
+["occurrence"] = 8,
+["time"] = 312.293,
+["minTime"] = 311.959,
+["maxTime"] = 313.009,
+["medianTime"] = 312.293,
+["sampleCount"] = 6
 }
 }
 }
@@ -326,7 +370,7 @@ private.BossTimings[2606]["mythic"] = {
 
 },
 ["keystoneLevels"] = {
-["min"] = 24,
+["min"] = 23,
 ["max"] = 24
 }
 }
