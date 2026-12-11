@@ -304,3 +304,22 @@ private.Cooldowns = {
     [118038] = { class = "WARRIOR", cooldown = 120, specs = { 71, 72 } }, -- Die by the Sword
     [118779] = { class = "WARRIOR", cooldown = 30, specs = { 71, 72, 73 } }, -- Victory Rush
 }
+-- racial cooldowns in seconds, the race ids that have the spell
+private.Racials = {
+    [59752] = { races = { 1 }, cooldown = 120 }, -- Will to Survive
+    [20572] = { races = { 2 }, cooldown = 120 }, -- Blood Fury
+    [20594] = { races = { 3 }, cooldown = 120 }, -- Stoneform
+    [58984] = { races = { 4 }, cooldown = 120 }, -- Shadowmeld
+    [7744] = { races = { 5 }, cooldown = 120 }, -- Will of the Forsaken
+    [20577] = { races = { 5 }, cooldown = 120 }, -- Cannibalize
+    [20549] = { races = { 6 }, cooldown = 120 }, -- War Stomp
+    [20589] = { races = { 7 }, cooldown = 90 }, -- Escape Artist
+    [26297] = { races = { 8 }, cooldown = 180 }, -- Berserking
+    [69041] = { races = { 9 }, cooldown = 120 }, -- Rocket Barrage
+    [69046] = { races = { 9 }, cooldown = 1800 }, -- Pack Hobgoblin
+    [69070] = { races = { 9 }, cooldown = 120 }, -- Rocket Jump
+    [25046] = { races = { 10 }, cooldown = 120 }, -- Arcane Torrent
+    [28880] = { races = { 11 }, cooldown = 180 }, -- Gift of the Naaru
+    [68992] = { races = { 22 }, cooldown = 120 }, -- Darkflight
+    [107079] = { races = { 24, 25, 26 }, cooldown = 120 }, -- Quaking Palm
+}

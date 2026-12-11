@@ -141,3 +141,17 @@ private.Cooldowns = {
     [20230] = { class = "WARRIOR", cooldown = 1800, specs = {  } }, -- Retaliation
     [20252] = { class = "WARRIOR", cooldown = 30, specs = {  } }, -- Intercept
 }
+-- racial cooldowns in seconds, the race ids that have the spell
+private.Racials = {
+    [20600] = { races = { 1 }, cooldown = 180 }, -- Perception
+    [20572] = { races = { 2 }, cooldown = 120 }, -- Blood Fury
+    [20594] = { races = { 3 }, cooldown = 180 }, -- Stoneform
+    [7744] = { races = { 5 }, cooldown = 120 }, -- Will of the Forsaken
+    [20577] = { races = { 5 }, cooldown = 120 }, -- Cannibalize
+    [20549] = { races = { 6 }, cooldown = 120 }, -- War Stomp
+    [20589] = { races = { 7 }, cooldown = 105 }, -- Escape Artist
+    [20554] = { races = { 8 }, cooldown = 180 }, -- Berserking
+    [25046] = { races = { 10 }, cooldown = 120 }, -- Arcane Torrent
+    [28734] = { races = { 10 }, cooldown = 30 }, -- Mana Tap
+    [28880] = { races = { 11 }, cooldown = 180 }, -- Gift of the Naaru
+}

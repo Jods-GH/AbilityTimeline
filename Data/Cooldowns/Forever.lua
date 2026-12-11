@@ -145,3 +145,23 @@ private.Cooldowns = {
     [426490] = { class = "WARRIOR", cooldown = 180, specs = { 1491 } }, -- Rallying Cry
     [461475] = { class = "WARRIOR", cooldown = 60, specs = { 1491 } }, -- Valor of Azeroth
 }
+-- racial cooldowns in seconds, the race ids that have the spell
+private.Racials = {
+    [20600] = { races = { 1 }, cooldown = 180 }, -- Perception
+    [1259718] = { races = { 1 }, cooldown = 180 }, -- Will to Survive
+    [20572] = { races = { 2 }, cooldown = 120 }, -- Blood Fury
+    [1299026] = { races = { 2 }, cooldown = 180 }, -- Shatter Curse
+    [20594] = { races = { 3 }, cooldown = 180 }, -- Stoneform
+    [1259799] = { races = { 4 }, cooldown = 180 }, -- Elune's Light
+    [7744] = { races = { 5 }, cooldown = 120 }, -- Will of the Forsaken
+    [20577] = { races = { 5 }, cooldown = 120 }, -- Cannibalize
+    [20549] = { races = { 6 }, cooldown = 90 }, -- War Stomp
+    [20552] = { races = { 6 }, cooldown = 900 }, -- Cultivation
+    [20589] = { races = { 7 }, cooldown = 120 }, -- Escape Artist
+    [1259812] = { races = { 7 }, cooldown = 120 }, -- Eureka!
+    [20554] = { races = { 8 }, cooldown = 180 }, -- Berserking
+    [1260270] = { races = { 8 }, cooldown = 180 }, -- Rapid Regeneration
+    [1259705] = { races = { 95 }, cooldown = 120 }, -- Read Leyline
+    [1259416] = { races = { 95, 96 }, cooldown = 90 }, -- Walk on Air
+    [1259686] = { races = { 96 }, cooldown = 120 }, -- Skysight
+}

@@ -199,3 +199,18 @@ private.Cooldowns = {
     [64382] = { class = "WARRIOR", cooldown = 300, specs = {  } }, -- Shattering Throw
     [1282056] = { class = "WARRIOR", cooldown = 180, specs = {  } }, -- Rallying Cry
 }
+-- racial cooldowns in seconds, the race ids that have the spell
+private.Racials = {
+    [20599] = { races = { 1 }, cooldown = 180 }, -- Lionheart
+    [59752] = { races = { 1 }, cooldown = 120 }, -- Will to Survive
+    [20572] = { races = { 2 }, cooldown = 120 }, -- Blood Fury
+    [20594] = { races = { 3 }, cooldown = 120 }, -- Stoneform
+    [58984] = { races = { 4 }, cooldown = 120 }, -- Shadowmeld
+    [7744] = { races = { 5 }, cooldown = 120 }, -- Will of the Forsaken
+    [20577] = { races = { 5 }, cooldown = 120 }, -- Cannibalize
+    [20549] = { races = { 6 }, cooldown = 90 }, -- War Stomp
+    [20589] = { races = { 7 }, cooldown = 105 }, -- Escape Artist
+    [26297] = { races = { 8 }, cooldown = 180 }, -- Berserking
+    [25046] = { races = { 10 }, cooldown = 120 }, -- Arcane Torrent
+    [28880] = { races = { 11 }, cooldown = 180 }, -- Gift of the Naaru
+}

@@ -168,6 +168,23 @@ local specsName = function(cooldown)
     return coloredClassName(cooldown.class)
 end
 
+---the races of a racial, each name once (Dracthyr has a race per faction)
+---@param racial table -- a private.Racials entry of Data/Cooldowns.lua
+---@return string
+local racesName = function(racial)
+    local names, seen = {}, {}
+    if C_CreatureInfo and C_CreatureInfo.GetRaceInfo then
+        for _, raceID in ipairs(racial.races) do
+            local info = C_CreatureInfo.GetRaceInfo(raceID)
+            if info and not seen[info.raceName] then
+                seen[info.raceName] = true
+                table.insert(names, info.raceName)
+            end
+        end
+    end
+    return table.concat(names, ", ")
+end
+
 ---the group's members with their nickname and class
 ---@return table[] -- { name, nick, class }
 local getGroupMembers = function()
@@ -1360,7 +1377,7 @@ local getTagSuggestions = function(self, text)
 end
 
 ---the spells a reminder of this boss likely is about: its abilities, spells already used for it, the player's own
----spells and the cooldowns of every class (Data/Cooldowns.lua), made once per encounter
+---spells, the cooldowns of every class and the racials of every race (Data/Cooldowns.lua), made once per encounter
 ---@param self AtTimingsEditorDataFrame
 ---@return table[]
 local getSpellCandidates = function(self)
@@ -1412,6 +1429,9 @@ local getSpellCandidates = function(self)
     end
     for spellId, cooldown in pairs(private.Cooldowns or {}) do
         add(spellId, string.format("%s  %s", specsName(cooldown), formatTime(cooldown.cooldown)))
+    end
+    for spellId, racial in pairs(private.Racials or {}) do
+        add(spellId, string.format("%s  %s", racesName(racial), formatTime(racial.cooldown)))
     end
     self.spellCandidates = candidates
     return candidates

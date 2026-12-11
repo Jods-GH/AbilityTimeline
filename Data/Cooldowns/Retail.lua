@@ -538,3 +538,42 @@ private.Cooldowns = {
     [436358] = { class = "WARRIOR", cooldown = 30, specs = { 71, 73 } }, -- Demolish
     [1244088] = { class = "WARRIOR", cooldown = 30, specs = { 71, 72, 73 } }, -- Interpose
 }
+-- racial cooldowns in seconds, the race ids that have the spell
+private.Racials = {
+    [59752] = { races = { 1 }, cooldown = 180 }, -- Will to Survive
+    [20572] = { races = { 2 }, cooldown = 120 }, -- Blood Fury
+    [20594] = { races = { 3 }, cooldown = 120 }, -- Stoneform
+    [58984] = { races = { 4 }, cooldown = 120 }, -- Shadowmeld
+    [7744] = { races = { 5 }, cooldown = 120 }, -- Will of the Forsaken
+    [20577] = { races = { 5 }, cooldown = 120 }, -- Cannibalize
+    [20549] = { races = { 6 }, cooldown = 90 }, -- War Stomp
+    [20589] = { races = { 7 }, cooldown = 60 }, -- Escape Artist
+    [26297] = { races = { 8 }, cooldown = 180 }, -- Berserking
+    [69041] = { races = { 9 }, cooldown = 90 }, -- Rocket Barrage
+    [69046] = { races = { 9 }, cooldown = 1800 }, -- Pack Hobgoblin
+    [69070] = { races = { 9 }, cooldown = 90 }, -- Rocket Jump
+    [25046] = { races = { 10 }, cooldown = 120 }, -- Arcane Torrent
+    [28880] = { races = { 11 }, cooldown = 120 }, -- Gift of the Naaru
+    [68992] = { races = { 22 }, cooldown = 90 }, -- Darkflight
+    [107079] = { races = { 24, 25, 26 }, cooldown = 120 }, -- Quaking Palm
+    [255661] = { races = { 27 }, cooldown = 600 }, -- Cantrips
+    [260364] = { races = { 27 }, cooldown = 180 }, -- Arcane Pulse
+    [255654] = { races = { 28 }, cooldown = 120 }, -- Bull Rush
+    [256948] = { races = { 29 }, cooldown = 180 }, -- Spatial Rift
+    [255647] = { races = { 30 }, cooldown = 150 }, -- Light's Judgment
+    [259930] = { races = { 30 }, cooldown = 900 }, -- Forge of Light
+    [281954] = { races = { 31 }, cooldown = 900 }, -- Pterrordax Swoop
+    [291944] = { races = { 31 }, cooldown = 180 }, -- Regeneratin'
+    [287712] = { races = { 32 }, cooldown = 150 }, -- Haymaker
+    [265221] = { races = { 34 }, cooldown = 120 }, -- Fireblood
+    [265225] = { races = { 34 }, cooldown = 1800 }, -- Mole Machine
+    [312370] = { races = { 35 }, cooldown = 600 }, -- Make Camp
+    [312372] = { races = { 35 }, cooldown = 3600 }, -- Return to Camp
+    [312411] = { races = { 35 }, cooldown = 90 }, -- Bag of Tricks
+    [312425] = { races = { 35 }, cooldown = 300 }, -- Rummage Your Bag
+    [274738] = { races = { 36 }, cooldown = 120 }, -- Ancestral Call
+    [312924] = { races = { 37 }, cooldown = 180 }, -- Hyper Organic Light Originator
+    [357214] = { races = { 52, 70 }, cooldown = 180 }, -- Wing Buffet
+    [436344] = { races = { 84, 85 }, cooldown = 120 }, -- Azerite Surge
+    [1237885] = { races = { 86, 91 }, cooldown = 180 }, -- Thorn Bloom
+}
