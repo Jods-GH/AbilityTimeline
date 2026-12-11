@@ -501,8 +501,6 @@ def main(argv=None):
     directory = core.external_path(args.state)
     log.info('%s %s boss timings via %s; state %s', 'Publishing' if args.publish else 'Collecting',
              args.edition, EDITIONS[args.edition]['host'], directory)
-    if args.edition == 'Forever':
-        log.warning('Forever WCL API support is unverified; failures below may come from the API route itself')
     with state_lock(directory):
         budget_directory = directory
         if args.edition != 'Retail':

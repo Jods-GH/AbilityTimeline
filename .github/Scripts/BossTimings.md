@@ -16,12 +16,12 @@ and credentials are never written to the collection state.
 
 Use `--current --edition Retail|Forever|Mists|Wrath|TBC|Vanilla` (default Retail).
 Each reads its own maintained `Data/Encounters/<Edition>.lua` current roster.
-Retail uses `www.warcraftlogs.com`, Vanilla
+Retail uses `www.warcraftlogs.com`, Forever `forever.warcraftlogs.com`, Vanilla
 `vanilla.warcraftlogs.com`; Mists uses `classic.warcraftlogs.com`,
 Wrath (WoW Titan) uses `titan.warcraftlogs.com`, and TBC Anniversary uses
 `fresh.warcraftlogs.com`. Each uses `/api/v2/client` on its selected host;
 OAuth still uses the shared `www.warcraftlogs.com/oauth/token` endpoint.
-Mists and TBC match their named expansions; Wrath matches `Titan Reforged`.
+Mists, TBC and Forever match their named expansions; Wrath matches `Titan Reforged`.
 The unfiltered `worldData.zones` response on Titan and Anniversary returns the
 Classic progression catalog. These editions instead query
 `worldData.expansions { id name zones { ... } }`, select the unique matching
@@ -39,12 +39,17 @@ Synthetic regression tests cover discovery of previously unknown zone IDs,
 archive/PTR exclusion, expansion validation, migration and daily refresh.
 Mists metadata discovery has been
 validated: 43 rankable bosses map to 86 difficulty targets; the remaining entry
-is a cosmetic test encounter. Forever's configured
-`https://forever.warcraftlogs.com/api/v2/client` returns HTTP 404 with the current
-credentials. Its API/OAuth route and any separate client requirement remain
-unverified. Forever is excluded from scheduled collection; manual attempts are
-available for validation once WCL confirms the routing. Its loader and hotfix
-parser are implemented, but live collection is not validated. Wrath/TBC target
+is a cosmetic test encounter. Forever's API is available to WCL apps opted into
+the new point costs (checked on `https://forever.warcraftlogs.com/profile`). A
+maintainer-run authenticated probe verified that the shared `www` token works on
+`forever.warcraftlogs.com/api/v2/client`, that the unfiltered `worldData.zones`
+lists only the live Forever raids (Onyxia, Hyjal Summit, Barrow Deeps, expansion
+`Forever`) and that Forever reports carry `gameVersion` 7. WCL's Onyxia ranking
+ID (251084) differs from the game's (1084) and maps by name. The maintained
+Forever roster comes from wago.tools' `wowf` tables, which list the Hyjal Summit
+and Barrow Deeps maps but none of their encounters, so only Onyxia is mapped;
+the other roster raids have no Forever ranking and are reported in coverage.
+Full Forever cast capture and publication still require a collection run. Wrath/TBC target
 the Titan/Anniversary sites; authenticated direct-zone discovery, one ranking page and report metadata per
 edition have been verified with a maintainer-run probe. Full cast capture and
 publication still require a collection run in GitHub Actions. Missing or ambiguous
@@ -61,9 +66,10 @@ Existing addon datasets are retained until replacement captures are published.
 Non-Retail mappings can match an exact boss name when WCL and Blizzard IDs differ;
 the WCL fight ID remains separate from the addon's encounter ID. Captures record
 the selected edition/site; publication verifies this provenance. Documented report
-versions are checked for Retail, Vanilla, TBC and Wrath. WCL's published version
-reference does not enumerate Mists/Forever values: these rely on the selected
-site/catalog/zone and reject mixed report versions rather than guessing IDs.
+versions are checked for Retail, Vanilla, TBC and Wrath; Forever's version 7 comes
+from the authenticated probe. WCL's published version reference does not
+enumerate a Mists value: Mists relies on the selected site/catalog/zone and
+rejects mixed report versions rather than guessing IDs.
 
 WCL's zone catalog can list journal ID 0 while its encounter query returns the
 real journal ID, so discovery accepts 0, the catalog's ID or the addon's own
@@ -284,7 +290,7 @@ refresh when WCL secrets are configured, using the account's remaining points.
 Manual runs can cap a run with `boss_timing_max_points` and
 `boss_timing_max_requests` (empty means no cap). `--publish --summary PATH`
 writes the added or updated datasets (boss, instance, difficulty, edition, kill
-count) as a Markdown list, which the workflow puts into the data pull request body. Scheduled batches rotate through Retail, Mists, Wrath, TBC and Vanilla
+count) as a Markdown list, which the workflow puts into the data pull request body. Scheduled batches rotate through Retail, Forever, Mists, Wrath, TBC and Vanilla
 by UTC hour, sharing the same restored budget. Manual runs select one
 edition through `boss_timing_edition` (Retail by default). The encounter/cooldown fetchers remain
 weekly or manual. Manual WCL collection is opt-in. Workflow concurrency prevents

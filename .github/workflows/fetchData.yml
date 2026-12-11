@@ -91,8 +91,7 @@ jobs:
           WCL_MAX_REQUESTS: ${{ inputs.boss_timing_max_requests }}
         run: |
           if [ -z "$WCL_EDITION" ]; then
-            # Forever's API route is unverified; keep it manual until WCL confirms access.
-            editions=(Retail Mists Wrath TBC Vanilla)
+            editions=(Retail Forever Mists Wrath TBC Vanilla)
             WCL_EDITION="${editions[$(( $(date -u +%s) / 3600 % ${#editions[@]} ))]}"
           fi
           limits=()
