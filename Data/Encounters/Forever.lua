@@ -42,11 +42,14 @@ private.EncounterInstances = {
     [2959] = { name = "City of Dalaran" },
     [2970] = { name = "The Drowned City" },
     [2974] = { name = "Blackmaw Hold" },
+    [2981] = { name = "Hyjal Summit" },
     [2994] = { name = "Alcaz Prison" },
     [2998] = { name = "Excavation Site: Wetlands" },
     [2999] = { name = "Ruins of Lordaeron" },
     [3001] = { name = "The Shaper's Terrace" },
     [3039] = { name = "Krol'dok Stronghold" },
+    [3049] = { name = "Archimonde's Fall" },
+    [3052] = { name = "The Barrow Deeps" },
     [3065] = { name = "The Hall of Thanes" },
 }
 -- dungeon encounter id -> its name, the map of its instance, its place in it, the journal encounter where the
@@ -374,6 +377,19 @@ private.Encounters = {
     [3327] = { name = "Elder Shaman Bloodmane", map = 2974, order = 2000 },
     [3334] = { name = "Varrox Bleakhoof", map = 2974, order = 4000 },
     [3336] = { name = "Unbound Spirit", map = 2974, order = 6000 },
+    [3337] = { name = "Bandalar, Summit Guardian", map = 2981, order = 0 },
+    [3338] = { name = "Old Gloomlurker", map = 2981, order = 1000 },
+    [3339] = { name = "Time-Lost Battalion", map = 2981, order = 2000 },
+    [3340] = { name = "Sylvestris and Stormwraith", map = 2981, order = 3000 },
+    [3341] = { name = "Priestess of the Eclipse", map = 2981, order = 4000 },
+    [3342] = { name = "The Restoration of Ala'ro", map = 2981, order = 5000 },
+    [3343] = { name = "Tracker Stillwind", map = 2981, order = 6000 },
+    [3344] = { name = "Ancient of Decay", map = 2981, order = 7000 },
+    [3345] = { name = "Gharalis the Abyssal", map = 2981, order = 8000 },
+    [3346] = { name = "Kathris the Haunted", map = 2981, order = 9000 },
+    [3347] = { name = "Council of Thorns", map = 2981, order = 10000 },
+    [3348] = { name = "Nythus the Dreambound", map = 2981, order = 11000 },
+    [3349] = { name = "The Wild King", map = 2981, order = 12000 },
     [3353] = { name = "Witherfang", map = 2999, order = 0 },
     [3354] = { name = "Rath'mael", map = 2999, order = 5000 },
     [3355] = { name = "The Butcher", map = 2999, order = 500 },
@@ -391,6 +407,7 @@ private.Encounters = {
     [3451] = { name = "Overseer Mugg", map = 3039, order = 5000 },
     [3452] = { name = "Twilight Commander Zarmok", map = 3039, order = 1500 },
     [3453] = { name = "Handler Ashka", map = 3039, order = 4000 },
+    [3462] = { name = "Archimonde's Fall", map = 3049, order = 0 },
     [3474] = { name = "Zul'Alai", map = 2970, order = 0 },
     [3475] = { name = "Var'Taka", map = 2970, order = 1000 },
     [3476] = { name = "Captain Dreadrise", map = 2970, order = 2000 },
@@ -399,6 +416,15 @@ private.Encounters = {
     [3480] = { name = "Saltspine", map = 2998, order = 0 },
     [3481] = { name = "Shadetooth", map = 2998, order = 1000 },
     [3482] = { name = "Relic Guardian", map = 2998, order = 2000 },
+    [3483] = { name = "Well of Sorrow", map = 3052, order = 0 },
+    [3484] = { name = "Amethrax", map = 3052, order = 1000 },
+    [3485] = { name = "Torment of the Sayaad", map = 3052, order = 2000 },
+    [3486] = { name = "Elder Tangleclaw", map = 3052, order = 1750 },
+    [3487] = { name = "Del'lynar Songwood", map = 3052, order = 4000 },
+    [3488] = { name = "Umbrinoth", map = 3052, order = 9000 },
+    [3489] = { name = "Khalith the Dreadspinner", map = 3052, order = 1500 },
+    [3490] = { name = "Sonya Darkhallow", map = 3052, order = 7000 },
+    [3491] = { name = "Chillhowl", map = 3052, order = -1000 },
     [3493] = { name = "Faldrim Anvilmar", map = 3065, order = 0 },
     [3494] = { name = "Plunder", map = 3065, order = 2500 },
     [3495] = { name = "Infurnus", map = 3065, order = 2000 },
@@ -444,4 +470,6 @@ private.CurrentInstances = {
     { map = 2804, encounters = { 3079 } }, -- The Crystal Vale
     { map = 2832, encounters = { 3111, 3112, 3113, 3114 } }, -- Nightmare Grove
     { map = 2856, encounters = { 3185, 3187, 3196, 3186, 3197, 3188, 3190, 3189 } }, -- Scarlet Enclave
+    { map = 2981, encounters = { 3337, 3338, 3339, 3340, 3341, 3342, 3343, 3344, 3345, 3346, 3347, 3348, 3349 } }, -- Hyjal Summit
+    { map = 3052, encounters = { 3491, 3483, 3484, 3489, 3486, 3485, 3487, 3490, 3488 } }, -- The Barrow Deeps
 }
