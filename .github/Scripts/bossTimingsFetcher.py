@@ -122,8 +122,9 @@ def discover(client, partition, page, samples, target=None, newer_than=None):
     encounter = data["worldData"]["encounter"]
     # WCL returns journalID 0 for this encounter; the addon still uses journal 2874.
     # Zone catalogs can list 0 while the encounter query returns the real journal ID.
+    # Classic encounter data has no journal IDs to compare.
     if (encounter["id"] != target.get("rankingID", target["encounterID"]) or encounter["zone"]["id"] != target["zoneID"]
-            or encounter["journalID"] not in (0, target.get("rankingJournalID", target["journalID"]), target["journalID"])):
+            or target["journalID"] and encounter["journalID"] not in (0, target.get("rankingJournalID", target["journalID"]), target["journalID"])):
         raise ValueError("WCL encounter mapping does not match the pilot: "
                          f'id={encounter["id"]}, zoneID={encounter["zone"]["id"]}, '
                          f'journalID={encounter["journalID"]}')

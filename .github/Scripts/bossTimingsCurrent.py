@@ -144,11 +144,15 @@ class BudgetClient(core.Client):
             self.budget['estimate'] = max(estimate, cost * 2)
             self.budget['remaining'] = rate['limitPerHour'] - rate['pointsSpentThisHour']
             core.write_json(self.budget_path, self.budget)
-            log.info('WCL requests %d/%s; shared hourly budget %.2f/%.2f; account %.2f/%d',
+            log.info('WCL requests %d/%s; shared hourly budget %.2f/%.2f; account %.2f/%d; database %.2f/%d',
                      self.requests, self.max_requests, self.budget['spent'], self.max_points,
-                     rate['pointsSpentThisHour'], rate['limitPerHour'])
+                     rate['pointsSpentThisHour'], rate['limitPerHour'],
+                     rate['databasePointsSpentThisHour'], rate['databaseLimitPerHour'])
         if result.get('errors'):
             messages = [e.get('message', 'unknown error') for e in result['errors']]
+            # WCL limits database points per hour separately from the account points.
+            if any('no database points remaining' in m for m in messages):
+                raise BudgetStop('WCL database points exhausted; progress saved, resume after the reset')
             if all('permission to view this report' in m or 'report has been archived' in m for m in messages):
                 raise ReportUnavailable('WCL report unavailable: ' + '; '.join(messages))
             raise requests.RequestException('WCL GraphQL on ' + self.host + ': ' + '; '.join(messages))

@@ -77,6 +77,17 @@ class CollectorTests(unittest.TestCase):
         target = dict(fetcher.PILOT, encounterID=3306, rankingID=3306, zoneID=46, journalID=2795, rankingJournalID=0)
         self.assertEqual(fetcher.discover(CachedClient(), None, 1, 1, target), [("synthetic", 1)])
 
+    def test_discovery_skips_journal_check_when_addon_has_none(self):
+        encounter = {"id": 1409, "name": "Protectors of the Endless", "journalID": 683, "zone": {"id": 1040},
+                     "fightRankings": {"rankings": [{"report": {"code": "synthetic", "fightID": 1}}]}}
+        class CachedClient:
+            def query(self, body, variables):
+                return {"worldData": {"encounter": encounter}}
+        target = dict(fetcher.PILOT, edition="Mists", encounterID=1409, rankingID=1409, zoneID=1040, journalID=0, rankingJournalID=0)
+        self.assertEqual(fetcher.discover(CachedClient(), None, 1, 1, target), [("synthetic", 1)])
+        with self.assertRaises(ValueError):
+            fetcher.discover(CachedClient(), None, 1, 1, dict(target, zoneID=1038))
+
     def test_aggregate_keeps_observed_sequence_and_range(self):
         result = fetcher.aggregate(capture())
         cast = result["stages"][1]["casts"][0]

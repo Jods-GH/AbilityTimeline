@@ -112,6 +112,18 @@ class CurrentTests(unittest.TestCase):
             with self.assertRaises(current.BudgetStop):next_client.query(('', ''), {}, cache=False)
             next_client.session.post.assert_not_called()
 
+    def test_exhausted_database_points_stop_without_failing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            client=current.BudgetClient(Path(folder),args());client.token='synthetic';client.session=Mock()
+            reply=response();reply.json.return_value['errors']=[{'message':'no database points remaining'}]
+            client.session.post.side_effect=[response(),reply]
+            with self.assertLogs('boss-timings','INFO') as logs, patch.object(current.time,'sleep'):
+                with self.assertRaisesRegex(current.BudgetStop,'database points'):
+                    client.query(('', 'worldData { zones { id } }'), {})
+            self.assertIn('database 0.00/100',logs.output[0])
+            self.assertEqual(client.session.post.call_count,2)
+            self.assertFalse((Path(folder)/'cache').exists())
+
     def test_missing_rate_info_fails_closed(self):
         with tempfile.TemporaryDirectory() as folder:
             client=current.BudgetClient(Path(folder),args());client.token='synthetic';client.session=Mock()

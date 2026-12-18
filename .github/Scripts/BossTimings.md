@@ -73,7 +73,10 @@ rejects mixed report versions rather than guessing IDs.
 
 WCL's zone catalog can list journal ID 0 while its encounter query returns the
 real journal ID, so discovery accepts 0, the catalog's ID or the addon's own
-journal ID. A report's zone is its main zone: a Retail log that mixes raid and
+journal ID. Where the addon's encounter data has no journal ID, the journal ID is
+not compared; encounter ID and zone still are. Of the non-Retail clients only
+Mists has journal entries, and those of its raids are not linked to a dungeon
+encounter. A report's zone is its main zone: a Retail log that mixes raid and
 dungeon pulls, or a Classic log covering several raids, can carry another zone
 than the boss. Every edition therefore accepts any report zone, since every
 fight is still checked by encounter, difficulty and kill, and the report by game
@@ -195,6 +198,10 @@ remain conservatively charged. Cache hits spend nothing. WCL calculates cost
 server-side: this is conservative headroom, **not a mathematically exact cost
 ceiling for an unknown-cost request**. Concurrent unrelated API clients can
 also change account usage between responses.
+
+WCL also limits database points per hour, separately from the account points;
+every request logs their usage. Their exhaustion (`no database points remaining`)
+is a normal budget stop, possible while account points are left.
 
 A 429 saves a cooldown and stops without retrying. Budget exhaustion checkpoints
 progress and exits normally. There are no reset sleeps or automatic retry loops.
