@@ -25,9 +25,10 @@ url=$( git remote get-url origin | sed -e 's/^git@\(.*\):/https:\/\/\1\//' -e 's
 
 echo -ne "# [${version}](${url}/tree/${current}) ($date)\n\n[Full Changelog](${url}/compare/${previous}...${current})\n\n" > "CHANGELOG.md"
 
-if [ "$version" = "$tag" ]; then
+# lightweight tags have no message of their own, only the one of the tagged commit
+if [ "$version" = "$tag" ] && [ "$( git cat-file -t "$tag" )" = "tag" ]; then
   highlights=$( git cat-file -p "$tag" \
-    | sed -n '6,$p' \
+    | sed '1,/^$/d' \
     | awk '
       BEGIN { skip = 0 }
       /^gpgsig[[:space:]]/ { skip = 1; next }
@@ -38,4 +39,10 @@ if [ "$version" = "$tag" ]; then
   echo -ne "## Highlights\n\n${highlights}\n\n## Commits\n\n" >> "CHANGELOG.md"
 fi
 
-git shortlog --no-merges --reverse "$previous..$current" | sed -e  '/^\w/G' -e 's/^      /- /' >> "CHANGELOG.md"
+# the automated data commits are only listed once, no matter how often they ran
+git log --no-merges --reverse --format="%an <%ae>%x09%s" "$previous..$current" \
+  | awk -F '\t' '
+    index($2, "chore: update encounter, cooldown and boss timing data") == 1 && seen++ { next }
+    { printf "Author: %s\n\n    %s\n\n", $1, $2 }
+  ' \
+  | git shortlog | sed -e  '/^\w/G' -e 's/^      /- /' >> "CHANGELOG.md"
