@@ -1294,8 +1294,8 @@
     },
     "1111-normal": {
       "version": "5cab53e21ed67f1123fbd3542baa38f26b6daea1a6c17115e4c07281d0282b23",
-      "sampleCount": 10,
-      "completedAt": 1796461388.278893,
+      "sampleCount": 100,
+      "completedAt": 1797715416.3317502,
       "revision": 1,
       "status": "complete",
       "apiHost": "titan.warcraftlogs.com"
