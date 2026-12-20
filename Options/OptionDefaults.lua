@@ -21,6 +21,7 @@ private.OptionDefaults = {
 		showRemindersInDisabledDisplays = true,
 		enableDNDMessage = true,
 		disableLoginMessage = false,
+		disableBossModWarning = false,
 		disableVersionCheckMessage = false,
 		disableReadyCheck = false,
 		disableBreakTimer = false,

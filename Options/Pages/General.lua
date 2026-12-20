@@ -24,6 +24,9 @@ useTimelineModule.image = "Interface\\AddOns\\AbilityTimeline\\Media\\Textures\\
 local disableBreakTimer = toggle("disableBreakTimer")
 disableBreakTimer.hidden = private.manager.hasBossMod
 
+local disableBossModWarning = toggle("disableBossModWarning")
+disableBossModWarning.hidden = function() return private.isRetail end
+
 local timelineHeading ={ kind = "Heading", name = L("SettingsSectionTimeline") }
 timelineHeading.hidden = useTimelineModule.hidden
 
@@ -129,6 +132,7 @@ private.RegisterSettingsPage({
             func = function() C_Timer.After(0, private.StartTour) end,
         },
         toggle("disableLoginMessage"),
+        disableBossModWarning,
         toggle("disableVersionCheckMessage"),
         toggle("debugMode"),
     },

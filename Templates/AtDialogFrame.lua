@@ -22,7 +22,7 @@ local function Answer(self, accepted)
     if accepted then
         question.onAccept(checked)
     elseif question.onBack then
-        question.onBack()
+        question.onBack(checked)
     end
 end
 
@@ -73,7 +73,7 @@ local function OnRelease(self)
     self.frame.Text:SetText("")
 end
 
----asks { title, text, accept, acceptStyle, back, check, onAccept(checked), onBack }
+---asks { title, text, accept, acceptStyle, back, check, onAccept(checked), onBack(checked) }
 local function SetQuestion(self, question)
     local frame = self.frame
     self.question = question
@@ -91,7 +91,8 @@ local function SetQuestion(self, question)
     self.check.frame:SetShown(question.check ~= nil)
     self.accept:SetText(withButton("PAD1", question.accept))
     self.accept:SetStyle(question.acceptStyle or "Primary")
-    self.back:SetText(withButton("PAD2", question.back))
+    self.back:SetText(withButton("PAD2", question.back) or "")
+    self.back.frame:SetShown(question.back ~= nil)
     local padding = variables.padding
     frame:SetHeight(variables.headerHeight + padding * 3 + frame.Text:GetStringHeight() +
         (question.check and self.check.frame:GetHeight() + padding or 0) + variables.buttonHeight + padding)

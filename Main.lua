@@ -13,6 +13,12 @@ local BREAK_PREFIX = "D5"
 ---@class MyAddon : AceAddon-3.0, AceConsole-3.0, AceConfig-3.0, AceGUI-3.0, AceConfigDialog-3.0
 local AbilityTimeline = LibStub("AceAddon-3.0"):NewAddon("AbilityTimeline", "AceConsole-3.0", "AceEvent-3.0")
 
+---without the encounter timeline of retail every boss timer comes from a boss mod
+---@return boolean
+local function needsBossModWarning()
+    return not private.isRetail and not private.manager.hasBossMod() and not private.db.profile.disableBossModWarning
+end
+
 function AbilityTimeline:OnInitialize()
     -- Called when the addon is loaded
     AbilityTimeline:RegisterEvent("ENCOUNTER_START")
@@ -56,9 +62,9 @@ function AbilityTimeline:OnInitialize()
     private.Debug(private, "AT_Options")
     if not private.db.profile.disableLoginMessage then
         AbilityTimeline:Print(private.getLocalisation("AccessOptionsMessage"))
-        if not private.isRetail and not private.manager.hasBossMod() then
-            AbilityTimeline:Print(private.getLocalisation("NoBossModClassicMessage"))
-        end
+    end
+    if needsBossModWarning() then
+        AbilityTimeline:Print(private.getLocalisation("NoBossModClassicMessage"))
     end
     local category = private.RegisterOptionsPage()
     AceConfig:RegisterOptionsTable(private.PROFILES_OPTIONS, AceDBOptions:GetOptionsTable(private.db))
@@ -374,6 +380,38 @@ local function startBreak(seconds, sender)
     private.BreakTimerEventId = private.manager.addEvent(eventinfo)
 end
 
+local bossModWarningDue = false
+local bossModWarningShown = false
+
+---shows the boss mod warning when due and then the welcome tour, not during combat or encounters; call it again once
+---they ended
+local function checkLoginPrompts()
+    if bossModWarningShown then return end
+    if not bossModWarningDue then
+        private.checkThemePrompt()
+        return
+    end
+    if InCombatLockdown() or IsEncounterInProgress() then return end
+    bossModWarningDue = false
+    bossModWarningShown = true
+    local onClose = function(dontShow)
+        bossModWarningShown = false
+        if dontShow then
+            private.db.profile.disableBossModWarning = true
+            private.RefreshSettingsPage()
+        end
+        checkLoginPrompts()
+    end
+    private.AskQuestion({
+        title = private.getLocalisation("BossModWarningTitle"),
+        text = private.getLocalisation("BossModWarningText"),
+        accept = OKAY,
+        check = private.getLocalisation("BossModWarningDontShow"),
+        onAccept = onClose,
+        onBack = onClose,
+    })
+end
+
 function AbilityTimeline:PLAYER_ENTERING_WORLD(event, isInitialLogin, isReloadingUi)
     if isInitialLogin or isReloadingUi then
         local breakTimer = private.db.global.breakTimer
@@ -382,7 +420,8 @@ function AbilityTimeline:PLAYER_ENTERING_WORLD(event, isInitialLogin, isReloadin
         end
         -- themes can read other addons (ElvUI) which are only set up by now
         private.RestoreSavedTheme()
-        C_Timer.After(3, private.checkThemePrompt)
+        bossModWarningDue = isInitialLogin and needsBossModWarning()
+        C_Timer.After(3, checkLoginPrompts)
         -- since 12.1 the weather can be unknown for a moment after login
         C_Timer.NewTicker(1, private.CheckThemeConditions, 10)
         private.announceGuildVersion()
@@ -440,7 +479,7 @@ function AbilityTimeline:ENCOUNTER_END(event, encounterID, encounterName, diffic
 end
 
 function AbilityTimeline:PLAYER_REGEN_ENABLED()
-    private.checkThemePrompt()
+    checkLoginPrompts()
 end
 
 function AbilityTimeline:PLAYER_SPECIALIZATION_CHANGED(event, unit)
