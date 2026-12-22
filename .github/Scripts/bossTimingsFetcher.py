@@ -112,7 +112,7 @@ def report_ref(value):
     return match[1], int(match[2])
 
 
-def discover(client, partition, page, samples, target=None, newer_than=None):
+def discover(client, partition, page, samples, target=None, newer_than=None, killed_after=0, outdated=None):
     target = target or PILOT
     data = client.query(("$id:Int!,$partition:Int,$page:Int!,$difficulty:Int!,$size:Int",
         "worldData { encounter(id:$id) { id name journalID zone { id } "
@@ -139,10 +139,15 @@ def discover(client, partition, page, samples, target=None, newer_than=None):
             continue
         if isinstance(report.get("code"), str) and isinstance(report.get("fightID"), int):
             ref = report_ref(f'{report["code"]}:{report["fightID"]}')
-            if ref not in candidates:
+            # Outdated kills are reported, so callers can tell them from the end of the rankings.
+            if killed_after and rank["startTime"] < killed_after:
+                outdated.append(ref)
+            elif ref not in candidates:
                 candidates.append(ref)
     if old:
         log.info("Ranking page %d: skipped %d kills from reports WCL has archived", page, old)
+    if outdated:
+        log.info("Ranking page %d: skipped %d kills from before the latest hotfix", page, len(outdated))
     # Spread the pilot across the requested page, rather than taking its first kills.
     if len(candidates) > samples:
         candidates = [candidates[round(i * (len(candidates) - 1) / max(samples - 1, 1))]

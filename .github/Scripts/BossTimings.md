@@ -112,6 +112,9 @@ python -B .github\Scripts\bossTimingsFetcher.py --current --edition Mists --publ
 
 `--plan` checks current mappings without fetching fights. `--current` aims for
 100 distinct kills per encounter/difficulty, resuming across bounded runs.
+Datasets are published from 25 kills on (`PUBLISH_SAMPLES`) and grow with later
+runs until they reach the full sample count. A `--samples` below 25 publishes once
+that count is complete.
 Re-run the collection command after the hourly allowance resets to continue.
 To test a smaller scope, add `--encounter 3445 --difficulty mythic --samples 3`.
 Multiple `--encounter` and `--difficulty` arguments are supported.
@@ -129,11 +132,13 @@ A lock prevents concurrent local collectors; after a crash, remove
 `collector.lock` only after checking no collector is running.
 
 `--offline` prohibits network access. `--publish` is always offline, revalidates
-completed captures and writes generated `Data/BossTimings/Current/*.lua` files,
+completed captures and partial ones with at least 25 kills, and writes generated `Data/BossTimings/Current/*.lua` files,
 the `Current.xml` loader and `collection.json` freshness metadata. Non-Retail
 publication writes `<Edition>/*.lua` and `<Edition>.xml` instead; TOC guards match
-the existing encounter tables so only the current client's timings load. Incomplete or
-invalid targets leave existing published data intact. The original pilot stays
+the existing encounter tables so only the current client's timings load. Targets
+below 25 kills leave existing published data intact. A partial dataset replaces one
+published for an earlier hotfix or partition, but never a larger one of the same version.
+`collection.json` marks it `partial`. The original pilot stays
 loaded, with any newer published target overriding its exact difficulty.
 The tracked publication metadata lets unchanged published targets be skipped
 even after a local cache is lost. `/reload` loads published observations.
@@ -163,6 +168,10 @@ even after a local cache is lost. `/reload` loads published observations.
 - Kills before the end of a relevant hotfix's UTC announcement date are excluded
   to avoid combining pre/post-change observations when Blizzard gives no exact
   deployment time. This can temporarily leave too few eligible samples.
+  Raid rankings carry the exact kill time, so older kills are skipped without
+  requesting their reports, and a page of only older kills continues with the next
+  page. Mythic+ ranking dates can be days away from the boss pull, so dungeon kills
+  are checked after capture.
 - Unchanged targets with enough samples need no ranking/event requests.
   By default there is no age-based recollection. `--refresh-days 30` enables an
   optional fallback for active zones; unpublished/silent changes cannot be
@@ -184,11 +193,10 @@ them. Increasing the requested sample count or explicitly bumping the encounter
 
 By default a run uses what the WCL account has left: there is no request cap or
 local hourly point cap, and the run stops when WCL's reported remaining hourly
-points fall below the **100-point account reserve** plus the next request's
-estimate. Requests are at least one second apart. `--max-requests` and
+points fall below the next request's estimate. No account points are kept in reserve. Requests are at least one second apart. `--max-requests` and
 `--max-points` set optional caps (the point cap is a shared local hourly budget
-that survives restarts); `--reserve-points` and `--request-interval` configure
-the rest. Separate computers must share durable state to share a local point cap.
+that survives restarts); `--reserve-points` keeps account points for other clients
+and `--request-interval` sets the pacing. Separate computers must share durable state to share a local point cap.
 Each budget stop logs which limit was reached and its numbers.
 
 Before paid work the collector checks WCL's actual account usage. Each request
@@ -205,7 +213,11 @@ is a normal budget stop, possible while account points are left.
 
 A 429 saves a cooldown and stops without retrying. Budget exhaustion checkpoints
 progress and exits normally. There are no reset sleeps or automatic retry loops.
-Transport/schema/rate-data failures stop the invocation. A ranked report WCL
+A run first brings every target to 25 kills, then continues them to the full sample
+count. In both passes, targets with kills of the current version go first, the ones
+with the most kills leading; the rest follow by their last attempt, unstarted ones first.
+Transport/schema/rate-data failures stop the invocation; the target keeps its kills
+but loses its priority, so it cannot block the other targets. A ranked report WCL
 refuses to show (`You do not have permission to view this report` for private
 or deleted reports, `This report has been archived` for archived ones) is skipped like any other rejected fight. Individual invalid
 reports are recorded in the target job. After 10 fights in a row are rejected
@@ -302,7 +314,7 @@ by UTC hour, sharing the same restored budget. Manual runs select one
 edition through `boss_timing_edition` (Retail by default). The encounter/cooldown fetchers remain
 weekly or manual. Manual WCL collection is opt-in. Workflow concurrency prevents
 overlapping runs; cache restore/save retains state, including on failures, and
-an artifact contains coverage/captures for review. Completed datasets enter the
+an artifact contains coverage/captures for review. Datasets with at least 25 kills enter the
 existing data pull request. Cache eviction can discard unfinished captures but
 tracked published metadata still prevents unnecessary completed-target refreshes.
 

@@ -30,6 +30,8 @@ CATALOG = ('', 'worldData { zones { ' + ZONE_FIELDS + ' } }')
 # or REJECT_ANY_LIMIT in a row for any reasons.
 REJECT_STREAK_LIMIT = 10
 REJECT_ANY_LIMIT = 20
+# Targets are published from this many kills on, while collection continues to the full sample count.
+PUBLISH_SAMPLES = 25
 # WCL archives reports after two years; their fights can no longer be read without a subscription.
 ARCHIVE_AGE = 2 * 365 * 86400
 FILTER_NOTES = {
@@ -109,7 +111,7 @@ class BudgetClient(core.Client):
         if self.budget.get('spent', 0) + estimate > self.max_points:
             raise BudgetStop(f'Shared hourly budget reached ({self.budget.get("spent", 0):.2f} spent + {estimate:.2f} reserved > {self.max_points}); progress saved, resume after the reset')
         if self.initialized and self.budget.get('remaining', float('inf')) < self.args.reserve_points + estimate:
-            raise BudgetStop(f'WCL account reserve reached ({self.budget["remaining"]:.2f} points left, keeping {self.args.reserve_points}); progress saved')
+            raise BudgetStop(f'WCL account points used up ({self.budget["remaining"]:.2f} points left, next request reserves {estimate:.2f}, keeping {self.args.reserve_points}); progress saved')
         delay = max(0, self.args.request_interval - (time.monotonic() - self.last_request))
         if delay:
             time.sleep(delay)
@@ -300,6 +302,17 @@ def needs_refresh(entry, target, version, samples, now, refresh_days):
     return bool(not target['frozen'] and refresh_days and now - entry.get('completedAt', 0) >= refresh_days * 86400)
 
 
+def collection_order(targets, state, hotfixes):
+    """Finish partially collected targets first, then the longest untouched ones."""
+    def order(target):
+        job = state['targets'].get(f"{target['encounterID']}-{target['difficulty']}", {})
+        version = fingerprint(target, hotfixes['encounters'].get(str(target['encounterID']), {}))
+        if job.get('status') == 'pending' and job.get('samples') and job.get('version') == version:
+            return 0, -len(job['samples'])
+        return 1, job.get('lastAttempt', 0)
+    return sorted(targets, key=order)
+
+
 def capture_target(client, code, fight_id, target):
     if not target.get('dungeon'):
         return core.capture_fight(client, code, fight_id, target)
@@ -340,11 +353,46 @@ def capture_target(client, code, fight_id, target):
     return {'report': report, 'fight': fight, 'events': events, 'keystoneLevel': run['keystoneLevel']}
 
 
+def save_dataset(target, job, folder, hotfix):
+    capture = {'schemaVersion': 1, 'target': target, 'partition': target['partition'],
+               'actorFilter': job.get('actorFilter', 'boss'),
+               'samples': [read_json(folder / name) for name in job['samples']]}
+    aggregate = core.aggregate(capture)
+    aggregate['collectionFingerprint'] = job['version']
+    aggregate['hotfix'] = hotfix
+    if target.get('dungeon'):
+        levels = [s['keystoneLevel'] for s in capture['samples']]
+        aggregate['keystoneLevels'] = {'min': min(levels), 'max': max(levels)}
+    core.write_json(folder / 'capture.json', capture)
+    core.write_json(folder / 'aggregate.json', aggregate)
+    job['sampleCount'] = aggregate['sampleCount']
+
+
+def save_partial_datasets(directory, state, targets, hotfixes):
+    """Prepare unfinished targets with enough kills of the current version for publication."""
+    for target in targets:
+        key = f"{target['encounterID']}-{target['difficulty']}"
+        job = state['targets'].get(key, {})
+        hotfix = hotfixes['encounters'].get(str(target['encounterID']), {})
+        samples = len(job.get('samples', []))
+        if job.get('status') == 'complete' or samples < PUBLISH_SAMPLES or samples == job.get('sampleCount') or job['version'] != fingerprint(target, hotfix):
+            continue
+        folder = directory / job['folder']
+        try:
+            save_dataset(target, job, folder, hotfix)
+            core.write_json(folder / 'job.json', job)
+        except (ValueError, KeyError, TypeError) as error:
+            log.warning('%s: partial dataset not published: %s', key, error)
+
+
 def collect_target(client, target, job, folder, wanted, max_pages, hotfix):
     samples = job.setdefault('samples', [])
     rejected = job.setdefault('rejected', [])
     refs = job.setdefault('refs', [])
     client.namespace = 'events'
+    # Day-only hotfix timestamps: require kills after the whole UTC date,
+    # avoiding mixed pre/post-hotfix samples from the announced day.
+    cutoff = (hotfix['date'] + 86400) * 1000 if hotfix else 0
     while len(samples) < wanted:
         if not refs:
             page = job.get('page', 0) + 1
@@ -352,11 +400,16 @@ def collect_target(client, target, job, folder, wanted, max_pages, hotfix):
                 job['status'] = 'insufficient-samples'
                 return
             client.namespace = job['cacheGeneration']
+            outdated = []
+            # Raid rankings carry the exact kill time; Mythic+ ones can be days away from the boss pull.
             refs.extend([list(ref) for ref in core.discover(client, target['partition'], page, 100, target,
-                                                            (time.time() - ARCHIVE_AGE) * 1000)])
+                                                            (time.time() - ARCHIVE_AGE) * 1000,
+                                                            0 if target.get('dungeon') else cutoff, outdated)])
             client.namespace = 'events'
             job['page'] = page
             core.write_json(folder / 'job.json', job)
+            if not refs and outdated:
+                continue
             if not refs:
                 job['status'] = 'insufficient-samples'
                 return
@@ -364,9 +417,7 @@ def collect_target(client, target, job, folder, wanted, max_pages, hotfix):
         sample_path = folder / (f'{code}-{fight_id}.json')
         try:
             sample = capture_target(client, code, fight_id, target)
-            # Day-only hotfix timestamps: require kills after the whole UTC date,
-            # avoiding mixed pre/post-hotfix samples from the announced day.
-            if sample['report']['startTime'] + sample['fight']['startTime'] < (hotfix.get('date', 0) + (86400 if hotfix else 0)) * 1000:
+            if sample['report']['startTime'] + sample['fight']['startTime'] < cutoff:
                 raise ValueError('Kill predates the hotfix sampling cutoff')
             # The first accepted kill fixes the caster filter; later kills must fit it.
             normalized = core.normalize(sample, target, actor_filter=job.get('actorFilter'))
@@ -399,18 +450,8 @@ def collect_target(client, target, job, folder, wanted, max_pages, hotfix):
                 return
         refs.pop(0)
         core.write_json(folder / 'job.json', job)
-    capture = {'schemaVersion': 1, 'target': target, 'partition': target['partition'],
-               'actorFilter': job.get('actorFilter', 'boss'),
-               'samples': [read_json(folder / name) for name in samples]}
-    aggregate = core.aggregate(capture)
-    aggregate['collectionFingerprint'] = job['version']
-    aggregate['hotfix'] = hotfix
-    if target.get('dungeon'):
-        levels = [s['keystoneLevel'] for s in capture['samples']]
-        aggregate['keystoneLevels'] = {'min': min(levels), 'max': max(levels)}
-    core.write_json(folder / 'capture.json', capture)
-    core.write_json(folder / 'aggregate.json', aggregate)
-    job.update(status='complete', sampleCount=aggregate['sampleCount'], completedAt=time.time())
+    save_dataset(target, job, folder, hotfix)
+    job.update(status='complete', completedAt=time.time())
 
 
 def publish(state, directory, edition="Retail"):
@@ -421,7 +462,11 @@ def publish(state, directory, edition="Retail"):
     published = read_json(DATA / 'collection.json', {'Retail': {}})
     for key, entry in state.get('targets', {}).items():
         folder = directory / entry['folder']
-        if entry.get('status') != 'complete':
+        if entry.get('status') != 'complete' and not entry.get('sampleCount'):
+            continue
+        old = published.get(edition, {}).get(key, {})
+        # A recollection of the same version only replaces its published dataset once it has as many kills.
+        if old.get('version') == entry.get('version') and old.get('sampleCount', 0) > entry.get('sampleCount', 0):
             continue
         capture = read_json(folder / 'capture.json')
         dataset = core.aggregate(capture)
@@ -447,7 +492,7 @@ def publish(state, directory, edition="Retail"):
         temporary.write_text(text, encoding='utf-8', newline='\n')
         temporary.replace(path)
         published.setdefault(edition, {})[key] = {k: entry[k] for k in ('version', 'sampleCount', 'completedAt', 'revision') if k in entry}
-        published[edition][key]['status'] = 'complete'
+        published[edition][key]['status'] = 'complete' if entry['status'] == 'complete' else 'partial'
         published[edition][key]['apiHost'] = EDITIONS[edition]['host']
         count += 1
     core.write_json(DATA / 'collection.json', published)
@@ -457,7 +502,7 @@ def publish(state, directory, edition="Retail"):
     temporary = DATA / (loader + '.xml.tmp')
     temporary.write_text(text, encoding='utf-8', newline='\n')
     temporary.replace(DATA / (loader + '.xml'))
-    log.info('Published %d complete targets; retained %d total datasets', count, len(files))
+    log.info('Published %d targets; retained %d total datasets', count, len(files))
     for line in changes:
         log.info('%s', line[2:])
     return changes
@@ -485,10 +530,10 @@ def main(argv=None):
     parser.add_argument('--edition', choices=list(EDITIONS), default='Retail')
     parser.add_argument('--state', default=str(Path(os.environ.get('LOCALAPPDATA', Path.home() / '.local/share')) / 'AbilityTimeline-WCL'))
     parser.add_argument('--samples', type=int, default=100)
-    # Unlimited by default: the account limit minus --reserve-points stops the run.
+    # Unlimited by default: the account limit stops the run.
     parser.add_argument('--max-requests', type=int, default=float('inf'))
     parser.add_argument('--max-points', type=float, default=float('inf'))
-    parser.add_argument('--reserve-points', type=float, default=100)
+    parser.add_argument('--reserve-points', type=float, default=0)
     parser.add_argument('--request-interval', type=float, default=1)
     parser.add_argument('--max-pages', type=int, default=5)
     parser.add_argument('--refresh-days', type=int, default=0, help='Optional active-content fallback refresh; 0 means changes only')
@@ -554,6 +599,7 @@ def main(argv=None):
             if args.offline:
                 raise ValueError('Edition catalog changed; run online once to refresh metadata')
             catalog = {}
+        targets = []
         try:
             if not catalog or (not args.offline and (args.refresh_metadata or args.edition in ('Retail', 'Forever', 'Wrath', 'TBC') and time.time() - catalog['checkedAt'] >= 86400)):
                 catalog = {'checkedAt': time.time(), 'source': catalog_source, 'data': fetch_catalog(client, args.edition)}
@@ -565,9 +611,9 @@ def main(argv=None):
                 log.warning('%s: %s', issue.get('name', issue['encounterID']), issue['reason'])
             if args.plan:
                 return
-            # Resume partially collected targets, but rotate failed targets behind unstarted ones.
-            targets.sort(key=lambda t: state['targets'].get(f"{t['encounterID']}-{t['difficulty']}", {}).get('lastAttempt', 0))
-            for target in targets:
+            # Every target becomes publishable before any continues to the full sample count.
+            goals = sorted({min(PUBLISH_SAMPLES, args.samples), args.samples})
+            for goal, target in ((g, t) for g in goals for t in collection_order(targets, state, hotfixes)):
                 if args.encounter and target['encounterID'] not in args.encounter or args.difficulty and target['difficulty'] not in args.difficulty:
                     continue
                 key = f"{target['encounterID']}-{target['difficulty']}"
@@ -576,7 +622,7 @@ def main(argv=None):
                 old = state['targets'].get(key) or published.get(key, {})
                 hotfix = hotfixes['encounters'].get(str(target['encounterID']), {})
                 version = fingerprint(target, hotfix)
-                if not needs_refresh(old, target, version, args.samples, time.time(), args.refresh_days):
+                if not needs_refresh(old, target, version, goal, time.time(), args.refresh_days):
                     log.info('%s: unchanged, skipping', key)
                     continue
                 if old.get('version') == version and old.get('status') in ('insufficient-samples', 'invalid') and old.get('collector') == COLLECTOR and time.time() - old.get('lastAttempt', 0) < 86400:
@@ -590,8 +636,14 @@ def main(argv=None):
                            name=target['name'], instanceName=target['instanceName'])
                 state['targets'][key] = job
                 try:
-                    collect_target(client, target, job, folder, args.samples, args.max_pages, hotfix)
+                    collect_target(client, target, job, folder, goal, args.max_pages, hotfix)
+                    if job['status'] == 'complete' and goal < args.samples:
+                        job['status'] = 'pending'
                 except BudgetStop:
+                    raise
+                except requests.RequestException:
+                    # Fatal for the run; keeps the samples but lets other targets go first next time.
+                    job['status'] = 'failed'
                     raise
                 except (ValueError, KeyError, TypeError) as error:
                     job.update(status='invalid', error=str(error))
@@ -602,4 +654,5 @@ def main(argv=None):
         except BudgetStop as error:
             log.info('%s', error)
         finally:
+            save_partial_datasets(directory, state, targets, hotfixes)
             core.write_json(state_path, state)

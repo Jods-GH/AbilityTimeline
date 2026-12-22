@@ -68,6 +68,18 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(fetcher.discover(CachedClient(), None, 1, 2, newer_than=2000), [("new", 2)])
         self.assertEqual(len(fetcher.discover(CachedClient(), None, 1, 2)), 2)
 
+    def test_discovery_skips_and_reports_kills_before_the_hotfix(self):
+        encounter = {"id": 3445, "name": "Entombed Sentinels", "journalID": 0,
+                     "zone": {"id": 53}, "fightRankings": {"rankings": [
+                         {"startTime": 1999, "report": {"code": "before", "fightID": 1, "startTime": 1000}},
+                         {"startTime": 2000, "report": {"code": "after", "fightID": 2, "startTime": 1000}}]}}
+        class CachedClient:
+            def query(self, body, variables):
+                return {"worldData": {"encounter": encounter}}
+        outdated = []
+        self.assertEqual(fetcher.discover(CachedClient(), None, 1, 2, killed_after=2000, outdated=outdated), [("after", 2)])
+        self.assertEqual(outdated, [("before", 1)])
+
     def test_discovery_accepts_addon_journal_when_catalog_lists_zero(self):
         encounter = {"id": 3306, "name": "Chimaerus", "journalID": 2795, "zone": {"id": 46},
                      "fightRankings": {"rankings": [{"report": {"code": "synthetic", "fightID": 1}}]}}

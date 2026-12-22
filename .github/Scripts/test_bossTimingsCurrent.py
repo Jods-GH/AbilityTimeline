@@ -250,8 +250,136 @@ class CurrentTests(unittest.TestCase):
                      patch.object(current,'targets_from_catalog',return_value=([target],[])),\
                      patch.object(current.core,'external_path',return_value=path),\
                      patch.object(current,'collect_target') as collect:
-                    current.main(['--state',folder])
+                    current.main(['--state',folder,'--samples','25'])
                 self.assertEqual(collect.call_count,calls)
+
+    def test_no_account_points_are_reserved_by_default(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with patch.object(current,'refresh_hotfixes',return_value={'encounters':{}}),\
+                 patch.object(current,'current_encounters',return_value={3445:encounter()}),\
+                 patch.object(current.core,'external_path',return_value=Path(folder)),\
+                 patch.object(current,'BudgetClient',side_effect=current.BudgetStop('stop')) as client:
+                with self.assertRaises(current.BudgetStop):current.main(['--state',folder])
+            self.assertEqual(client.call_args.args[1].reserve_points,0)
+
+    def test_partial_targets_are_collected_first(self):
+        targets=[dict(encounter(),encounterID=i,partition=1) for i in range(1,7)]
+        version=lambda i:current.fingerprint(targets[i-1],{})
+        jobs={'1-mythic':{'status':'complete','version':version(1),'samples':['a']*100,'lastAttempt':5},
+              '3-mythic':{'status':'pending','version':version(3),'samples':['a']*20,'lastAttempt':9},
+              '4-mythic':{'status':'pending','version':version(4),'samples':['a']*40,'lastAttempt':8},
+              '5-mythic':{'status':'pending','version':'before hotfix','samples':['a']*90,'lastAttempt':7},
+              '6-mythic':{'status':'failed','version':version(6),'samples':['a']*50,'lastAttempt':10}}
+        ordered=current.collection_order(targets,{'targets':jobs},{'encounters':{}})
+        self.assertEqual([t['encounterID'] for t in ordered],[4,3,2,1,5,6])
+
+    def test_every_target_reaches_25_kills_before_any_continues(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder);now=current.time.time();calls=[]
+            targets=[dict(encounter(),encounterID=i,partition=1,frozen=False) for i in (1,2,3)]
+            job=lambda i,kills:{'status':'pending','version':current.fingerprint(targets[i-1],{}),'generation':'1','samples':['a']*kills,'sampleCount':kills,'folder':'job'}
+            core.write_json(path/'hotfixes.json',{'checkedAt':now,'encounters':{}})
+            core.write_json(path/'catalog.json',{'checkedAt':now,'data':{}})
+            state={'targets':{'1-mythic':job(1,43),'2-mythic':job(2,20)}}
+            for i in (1,2):
+                entry=state['targets'][f'{i}-mythic']
+                core.write_json(path/'targets'/f'{i}-mythic'/entry['version']/'1/job.json',entry)
+            core.write_json(path/'state.json',state)
+            def collect(client,target,job,folder,wanted,max_pages,hotfix):
+                calls.append((target['encounterID'],len(job.get('samples',[])),wanted))
+                job.update(status='complete',samples=['a']*wanted,sampleCount=wanted,completedAt=now)
+            with patch.object(current,'current_encounters',return_value={3445:encounter()}),\
+                 patch.object(current,'targets_from_catalog',return_value=(targets,[])),\
+                 patch.object(current.core,'external_path',return_value=path),\
+                 patch.object(current,'collect_target',side_effect=collect):
+                current.main(['--state',folder])
+            self.assertEqual(calls,[(2,20,25),(3,0,25),(1,43,100),(2,25,100),(3,25,100)])
+            self.assertEqual({j['status'] for j in current.read_json(path/'state.json')['targets'].values()},{'complete'})
+
+    def test_failed_request_does_not_keep_its_target_first(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder);target=dict(encounter(),partition=1,frozen=False);now=current.time.time()
+            core.write_json(path/'hotfixes.json',{'checkedAt':now,'encounters':{}})
+            core.write_json(path/'catalog.json',{'checkedAt':now,'data':{}})
+            with patch.object(current,'current_encounters',return_value={3445:encounter()}),\
+                 patch.object(current,'targets_from_catalog',return_value=([target],[])),\
+                 patch.object(current.core,'external_path',return_value=path),\
+                 patch.object(current,'collect_target',side_effect=current.requests.RequestException('broken')):
+                with self.assertRaises(current.requests.RequestException):current.main(['--state',folder])
+            self.assertEqual(current.read_json(path/'state.json')['targets']['3445-mythic']['status'],'failed')
+
+    def test_outdated_ranking_page_continues_with_the_next_page(self):
+        with tempfile.TemporaryDirectory() as folder:
+            def discover(client,partition,page,samples,target,newer_than,killed_after,outdated):
+                self.assertEqual(killed_after,(1000+86400)*1000)
+                if page==1:
+                    outdated.append(('old',1))
+                    return []
+                return [('new',1),('new',2),('new',3)]
+            job={'version':'v','cacheGeneration':'g'}
+            kills=[sample(),sample(100000),sample(200000)]
+            for kill in kills:kill['report']['startTime']+=10**9
+            with patch.object(current.core,'discover',side_effect=discover),patch.object(current,'capture_target',side_effect=kills):
+                current.collect_target(Mock(),dict(encounter(),partition=1),job,Path(folder),3,5,{'date':1000,'digest':'d'})
+            self.assertEqual((job['status'],job['page'],job['rejected']),('complete',2,[]))
+
+    def test_dungeon_rankings_are_not_skipped_by_date(self):
+        # WCL dates a Mythic+ ranking up to days away from the boss pull.
+        with tempfile.TemporaryDirectory() as folder:
+            job={'version':'v','cacheGeneration':'g'}
+            with patch.object(current.core,'discover',return_value=[]) as discover:
+                current.collect_target(Mock(),dict(encounter(),partition=1,dungeon=True),job,Path(folder),3,5,{'date':1000,'digest':'d'})
+            self.assertEqual(discover.call_args.args[6],0)
+            self.assertEqual(job['status'],'insufficient-samples')
+
+    def partial_job(self,path,kills,status='pending'):
+        target=dict(encounter(),partition=1);version=current.fingerprint(target,{});folder=path/'job'
+        for i in range(kills):core.write_json(folder/f'kill-{i}.json',sample(i*100000))
+        state={'targets':{'3445-mythic':{'status':status,'version':version,'folder':'job','samples':[f'kill-{i}.json' for i in range(kills)]}}}
+        return target,state
+
+    def test_partial_targets_publish_from_25_kills(self):
+        for kills,status,published in ((24,'pending',False),(25,'pending',True),(25,'invalid',True),(40,'insufficient-samples',True)):
+            with self.subTest(kills=kills,status=status),tempfile.TemporaryDirectory() as folder:
+                path=Path(folder);data=path/'data';data.mkdir()
+                target,state=self.partial_job(path,kills,status)
+                current.save_partial_datasets(path,state,[target],{'encounters':{}})
+                with patch.object(current,'DATA',data):changes=current.publish(state,path)
+                self.assertEqual(changes,[f'- Added: Entombed Sentinels (Dungeon), Mythic, Retail: {kills} kills'] if published else [])
+                if published:
+                    entry=current.read_json(data/'collection.json')['Retail']['3445-mythic']
+                    self.assertEqual((entry['status'],entry['sampleCount']),('partial',kills))
+                    self.assertTrue(current.needs_refresh(entry,dict(target,frozen=False),entry['version'],100,0,0))
+
+    def test_partial_kills_from_before_a_hotfix_are_not_published(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder);target,state=self.partial_job(path,30)
+            current.save_partial_datasets(path,state,[target],{'encounters':{'3445':{'digest':'new','date':1}}})
+            self.assertNotIn('sampleCount',state['targets']['3445-mythic'])
+
+    def test_recollection_does_not_replace_a_larger_dataset_of_the_same_version(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder);data=path/'data';data.mkdir()
+            target,state=self.partial_job(path,30);version=state['targets']['3445-mythic']['version']
+            current.save_partial_datasets(path,state,[target],{'encounters':{}})
+            core.write_json(data/'collection.json',{'Retail':{'3445-mythic':{'version':version,'sampleCount':60}}})
+            with patch.object(current,'DATA',data):self.assertEqual(current.publish(state,path),[])
+            core.write_json(data/'collection.json',{'Retail':{'3445-mythic':{'version':'before hotfix','sampleCount':100}}})
+            with patch.object(current,'DATA',data):self.assertEqual(len(current.publish(state,path)),1)
+
+    def test_budget_stop_saves_partial_dataset(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder);now=current.time.time()
+            target,state=self.partial_job(path,25);target['frozen']=False
+            core.write_json(path/'state.json',state)
+            core.write_json(path/'hotfixes.json',{'checkedAt':now,'encounters':{}})
+            core.write_json(path/'catalog.json',{'checkedAt':now,'data':{}})
+            with patch.object(current,'current_encounters',return_value={3445:encounter()}),\
+                 patch.object(current,'targets_from_catalog',return_value=([target],[])),\
+                 patch.object(current.core,'external_path',return_value=path),\
+                 patch.object(current,'needs_refresh',side_effect=current.BudgetStop('stop')):
+                current.main(['--state',folder])
+            self.assertEqual(current.read_json(path/'state.json')['targets']['3445-mythic']['sampleCount'],25)
 
     def test_dungeon_casts_are_queried_only_within_boss_window(self):
         item=sample()
