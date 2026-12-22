@@ -30,15 +30,26 @@ private.GetEncounterInstanceName = function(map)
         or instance.name
 end
 
-private.Difficulties = { "normal", "heroic", "mythic" }
+-- private.Difficulties of Data/Encounters has the ones of the game type
+local ALL_DIFFICULTIES = { "normal", "heroic", "mythic" }
+
+---@param difficulty string|nil
+---@return string -- the highest difficulty of the game type for one it doesn't have
+private.GetAvailableDifficulty = function(difficulty)
+    for _, available in ipairs(private.Difficulties) do
+        if difficulty == available then return difficulty end
+    end
+    return private.Difficulties[#private.Difficulties]
+end
 
 ---@param difficultyID number
 ---@return string
 private.GetDifficultyKey = function(difficultyID)
     if not GetDifficultyInfo or not difficultyID then return "normal" end
     local _, _, isHeroic, isChallengeMode, displayHeroic, displayMythic = GetDifficultyInfo(difficultyID)
-    if displayMythic or isChallengeMode then return "mythic" end
-    if isHeroic or displayHeroic then return "heroic" end
+    if displayMythic or isChallengeMode then return private.GetAvailableDifficulty("mythic") end
+    -- the raids of Classic Era and Forever are flagged heroic
+    if isHeroic or displayHeroic then return private.GetAvailableDifficulty("heroic") end
     return "normal"
 end
 
@@ -57,7 +68,15 @@ end
 ---@return table[]
 private.GetReminders = function(encounterID, difficulty)
     local stored = private.db.profile.difficultyReminders[encounterID]
-    return stored and stored[difficulty] or private.db.profile.reminders[encounterID] or {}
+    local reminders = stored and stored[difficulty] or private.db.profile.reminders[encounterID]
+    -- the highest difficulty shows what was saved for the ones the game type doesn't have
+    if not reminders and stored and difficulty == private.Difficulties[#private.Difficulties] then
+        for _, other in ipairs(ALL_DIFFICULTIES) do
+            local missing = not tContains(private.Difficulties, other) and stored[other]
+            if missing and #missing > 0 then return missing end
+        end
+    end
+    return reminders or {}
 end
 
 ---@param encounterID number

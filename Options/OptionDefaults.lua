@@ -13,7 +13,7 @@ private.OptionDefaults = {
 		difficultyReminders = {},
 		timerRules = {},
 		editor = {
-			difficulty = "mythic",
+			difficulty = private.Difficulties[#private.Difficulties],
 			defaultEncounterDuration = 300,
 			replaySpeed = 1,
 		},

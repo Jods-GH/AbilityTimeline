@@ -2272,7 +2272,7 @@ local function SetEncounter(self, encounterParams)
     self.journalEncounterID = encounterParams.journalEncounterID
     self.journalInstanceID = encounterParams.journalInstanceID
     self.encounterID = encounterParams.dungeonEncounterID
-    self.difficulty = encounterParams.difficulty or private.db.profile.editor.difficulty
+    self.difficulty = private.GetAvailableDifficulty(encounterParams.difficulty or private.db.profile.editor.difficulty)
     private.db.profile.editor.difficulty = self.difficulty
     -- Classic Era has no Adventure Guide
     local instanceName = self.journalInstanceID and EJ_GetInstanceInfo and EJ_GetInstanceInfo(self.journalInstanceID)

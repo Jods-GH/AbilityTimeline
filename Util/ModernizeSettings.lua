@@ -240,6 +240,7 @@ private.modernize = function()
     if not private.db.profile.editor.defaultEncounterDuration then
         private.db.profile.editor.defaultEncounterDuration = 300
     end
+    private.db.profile.editor.difficulty = private.GetAvailableDifficulty(private.db.profile.editor.difficulty)
     if not private.db.profile.audioCountdownTime then
         private.db.profile.audioCountdownTime = 5
     end

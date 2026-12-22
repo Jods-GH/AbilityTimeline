@@ -1,5 +1,6 @@
 """Compile changed Lua with Lua 5.1 and exercise the real replay module offline."""
 from pathlib import Path
+import sys
 import unittest
 from lupa.lua51 import LuaRuntime
 
@@ -191,6 +192,62 @@ class ReplayTests(unittest.TestCase):
             filter(editor)
             assert(selections[123] == false and selections[456] == true)
             assert(#editor.bossTimings.stages[1].casts == 1)
+        ''')
+
+    def encounters(self, edition):
+        lua = LuaRuntime()
+        lua.execute('''
+            function tContains(t, value)
+                for _, v in pairs(t) do if v == value then return true end end
+                return false
+            end
+            function strtrim(text) return (text:gsub("^%s*(.-)%s*$", "%1")) end
+            info = {}
+            function GetDifficultyInfo() return unpack(info) end
+            app = { db = { profile = { reminders = {}, difficultyReminders = {} } } }
+        ''')
+        for path in [f"Data/Encounters/{edition}.lua", "Util/Encounters.lua"]:
+            lua.execute('assert(loadstring(...))("AbilityTimeline", app)', (ROOT / path).read_text(encoding="utf-8"))
+        return lua
+
+    def test_difficulties_of_the_game_type(self):
+        for edition in ("Retail", "Forever", "Mists", "Wrath", "TBC", "Vanilla"):
+            with self.subTest(edition=edition):
+                lua = self.encounters(edition)
+                highest = lua.eval('app.Difficulties[#app.Difficulties]')
+                self.assertEqual(lua.eval('app.GetAvailableDifficulty("mythic")'), highest)
+                self.assertEqual(lua.eval('app.GetAvailableDifficulty("normal")'), "normal")
+                lua.execute('info = { "Raid", "raid", true, false, false, false }')
+                self.assertEqual(lua.eval('app.GetDifficultyKey(9)'), "normal" if highest == "normal" else "heroic")
+                lua.execute('info = { "Challenge", "party", true, true, false, false }')
+                self.assertEqual(lua.eval('app.GetDifficultyKey(8)'), highest)
+
+    def test_fetcher_reads_difficulties_from_the_names(self):
+        sys.path.insert(0, str(ROOT / ".github/Scripts"))
+        from encounterFetcher import difficulties_of
+        names = {"1": "Normal", "5": "10 Player (Heroic)", "8": "Challenge Mode", "9": "40 Player", "16": "Mythic"}
+        rows = [{"MapID": "1", "DifficultyID": "9"}, {"MapID": "2", "DifficultyID": "8"},
+                {"MapID": "2", "DifficultyID": "5"}, {"MapID": "3", "DifficultyID": "16"},
+                {"MapID": "1", "DifficultyID": "0"}]
+        self.assertEqual(difficulties_of(rows, names, {1}), ["normal"])
+        self.assertEqual(difficulties_of(rows, names, {1, 2}), ["normal", "heroic"])
+        self.assertEqual(difficulties_of(rows, names, {1, 2, 3}), ["normal", "heroic", "mythic"])
+        self.assertEqual(difficulties_of([], names, {1}), [])
+
+    def test_reminders_of_missing_difficulties_stay_reachable(self):
+        lua = self.encounters("Vanilla")
+        lua.execute('''
+            local stored = app.db.profile.difficultyReminders
+            stored[1] = { heroic = {}, mythic = { { spellId = 1 } } }
+            assert(app.GetReminders(1, "normal")[1].spellId == 1 and app.HasReminders(1))
+            app.SetReminders(1, "normal", {})
+            assert(#app.GetReminders(1, "normal") == 0 and not app.HasReminders(1))
+            assert(#stored[1].mythic == 1)
+        ''')
+        lua = self.encounters("Retail")
+        lua.execute('''
+            app.db.profile.difficultyReminders[1] = { mythic = { { spellId = 1 } } }
+            assert(#app.GetReminders(1, "normal") == 0 and #app.GetReminders(1, "heroic") == 0)
         ''')
 
 
