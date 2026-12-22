@@ -293,7 +293,7 @@ class CurrentTests(unittest.TestCase):
                  patch.object(current.core,'external_path',return_value=path),\
                  patch.object(current,'collect_target',side_effect=collect):
                 current.main(['--state',folder])
-            self.assertEqual(calls,[(2,20,25),(3,0,25),(1,43,100),(2,25,100),(3,25,100)])
+            self.assertEqual(calls,[(2,20,25),(3,0,25),(1,43,50),(2,25,50),(3,25,50)])
             self.assertEqual({j['status'] for j in current.read_json(path/'state.json')['targets'].values()},{'complete'})
 
     def test_failed_request_does_not_keep_its_target_first(self):
@@ -389,7 +389,7 @@ class CurrentTests(unittest.TestCase):
                  {'id':2,'encounterID':3445,'kill':True,'startTime':30000,'endTime':60000}]}
         report=item['report'];report['fights']=[run];report['phases']=[{'encounterID':3445,'phases':[{'id':1}]}]
         client=Mock();client.query.side_effect=[{'reportData':{'report':report}},
-            {'reportData':{'report':{'revision':1,'events':{'data':[], 'nextPageTimestamp':None}}}}]
+            {'reportData':{'report':{'revision':1,'events':{'data':[], 'actors':[], 'abilities':[], 'nextPageTimestamp':None}}}}]
         target=dict(encounter(),dungeon=True,rankingID=999,difficultyID=10)
         result=current.capture_target(client,'synthetic',8,target)
         variables=client.query.call_args_list[1].args[1]
@@ -397,6 +397,7 @@ class CurrentTests(unittest.TestCase):
         self.assertEqual(result['fight']['encounterID'],3445)
         self.assertEqual(result['fight']['phaseTransitions'],[])
         result['events'] = [{'type':'cast','timestamp':41000,'sourceID':2,'abilityGameID':123}]
+        result['report']['masterData'] = sample()['report']['masterData']
         normalized = core.normalize(result, target)
         self.assertTrue(normalized['phaseFallback'])
         self.assertEqual(normalized['stages'][1]['casts'][0]['time'], 11)

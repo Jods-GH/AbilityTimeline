@@ -16,13 +16,14 @@ local function Answer(self, accepted)
     local question = self.question
     if not question then return end
     local checked = self.check.frame:IsShown() and self.check:GetValue()
+    local optionChecked = self.option.frame:IsShown() and self.option:GetValue()
     self.question = nil
     self.frame:Hide()
     self:Fire("OnClose")
     if accepted then
-        question.onAccept(checked)
+        question.onAccept(checked, optionChecked)
     elseif question.onBack then
-        question.onBack(checked)
+        question.onBack(checked, optionChecked)
     end
 end
 
@@ -34,10 +35,14 @@ local function OnAcquire(self)
     frame:SetFrameStrata("FULLSCREEN_DIALOG")
     frame:SetWidth(variables.width)
     local padding = variables.padding
-    local check = AceGUI:Create("AtCheckBox")
-    check.frame:SetParent(frame)
-    check:SetWidth(variables.width - padding * 2)
-    check.frame:SetPoint("TOPLEFT", frame.Text, "BOTTOMLEFT", 0, -padding)
+    local createCheck = function()
+        local check = AceGUI:Create("AtCheckBox")
+        check.frame:SetParent(frame)
+        check:SetWidth(variables.width - padding * 2)
+        return check
+    end
+    local option, check = createCheck(), createCheck()
+    option.frame:SetPoint("TOPLEFT", frame.Text, "BOTTOMLEFT", 0, -padding)
 
     local createButton = function(anchor)
         local button = AceGUI:Create("AtButton")
@@ -49,7 +54,7 @@ local function OnAcquire(self)
     end
     local back = createButton("BOTTOMLEFT")
     local accept = createButton("BOTTOMRIGHT")
-    self.check, self.back, self.accept = check, back, accept
+    self.option, self.check, self.back, self.accept = option, check, back, accept
     back:SetCallback("OnClick", function() Answer(self, false) end)
     accept:SetCallback("OnClick", function() Answer(self, true) end)
     ApplySettings(self)
@@ -65,15 +70,17 @@ local function OnRelease(self)
     self.active = false
     self.question = nil
     private.ThemeApply.StopEnterEffects(self.frame)
+    self.option:Release()
     self.check:Release()
     self.back:Release()
     self.accept:Release()
-    self.check, self.back, self.accept = nil, nil, nil
+    self.option, self.check, self.back, self.accept = nil, nil, nil, nil
     self.frame.Title:SetText("")
     self.frame.Text:SetText("")
 end
 
----asks { title, text, accept, acceptStyle, back, check, onAccept(checked), onBack(checked) }
+---asks { title, text, accept, acceptStyle, back, option, check, onAccept(checked, optionChecked),
+---onBack(checked, optionChecked) }
 local function SetQuestion(self, question)
     local frame = self.frame
     self.question = question
@@ -86,6 +93,11 @@ local function SetQuestion(self, question)
     if frame.EnableGamePadButton then
         frame:EnableGamePadButton(gamePad)
     end
+    local padding = variables.padding
+    self.option:SetLabel(withButton("PAD3", question.option) or "")
+    self.option:SetValue(false)
+    self.option.frame:SetShown(question.option ~= nil)
+    self.check.frame:SetPoint("TOPLEFT", question.option and self.option.frame or frame.Text, "BOTTOMLEFT", 0, -padding)
     self.check:SetLabel(withButton("PAD4", question.check) or "")
     self.check:SetValue(false)
     self.check.frame:SetShown(question.check ~= nil)
@@ -93,8 +105,8 @@ local function SetQuestion(self, question)
     self.accept:SetStyle(question.acceptStyle or "Primary")
     self.back:SetText(withButton("PAD2", question.back) or "")
     self.back.frame:SetShown(question.back ~= nil)
-    local padding = variables.padding
     frame:SetHeight(variables.headerHeight + padding * 3 + frame.Text:GetStringHeight() +
+        (question.option and self.option.frame:GetHeight() + padding or 0) +
         (question.check and self.check.frame:GetHeight() + padding or 0) + variables.buttonHeight + padding)
     frame:Show()
 end
@@ -133,6 +145,8 @@ local function Constructor()
                 Answer(widget, true)
             elseif button == "PAD2" then
                 Answer(widget, false)
+            elseif button == "PAD3" and widget.question and widget.question.option then
+                widget.option:SetValue(not widget.option:GetValue())
             elseif button == "PAD4" and widget.question and widget.question.check then
                 widget.check:SetValue(not widget.check:GetValue())
             end

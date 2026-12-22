@@ -24,6 +24,7 @@ private.manager.SOURCES                        = {
    DBM = "DBM",
    Reminder = "Reminder",
    BossReplay = "BossReplay",
+   BossTimings = "BossTimings",
    Addon = "Addon",
 }
 -- Addon timers with a sourceID are told apart in countdown timer selections

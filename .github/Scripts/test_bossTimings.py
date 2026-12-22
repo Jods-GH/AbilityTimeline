@@ -251,17 +251,20 @@ class CollectorTests(unittest.TestCase):
 
     def test_empty_page_still_follows_cursor(self):
         item = sample()
+        source, ability = {"id": 2, "guid": 999, "type": "Boss", "name": "NPC"}, {"guid": 123, "name": "Spell"}
+        named = [{"timestamp": e["timestamp"], "type": e["type"], "source": source, "ability": ability} for e in item["events"]]
         class FakeClient:
             def __init__(self):
                 self.calls = []
-            def query(self, body, variables):
+            def query(self, body, variables, convert=None):
                 self.calls.append(variables)
                 if len(self.calls) == 1:
                     report = item["report"]
                 else:
-                    report = {"revision": 1, "events": {"data": [] if len(self.calls) == 2 else item["events"],
+                    report = {"revision": 1, "events": {"data": [] if len(self.calls) == 2 else named,
                               "nextPageTimestamp": 10000 if len(self.calls) == 2 else None}}
-                return {"reportData": {"report": report}}
+                data = {"reportData": {"report": report}}
+                return convert(data) if convert else data
         client = FakeClient()
         result = fetcher.capture_fight(client, "synthetic", 1)
         self.assertEqual(len(client.calls), 3)

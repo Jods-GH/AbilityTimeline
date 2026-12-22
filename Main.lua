@@ -13,10 +13,11 @@ local BREAK_PREFIX = "D5"
 ---@class MyAddon : AceAddon-3.0, AceConsole-3.0, AceConfig-3.0, AceGUI-3.0, AceConfigDialog-3.0
 local AbilityTimeline = LibStub("AceAddon-3.0"):NewAddon("AbilityTimeline", "AceConsole-3.0", "AceEvent-3.0")
 
----without the encounter timeline of retail every boss timer comes from a boss mod
+---without the encounter timeline of retail every boss timer comes from a boss mod or the Warcraft Logs timers
 ---@return boolean
 local function needsBossModWarning()
-    return not private.isRetail and not private.manager.hasBossMod() and not private.db.profile.disableBossModWarning
+    return not private.isRetail and not private.manager.hasBossMod() and not private.usesBossTimings() and
+        not private.db.profile.disableBossModWarning
 end
 
 function AbilityTimeline:OnInitialize()
@@ -64,7 +65,8 @@ function AbilityTimeline:OnInitialize()
         AbilityTimeline:Print(private.getLocalisation("AccessOptionsMessage"))
     end
     if needsBossModWarning() then
-        AbilityTimeline:Print(private.getLocalisation("NoBossModClassicMessage"))
+        AbilityTimeline:Print(private.getLocalisation(private.canUseBossTimings() and "NoBossModTimingsMessage" or
+            "NoBossModClassicMessage"))
     end
     local category = private.RegisterOptionsPage()
     AceConfig:RegisterOptionsTable(private.PROFILES_OPTIONS, AceDBOptions:GetOptionsTable(private.db))
@@ -394,18 +396,26 @@ local function checkLoginPrompts()
     if InCombatLockdown() or IsEncounterInProgress() then return end
     bossModWarningDue = false
     bossModWarningShown = true
-    local onClose = function(dontShow)
+    local canUseTimings = private.canUseBossTimings()
+    local onClose = function(dontShow, useTimings)
         bossModWarningShown = false
         if dontShow then
             private.db.profile.disableBossModWarning = true
+        end
+        if useTimings then
+            private.db.profile.useBossTimings = true
+            private.RefreshTimingsEditor()
+        end
+        if dontShow or useTimings then
             private.RefreshSettingsPage()
         end
         checkLoginPrompts()
     end
     private.AskQuestion({
         title = private.getLocalisation("BossModWarningTitle"),
-        text = private.getLocalisation("BossModWarningText"),
+        text = private.getLocalisation(canUseTimings and "BossModWarningTextTimings" or "BossModWarningText"),
         accept = OKAY,
+        option = canUseTimings and private.getLocalisation("BossModWarningUseTimings") or nil,
         check = private.getLocalisation("BossModWarningDontShow"),
         onAccept = onClose,
         onBack = onClose,
@@ -455,7 +465,9 @@ function AbilityTimeline:ENCOUNTER_START(event, encounterID, encounterName, diff
         C_ChatInfo.SendChatMessage(private.getLocalisation("CurrentlyBusyInEncounter"):format(encounterName, name), "DND")
     end
 
-    private.createReminders(encounterID, private.GetDifficultyKey(difficultyID))
+    local difficulty = private.GetDifficultyKey(difficultyID)
+    private.createReminders(encounterID, difficulty)
+    private.startBossTimings(encounterID, difficulty)
 end
 
 function AbilityTimeline:ENCOUNTER_END(event, encounterID, encounterName, difficultyID, groupSize, playerDifficultyID,
@@ -464,6 +476,7 @@ function AbilityTimeline:ENCOUNTER_END(event, encounterID, encounterName, diffic
     tostring(encounterName) .. " " .. tostring(encounterID) .. ", success: " .. tostring(success))
 
     private.cancelSheduledReminders()
+    private.stopBossTimings()
     if private.db.profile.disableAllOnEncounterEnd then
         private.manager.removeAllEvents(private.manager.SOURCES.Reminder)
     end

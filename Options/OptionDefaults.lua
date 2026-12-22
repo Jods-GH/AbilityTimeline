@@ -22,6 +22,7 @@ private.OptionDefaults = {
 		enableDNDMessage = true,
 		disableLoginMessage = false,
 		disableBossModWarning = false,
+		useBossTimings = false,
 		disableVersionCheckMessage = false,
 		disableReadyCheck = false,
 		disableBreakTimer = false,

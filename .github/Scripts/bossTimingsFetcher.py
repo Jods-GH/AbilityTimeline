@@ -64,7 +64,7 @@ class Client:
         self.token = None
         self.session = requests.Session()
 
-    def query(self, body, variables, cache=True):
+    def query(self, body, variables, cache=True, convert=None):
         query = "query(" + body[0] + "){ " + RATE + " " + body[1] + " }" if body[0] else "{ " + RATE + " " + body[1] + " }"
         payload = {"query": query, "variables": variables}
         digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
@@ -98,6 +98,8 @@ class Client:
         self.previous = current
         log.info("Requests: %d/%d; measured points since baseline: %.2f; hourly usage: %.2f/%d",
                  self.requests, self.max_requests, self.spent, current, rate["limitPerHour"])
+        if convert:
+            data = convert(data)
         if cache:
             write_json(path, data)
         if current >= rate["limitPerHour"]:
@@ -155,15 +157,87 @@ def discover(client, partition, page, samples, target=None, newer_than=None, kil
     return candidates
 
 
-def capture_fight(client, code, fight_id, target=None):
+# Cast events name their source directly. Its type is Boss or NPC for enemies and the class for players.
+NPC_SOURCES = ("Boss", "NPC")
+PLAYER_SOURCES = ("DeathKnight", "DemonHunter", "Druid", "Evoker", "Hunter", "Mage", "Monk", "Paladin",
+                  "Priest", "Rogue", "Shaman", "Warlock", "Warrior")
+EVENT_FIELDS = ("timestamp", "type", "isMelee", "isFake", "sourceInstance", "sourceInstanceID")
+
+
+def convert_casts(data):
+    """Reduce a page of named cast events to IDs plus lists of its NPCs and spells.
+
+    Runs before the page is cached: the raw events also name the players hit."""
+    report = data["reportData"]["report"]
+    page = report["events"]
+    if not isinstance(page["data"], list):
+        raise ValueError("Unrecognized event JSON")
+    events, actors, abilities = [], {}, {}
+    for event in page["data"]:
+        source = event.get("source")
+        # The environment has no NPC ID; mind-controlled players can be hostile casters.
+        if not source or source["guid"] == 0 or source["type"] in PLAYER_SOURCES:
+            continue
+        if source["type"] not in NPC_SOURCES:
+            raise ValueError(f'Unknown cast source type {source["type"]!r}')
+        ability = event["ability"]
+        actors[source["id"]] = {"id": source["id"], "gameID": source["guid"], "name": source.get("name") or "",
+                                "type": "NPC", "subType": source["type"]}
+        abilities[ability["guid"]] = {"gameID": ability["guid"], "name": ability.get("name")}
+        events.append(dict({key: event[key] for key in EVENT_FIELDS if key in event},
+                           sourceID=source["id"], abilityGameID=ability["guid"]))
+    return {"reportData": {"report": {"revision": report["revision"], "events": {
+        "data": events, "actors": list(actors.values()), "abilities": list(abilities.values()),
+        "nextPageTimestamp": page["nextPageTimestamp"]}}}}
+
+
+def capture_casts(client, code, fight_id, report, start, end):
+    """Fetch the enemy casts of a time window and add their NPCs and spells to the report."""
+    events, actors, abilities, cursor = [], {}, {}, start
+    while True:
+        # Names inside the events avoid the actor and ability lists of masterData, which cost a point per report.
+        page = client.query(("$code:String!,$ids:[Int]!,$start:Float!,$end:Float!",
+            "reportData { report(code:$code) { revision events(fightIDs:$ids,startTime:$start,endTime:$end,"
+            "dataType:Casts,hostilityType:Enemies,limit:1000,useAbilityIDs:false,useActorIDs:false) "
+            "{ data nextPageTimestamp } } }"),
+            {"code": code, "ids": [fight_id], "start": cursor, "end": end}, convert=convert_casts)
+        part = page["reportData"]["report"]
+        if part["revision"] != report["revision"]:
+            raise ValueError("Report revision changed; use a fresh cache directory or refresh this target")
+        paginator = part["events"]
+        events.extend(paginator["data"])
+        actors.update((a["id"], a) for a in paginator["actors"])
+        abilities.update((a["gameID"], a) for a in paginator["abilities"])
+        next_time = paginator["nextPageTimestamp"]
+        if next_time is None:
+            break
+        if next_time <= cursor or next_time > end:
+            raise ValueError("Invalid event pagination cursor")
+        cursor = next_time
+    report["masterData"].update(actors=list(actors.values()), abilities=list(abilities.values()))
+    return events
+
+
+def version_query(game_version):
+    """Any use of masterData costs a point, so callers pass the version once they know it."""
+    return "masterData { gameVersion } " if game_version is None else ""
+
+
+def apply_version(report, game_version):
+    if report and game_version is not None:
+        report["masterData"] = {"gameVersion": game_version}
+
+
+def capture_fight(client, code, fight_id, target=None, game_version=None):
     target = target or PILOT
     data = client.query(("$code:String!,$ids:[Int]!",
         "reportData { report(code:$code) { code revision startTime visibility zone { id } "
-        "masterData { gameVersion actors(type:\"NPC\") { id gameID name type subType } abilities { gameID name } } "
+        + version_query(game_version) +
         "phases { encounterID phases { id } } "
         "fights(fightIDs:$ids) { id encounterID difficulty size kill startTime endTime phaseTransitions { id startTime } } } }"),
         {"code": code, "ids": [fight_id]})
     report = data["reportData"]["report"]
+    apply_version(report, game_version)
     if not report or report["visibility"] != "public":
         raise ValueError("The pilot only collects public reports")
     if not report_matches(report, target):
@@ -176,26 +250,7 @@ def capture_fight(client, code, fight_id, target=None):
         raise ValueError("Requested fight does not match the encounter/difficulty target")
     if target.get("size") and fight.get("size") != target["size"]:
         raise ValueError("Requested fight does not match raid size")
-    events, cursor = [], fight["startTime"]
-    while True:
-        page = client.query(("$code:String!,$ids:[Int]!,$start:Float!,$end:Float!",
-            "reportData { report(code:$code) { revision events(fightIDs:$ids,startTime:$start,endTime:$end,"
-            "dataType:Casts,hostilityType:Enemies,limit:1000,useAbilityIDs:true,useActorIDs:true) "
-            "{ data nextPageTimestamp } } }"),
-            {"code": code, "ids": [fight_id], "start": cursor, "end": fight["endTime"]})
-        part = page["reportData"]["report"]
-        if part["revision"] != report["revision"]:
-            raise ValueError("Report revision changed; use a fresh cache directory")
-        paginator = part["events"]
-        if not isinstance(paginator["data"], list):
-            raise ValueError("Unrecognized event JSON; cached response retained for inspection")
-        events.extend(paginator["data"])
-        next_time = paginator["nextPageTimestamp"]
-        if next_time is None:
-            break
-        if next_time <= cursor or next_time > fight["endTime"]:
-            raise ValueError("Invalid event pagination cursor")
-        cursor = next_time
+    events = capture_casts(client, code, fight_id, report, fight["startTime"], fight["endTime"])
     return {"report": report, "fight": fight, "events": events, "edition": target["edition"],
             "apiHost": EDITIONS[target["edition"]]["host"]}
 

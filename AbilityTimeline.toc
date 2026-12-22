@@ -145,6 +145,7 @@ Plugins\TimerRules.lua
 Plugins\EncounterTimeline.lua
 Plugins\Dbm.lua
 Plugins\BigWigs.lua
+Plugins\BossTimings.lua
 
 # Core
 Options\OptionDefaults.lua

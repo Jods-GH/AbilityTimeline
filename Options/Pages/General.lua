@@ -27,6 +27,9 @@ disableBreakTimer.hidden = private.manager.hasBossMod
 local disableBossModWarning = toggle("disableBossModWarning")
 disableBossModWarning.hidden = function() return private.isRetail end
 
+local useBossTimings = toggle("useBossTimings", private.RefreshTimingsEditor)
+useBossTimings.hidden = function() return not private.canUseBossTimings() end
+
 local timelineHeading ={ kind = "Heading", name = L("SettingsSectionTimeline") }
 timelineHeading.hidden = useTimelineModule.hidden
 
@@ -108,6 +111,7 @@ private.RegisterSettingsPage({
             hidden = function() return not private.db.profile.useAudioCountdowns end,
         },
         { kind = "Heading", name = L("SettingsSectionOtherTimers") },
+        useBossTimings,
         toggle("disableAllBlizzTimers", function()
             if private.refreshEncounterTimelineVisibility then
                 private.refreshEncounterTimelineVisibility()

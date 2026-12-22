@@ -3,7 +3,7 @@ local appName, app = ...
 local private = app
 local issecretvalue = issecretvalue or function() return false end
 
--- boss timer rules: a BigWigs or DBM bar of the running encounter matched by its spell ID or a part of its text gets
+-- boss timer rules: a boss timer of the running encounter matched by its spell ID or a part of its text gets
 -- another name, color, glow, displays, countdown, speech or sound. Saved per encounter in
 -- private.db.profile.timerRules, edited on the Boss timers tab of the timings editor
 

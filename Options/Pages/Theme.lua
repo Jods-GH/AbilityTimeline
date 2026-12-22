@@ -37,7 +37,8 @@ private.GetThemeDialog = function()
 end
 
 ---asks question: { title, text, accept, acceptStyle (Primary or Danger), back (no button without), check (the check
----box's label, none without), onAccept(checked), onBack(checked) }
+---box's label, none without), option (the label of a check box above it, none without),
+---onAccept(checked, optionChecked), onBack(checked, optionChecked) }
 ---@param question table
 local ask = function(question)
     if dialog then dialog.frame:Hide() end

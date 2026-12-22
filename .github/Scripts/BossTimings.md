@@ -14,7 +14,16 @@ and credentials are never written to the collection state.
 
 ## Editions
 
-Use `--current --edition Retail|Forever|Mists|Wrath|TBC|Vanilla` (default Retail).
+Use `--current --edition Auto|Retail|Forever|Mists|Wrath|TBC|Vanilla` (default Retail).
+`Auto` prepares every edition in the order Retail, Forever, Mists, Wrath, TBC,
+Vanilla, brings all of them to 25 kills per target and then continues each to the
+full sample count. Editions without missing kills cost at most their daily catalog
+check. All editions share the point budget and the `--max-requests` limit of the
+run. An edition that fails is logged as an error and dropped while the others
+continue; the run fails only when every edition fails. With `--publish`, `Auto`
+publishes every edition and writes one combined `--summary`.
+Do not call the CLI with `--samples 25` and later with `--samples 50` to get the
+same order: the first call completes its targets and the second starts them over.
 Each reads its own maintained `Data/Encounters/<Edition>.lua` current roster.
 Retail uses `www.warcraftlogs.com`, Forever `forever.warcraftlogs.com`, Vanilla
 `vanilla.warcraftlogs.com`; Mists uses `classic.warcraftlogs.com`,
@@ -105,13 +114,17 @@ set "WCL_CLIENT_SECRET=your-client-secret"
 python -B .github\Scripts\bossTimingsFetcher.py --current --plan
 python -B .github\Scripts\bossTimingsFetcher.py --current
 python -B .github\Scripts\bossTimingsFetcher.py --current --publish
+python -B .github\Scripts\bossTimingsFetcher.py --current --edition Auto
+python -B .github\Scripts\bossTimingsFetcher.py --current --edition Auto --publish
 python -B .github\Scripts\bossTimingsFetcher.py --current --edition Mists --plan
 python -B .github\Scripts\bossTimingsFetcher.py --current --edition Mists --samples 3
 python -B .github\Scripts\bossTimingsFetcher.py --current --edition Mists --publish
 ```
 
 `--plan` checks current mappings without fetching fights. `--current` aims for
-100 distinct kills per encounter/difficulty, resuming across bounded runs.
+50 distinct kills per encounter/difficulty, resuming across bounded runs.
+Targets that already have 50 or more kills of the current version are finished and
+keep all of them.
 Datasets are published from 25 kills on (`PUBLISH_SAMPLES`) and grow with later
 runs until they reach the full sample count. A `--samples` below 25 publishes once
 that count is complete.
@@ -171,7 +184,8 @@ even after a local cache is lost. `/reload` loads published observations.
   Raid rankings carry the exact kill time, so older kills are skipped without
   requesting their reports, and a page of only older kills continues with the next
   page. Mythic+ ranking dates can be days away from the boss pull, so dungeon kills
-  are checked after capture.
+  are checked against the boss pull's start time in the report details, before their
+  casts are requested.
 - Unchanged targets with enough samples need no ranking/event requests.
   By default there is no age-based recollection. `--refresh-days 30` enables an
   optional fallback for active zones; unpublished/silent changes cannot be
@@ -211,12 +225,36 @@ WCL also limits database points per hour, separately from the account points;
 every request logs their usage. Their exhaustion (`no database points remaining`)
 is a normal budget stop, possible while account points are left.
 
+A kill costs about two points: one for the report details and one for its casts.
+Any use of `masterData` would add a point, so casts are requested with
+`useActorIDs:false, useAbilityIDs:false` and name their NPC and spell themselves:
+`source.guid` is the NPC ID, `source.type` the NPC's subtype and `ability.guid` the
+spell ID. `convert_casts` turns each page into the stored sample format, whose
+`masterData` lists only the NPCs and spells that cast. The raw events also name the
+players hit; the conversion drops targets and player casters before the page reaches
+the request cache or the uploaded artifact. Casts without a source or from the
+environment are dropped too. Sources of type `Boss` and `NPC` are kept, sources with
+a class name are players, and any other type rejects the kill instead of guessing.
+`gameVersion` exists only in `masterData`: it is requested until a target's first
+kill is accepted, stored in the job and reused for its later kills. A later report of
+another version in the same ranking would therefore go unnoticed.
+
+`compareCastFormats.py` fetches a few kills per edition in the old and the new
+format, compares their normalized casts and lists the source types it saw. It needs
+the WCL credentials, costs about 50 points and changes no collected kills. A
+maintainer run on Retail, Forever, Mists and Wrath found all kills identical, with
+the source types `Boss` and `NPC`:
+
+```bat
+python -B .github\Scripts\compareCastFormats.py
+```
+
 A 429 saves a cooldown and stops without retrying. Budget exhaustion checkpoints
 progress and exits normally. There are no reset sleeps or automatic retry loops.
 A run first brings every target to 25 kills, then continues them to the full sample
-count. In both passes, targets with kills of the current version go first, the ones
+count. With `Auto`, both passes cover every edition. In both passes, targets with kills of the current version go first, the ones
 with the most kills leading; the rest follow by their last attempt, unstarted ones first.
-Transport/schema/rate-data failures stop the invocation; the target keeps its kills
+Transport/schema/rate-data failures stop the edition, and with a single edition the invocation; the target keeps its kills
 but loses its priority, so it cannot block the other targets. A ranked report WCL
 refuses to show (`You do not have permission to view this report` for private
 or deleted reports, `This report has been archived` for archived ones) is skipped like any other rejected fight. Individual invalid
@@ -304,14 +342,14 @@ Live BigWigs/DBM stage numbering remains a separate integration concern.
 
 ## Static-data workflow
 
-`Gather Data` collects a WCL batch hourly and during the weekly static
-refresh when WCL secrets are configured, using the account's remaining points.
-Manual runs can cap a run with `boss_timing_max_points` and
+`Gather Data` collects a WCL batch at 09:17 and 21:17 UTC when WCL secrets are
+configured. Scheduled batches use edition `Auto` and the account's remaining points.
+They never wait for an hourly reset. The weekly run on Wednesday only refreshes static
+data. Manual runs can cap a run with `boss_timing_max_points` and
 `boss_timing_max_requests` (empty means no cap). `--publish --summary PATH`
 writes the added or updated datasets (boss, instance, difficulty, edition, kill
-count) as a Markdown list, which the workflow puts into the data pull request body. Scheduled batches rotate through Retail, Forever, Mists, Wrath, TBC and Vanilla
-by UTC hour, sharing the same restored budget. Manual runs select one
-edition through `boss_timing_edition` (Retail by default). The encounter/cooldown fetchers remain
+count) as a Markdown list, which the workflow puts into the data pull request body. Manual runs select the
+edition through `boss_timing_edition` (`Auto` by default). The encounter/cooldown fetchers remain
 weekly or manual. Manual WCL collection is opt-in. Workflow concurrency prevents
 overlapping runs; cache restore/save retains state, including on failures, and
 an artifact contains coverage/captures for review. Datasets with at least 25 kills enter the

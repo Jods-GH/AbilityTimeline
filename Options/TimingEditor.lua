@@ -59,6 +59,13 @@ private.closeTimingsEditor = function()
     private.TIMINGS_EDITOR_WINDOW = nil
 end
 
+---draws an open editor again, e.g. after the timers its rules change were turned on
+private.RefreshTimingsEditor = function()
+    if private.TIMINGS_EDITOR_WINDOW then
+        private.TIMINGS_EDITOR_WINDOW:ApplySettings()
+    end
+end
+
 local createTimingsEditorFrame = function()
     private.Debug("Creating Timings Editor Frame")
     private.TIMINGS_EDITOR_WINDOW = AceGUI:Create("AtTimingsEditorDataFrame")

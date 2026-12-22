@@ -3,7 +3,7 @@ name: Gather Data
 on:
   schedule:
     - cron: '0 6 * * WED'
-    - cron: '17 * * * *'
+    - cron: '17 9,21 * * *'
   workflow_dispatch:
     inputs:
       collect_boss_timings:
@@ -11,14 +11,14 @@ on:
         type: boolean
         default: false
       boss_timing_edition:
-        description: 'Edition to collect (scheduled runs rotate editions)'
+        description: 'Edition to collect (Auto collects every edition that still needs kills)'
         type: choice
-        options: [Retail, Forever, Mists, Wrath, TBC, Vanilla]
-        default: Retail
+        options: [Auto, Retail, Forever, Mists, Wrath, TBC, Vanilla]
+        default: Auto
       boss_timing_samples:
         description: 'Target kills per encounter/difficulty (resumed across runs)'
         type: number
-        default: 100
+        default: 50
       boss_timing_max_points:
         description: 'Optional cap on WCL points for this run (empty = use the account limit)'
         type: string
@@ -51,18 +51,18 @@ jobs:
         run: pip install requests beautifulsoup4
 
       - name: Run encounter fetcher
-        if: github.event.schedule != '17 * * * *'
+        if: github.event.schedule != '17 9,21 * * *'
         run: |
           python .github/Scripts/encounterFetcher.py
 
       - name: Run cooldown fetcher
-        if: github.event.schedule != '17 * * * *'
+        if: github.event.schedule != '17 9,21 * * *'
         run: |
           python .github/Scripts/cooldownFetcher.py
 
       - name: Check WCL configuration
         id: wcl
-        if: github.event_name == 'schedule' || inputs.collect_boss_timings
+        if: github.event.schedule == '17 9,21 * * *' || inputs.collect_boss_timings
         env:
           WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
           WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
@@ -85,15 +85,11 @@ jobs:
         env:
           WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
           WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
-          WCL_EDITION: ${{ inputs.boss_timing_edition }}
-          WCL_SAMPLES: ${{ inputs.boss_timing_samples || 100 }}
+          WCL_EDITION: ${{ inputs.boss_timing_edition || 'Auto' }}
+          WCL_SAMPLES: ${{ inputs.boss_timing_samples || 50 }}
           WCL_MAX_POINTS: ${{ inputs.boss_timing_max_points }}
           WCL_MAX_REQUESTS: ${{ inputs.boss_timing_max_requests }}
         run: |
-          if [ -z "$WCL_EDITION" ]; then
-            editions=(Retail Forever Mists Wrath TBC Vanilla)
-            WCL_EDITION="${editions[$(( $(date -u +%s) / 3600 % ${#editions[@]} ))]}"
-          fi
           limits=()
           if [ -n "$WCL_MAX_POINTS" ]; then limits+=(--max-points "$WCL_MAX_POINTS"); fi
           if [ -n "$WCL_MAX_REQUESTS" ]; then limits+=(--max-requests "$WCL_MAX_REQUESTS"); fi

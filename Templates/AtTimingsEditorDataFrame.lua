@@ -1224,6 +1224,17 @@ local scrollTabs = function(self, offset)
     self:RefreshTabs()
 end
 
+---whether anything gives the timers boss timer rules change
+---@return boolean
+local hasRuleTimers = function()
+    return private.manager.hasBossMod() or private.usesBossTimings()
+end
+
+---@return string
+local getNoRulesText = function()
+    return L(private.canUseBossTimings() and "EditorRulesNoBossModTimings" or "EditorRulesNoBossMod")
+end
+
 ---draws the stage tabs, a strip that scrolls with its arrows when they don't fit
 ---@param self AtTimingsEditorDataFrame
 local function RefreshTabs(self)
@@ -1286,7 +1297,7 @@ local function RefreshTabs(self)
     trim(self.tabs)
     self.rulesButton.atStyle = self.mode == "rules" and "Primary" or "Plain"
     ThemedWidgets.DrawButton(self.rulesButton)
-    -- stages and boss timer rules both come from the boss mods
+    -- stages come from the boss mods, the timers of boss timer rules from the Warcraft Logs timers as well
     local usesStages = #stages > 1 or stages[1] ~= 1
     local noBossMod = not private.manager.hasBossMod()
     self.noBossMod:ClearAllPoints()
@@ -1298,8 +1309,12 @@ local function RefreshTabs(self)
     end
     ThemeApply.FontRole(self.noBossMod, self.mode == "rules" and "Title" or "Control")
     self.noBossMod:SetTextColor(ThemeApply.Color("Danger"))
-    self.noBossMod:SetText(L(self.mode == "rules" and "EditorRulesNoBossMod" or "EditorNoBossMod"))
-    self.noBossMod:SetShown(noBossMod and (usesStages or self.mode == "rules"))
+    self.noBossMod:SetText(self.mode == "rules" and getNoRulesText() or L("EditorNoBossMod"))
+    if self.mode == "rules" then
+        self.noBossMod:SetShown(not hasRuleTimers())
+    else
+        self.noBossMod:SetShown(noBossMod and usesStages)
+    end
 end
 
 ---the "for" suggestions for the word being typed: group members, the tag words, groups and classes
@@ -2015,7 +2030,7 @@ refreshView = function(self)
         part:SetShown(not rules)
     end
     self.rulesView:SetShown(rules)
-    setButtonEnabled(self.addButton, not rules or private.manager.hasBossMod())
+    setButtonEnabled(self.addButton, not rules or hasRuleTimers())
     self.addButton:SetText(L(rules and "EditorAddRule" or "EditorAddReminder"))
     self.addButton:SetWidth(self.addButton:GetFontString():GetStringWidth() + 28)
     setButtonEnabled(self.replayButton, not rules)
@@ -2396,7 +2411,7 @@ local function Constructor()
     widget.addButton:HookScript("OnEnter", function(button)
         if not button:IsEnabled() then
             GameTooltip:SetOwner(button, "ANCHOR_TOP")
-            GameTooltip:AddLine(L("EditorRulesNoBossMod"), 1, 1, 1, true)
+            GameTooltip:AddLine(getNoRulesText(), 1, 1, 1, true)
             GameTooltip:Show()
         end
     end)
