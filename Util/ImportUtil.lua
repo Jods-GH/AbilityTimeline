@@ -199,6 +199,9 @@ end
 -- Parse JSON format
 ---@param jsonText string JSON text containing reminder data
 ---@return table array of parsed reminders
+---@return number|nil encounterID
+---@return table|nil rules
+---@return string|nil errorMsg
 function ImportUtil:ParseJSONFormat(jsonText)
     local reminders = {}
     local rules = {}
@@ -472,6 +475,8 @@ end
 -- Parse encoded format (CBOR + compression + base64)
 ---@param encodedText string Encoded string
 ---@return table array of parsed reminders
+---@return table|nil rules
+---@return string|nil errorMsg
 function ImportUtil:ParseEncodedFormat(text)
     local reminders, rules = {}, {}
 

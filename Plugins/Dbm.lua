@@ -76,7 +76,7 @@ local function TimerStarted(event, timerId, timerMsg, timerDuration, timerIcon, 
                 eventinfo.iconFileID = 134400 -- 134400 is the ? icon
             end
         elseif string.find(timerIcon, "/") then
-            local icon = GetFileIDFromPath(iconpath)
+            local icon = GetFileIDFromPath(timerIcon)
             if icon then
                 eventinfo.iconFileID = icon
             else

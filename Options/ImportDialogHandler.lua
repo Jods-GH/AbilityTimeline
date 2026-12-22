@@ -140,11 +140,14 @@ private.createImportDialog = function(editorWindow, encounterID, initialImportTe
     local close = closeImportDialog
     dialog.closeButton:SetScript("OnClick", close)
 
+    local placeholder = createLabel("Label")
+    placeholder:SetText(L("ImportTextPlaceholder"))
+    dialog:AddChild(placeholder)
     local importText = AceGUI:Create("AtMultiLineEditBox")
     dialog.atEncounterID = encounterID
     dialog.atDifficulty = difficulty
     dialog.atImportText = importText
-    importText:SetLabel(L("ImportTextPlaceholder"))
+    importText:SetLabel("")
     importText:SetFullWidth(true)
     importText:SetNumLines(variables.importLines)
     importText:DisableButton(true)

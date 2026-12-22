@@ -888,7 +888,7 @@ private.RegisterTheme({
             tape("TOPRIGHT", -6, -35, "TapeBlue"),
             { File = "doodle_plane", Color = "Ink", Alpha = 0.35, Point = "BOTTOMRIGHT", X = -70, Y = 18, Size = { 28, 28 } },
             { File = "doodle_heart", Color = "Heart", Alpha = 0.6, Point = "BOTTOMRIGHT", X = -38, Y = 16, Size = { 18, 18 } },
-            { File = "doodle_sun", Color = "Ink", Alpha = 0.3, Point = "BOTTOMLEFT", X = 30, Y = 52, Size = { 30, 30 } },
+            { File = "doodle_sun", Color = "Ink", Alpha = 0.3, Point = "BOTTOMLEFT", X = 30, Y = 80, Size = { 30, 30 } },
         }),
         Dialog = window({
             tape("TOPLEFT", 6, 35, "TapePink"),

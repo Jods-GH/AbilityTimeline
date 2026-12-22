@@ -18,13 +18,94 @@ on:
       - '.gitattributes'
   workflow_dispatch:
 concurrency:
-  group: "release"
+  # by branch, testing another one doesn't cancel an alpha build
+  group: "release-${{ github.ref }}"
   cancel-in-progress: true  
+# the tests run the newest version of other people's tools, they get no secrets and can't write
+permissions:
+  contents: read
+
 # a workflow is built up as jobs, and within these jobs are steps
 jobs:
 
+  # nothing is published unless both of these pass. They run by hand on any branch, see "release" below
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone project
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # the libraries players get, without uploading anything
+      - name: Download libraries
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -d -z
+
+      - name: Test
+        run: python3 tests/run.py --checks --addon .release/AbilityTimeline
+
+      - name: Check that broken tests are noticed
+        run: python3 tests/run.py --selftest --addon .release/AbilityTimeline
+
+  simulator:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone project
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # the libraries players get, without uploading anything
+      - name: Download libraries
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -d -z
+
+      - name: Test
+        run: python3 tests/run.py --sim --addon .release/AbilityTimeline
+
+      - name: Keep the simulator's output
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulator-output
+          path: work/sim/*.log
+
+  # what every theme looks like, to look through. "release" doesn't wait for them, and nothing fails because of them
+  pictures:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Clone project
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # the libraries players get, without uploading anything
+      - name: Download libraries
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -d -z
+
+      - name: Take pictures
+        run: python3 tests/look.py all --no-game --addon .release/AbilityTimeline
+
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pictures
+          path: work/look/*.png
+
   # "release" is a job, you can name it anything you want
   release:
+    needs: [checks, simulator]
+    # started by hand on another branch, only the tests run
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
 
     # we can run our steps on pretty much anything, but the "ubuntu-latest" image is a safe bet
     runs-on: ubuntu-latest

@@ -12,8 +12,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: "release"
-  cancel-in-progress: true
+  group: "release-tag"
+  cancel-in-progress: false
 # a workflow is built up as jobs, and within these jobs are steps
 jobs:
 

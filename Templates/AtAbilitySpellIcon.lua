@@ -113,7 +113,7 @@ end
 ---@return boolean -- is moving
 local getRawIconPosition = function(iconSize, moveHeight, remainingDuration, isStopped, unclamped)
 	local timelineOtherPosition = 0
-	local timelineMainPosition = 0
+	local timelineMainPosition
 	local isMoving = false
 	local margin = private.db.global.timeline_frame[private.ACTIVE_EDITMODE_LAYOUT].iconMargin or 5
 	if isStopped then

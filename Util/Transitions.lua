@@ -78,7 +78,7 @@ end
 ---@param frame Frame
 ---@param enter table|nil
 ---@param icon Texture|nil -- the texture a Ghost with Source "Icon" shows
----@param iconFile any -- the file icon shows
+---@param iconFile any|nil -- the file icon shows
 ThemeApply.PlayEnterEffects = function(frame, enter, icon, iconFile)
     ThemeApply.StopEnterEffects(frame)
     if not enter or not private.AmbientEffectsEnabled() then return end
@@ -577,7 +577,7 @@ end
 ---@param frame Frame
 ---@param exit table|nil
 ---@param icon Texture|nil -- the texture shards with Source "Icon" are cut from
----@param iconFile any -- the file icon shows
+---@param iconFile any|nil -- the file icon shows
 ---@param attach boolean|nil -- follows frame, for effects of a frame that stays
 ---@return number -- how long the exit plays, 0 when it doesn't
 ---@return Frame|nil -- the pooled effect host

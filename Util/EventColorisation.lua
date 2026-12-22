@@ -24,10 +24,10 @@ local SetupEventColorisation = function()
         if icons then
             for mask, color in pairs(dispellTypeColors) do
                 if bit.band(icons, mask) ~= 0 then
-                    local originalColor = C_EncounterEvents.GetEventColor(eventID, Enum.EncounterEventColorTrigger.TimelineEvent)
+                    local originalColor = C_EncounterEvents.GetEventColor(eventID, Enum.EncounterEventColorTrigger.TimelineEvent) ---@diagnostic disable-line: redundant-parameter
                     EventColors[eventID] = originalColor or false
                     private.spellIDColors[eventInfo.spellID] = color
-                    C_EncounterEvents.SetEventColor(eventID, Enum.EncounterEventColorTrigger.TimelineEvent,  color)
+                    C_EncounterEvents.SetEventColor(eventID, Enum.EncounterEventColorTrigger.TimelineEvent,  color) ---@diagnostic disable-line: redundant-parameter
                     break -- Only set the first matching color
                 end
             end
@@ -37,7 +37,7 @@ end
 
 local RemoveEventColorisation = function()
     for eventID, color in pairs(EventColors) do
-        C_EncounterEvents.SetEventColor(eventID, Enum.EncounterEventColorTrigger.TimelineEvent, color or nil)
+        C_EncounterEvents.SetEventColor(eventID, Enum.EncounterEventColorTrigger.TimelineEvent, color or nil) ---@diagnostic disable-line: redundant-parameter
     end
     wipe(EventColors)
     wipe(private.spellIDColors)

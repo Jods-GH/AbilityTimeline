@@ -230,6 +230,7 @@ end
 ---@return number|nil encounterID -- nil while no replay runs
 ---@return number|nil stage
 ---@return number|nil time -- seconds into the stage
+---@return string|nil difficulty
 private.GetReminderReplayState = function()
     if not replay then return end
     return replay.encounterID, replay.stage, (GetTime() - replay.stageStart) * replay.speed, replay.difficulty

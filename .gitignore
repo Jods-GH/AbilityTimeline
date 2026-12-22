@@ -4,6 +4,9 @@ Libs
 tools/
 *.py
 !/.github/**/*.py
+!/tests/**/*.py
+work/
+__pycache__/
 CLAUDE.md
 openwiki/
 .claude

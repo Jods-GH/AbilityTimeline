@@ -236,7 +236,7 @@ private.RegisterOptionsPage = function()
         local setNeighbours = function()
             if neighboursSet then return end
             neighboursSet = true
-            local directions = SMART_NAV_INPUT_DIRECTION
+            local directions = SMART_NAV_INPUT_DIRECTION ---@diagnostic disable-line: undefined-global
             local link = function(from, direction, to)
                 if from and to then
                     SmartNavigation_AddJumpNavigationOverride(from, direction, to)
@@ -270,7 +270,7 @@ private.RegisterOptionsPage = function()
         category.ID = name
         Settings.RegisterAddOnCategory(category)
     else
-        InterfaceOptions_AddCategory(frame)
+        InterfaceOptions_AddCategory(frame) ---@diagnostic disable-line: undefined-global
     end
     return name
 end

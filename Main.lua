@@ -519,7 +519,8 @@ function AbilityTimeline:READY_CHECK(event, initiator, readyCheckTimeLeft)
         return
     end
     local timeleft = tonumber(readyCheckTimeLeft) or 35
-    local _, classFilename, _ = UnitClass(initiator)
+    local _, classFilename
+    if not issecretvalue(initiator) then _, classFilename = UnitClass(initiator) end
     local _, _, _, argbHex = GetClassColor(classFilename)
     local initiatorName
     if CustomNames and not issecretvalue(initiator) then
@@ -646,7 +647,7 @@ function AbilityTimeline:CHAT_MSG_ADDON(event, prefix, message, channel, sender)
     seconds = tonumber(seconds)
     if subPrefix ~= "BT" or not seconds or seconds < 0 or seconds > 3600 or (seconds > 0 and seconds < 60) then return end
     sender = Ambiguate(sender, "none")
-    if IsEncounterInProgress() or not (UnitIsGroupLeader(sender) or UnitIsGroupAssistant(sender)) then return end
+    if IsEncounterInProgress() or not (UnitIsGroupLeader(sender) or UnitIsGroupAssistant(sender)) then return end ---@diagnostic disable-line: secret-condition
     startBreak(seconds, sender)
 end
 
@@ -660,7 +661,7 @@ end
 function AbilityTimeline:CHALLENGE_MODE_START()
     if not InChatMessagingLockdown() and private.db.profile.enableDNDMessage then
         local message = private.getLocalisation("CurrentlyDoingMplusKeyFallback")
-        local activeKeystoneLevel, activeAffixIDs, wasActiveKeystoneCharged = C_ChallengeMode.GetActiveKeystoneInfo()
+        local activeKeystoneLevel, activeAffixIDs, wasActiveKeystoneCharged = C_ChallengeMode.GetActiveKeystoneInfo() ---@diagnostic disable-line: wrong-flavor-api
         local challengeMapID = C_ChallengeMode.GetActiveChallengeMapID()
         if challengeMapID then
             local name, id, timeLimit, texture, backgroundTexture, mapID = C_ChallengeMode.GetMapUIInfo(challengeMapID)
@@ -672,7 +673,7 @@ function AbilityTimeline:CHALLENGE_MODE_START()
                     timeToDisplay)
             end
         end
-        C_ChatInfo.SendChatMessage(message, "DND")
+        C_ChatInfo.SendChatMessage(message, "DND") ---@diagnostic disable-line: secret-argument
         private.db.global.active = true
     end
 end
