@@ -1,3 +1,13 @@
 {
-  "encounters": {}
+  "encounters": {},
+  "editions": {
+    "Forever": {
+      "encounters": {
+        "3340": { "aliases": ["Sylvestris Dusksong"] },
+        "3341": { "aliases": ["Anara Chillwind"] },
+        "3342": { "aliases": ["Elder Minderel"] },
+        "3485": { "aliases": ["Ravus and Darlissa"] }
+      }
+    }
+  }
 }

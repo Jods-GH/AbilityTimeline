@@ -424,6 +424,57 @@ class HotfixTests(unittest.TestCase):
         page=page.replace('<strong>Entombed Sentinels</strong>','<strong>General</strong>')
         self.assertEqual(set(hotfixes.parse_notes(page,entries)),{'3445','123'})
 
+    def affected(self, bullets, label='Hyjal Summit', edition='Forever'):
+        names={3337:'Bandalar, Summit Guardian',3341:'Priestess of the Eclipse',3348:'Nythus the Dreambound',3349:'The Wild King'}
+        entries={i:dict(encounter(),encounterID=i,name=name,instanceName='Hyjal Summit') for i,name in names.items()}
+        entries[3341]['aliases']=['Anara Chillwind']
+        entries[3490]=dict(encounter(),encounterID=3490,name='Sonya Darkhallow',instanceName='The Barrow Deeps')
+        page=f'''<div class="detail"><p>December 17, 2026</p><p><strong>Dungeons and Raids</strong></p><ul>
+        <li><strong>{label}</strong><ul>{bullets}</ul></li></ul></div>'''
+        return sorted(int(key) for key in hotfixes.parse_notes(page,entries,edition))
+
+    def test_short_boss_names_and_aliases_affect_only_their_boss(self):
+        self.assertEqual(self.affected('<li><strong>Bandalar</strong><ul><li>Changed.</li></ul></li>'),[3337])
+        self.assertEqual(self.affected('<li><strong>Anara Chillwind</strong><ul><li>Changed.</li></ul></li>'),[3341])
+
+    def test_partial_words_are_not_short_boss_names(self):
+        with self.assertLogs('boss-timings','WARNING'):
+            self.assertEqual(self.affected('<li><strong>Band</strong><ul><li>Changed.</li></ul></li>'),[])
+
+    def test_bosses_nested_below_another_boss_are_affected_too(self):
+        self.assertEqual(self.affected('<li><strong>Nythus</strong><ul><li>Reverted.</li><li><strong>The Wild King</strong><ul><li>Health.</li></ul></li></ul></li>'),[3348,3349])
+
+    def test_unrecognized_names_are_reported_instead_of_resetting_the_raid(self):
+        with self.assertLogs('boss-timings','WARNING') as logs:
+            self.assertEqual(self.affected('<li><strong>Jereman</strong><ul><li>No longer despawns.</li></ul></li>'),[])
+        self.assertIn('Jereman',logs.output[0])
+
+    def test_notes_without_a_name_still_affect_the_whole_raid(self):
+        self.assertEqual(self.affected('<li>All enemies deal less damage.</li>'),[3337,3341,3348,3349])
+
+    def test_keystone_notes_can_name_a_dungeon(self):
+        self.assertEqual(self.affected('<li><strong>The Barrow Deeps</strong><ul><li>Changed.</li></ul></li>','Mythic+','Retail'),[3490])
+
+    def refreshed(self, old, notes):
+        reply=Mock(text='<a href="/news/1/hotfixes-november-6-2026">hotfix</a>')
+        with patch.object(hotfixes.requests,'get',return_value=reply),patch.object(hotfixes,'parse_notes',return_value={'3445':[{'date':100,'text':t} for t in notes]}):
+            return hotfixes.refresh({'encounters':{'3445':old}},{3445:encounter()})['encounters']['3445']
+
+    def test_fewer_notes_on_the_same_day_are_no_new_hotfix(self):
+        old={'date':100,'digest':'old','notes':['mine','other boss']}
+        self.assertEqual(self.refreshed(old,['Mine']),old)
+        self.assertNotEqual(self.refreshed(old,['Mine','Added later'])['digest'],'old')
+
+    def test_configured_aliases_reach_the_hotfixes_but_not_the_targets(self):
+        with tempfile.TemporaryDirectory() as folder:
+            config=Path(folder)/'config.json';core.write_json(config,{'encounters':{'3445':{'aliases':['Sentinel']}}})
+            with patch.object(current,'CONFIG',config),patch.object(current,'refresh_hotfixes',return_value={'encounters':{}}) as refresh,\
+                 patch.object(current,'current_encounters',return_value={3445:encounter()}),patch.object(current,'fetch_catalog',return_value=catalog()):
+                run=current.prepare(Mock(),Path(folder),'Retail',SimpleNamespace(offline=False,refresh_metadata=True))
+            self.assertEqual(refresh.call_args.args[1][3445]['aliases'],['Sentinel'])
+            self.assertTrue(run['targets'])
+            self.assertFalse([t for t in run['targets'] if 'aliases' in t])
+
     def test_markup_drift_fails(self):
         with self.assertRaises(ValueError):hotfixes.parse_notes('<div>Changed</div>',{})
         with self.assertRaises(ValueError):hotfixes.parse_notes('<div class="detail"><p><strong>Classes</strong></p></div>',{})

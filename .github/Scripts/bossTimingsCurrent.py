@@ -421,6 +421,10 @@ def collect_target(client, target, job, folder, wanted, max_pages, hotfix):
                 return
         code, fight_id = refs[0]
         sample_path = folder / (f'{code}-{fight_id}.json')
+        # A resumed target reads the rankings again, which list the kills it already has.
+        if sample_path.name in samples:
+            refs.pop(0)
+            continue
         try:
             sample = capture_target(client, code, fight_id, target, cutoff, job.get('gameVersion'))
             check_cutoff(sample['report'], sample['fight'], cutoff)
@@ -515,10 +519,10 @@ def publish(state, directory, edition="Retail"):
     return changes
 
 
-def stopped_targets(state, edition="Retail"):
+def stopped_targets(state, edition="Retail", since=0):
     lines = []
     for key, entry in state.get('targets', {}).items():
-        if entry.get('stoppedEarly') and entry.get('status') == 'invalid':
+        if entry.get('stoppedEarly') and entry.get('status') == 'invalid' and entry.get('lastAttempt', 0) >= since:
             name = entry.get('name', key) + (f" ({entry['instanceName']})" if entry.get('instanceName') else '')
             lines.append(f"- {name}, {key.split('-')[1].capitalize()}, {edition}: {entry['error']}")
     return lines
@@ -527,7 +531,7 @@ def stopped_targets(state, edition="Retail"):
 def summary(changes, stopped):
     text = 'Boss timing datasets added or updated:\n' + ''.join(line + '\n' for line in changes or ['- None'])
     if stopped:
-        text += (f'\nBoss timing targets stopped early ({REJECT_STREAK_LIMIT} fights in a row rejected for the same reason '
+        text += (f'\nBoss timing targets stopped early in this run ({REJECT_STREAK_LIMIT} fights in a row rejected for the same reason '
                  f'or {REJECT_ANY_LIMIT} for any reasons; retried after a day or a collector change):\n' + ''.join(line + '\n' for line in stopped))
     return text
 
@@ -556,7 +560,9 @@ def prepare(client, root, edition, args):
         hotfixes = {'encounters': {}}
     elif not args.offline and (args.refresh_metadata or time.time() - hotfixes.get('checkedAt', 0) >= 86400):
         try:
-            hotfixes = refresh_hotfixes(hotfixes, encounters, edition)
+            # Aliases stay out of the encounters, whose fields decide if a target must be collected again.
+            aliases = {int(i): e.get('aliases', []) for i, e in config.get('encounters', {}).items()}
+            hotfixes = refresh_hotfixes(hotfixes, {i: dict(e, aliases=aliases.get(i, [])) for i, e in encounters.items()}, edition)
             hotfixes['checkedAt'] = time.time()
             core.write_json(hotfix_path, hotfixes)
         except (ValueError, requests.RequestException) as error:
@@ -606,10 +612,16 @@ def collect(client, run, args, goal):
         if old.get('version') == version and old.get('status') in ('insufficient-samples', 'invalid') and old.get('collector') == COLLECTOR and time.time() - old.get('lastAttempt', 0) < 86400:
             log.info('%s: %s on %s, retrying after a day', key, old['status'], time.ctime(old.get('lastAttempt', 0)))
             continue
-        fresh = old.get('version') != version or old.get('status') in ('complete', 'insufficient-samples', 'invalid')
+        # A target stopped by rejections keeps its kills; its rankings are read again, since they may be outdated.
+        resumed = old.get('version') == version and old.get('status') == 'invalid' and old.get('stoppedEarly')
+        fresh = not resumed and (old.get('version') != version or old.get('status') in ('complete', 'insufficient-samples', 'invalid'))
         generation = str(int(time.time())) if fresh else old.get('generation', str(int(time.time())))
         folder = directory / 'targets' / key / version / generation
         job = read_json(folder / 'job.json', {'version': version, 'generation': generation, 'cacheGeneration': 'rankings/' + version + '/' + generation})
+        if resumed:
+            for field in ('stoppedEarly', 'error', 'rejectStreak', 'rejected', 'refs', 'page'):
+                job.pop(field, None)
+            job['cacheGeneration'] = 'rankings/' + version + '/' + str(int(time.time()))
         job.update(apiHost=client.host, revision=target.get('revision', 1), folder=str(folder.relative_to(directory)), lastAttempt=time.time(), status='pending', collector=COLLECTOR,
                    name=target['name'], instanceName=target['instanceName'])
         state['targets'][key] = job
@@ -661,13 +673,14 @@ class Editions:
 
 def publish_editions(root, editions, summary_path):
     changes, stopped = [], []
+    since = read_json(root / 'run.json', {}).get('startedAt', 0)
 
     def publish_edition(edition):
         directory = edition_directory(root, edition)
         log.info('Publishing %s boss timings; state %s', edition, directory)
         state = read_json(directory / 'state.json', {'targets': {}})
         changes.extend(publish(state, directory, edition))
-        stopped.extend(stopped_targets(state, edition))
+        stopped.extend(stopped_targets(state, edition, since))
 
     for edition in editions.names:
         editions.attempt(edition, publish_edition, edition)
@@ -709,6 +722,9 @@ def main(argv=None):
             return publish_editions(root, editions, args.summary)
         # One client for all editions, so they share the request limit, pacing and token.
         client = BudgetClient(root, args)
+        if not args.plan:
+            # Lets publication report only what this run stopped.
+            core.write_json(root / 'run.json', {'startedAt': time.time()})
         runs = []
         try:
             for edition in editions.names:
