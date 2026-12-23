@@ -1,2 +1,5 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <Script file="Forever\1084-normal.lua"/>
+  <Script file="Forever\3340-normal.lua"/>
+  <Script file="Forever\3341-normal.lua"/>
 </Ui>
