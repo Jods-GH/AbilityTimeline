@@ -11,14 +11,14 @@ private.BossTimings[3180]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 3,
-["captureDigest"] = "16798fb1aca74230f7dad5580a78433e3582a5297727ecd926e365b72b7cea7b",
+["captureDigest"] = "9ff9bcd873e88cad6a2ab20936b12834cc1491fe8c6d9f1a9eaedf0869c70cbc",
 ["stages"] = {
 [1] = {
-["duration"] = 105.081,
+["duration"] = 129.061,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,539 +26,539 @@ private.BossTimings[3180]["normal"] = {
 ["spellId"] = 1258659,
 ["name"] = "Light Infused",
 ["occurrence"] = 1,
-["time"] = 0.0055,
-["minTime"] = 0.004,
-["maxTime"] = 0.074,
-["medianTime"] = 0.0055,
-["sampleCount"] = 10
+["time"] = 0.006,
+["minTime"] = 0.003,
+["maxTime"] = 0.075,
+["medianTime"] = 0.006,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 1,
-["time"] = 4.5195,
+["time"] = 4.519,
 ["minTime"] = 1.989,
 ["maxTime"] = 7.036,
-["medianTime"] = 4.5195,
-["sampleCount"] = 10
+["medianTime"] = 4.519,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 2,
-["time"] = 7.036,
-["minTime"] = 4.534,
+["time"] = 7.033,
+["minTime"] = 4.529,
 ["maxTime"] = 9.555,
-["medianTime"] = 7.036,
-["sampleCount"] = 10
+["medianTime"] = 7.033,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 3,
-["time"] = 9.5555,
-["minTime"] = 7.056,
+["time"] = 9.567,
+["minTime"] = 7.03,
 ["maxTime"] = 14.586,
-["medianTime"] = 9.5555,
-["sampleCount"] = 10
+["medianTime"] = 9.567,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 4,
-["time"] = 12.0855,
-["minTime"] = 9.6,
+["time"] = 12.098,
+["minTime"] = 9.574,
 ["maxTime"] = 17.107,
-["medianTime"] = 12.0855,
-["sampleCount"] = 10
+["medianTime"] = 12.098,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 5,
-["time"] = 14.5905,
-["minTime"] = 12.102,
+["time"] = 14.615,
+["minTime"] = 12.074,
 ["maxTime"] = 34.677,
-["medianTime"] = 14.5905,
-["sampleCount"] = 10
+["medianTime"] = 14.615,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246497,
 ["name"] = "Avenger's Shield",
 ["occurrence"] = 1,
-["time"] = 14.759,
+["time"] = 14.751,
 ["minTime"] = 14.676,
 ["maxTime"] = 14.834,
-["medianTime"] = 14.759,
-["sampleCount"] = 10
+["medianTime"] = 14.751,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 6,
-["time"] = 17.1245,
-["minTime"] = 14.615,
+["time"] = 17.132,
+["minTime"] = 14.604,
 ["maxTime"] = 37.193,
-["medianTime"] = 17.1245,
-["sampleCount"] = 10
+["medianTime"] = 17.132,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1248674,
 ["name"] = "Sacred Shield",
 ["occurrence"] = 1,
-["time"] = 19.614,
+["time"] = 19.633,
 ["minTime"] = 19.563,
 ["maxTime"] = 19.717,
-["medianTime"] = 19.614,
-["sampleCount"] = 10
+["medianTime"] = 19.633,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1249130,
 ["name"] = "Elekk Charge",
 ["occurrence"] = 1,
-["time"] = 19.618,
+["time"] = 19.639,
 ["minTime"] = 19.565,
 ["maxTime"] = 19.717,
-["medianTime"] = 19.618,
-["sampleCount"] = 10
+["medianTime"] = 19.639,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1246749,
 ["name"] = "Sacred Toll",
 ["occurrence"] = 1,
-["time"] = 25.001,
+["time"] = 25.0005,
 ["minTime"] = 24.951,
-["maxTime"] = 25.082,
-["medianTime"] = 25.001,
-["sampleCount"] = 9
+["maxTime"] = 25.24,
+["medianTime"] = 25.0005,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1251857,
 ["name"] = "Judgment",
 ["occurrence"] = 1,
-["time"] = 28.9885,
+["time"] = 28.995,
 ["minTime"] = 28.952,
 ["maxTime"] = 29.065,
-["medianTime"] = 28.9885,
-["sampleCount"] = 10
+["medianTime"] = 28.995,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1251859,
 ["name"] = "Shield of the Righteous",
 ["occurrence"] = 1,
-["time"] = 30.25,
+["time"] = 30.26,
 ["minTime"] = 30.237,
 ["maxTime"] = 30.333,
-["medianTime"] = 30.25,
-["sampleCount"] = 10
+["medianTime"] = 30.26,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1246736,
 ["name"] = "Judgment",
 ["occurrence"] = 1,
-["time"] = 33,
+["time"] = 32.9985,
 ["minTime"] = 32.916,
 ["maxTime"] = 33.073,
-["medianTime"] = 33,
-["sampleCount"] = 9
+["medianTime"] = 32.9985,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1251812,
 ["name"] = "Final Verdict",
 ["occurrence"] = 1,
-["time"] = 34.244,
+["time"] = 34.2545,
 ["minTime"] = 34.188,
 ["maxTime"] = 34.34,
-["medianTime"] = 34.244,
-["sampleCount"] = 9
+["medianTime"] = 34.2545,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 7,
-["time"] = 34.6655,
-["minTime"] = 17.145,
-["maxTime"] = 39.724,
-["medianTime"] = 34.6655,
-["sampleCount"] = 10
+["time"] = 34.698,
+["minTime"] = 17.137,
+["maxTime"] = 47.224,
+["medianTime"] = 34.698,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1258662,
 ["name"] = "Light Infused",
 ["occurrence"] = 1,
-["time"] = 35,
+["time"] = 35.003,
 ["minTime"] = 34.95,
 ["maxTime"] = 35.067,
-["medianTime"] = 35,
-["sampleCount"] = 10
+["medianTime"] = 35.003,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 8,
-["time"] = 37.171,
+["time"] = 37.182,
 ["minTime"] = 34.647,
-["maxTime"] = 47.234,
-["medianTime"] = 37.171,
-["sampleCount"] = 10
+["maxTime"] = 49.74,
+["medianTime"] = 37.182,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246162,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 1,
-["time"] = 37.9995,
+["time"] = 38.007,
 ["minTime"] = 37.942,
 ["maxTime"] = 38.055,
-["medianTime"] = 37.9995,
-["sampleCount"] = 10
+["medianTime"] = 38.007,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 9,
-["time"] = 42.192,
+["time"] = 39.716,
 ["minTime"] = 37.166,
-["maxTime"] = 49.742,
-["medianTime"] = 42.192,
-["sampleCount"] = 10
+["maxTime"] = 67.289,
+["medianTime"] = 39.716,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1248644,
 ["name"] = "Divine Toll",
 ["occurrence"] = 1,
-["time"] = 43.0195,
-["minTime"] = 42.994,
-["maxTime"] = 43.06,
-["medianTime"] = 43.0195,
-["sampleCount"] = 10
+["time"] = 43.027,
+["minTime"] = 42.98,
+["maxTime"] = 43.088,
+["medianTime"] = 43.027,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 1,
-["time"] = 43.0575,
+["time"] = 43.031,
 ["minTime"] = 37.967,
 ["maxTime"] = 43.255,
-["medianTime"] = 43.0575,
-["sampleCount"] = 10
+["medianTime"] = 43.031,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 2,
-["time"] = 43.1465,
+["time"] = 43.157,
 ["minTime"] = 38,
 ["maxTime"] = 43.567,
-["medianTime"] = 43.1465,
-["sampleCount"] = 10
+["medianTime"] = 43.157,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 3,
-["time"] = 43.292,
+["time"] = 43.333,
 ["minTime"] = 38.001,
-["maxTime"] = 46.043,
-["medianTime"] = 43.292,
-["sampleCount"] = 10
+["maxTime"] = 48.086,
+["medianTime"] = 43.333,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 4,
-["time"] = 43.566,
+["time"] = 43.485,
 ["minTime"] = 38.002,
-["maxTime"] = 47.375,
-["medianTime"] = 43.566,
-["sampleCount"] = 10
+["maxTime"] = 48.899,
+["medianTime"] = 43.485,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 5,
-["time"] = 43.912,
+["time"] = 43.886,
 ["minTime"] = 43.041,
 ["maxTime"] = 51.322,
-["medianTime"] = 43.912,
-["sampleCount"] = 10
+["medianTime"] = 43.886,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 6,
-["time"] = 44.0395,
-["minTime"] = 43.257,
+["time"] = 44.034,
+["minTime"] = 43.174,
 ["maxTime"] = 56.579,
-["medianTime"] = 44.0395,
-["sampleCount"] = 10
+["medianTime"] = 44.034,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 7,
-["time"] = 44.202,
-["minTime"] = 43.303,
+["time"] = 44.2495,
+["minTime"] = 43.289,
 ["maxTime"] = 61.435,
-["medianTime"] = 44.202,
-["sampleCount"] = 10
+["medianTime"] = 44.2495,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 8,
-["time"] = 44.257,
-["minTime"] = 43.674,
-["maxTime"] = 45.745,
-["medianTime"] = 44.257,
-["sampleCount"] = 9
+["time"] = 44.415,
+["minTime"] = 43.468,
+["maxTime"] = 48.911,
+["medianTime"] = 44.415,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 9,
-["time"] = 44.656,
-["minTime"] = 43.706,
-["maxTime"] = 46.527,
-["medianTime"] = 44.656,
-["sampleCount"] = 9
+["time"] = 44.74,
+["minTime"] = 43.699,
+["maxTime"] = 50.135,
+["medianTime"] = 44.74,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 10,
-["time"] = 44.949,
-["minTime"] = 43.885,
-["maxTime"] = 46.848,
-["medianTime"] = 44.949,
-["sampleCount"] = 9
+["time"] = 44.9795,
+["minTime"] = 43.829,
+["maxTime"] = 51.044,
+["medianTime"] = 44.9795,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1246749,
 ["name"] = "Sacred Toll",
 ["occurrence"] = 2,
-["time"] = 44.991,
+["time"] = 44.9935,
 ["minTime"] = 44.958,
 ["maxTime"] = 45.07,
-["medianTime"] = 44.991,
-["sampleCount"] = 9
+["medianTime"] = 44.9935,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 11,
-["time"] = 45.021,
-["minTime"] = 44.301,
-["maxTime"] = 47.337,
-["medianTime"] = 45.021,
-["sampleCount"] = 9
+["time"] = 45.2805,
+["minTime"] = 43.885,
+["maxTime"] = 52.127,
+["medianTime"] = 45.2805,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 12,
-["time"] = 45.158,
-["minTime"] = 44.369,
-["maxTime"] = 47.338,
-["medianTime"] = 45.158,
-["sampleCount"] = 9
+["time"] = 45.5605,
+["minTime"] = 44.016,
+["maxTime"] = 52.289,
+["medianTime"] = 45.5605,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 13,
-["time"] = 45.332,
-["minTime"] = 44.443,
-["maxTime"] = 48.141,
-["medianTime"] = 45.332,
-["sampleCount"] = 9
+["time"] = 45.7155,
+["minTime"] = 44.097,
+["maxTime"] = 52.497,
+["medianTime"] = 45.7155,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 14,
-["time"] = 45.477,
-["minTime"] = 44.47,
-["maxTime"] = 48.937,
-["medianTime"] = 45.477,
-["sampleCount"] = 9
+["time"] = 46.1,
+["minTime"] = 44.27,
+["maxTime"] = 54.108,
+["medianTime"] = 46.1,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 15,
-["time"] = 46.059,
+["time"] = 46.3185,
 ["minTime"] = 44.522,
-["maxTime"] = 49.304,
-["medianTime"] = 46.059,
-["sampleCount"] = 9
+["maxTime"] = 54.918,
+["medianTime"] = 46.3185,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 16,
-["time"] = 46.159,
+["time"] = 46.542,
 ["minTime"] = 44.721,
-["maxTime"] = 49.672,
-["medianTime"] = 46.159,
-["sampleCount"] = 9
+["maxTime"] = 55.447,
+["medianTime"] = 46.542,
+["sampleCount"] = 19
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 17,
-["time"] = 46.379,
-["minTime"] = 44.891,
-["maxTime"] = 50.899,
-["medianTime"] = 46.379,
-["sampleCount"] = 9
+["time"] = 46.7675,
+["minTime"] = 44.866,
+["maxTime"] = 56.748,
+["medianTime"] = 46.7675,
+["sampleCount"] = 18
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 18,
-["time"] = 46.913,
+["time"] = 47.009,
 ["minTime"] = 44.923,
 ["maxTime"] = 50.9,
-["medianTime"] = 46.913,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 19,
-["time"] = 47.192,
-["minTime"] = 45.314,
-["maxTime"] = 50.924,
-["medianTime"] = 47.192,
-["sampleCount"] = 9
+["medianTime"] = 47.009,
+["sampleCount"] = 17
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 10,
-["time"] = 47.223,
+["time"] = 47.229,
 ["minTime"] = 39.674,
-["maxTime"] = 67.272,
-["medianTime"] = 47.223,
-["sampleCount"] = 9
+["maxTime"] = 69.804,
+["medianTime"] = 47.229,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 19,
+["time"] = 47.245,
+["minTime"] = 45.03,
+["maxTime"] = 52.309,
+["medianTime"] = 47.245,
+["sampleCount"] = 17
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 20,
-["time"] = 47.242,
-["minTime"] = 45.712,
-["maxTime"] = 51.438,
-["medianTime"] = 47.242,
-["sampleCount"] = 9
+["time"] = 47.507,
+["minTime"] = 45.065,
+["maxTime"] = 55.582,
+["medianTime"] = 47.507,
+["sampleCount"] = 17
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 21,
-["time"] = 47.629,
-["minTime"] = 45.935,
-["maxTime"] = 51.657,
-["medianTime"] = 47.629,
-["sampleCount"] = 9
+["time"] = 47.723,
+["minTime"] = 45.229,
+["maxTime"] = 56.74,
+["medianTime"] = 47.723,
+["sampleCount"] = 17
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 22,
-["time"] = 47.744,
-["minTime"] = 46.027,
-["maxTime"] = 52.012,
-["medianTime"] = 47.744,
-["sampleCount"] = 9
+["time"] = 47.756,
+["minTime"] = 45.23,
+["maxTime"] = 58.849,
+["medianTime"] = 47.756,
+["sampleCount"] = 17
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 23,
-["time"] = 48.014,
-["minTime"] = 46.124,
-["maxTime"] = 52.609,
-["medianTime"] = 48.014,
-["sampleCount"] = 9
+["time"] = 48.1085,
+["minTime"] = 45.729,
+["maxTime"] = 53.42,
+["medianTime"] = 48.1085,
+["sampleCount"] = 16
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 24,
-["time"] = 48.252,
-["minTime"] = 46.328,
-["maxTime"] = 53.092,
-["medianTime"] = 48.252,
-["sampleCount"] = 9
+["time"] = 48.3255,
+["minTime"] = 45.825,
+["maxTime"] = 53.509,
+["medianTime"] = 48.3255,
+["sampleCount"] = 16
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 25,
-["time"] = 48.748,
-["minTime"] = 46.843,
+["time"] = 48.755,
+["minTime"] = 45.985,
 ["maxTime"] = 58.503,
-["medianTime"] = 48.748,
-["sampleCount"] = 9
+["medianTime"] = 48.755,
+["sampleCount"] = 16
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 26,
-["time"] = 48.928,
-["minTime"] = 46.925,
-["maxTime"] = 53.801,
-["medianTime"] = 48.928,
-["sampleCount"] = 8
+["time"] = 49.018,
+["minTime"] = 46.019,
+["maxTime"] = 55.081,
+["medianTime"] = 49.018,
+["sampleCount"] = 15
 },
 {
 ["npcId"] = 240431,
@@ -566,9 +566,64 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 27,
 ["time"] = 49.0775,
-["minTime"] = 47.19,
-["maxTime"] = 54.502,
+["minTime"] = 46.02,
+["maxTime"] = 55.194,
 ["medianTime"] = 49.0775,
+["sampleCount"] = 14
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 30,
+["time"] = 49.105,
+["minTime"] = 46.725,
+["maxTime"] = 55.128,
+["medianTime"] = 49.105,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 37,
+["time"] = 49.145,
+["minTime"] = 47.511,
+["maxTime"] = 59.666,
+["medianTime"] = 49.145,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 31,
+["time"] = 49.222,
+["minTime"] = 46.817,
+["maxTime"] = 58.863,
+["medianTime"] = 49.222,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 29,
+["time"] = 49.2655,
+["minTime"] = 46.441,
+["maxTime"] = 62.483,
+["medianTime"] = 49.2655,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 34,
+["time"] = 49.3775,
+["minTime"] = 47.209,
+["maxTime"] = 57.861,
+["medianTime"] = 49.3775,
 ["sampleCount"] = 8
 },
 {
@@ -577,31 +632,53 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 28,
 ["time"] = 49.399,
-["minTime"] = 47.555,
-["maxTime"] = 54.514,
+["minTime"] = 46.216,
+["maxTime"] = 57.209,
 ["medianTime"] = 49.399,
+["sampleCount"] = 13
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 35,
+["time"] = 49.4605,
+["minTime"] = 47.257,
+["maxTime"] = 58.8,
+["medianTime"] = 49.4605,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 38,
+["time"] = 49.638,
+["minTime"] = 47.712,
+["maxTime"] = 59.969,
+["medianTime"] = 49.638,
 ["sampleCount"] = 7
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
-["occurrence"] = 29,
-["time"] = 49.623,
-["minTime"] = 47.744,
-["maxTime"] = 54.721,
-["medianTime"] = 49.623,
-["sampleCount"] = 7
+["occurrence"] = 32,
+["time"] = 49.676,
+["minTime"] = 46.917,
+["maxTime"] = 60.03,
+["medianTime"] = 49.676,
+["sampleCount"] = 11
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
-["occurrence"] = 30,
-["time"] = 49.67,
-["minTime"] = 47.811,
-["maxTime"] = 55.128,
-["medianTime"] = 49.67,
+["occurrence"] = 39,
+["time"] = 49.679,
+["minTime"] = 47.733,
+["maxTime"] = 60.303,
+["medianTime"] = 49.679,
 ["sampleCount"] = 7
 },
 {
@@ -609,208 +686,142 @@ private.BossTimings[3180]["normal"] = {
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 11,
-["time"] = 49.719,
+["time"] = 49.7735,
 ["minTime"] = 42.172,
-["maxTime"] = 69.78,
-["medianTime"] = 49.719,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 31,
-["time"] = 49.959,
-["minTime"] = 47.911,
-["maxTime"] = 58.863,
-["medianTime"] = 49.959,
-["sampleCount"] = 7
+["maxTime"] = 72.344,
+["medianTime"] = 49.7735,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 33,
-["time"] = 50.088,
-["minTime"] = 48.072,
+["time"] = 49.783,
+["minTime"] = 46.99,
 ["maxTime"] = 62.311,
-["medianTime"] = 50.088,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 34,
-["time"] = 50.168,
-["minTime"] = 48.137,
-["maxTime"] = 57.861,
-["medianTime"] = 50.168,
-["sampleCount"] = 5
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 32,
-["time"] = 50.255,
-["minTime"] = 47.924,
-["maxTime"] = 60.03,
-["medianTime"] = 50.255,
-["sampleCount"] = 7
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 35,
-["time"] = 50.932,
-["minTime"] = 48.351,
-["maxTime"] = 58.8,
-["medianTime"] = 50.932,
-["sampleCount"] = 5
+["medianTime"] = 49.783,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 36,
-["time"] = 50.976,
-["minTime"] = 48.492,
+["time"] = 49.896,
+["minTime"] = 47.356,
 ["maxTime"] = 59.593,
-["medianTime"] = 50.976,
-["sampleCount"] = 5
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 37,
-["time"] = 51.357,
-["minTime"] = 48.517,
-["maxTime"] = 59.666,
-["medianTime"] = 51.357,
-["sampleCount"] = 5
+["medianTime"] = 49.896,
+["sampleCount"] = 8
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 49,
-["time"] = 51.708,
-["minTime"] = 51.708,
+["time"] = 50.013,
+["minTime"] = 48.824,
 ["maxTime"] = 51.708,
-["medianTime"] = 51.708,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 50,
-["time"] = 52.038,
-["minTime"] = 52.038,
-["maxTime"] = 52.038,
-["medianTime"] = 52.038,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 51,
-["time"] = 52.19,
-["minTime"] = 52.19,
-["maxTime"] = 52.19,
-["medianTime"] = 52.19,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 38,
-["time"] = 52.194,
-["minTime"] = 49.21,
-["maxTime"] = 59.969,
-["medianTime"] = 52.194,
-["sampleCount"] = 5
-},
-{
-["npcId"] = 240438,
-["spellId"] = 1248674,
-["name"] = "Sacred Shield",
-["occurrence"] = 2,
-["time"] = 52.226,
-["minTime"] = 52.159,
-["maxTime"] = 52.318,
-["medianTime"] = 52.226,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 240438,
-["spellId"] = 1249130,
-["name"] = "Elekk Charge",
-["occurrence"] = 2,
-["time"] = 52.237,
-["minTime"] = 52.16,
-["maxTime"] = 52.33,
-["medianTime"] = 52.237,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 39,
-["time"] = 52.243,
-["minTime"] = 49.412,
-["maxTime"] = 60.303,
-["medianTime"] = 52.243,
-["sampleCount"] = 5
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 52,
-["time"] = 52.723,
-["minTime"] = 52.723,
-["maxTime"] = 52.723,
-["medianTime"] = 52.723,
-["sampleCount"] = 1
+["medianTime"] = 50.013,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 40,
-["time"] = 52.748,
-["minTime"] = 49.625,
+["time"] = 50.124,
+["minTime"] = 47.806,
 ["maxTime"] = 60.67,
-["medianTime"] = 52.748,
-["sampleCount"] = 5
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 53,
-["time"] = 52.911,
-["minTime"] = 52.911,
-["maxTime"] = 52.911,
-["medianTime"] = 52.911,
-["sampleCount"] = 1
+["medianTime"] = 50.124,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 41,
-["time"] = 52.912,
-["minTime"] = 49.701,
+["time"] = 50.191,
+["minTime"] = 47.898,
 ["maxTime"] = 62.316,
-["medianTime"] = 52.912,
+["medianTime"] = 50.191,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 50,
+["time"] = 50.198,
+["minTime"] = 48.825,
+["maxTime"] = 52.038,
+["medianTime"] = 50.198,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 51,
+["time"] = 50.71,
+["minTime"] = 48.893,
+["maxTime"] = 52.19,
+["medianTime"] = 50.71,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 42,
+["time"] = 50.915,
+["minTime"] = 47.925,
+["maxTime"] = 62.415,
+["medianTime"] = 50.915,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 43,
+["time"] = 51.197,
+["minTime"] = 48.221,
+["maxTime"] = 62.715,
+["medianTime"] = 51.197,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 46,
+["time"] = 51.423,
+["minTime"] = 48.623,
+["maxTime"] = 61.79,
+["medianTime"] = 51.423,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 47,
+["time"] = 51.45,
+["minTime"] = 48.709,
+["maxTime"] = 62.607,
+["medianTime"] = 51.45,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 48,
+["time"] = 51.624,
+["minTime"] = 48.757,
+["maxTime"] = 62.827,
+["medianTime"] = 51.624,
 ["sampleCount"] = 5
 },
 {
@@ -818,77 +829,88 @@ private.BossTimings[3180]["normal"] = {
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 44,
-["time"] = 53.157,
-["minTime"] = 50.411,
+["time"] = 51.6325,
+["minTime"] = 48.331,
 ["maxTime"] = 59.624,
-["medianTime"] = 53.157,
-["sampleCount"] = 4
+["medianTime"] = 51.6325,
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
-["occurrence"] = 42,
-["time"] = 53.256,
-["minTime"] = 50.114,
-["maxTime"] = 62.415,
-["medianTime"] = 53.256,
-["sampleCount"] = 5
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 54,
-["time"] = 53.34,
-["minTime"] = 53.34,
-["maxTime"] = 53.34,
-["medianTime"] = 53.34,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 43,
-["time"] = 53.369,
-["minTime"] = 50.21,
-["maxTime"] = 62.715,
-["medianTime"] = 53.369,
-["sampleCount"] = 5
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 46,
-["time"] = 53.666,
-["minTime"] = 51.423,
-["maxTime"] = 61.79,
-["medianTime"] = 53.666,
+["occurrence"] = 52,
+["time"] = 51.719,
+["minTime"] = 48.917,
+["maxTime"] = 52.723,
+["medianTime"] = 51.719,
 ["sampleCount"] = 3
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
-["occurrence"] = 55,
-["time"] = 53.704,
-["minTime"] = 53.704,
-["maxTime"] = 53.704,
-["medianTime"] = 53.704,
-["sampleCount"] = 1
+["occurrence"] = 53,
+["time"] = 52.217,
+["minTime"] = 49.266,
+["maxTime"] = 52.911,
+["medianTime"] = 52.217,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240438,
+["spellId"] = 1248674,
+["name"] = "Sacred Shield",
+["occurrence"] = 2,
+["time"] = 52.2625,
+["minTime"] = 52.159,
+["maxTime"] = 52.345,
+["medianTime"] = 52.2625,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 240438,
+["spellId"] = 1249130,
+["name"] = "Elekk Charge",
+["occurrence"] = 2,
+["time"] = 52.265,
+["minTime"] = 52.16,
+["maxTime"] = 52.345,
+["medianTime"] = 52.265,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 54,
+["time"] = 52.294,
+["minTime"] = 49.573,
+["maxTime"] = 53.34,
+["medianTime"] = 52.294,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 45,
-["time"] = 53.8285,
-["minTime"] = 51.211,
+["time"] = 52.431,
+["minTime"] = 48.384,
 ["maxTime"] = 61.684,
-["medianTime"] = 53.8285,
-["sampleCount"] = 4
+["medianTime"] = 52.431,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 55,
+["time"] = 53.193,
+["minTime"] = 49.638,
+["maxTime"] = 53.704,
+["medianTime"] = 53.193,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240431,
@@ -896,10 +918,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 56,
 ["time"] = 53.839,
-["minTime"] = 53.839,
-["maxTime"] = 53.839,
+["minTime"] = 49.713,
+["maxTime"] = 54.145,
 ["medianTime"] = 53.839,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240431,
@@ -907,10 +929,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 57,
 ["time"] = 53.907,
-["minTime"] = 53.907,
-["maxTime"] = 53.907,
+["minTime"] = 49.888,
+["maxTime"] = 54.644,
 ["medianTime"] = 53.907,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240431,
@@ -918,10 +940,21 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 58,
 ["time"] = 54.143,
-["minTime"] = 54.143,
-["maxTime"] = 54.143,
+["minTime"] = 50.17,
+["maxTime"] = 54.699,
 ["medianTime"] = 54.143,
-["sampleCount"] = 1
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 69,
+["time"] = 54.229,
+["minTime"] = 52.752,
+["maxTime"] = 55.706,
+["medianTime"] = 54.229,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
@@ -929,21 +962,21 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 59,
 ["time"] = 54.409,
-["minTime"] = 54.409,
-["maxTime"] = 54.409,
+["minTime"] = 50.342,
+["maxTime"] = 55.206,
 ["medianTime"] = 54.409,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
-["occurrence"] = 47,
-["time"] = 54.42,
-["minTime"] = 51.45,
-["maxTime"] = 62.607,
-["medianTime"] = 54.42,
-["sampleCount"] = 3
+["occurrence"] = 70,
+["time"] = 54.509,
+["minTime"] = 53.103,
+["maxTime"] = 55.915,
+["medianTime"] = 54.509,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
@@ -951,130 +984,9 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 60,
 ["time"] = 54.671,
-["minTime"] = 54.671,
-["maxTime"] = 54.671,
+["minTime"] = 50.373,
+["maxTime"] = 56.213,
 ["medianTime"] = 54.671,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 61,
-["time"] = 54.728,
-["minTime"] = 54.728,
-["maxTime"] = 54.728,
-["medianTime"] = 54.728,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 62,
-["time"] = 54.832,
-["minTime"] = 54.832,
-["maxTime"] = 54.832,
-["medianTime"] = 54.832,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 63,
-["time"] = 54.89,
-["minTime"] = 54.89,
-["maxTime"] = 54.89,
-["medianTime"] = 54.89,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 64,
-["time"] = 54.924,
-["minTime"] = 54.924,
-["maxTime"] = 54.924,
-["medianTime"] = 54.924,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 65,
-["time"] = 55.034,
-["minTime"] = 55.034,
-["maxTime"] = 55.034,
-["medianTime"] = 55.034,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 66,
-["time"] = 55.165,
-["minTime"] = 55.165,
-["maxTime"] = 55.165,
-["medianTime"] = 55.165,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 67,
-["time"] = 55.329,
-["minTime"] = 55.329,
-["maxTime"] = 55.329,
-["medianTime"] = 55.329,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 68,
-["time"] = 55.705,
-["minTime"] = 55.705,
-["maxTime"] = 55.705,
-["medianTime"] = 55.705,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 69,
-["time"] = 55.706,
-["minTime"] = 55.706,
-["maxTime"] = 55.706,
-["medianTime"] = 55.706,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 70,
-["time"] = 55.915,
-["minTime"] = 55.915,
-["maxTime"] = 55.915,
-["medianTime"] = 55.915,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1246165,
-["name"] = "Aura of Devotion",
-["occurrence"] = 48,
-["time"] = 56.097,
-["minTime"] = 51.624,
-["maxTime"] = 62.827,
-["medianTime"] = 56.097,
 ["sampleCount"] = 3
 },
 {
@@ -1082,263 +994,362 @@ private.BossTimings[3180]["normal"] = {
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 71,
-["time"] = 56.133,
-["minTime"] = 56.133,
+["time"] = 54.699,
+["minTime"] = 53.265,
 ["maxTime"] = 56.133,
-["medianTime"] = 56.133,
-["sampleCount"] = 1
+["medianTime"] = 54.699,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 61,
+["time"] = 54.728,
+["minTime"] = 50.595,
+["maxTime"] = 57.209,
+["medianTime"] = 54.728,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 72,
-["time"] = 56.184,
-["minTime"] = 56.184,
+["time"] = 54.7695,
+["minTime"] = 53.355,
 ["maxTime"] = 56.184,
-["medianTime"] = 56.184,
-["sampleCount"] = 1
+["medianTime"] = 54.7695,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 62,
+["time"] = 54.832,
+["minTime"] = 50.691,
+["maxTime"] = 57.716,
+["medianTime"] = 54.832,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 63,
+["time"] = 54.89,
+["minTime"] = 50.738,
+["maxTime"] = 58.214,
+["medianTime"] = 54.89,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 64,
+["time"] = 54.924,
+["minTime"] = 51.124,
+["maxTime"] = 59.208,
+["medianTime"] = 54.924,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 73,
-["time"] = 56.294,
-["minTime"] = 56.294,
+["time"] = 54.946,
+["minTime"] = 53.598,
 ["maxTime"] = 56.294,
-["medianTime"] = 56.294,
-["sampleCount"] = 1
+["medianTime"] = 54.946,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 74,
-["time"] = 56.33,
-["minTime"] = 56.33,
+["time"] = 55.016,
+["minTime"] = 53.702,
 ["maxTime"] = 56.33,
-["medianTime"] = 56.33,
-["sampleCount"] = 1
+["medianTime"] = 55.016,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 65,
+["time"] = 55.034,
+["minTime"] = 51.126,
+["maxTime"] = 60.217,
+["medianTime"] = 55.034,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 75,
-["time"] = 56.544,
-["minTime"] = 56.544,
+["time"] = 55.159,
+["minTime"] = 53.774,
 ["maxTime"] = 56.544,
-["medianTime"] = 56.544,
-["sampleCount"] = 1
+["medianTime"] = 55.159,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 66,
+["time"] = 55.165,
+["minTime"] = 51.288,
+["maxTime"] = 61.201,
+["medianTime"] = 55.165,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 67,
+["time"] = 55.329,
+["minTime"] = 52.094,
+["maxTime"] = 62.213,
+["medianTime"] = 55.329,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 76,
-["time"] = 56.916,
-["minTime"] = 56.916,
+["time"] = 55.41,
+["minTime"] = 53.904,
 ["maxTime"] = 56.916,
-["medianTime"] = 56.916,
-["sampleCount"] = 1
+["medianTime"] = 55.41,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 77,
-["time"] = 57.022,
-["minTime"] = 57.022,
+["time"] = 55.4915,
+["minTime"] = 53.961,
 ["maxTime"] = 57.022,
-["medianTime"] = 57.022,
-["sampleCount"] = 1
+["medianTime"] = 55.4915,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 78,
-["time"] = 57.081,
-["minTime"] = 57.081,
+["time"] = 55.5365,
+["minTime"] = 53.992,
 ["maxTime"] = 57.081,
-["medianTime"] = 57.081,
-["sampleCount"] = 1
+["medianTime"] = 55.5365,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 68,
+["time"] = 55.705,
+["minTime"] = 52.29,
+["maxTime"] = 62.712,
+["medianTime"] = 55.705,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 79,
-["time"] = 57.328,
-["minTime"] = 57.328,
+["time"] = 55.731,
+["minTime"] = 54.134,
 ["maxTime"] = 57.328,
-["medianTime"] = 57.328,
-["sampleCount"] = 1
+["medianTime"] = 55.731,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 80,
-["time"] = 57.385,
-["minTime"] = 57.385,
+["time"] = 55.833,
+["minTime"] = 54.281,
 ["maxTime"] = 57.385,
-["medianTime"] = 57.385,
-["sampleCount"] = 1
+["medianTime"] = 55.833,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 81,
-["time"] = 57.908,
-["minTime"] = 57.908,
+["time"] = 56.3325,
+["minTime"] = 54.757,
 ["maxTime"] = 57.908,
-["medianTime"] = 57.908,
-["sampleCount"] = 1
+["medianTime"] = 56.3325,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 82,
-["time"] = 58.382,
-["minTime"] = 58.382,
+["time"] = 56.8095,
+["minTime"] = 55.237,
 ["maxTime"] = 58.382,
-["medianTime"] = 58.382,
-["sampleCount"] = 1
+["medianTime"] = 56.8095,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 83,
-["time"] = 58.542,
-["minTime"] = 58.542,
+["time"] = 57.0615,
+["minTime"] = 55.581,
 ["maxTime"] = 58.542,
-["medianTime"] = 58.542,
-["sampleCount"] = 1
+["medianTime"] = 57.0615,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 84,
-["time"] = 58.779,
-["minTime"] = 58.779,
+["time"] = 57.3465,
+["minTime"] = 55.914,
 ["maxTime"] = 58.779,
-["medianTime"] = 58.779,
-["sampleCount"] = 1
+["medianTime"] = 57.3465,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 85,
-["time"] = 58.911,
-["minTime"] = 58.911,
+["time"] = 57.621,
+["minTime"] = 56.331,
 ["maxTime"] = 58.911,
-["medianTime"] = 58.911,
-["sampleCount"] = 1
+["medianTime"] = 57.621,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 86,
-["time"] = 59.149,
-["minTime"] = 59.149,
+["time"] = 57.7765,
+["minTime"] = 56.404,
 ["maxTime"] = 59.149,
-["medianTime"] = 59.149,
-["sampleCount"] = 1
+["medianTime"] = 57.7765,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 87,
-["time"] = 59.418,
-["minTime"] = 59.418,
+["time"] = 58.1385,
+["minTime"] = 56.859,
 ["maxTime"] = 59.418,
-["medianTime"] = 59.418,
-["sampleCount"] = 1
+["medianTime"] = 58.1385,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 88,
-["time"] = 59.45,
-["minTime"] = 59.45,
+["time"] = 58.352,
+["minTime"] = 57.254,
 ["maxTime"] = 59.45,
-["medianTime"] = 59.45,
-["sampleCount"] = 1
+["medianTime"] = 58.352,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 89,
-["time"] = 60.289,
-["minTime"] = 60.289,
+["time"] = 58.8795,
+["minTime"] = 57.47,
 ["maxTime"] = 60.289,
-["medianTime"] = 60.289,
-["sampleCount"] = 1
+["medianTime"] = 58.8795,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 90,
-["time"] = 60.408,
-["minTime"] = 60.408,
+["time"] = 59.3385,
+["minTime"] = 58.269,
 ["maxTime"] = 60.408,
-["medianTime"] = 60.408,
-["sampleCount"] = 1
+["medianTime"] = 59.3385,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 91,
-["time"] = 60.625,
-["minTime"] = 60.625,
+["time"] = 59.9255,
+["minTime"] = 59.226,
 ["maxTime"] = 60.625,
-["medianTime"] = 60.625,
-["sampleCount"] = 1
+["medianTime"] = 59.9255,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 92,
-["time"] = 60.642,
-["minTime"] = 60.642,
+["time"] = 59.9735,
+["minTime"] = 59.305,
 ["maxTime"] = 60.642,
-["medianTime"] = 60.642,
-["sampleCount"] = 1
+["medianTime"] = 59.9735,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 93,
-["time"] = 61.14,
-["minTime"] = 61.14,
+["time"] = 60.383,
+["minTime"] = 59.626,
 ["maxTime"] = 61.14,
-["medianTime"] = 61.14,
-["sampleCount"] = 1
+["medianTime"] = 60.383,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 94,
-["time"] = 61.401,
-["minTime"] = 61.401,
+["time"] = 60.5255,
+["minTime"] = 59.65,
 ["maxTime"] = 61.401,
-["medianTime"] = 61.401,
+["medianTime"] = 60.5255,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 102,
+["time"] = 60.595,
+["minTime"] = 60.595,
+["maxTime"] = 60.595,
+["medianTime"] = 60.595,
 ["sampleCount"] = 1
 },
 {
@@ -1346,10 +1357,43 @@ private.BossTimings[3180]["normal"] = {
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 95,
-["time"] = 61.433,
-["minTime"] = 61.433,
+["time"] = 60.636,
+["minTime"] = 59.839,
 ["maxTime"] = 61.433,
-["medianTime"] = 61.433,
+["medianTime"] = 60.636,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 103,
+["time"] = 60.789,
+["minTime"] = 60.789,
+["maxTime"] = 60.789,
+["medianTime"] = 60.789,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 104,
+["time"] = 60.843,
+["minTime"] = 60.843,
+["maxTime"] = 60.843,
+["medianTime"] = 60.843,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 105,
+["time"] = 60.866,
+["minTime"] = 60.866,
+["maxTime"] = 60.866,
+["medianTime"] = 60.866,
 ["sampleCount"] = 1
 },
 {
@@ -1357,10 +1401,21 @@ private.BossTimings[3180]["normal"] = {
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 96,
-["time"] = 61.904,
-["minTime"] = 61.904,
+["time"] = 60.885,
+["minTime"] = 59.866,
 ["maxTime"] = 61.904,
-["medianTime"] = 61.904,
+["medianTime"] = 60.885,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 106,
+["time"] = 60.905,
+["minTime"] = 60.905,
+["maxTime"] = 60.905,
+["medianTime"] = 60.905,
 ["sampleCount"] = 1
 },
 {
@@ -1368,10 +1423,21 @@ private.BossTimings[3180]["normal"] = {
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 97,
-["time"] = 61.938,
-["minTime"] = 61.938,
+["time"] = 60.9875,
+["minTime"] = 60.037,
 ["maxTime"] = 61.938,
-["medianTime"] = 61.938,
+["medianTime"] = 60.9875,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 107,
+["time"] = 61.011,
+["minTime"] = 61.011,
+["maxTime"] = 61.011,
+["medianTime"] = 61.011,
 ["sampleCount"] = 1
 },
 {
@@ -1379,21 +1445,54 @@ private.BossTimings[3180]["normal"] = {
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 98,
-["time"] = 62.066,
-["minTime"] = 62.066,
+["time"] = 61.069,
+["minTime"] = 60.072,
 ["maxTime"] = 62.066,
-["medianTime"] = 62.066,
-["sampleCount"] = 1
+["medianTime"] = 61.069,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 99,
-["time"] = 62.137,
-["minTime"] = 62.137,
+["time"] = 61.1995,
+["minTime"] = 60.262,
 ["maxTime"] = 62.137,
-["medianTime"] = 62.137,
+["medianTime"] = 61.1995,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 108,
+["time"] = 61.247,
+["minTime"] = 61.247,
+["maxTime"] = 61.247,
+["medianTime"] = 61.247,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 109,
+["time"] = 61.338,
+["minTime"] = 61.338,
+["maxTime"] = 61.338,
+["medianTime"] = 61.338,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 110,
+["time"] = 61.383,
+["minTime"] = 61.383,
+["maxTime"] = 61.383,
+["medianTime"] = 61.383,
 ["sampleCount"] = 1
 },
 {
@@ -1401,21 +1500,153 @@ private.BossTimings[3180]["normal"] = {
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 100,
-["time"] = 62.902,
-["minTime"] = 62.902,
+["time"] = 61.6575,
+["minTime"] = 60.413,
 ["maxTime"] = 62.902,
-["medianTime"] = 62.902,
-["sampleCount"] = 1
+["medianTime"] = 61.6575,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1246165,
 ["name"] = "Aura of Devotion",
 ["occurrence"] = 101,
-["time"] = 62.936,
-["minTime"] = 62.936,
+["time"] = 61.702,
+["minTime"] = 60.468,
 ["maxTime"] = 62.936,
-["medianTime"] = 62.936,
+["medianTime"] = 61.702,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 111,
+["time"] = 61.713,
+["minTime"] = 61.713,
+["maxTime"] = 61.713,
+["medianTime"] = 61.713,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 112,
+["time"] = 61.866,
+["minTime"] = 61.866,
+["maxTime"] = 61.866,
+["medianTime"] = 61.866,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 113,
+["time"] = 61.917,
+["minTime"] = 61.917,
+["maxTime"] = 61.917,
+["medianTime"] = 61.917,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 114,
+["time"] = 61.962,
+["minTime"] = 61.962,
+["maxTime"] = 61.962,
+["medianTime"] = 61.962,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 115,
+["time"] = 62.073,
+["minTime"] = 62.073,
+["maxTime"] = 62.073,
+["medianTime"] = 62.073,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 116,
+["time"] = 62.142,
+["minTime"] = 62.142,
+["maxTime"] = 62.142,
+["medianTime"] = 62.142,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 117,
+["time"] = 62.275,
+["minTime"] = 62.275,
+["maxTime"] = 62.275,
+["medianTime"] = 62.275,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 118,
+["time"] = 62.378,
+["minTime"] = 62.378,
+["maxTime"] = 62.378,
+["medianTime"] = 62.378,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 119,
+["time"] = 62.484,
+["minTime"] = 62.484,
+["maxTime"] = 62.484,
+["medianTime"] = 62.484,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 120,
+["time"] = 62.856,
+["minTime"] = 62.856,
+["maxTime"] = 62.856,
+["medianTime"] = 62.856,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 121,
+["time"] = 62.886,
+["minTime"] = 62.886,
+["maxTime"] = 62.886,
+["medianTime"] = 62.886,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246165,
+["name"] = "Aura of Devotion",
+["occurrence"] = 122,
+["time"] = 62.942,
+["minTime"] = 62.942,
+["maxTime"] = 62.942,
+["medianTime"] = 62.942,
 ["sampleCount"] = 1
 },
 {
@@ -1423,154 +1654,154 @@ private.BossTimings[3180]["normal"] = {
 ["spellId"] = 1246749,
 ["name"] = "Sacred Toll",
 ["occurrence"] = 3,
-["time"] = 64.988,
+["time"] = 64.9915,
 ["minTime"] = 64.934,
 ["maxTime"] = 65.087,
-["medianTime"] = 64.988,
-["sampleCount"] = 8
+["medianTime"] = 64.9915,
+["sampleCount"] = 22
+},
+{
+["npcId"] = 240438,
+["spellId"] = 1258514,
+["name"] = "Blinding Light",
+["occurrence"] = 1,
+["time"] = 65.822,
+["minTime"] = 65.822,
+["maxTime"] = 65.822,
+["medianTime"] = 65.822,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 12,
-["time"] = 67.248,
+["time"] = 67.35,
 ["minTime"] = 44.701,
-["maxTime"] = 72.33,
-["medianTime"] = 67.248,
-["sampleCount"] = 9
+["maxTime"] = 74.887,
+["medianTime"] = 67.35,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 13,
-["time"] = 69.761,
+["time"] = 69.858,
 ["minTime"] = 47.211,
-["maxTime"] = 74.867,
-["medianTime"] = 69.761,
-["sampleCount"] = 9
+["maxTime"] = 77.384,
+["medianTime"] = 69.858,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1251857,
 ["name"] = "Judgment",
 ["occurrence"] = 2,
-["time"] = 71.002,
+["time"] = 71.0025,
 ["minTime"] = 70.93,
-["maxTime"] = 71.07,
-["medianTime"] = 71.002,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 240431,
-["spellId"] = 1278108,
-["name"] = "Retribution",
-["occurrence"] = 1,
-["time"] = 71.114,
-["minTime"] = 18.38,
-["maxTime"] = 84.488,
-["medianTime"] = 71.114,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 240438,
-["spellId"] = 1278108,
-["name"] = "Retribution",
-["occurrence"] = 1,
-["time"] = 71.6755,
-["minTime"] = 18.38,
-["maxTime"] = 93.558,
-["medianTime"] = 71.6755,
-["sampleCount"] = 10
+["maxTime"] = 111.001,
+["medianTime"] = 71.0025,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1251859,
 ["name"] = "Shield of the Righteous",
 ["occurrence"] = 2,
-["time"] = 72.256,
+["time"] = 72.2585,
 ["minTime"] = 72.204,
-["maxTime"] = 72.322,
-["medianTime"] = 72.256,
-["sampleCount"] = 9
+["maxTime"] = 112.276,
+["medianTime"] = 72.2585,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 14,
-["time"] = 72.281,
+["time"] = 72.3875,
 ["minTime"] = 49.726,
-["maxTime"] = 77.348,
-["medianTime"] = 72.281,
-["sampleCount"] = 9
+["maxTime"] = 79.912,
+["medianTime"] = 72.3875,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 15,
-["time"] = 74.817,
+["time"] = 74.8975,
 ["minTime"] = 67.273,
-["maxTime"] = 79.859,
-["medianTime"] = 74.817,
-["sampleCount"] = 9
+["maxTime"] = 82.423,
+["medianTime"] = 74.8975,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1246736,
 ["name"] = "Judgment",
 ["occurrence"] = 2,
-["time"] = 74.993,
-["minTime"] = 74.975,
+["time"] = 74.99,
+["minTime"] = 74.968,
 ["maxTime"] = 75.098,
-["medianTime"] = 74.993,
-["sampleCount"] = 4
+["medianTime"] = 74.99,
+["sampleCount"] = 15
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1251812,
 ["name"] = "Final Verdict",
 ["occurrence"] = 2,
-["time"] = 76.257,
-["minTime"] = 76.241,
+["time"] = 76.25,
+["minTime"] = 76.222,
 ["maxTime"] = 76.348,
-["medianTime"] = 76.257,
-["sampleCount"] = 4
+["medianTime"] = 76.25,
+["sampleCount"] = 15
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 16,
-["time"] = 77.293,
+["time"] = 77.416,
 ["minTime"] = 69.803,
-["maxTime"] = 82.371,
-["medianTime"] = 77.293,
-["sampleCount"] = 8
+["maxTime"] = 84.944,
+["medianTime"] = 77.416,
+["sampleCount"] = 23
+},
+{
+["npcId"] = 240438,
+["spellId"] = 1278108,
+["name"] = "Retribution",
+["occurrence"] = 1,
+["time"] = 79.699,
+["minTime"] = 18.38,
+["maxTime"] = 115.428,
+["medianTime"] = 79.699,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 17,
-["time"] = 79.815,
+["time"] = 79.9435,
 ["minTime"] = 72.345,
-["maxTime"] = 84.889,
-["medianTime"] = 79.815,
-["sampleCount"] = 5
+["maxTime"] = 87.472,
+["medianTime"] = 79.9435,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1278108,
 ["name"] = "Retribution",
-["occurrence"] = 2,
-["time"] = 80.705,
-["minTime"] = 41.494,
-["maxTime"] = 104.612,
-["medianTime"] = 80.705,
-["sampleCount"] = 9
+["occurrence"] = 1,
+["time"] = 81.481,
+["minTime"] = 18.38,
+["maxTime"] = 119.103,
+["medianTime"] = 81.481,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240431,
@@ -1581,128 +1812,128 @@ private.BossTimings[3180]["normal"] = {
 ["minTime"] = 81.683,
 ["maxTime"] = 81.836,
 ["medianTime"] = 81.752,
-["sampleCount"] = 9
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 18,
-["time"] = 82.326,
+["time"] = 82.444,
 ["minTime"] = 74.853,
-["maxTime"] = 87.413,
-["medianTime"] = 82.326,
-["sampleCount"] = 5
+["maxTime"] = 90.01,
+["medianTime"] = 82.444,
+["sampleCount"] = 19
 },
 {
 ["npcId"] = 240431,
 ["spellId"] = 1258662,
 ["name"] = "Light Infused",
 ["occurrence"] = 2,
-["time"] = 82.984,
+["time"] = 82.988,
 ["minTime"] = 82.955,
 ["maxTime"] = 83.057,
-["medianTime"] = 82.984,
-["sampleCount"] = 3
+["medianTime"] = 82.988,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 19,
-["time"] = 84.889,
+["time"] = 84.9695,
 ["minTime"] = 77.343,
-["maxTime"] = 89.952,
-["medianTime"] = 84.889,
-["sampleCount"] = 4
+["maxTime"] = 94.857,
+["medianTime"] = 84.9695,
+["sampleCount"] = 18
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248449,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 1,
-["time"] = 86.066,
-["minTime"] = 86.066,
+["time"] = 86.002,
+["minTime"] = 85.98,
 ["maxTime"] = 86.066,
-["medianTime"] = 86.066,
-["sampleCount"] = 1
+["medianTime"] = 86.002,
+["sampleCount"] = 11
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 1,
-["time"] = 86.084,
-["minTime"] = 86.084,
+["time"] = 86.037,
+["minTime"] = 85.999,
 ["maxTime"] = 86.084,
-["medianTime"] = 86.084,
-["sampleCount"] = 1
+["medianTime"] = 86.037,
+["sampleCount"] = 11
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 2,
-["time"] = 86.12,
-["minTime"] = 86.12,
-["maxTime"] = 86.12,
-["medianTime"] = 86.12,
-["sampleCount"] = 1
+["time"] = 86.424,
+["minTime"] = 86,
+["maxTime"] = 89.379,
+["medianTime"] = 86.424,
+["sampleCount"] = 11
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 3,
-["time"] = 86.172,
-["minTime"] = 86.172,
-["maxTime"] = 86.172,
-["medianTime"] = 86.172,
-["sampleCount"] = 1
+["time"] = 86.767,
+["minTime"] = 86.05,
+["maxTime"] = 91.036,
+["medianTime"] = 86.767,
+["sampleCount"] = 11
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 4,
-["time"] = 86.622,
-["minTime"] = 86.622,
-["maxTime"] = 86.622,
-["medianTime"] = 86.622,
-["sampleCount"] = 1
+["time"] = 86.814,
+["minTime"] = 86.444,
+["maxTime"] = 91.417,
+["medianTime"] = 86.814,
+["sampleCount"] = 11
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 5,
-["time"] = 86.739,
-["minTime"] = 86.739,
-["maxTime"] = 86.739,
-["medianTime"] = 86.739,
-["sampleCount"] = 1
+["time"] = 87.269,
+["minTime"] = 86.528,
+["maxTime"] = 92.235,
+["medianTime"] = 87.269,
+["sampleCount"] = 11
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 6,
-["time"] = 86.864,
-["minTime"] = 86.864,
-["maxTime"] = 86.864,
-["medianTime"] = 86.864,
-["sampleCount"] = 1
+["time"] = 87.367,
+["minTime"] = 86.768,
+["maxTime"] = 95.046,
+["medianTime"] = 87.367,
+["sampleCount"] = 11
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 7,
-["time"] = 86.889,
-["minTime"] = 86.889,
-["maxTime"] = 86.889,
-["medianTime"] = 86.889,
-["sampleCount"] = 1
+["time"] = 87.367,
+["minTime"] = 86.85,
+["maxTime"] = 90.405,
+["medianTime"] = 87.367,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 240437,
@@ -1710,10 +1941,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 8,
 ["time"] = 87.67,
-["minTime"] = 87.67,
-["maxTime"] = 87.67,
+["minTime"] = 87.097,
+["maxTime"] = 93.994,
 ["medianTime"] = 87.67,
-["sampleCount"] = 1
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 240437,
@@ -1721,32 +1952,32 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 9,
 ["time"] = 87.761,
-["minTime"] = 87.761,
-["maxTime"] = 87.761,
+["minTime"] = 87.195,
+["maxTime"] = 99.265,
 ["medianTime"] = 87.761,
-["sampleCount"] = 1
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 10,
-["time"] = 87.857,
-["minTime"] = 87.857,
-["maxTime"] = 87.857,
-["medianTime"] = 87.857,
-["sampleCount"] = 1
+["time"] = 87.818,
+["minTime"] = 87.31,
+["maxTime"] = 91.449,
+["medianTime"] = 87.818,
+["sampleCount"] = 8
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 11,
-["time"] = 88.118,
-["minTime"] = 88.118,
-["maxTime"] = 88.118,
-["medianTime"] = 88.118,
-["sampleCount"] = 1
+["time"] = 88.138,
+["minTime"] = 87.751,
+["maxTime"] = 91.873,
+["medianTime"] = 88.138,
+["sampleCount"] = 8
 },
 {
 ["npcId"] = 240437,
@@ -1754,32 +1985,43 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 12,
 ["time"] = 88.228,
-["minTime"] = 88.228,
-["maxTime"] = 88.228,
+["minTime"] = 87.878,
+["maxTime"] = 92.303,
 ["medianTime"] = 88.228,
-["sampleCount"] = 1
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 13,
-["time"] = 88.659,
-["minTime"] = 88.659,
-["maxTime"] = 88.659,
-["medianTime"] = 88.659,
-["sampleCount"] = 1
+["time"] = 88.422,
+["minTime"] = 87.977,
+["maxTime"] = 92.688,
+["medianTime"] = 88.422,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 14,
-["time"] = 88.749,
-["minTime"] = 88.749,
-["maxTime"] = 88.749,
-["medianTime"] = 88.749,
-["sampleCount"] = 1
+["time"] = 88.683,
+["minTime"] = 88.092,
+["maxTime"] = 93.078,
+["medianTime"] = 88.683,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 240438,
+["spellId"] = 1246745,
+["name"] = "Exorcism",
+["occurrence"] = 20,
+["time"] = 88.7055,
+["minTime"] = 79.868,
+["maxTime"] = 97.42,
+["medianTime"] = 88.7055,
+["sampleCount"] = 18
 },
 {
 ["npcId"] = 240437,
@@ -1787,21 +2029,21 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 15,
 ["time"] = 88.824,
-["minTime"] = 88.824,
-["maxTime"] = 88.824,
+["minTime"] = 88.354,
+["maxTime"] = 93.098,
 ["medianTime"] = 88.824,
-["sampleCount"] = 1
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 16,
-["time"] = 88.862,
-["minTime"] = 88.862,
-["maxTime"] = 88.862,
-["medianTime"] = 88.862,
-["sampleCount"] = 1
+["time"] = 88.865,
+["minTime"] = 88.381,
+["maxTime"] = 93.826,
+["medianTime"] = 88.865,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 240437,
@@ -1809,21 +2051,21 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 17,
 ["time"] = 88.98,
-["minTime"] = 88.98,
-["maxTime"] = 88.98,
+["minTime"] = 88.403,
+["maxTime"] = 93.95,
 ["medianTime"] = 88.98,
-["sampleCount"] = 1
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 18,
-["time"] = 89.019,
-["minTime"] = 89.019,
-["maxTime"] = 89.019,
-["medianTime"] = 89.019,
-["sampleCount"] = 1
+["time"] = 89.143,
+["minTime"] = 88.404,
+["maxTime"] = 93.951,
+["medianTime"] = 89.143,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 240437,
@@ -1831,10 +2073,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 19,
 ["time"] = 89.303,
-["minTime"] = 89.303,
-["maxTime"] = 89.303,
+["minTime"] = 88.501,
+["maxTime"] = 94.186,
 ["medianTime"] = 89.303,
-["sampleCount"] = 1
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 240437,
@@ -1842,10 +2084,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 20,
 ["time"] = 89.737,
-["minTime"] = 89.737,
-["maxTime"] = 89.737,
+["minTime"] = 88.582,
+["maxTime"] = 95.102,
 ["medianTime"] = 89.737,
-["sampleCount"] = 1
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 240437,
@@ -1853,21 +2095,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 21,
 ["time"] = 89.874,
-["minTime"] = 89.874,
-["maxTime"] = 89.874,
+["minTime"] = 88.697,
+["maxTime"] = 95.717,
 ["medianTime"] = 89.874,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240438,
-["spellId"] = 1246745,
-["name"] = "Exorcism",
-["occurrence"] = 20,
-["time"] = 89.8965,
-["minTime"] = 79.868,
-["maxTime"] = 92.55,
-["medianTime"] = 89.8965,
-["sampleCount"] = 4
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 240437,
@@ -1875,10 +2106,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 22,
 ["time"] = 90.246,
-["minTime"] = 90.246,
-["maxTime"] = 90.246,
+["minTime"] = 88.932,
+["maxTime"] = 96.333,
 ["medianTime"] = 90.246,
-["sampleCount"] = 1
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 240437,
@@ -1886,10 +2117,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 23,
 ["time"] = 90.506,
-["minTime"] = 90.506,
-["maxTime"] = 90.506,
+["minTime"] = 88.976,
+["maxTime"] = 97.95,
 ["medianTime"] = 90.506,
-["sampleCount"] = 1
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 240437,
@@ -1897,10 +2128,21 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 24,
 ["time"] = 90.869,
-["minTime"] = 90.869,
-["maxTime"] = 90.869,
+["minTime"] = 89.098,
+["maxTime"] = 98.378,
 ["medianTime"] = 90.869,
-["sampleCount"] = 1
+["sampleCount"] = 7
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 26,
+["time"] = 90.885,
+["minTime"] = 89.168,
+["maxTime"] = 91.779,
+["medianTime"] = 90.885,
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 240437,
@@ -1908,109 +2150,76 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 25,
 ["time"] = 90.925,
-["minTime"] = 90.925,
-["maxTime"] = 90.925,
+["minTime"] = 89.119,
+["maxTime"] = 100.003,
 ["medianTime"] = 90.925,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240437,
-["spellId"] = 1248450,
-["name"] = "Aura of Wrath",
-["occurrence"] = 26,
-["time"] = 91.021,
-["minTime"] = 91.021,
-["maxTime"] = 91.021,
-["medianTime"] = 91.021,
-["sampleCount"] = 1
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 27,
-["time"] = 91.238,
-["minTime"] = 91.238,
-["maxTime"] = 91.238,
-["medianTime"] = 91.238,
-["sampleCount"] = 1
+["time"] = 91.293,
+["minTime"] = 89.209,
+["maxTime"] = 92.01,
+["medianTime"] = 91.293,
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 28,
-["time"] = 91.323,
-["minTime"] = 91.323,
-["maxTime"] = 91.323,
-["medianTime"] = 91.323,
-["sampleCount"] = 1
+["time"] = 91.3855,
+["minTime"] = 89.304,
+["maxTime"] = 92.191,
+["medianTime"] = 91.3855,
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 29,
-["time"] = 91.388,
-["minTime"] = 91.388,
-["maxTime"] = 91.388,
-["medianTime"] = 91.388,
-["sampleCount"] = 1
+["time"] = 91.5685,
+["minTime"] = 89.325,
+["maxTime"] = 92.523,
+["medianTime"] = 91.5685,
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 30,
-["time"] = 91.426,
-["minTime"] = 91.426,
-["maxTime"] = 91.426,
-["medianTime"] = 91.426,
-["sampleCount"] = 1
+["time"] = 91.63,
+["minTime"] = 89.388,
+["maxTime"] = 92.97,
+["medianTime"] = 91.63,
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 31,
-["time"] = 91.719,
-["minTime"] = 91.719,
-["maxTime"] = 91.719,
-["medianTime"] = 91.719,
-["sampleCount"] = 1
+["time"] = 91.8845,
+["minTime"] = 89.41,
+["maxTime"] = 93.422,
+["medianTime"] = 91.8845,
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 32,
-["time"] = 91.733,
-["minTime"] = 91.733,
-["maxTime"] = 91.733,
-["medianTime"] = 91.733,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240437,
-["spellId"] = 1248450,
-["name"] = "Aura of Wrath",
-["occurrence"] = 33,
-["time"] = 91.832,
-["minTime"] = 91.832,
-["maxTime"] = 91.832,
-["medianTime"] = 91.832,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240437,
-["spellId"] = 1248450,
-["name"] = "Aura of Wrath",
-["occurrence"] = 34,
-["time"] = 92.013,
-["minTime"] = 92.013,
-["maxTime"] = 92.013,
-["medianTime"] = 92.013,
-["sampleCount"] = 1
+["time"] = 92.1025,
+["minTime"] = 89.805,
+["maxTime"] = 93.846,
+["medianTime"] = 92.1025,
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 240437,
@@ -2018,21 +2227,21 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 35,
 ["time"] = 92.25,
-["minTime"] = 92.25,
-["maxTime"] = 92.25,
+["minTime"] = 90.126,
+["maxTime"] = 93.689,
 ["medianTime"] = 92.25,
-["sampleCount"] = 1
+["sampleCount"] = 5
 },
 {
-["npcId"] = 240438,
-["spellId"] = 1246745,
-["name"] = "Exorcism",
-["occurrence"] = 22,
-["time"] = 92.351,
-["minTime"] = 92.351,
-["maxTime"] = 92.351,
-["medianTime"] = 92.351,
-["sampleCount"] = 1
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 33,
+["time"] = 92.2995,
+["minTime"] = 89.973,
+["maxTime"] = 95.07,
+["medianTime"] = 92.2995,
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 240437,
@@ -2040,10 +2249,21 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 36,
 ["time"] = 92.387,
-["minTime"] = 92.387,
-["maxTime"] = 92.387,
+["minTime"] = 90.127,
+["maxTime"] = 93.736,
 ["medianTime"] = 92.387,
-["sampleCount"] = 1
+["sampleCount"] = 5
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 34,
+["time"] = 92.3905,
+["minTime"] = 90.089,
+["maxTime"] = 97.622,
+["medianTime"] = 92.3905,
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 240437,
@@ -2051,10 +2271,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 37,
 ["time"] = 92.413,
-["minTime"] = 92.413,
-["maxTime"] = 92.413,
+["minTime"] = 90.199,
+["maxTime"] = 94.927,
 ["medianTime"] = 92.413,
-["sampleCount"] = 1
+["sampleCount"] = 5
 },
 {
 ["npcId"] = 240437,
@@ -2062,153 +2282,109 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 38,
 ["time"] = 92.538,
-["minTime"] = 92.538,
-["maxTime"] = 92.538,
+["minTime"] = 90.387,
+["maxTime"] = 95.531,
 ["medianTime"] = 92.538,
-["sampleCount"] = 1
+["sampleCount"] = 5
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 39,
-["time"] = 92.638,
-["minTime"] = 92.638,
-["maxTime"] = 92.638,
-["medianTime"] = 92.638,
-["sampleCount"] = 1
+["time"] = 92.839,
+["minTime"] = 90.522,
+["maxTime"] = 97.082,
+["medianTime"] = 92.839,
+["sampleCount"] = 5
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 40,
-["time"] = 92.726,
-["minTime"] = 92.726,
-["maxTime"] = 92.726,
-["medianTime"] = 92.726,
-["sampleCount"] = 1
+["time"] = 93.073,
+["minTime"] = 90.594,
+["maxTime"] = 98.162,
+["medianTime"] = 93.073,
+["sampleCount"] = 5
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 41,
-["time"] = 92.825,
-["minTime"] = 92.825,
-["maxTime"] = 92.825,
-["medianTime"] = 92.825,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240437,
-["spellId"] = 1248450,
-["name"] = "Aura of Wrath",
-["occurrence"] = 42,
-["time"] = 92.921,
-["minTime"] = 92.921,
-["maxTime"] = 92.921,
-["medianTime"] = 92.921,
-["sampleCount"] = 1
+["time"] = 93.099,
+["minTime"] = 90.805,
+["maxTime"] = 98.959,
+["medianTime"] = 93.099,
+["sampleCount"] = 5
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 43,
-["time"] = 93.009,
-["minTime"] = 93.009,
-["maxTime"] = 93.009,
-["medianTime"] = 93.009,
-["sampleCount"] = 1
+["time"] = 93.1595,
+["minTime"] = 90.922,
+["maxTime"] = 97.117,
+["medianTime"] = 93.1595,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 42,
+["time"] = 93.268,
+["minTime"] = 90.897,
+["maxTime"] = 99.312,
+["medianTime"] = 93.268,
+["sampleCount"] = 5
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 44,
-["time"] = 93.207,
-["minTime"] = 93.207,
-["maxTime"] = 93.207,
-["medianTime"] = 93.207,
-["sampleCount"] = 1
+["time"] = 93.3985,
+["minTime"] = 91.309,
+["maxTime"] = 97.201,
+["medianTime"] = 93.3985,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 45,
-["time"] = 93.244,
-["minTime"] = 93.244,
-["maxTime"] = 93.244,
-["medianTime"] = 93.244,
-["sampleCount"] = 1
+["time"] = 93.43,
+["minTime"] = 91.549,
+["maxTime"] = 98.002,
+["medianTime"] = 93.43,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 46,
-["time"] = 93.42,
-["minTime"] = 93.42,
-["maxTime"] = 93.42,
-["medianTime"] = 93.42,
-["sampleCount"] = 1
+["time"] = 93.5665,
+["minTime"] = 91.575,
+["maxTime"] = 98.183,
+["medianTime"] = 93.5665,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 240437,
 ["spellId"] = 1248450,
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 47,
-["time"] = 93.507,
-["minTime"] = 93.507,
-["maxTime"] = 93.507,
-["medianTime"] = 93.507,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240437,
-["spellId"] = 1278108,
-["name"] = "Retribution",
-["occurrence"] = 1,
-["time"] = 93.558,
-["minTime"] = 93.558,
-["maxTime"] = 93.558,
-["medianTime"] = 93.558,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240437,
-["spellId"] = 1248450,
-["name"] = "Aura of Wrath",
-["occurrence"] = 48,
-["time"] = 93.732,
-["minTime"] = 93.732,
-["maxTime"] = 93.732,
-["medianTime"] = 93.732,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240437,
-["spellId"] = 1248450,
-["name"] = "Aura of Wrath",
-["occurrence"] = 49,
-["time"] = 93.831,
-["minTime"] = 93.831,
-["maxTime"] = 93.831,
-["medianTime"] = 93.831,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240437,
-["spellId"] = 1248450,
-["name"] = "Aura of Wrath",
-["occurrence"] = 50,
-["time"] = 93.844,
-["minTime"] = 93.844,
-["maxTime"] = 93.844,
-["medianTime"] = 93.844,
-["sampleCount"] = 1
+["time"] = 93.8825,
+["minTime"] = 91.718,
+["maxTime"] = 98.2,
+["medianTime"] = 93.8825,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 240437,
@@ -2216,10 +2392,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 51,
 ["time"] = 93.907,
-["minTime"] = 93.907,
-["maxTime"] = 93.907,
+["minTime"] = 92.654,
+["maxTime"] = 94.664,
 ["medianTime"] = 93.907,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2227,10 +2403,43 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 52,
 ["time"] = 94.007,
-["minTime"] = 94.007,
-["maxTime"] = 94.007,
+["minTime"] = 92.683,
+["maxTime"] = 95.049,
 ["medianTime"] = 94.007,
-["sampleCount"] = 1
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 48,
+["time"] = 94.0085,
+["minTime"] = 91.804,
+["maxTime"] = 98.75,
+["medianTime"] = 94.0085,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 49,
+["time"] = 94.143,
+["minTime"] = 92.306,
+["maxTime"] = 99.637,
+["medianTime"] = 94.143,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 50,
+["time"] = 94.162,
+["minTime"] = 92.538,
+["maxTime"] = 99.651,
+["medianTime"] = 94.162,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 240437,
@@ -2238,10 +2447,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 53,
 ["time"] = 94.189,
-["minTime"] = 94.189,
-["maxTime"] = 94.189,
+["minTime"] = 92.714,
+["maxTime"] = 95.257,
 ["medianTime"] = 94.189,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2249,10 +2458,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 54,
 ["time"] = 94.413,
-["minTime"] = 94.413,
-["maxTime"] = 94.413,
+["minTime"] = 92.794,
+["maxTime"] = 95.458,
 ["medianTime"] = 94.413,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2260,10 +2469,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 55,
 ["time"] = 94.523,
-["minTime"] = 94.523,
-["maxTime"] = 94.523,
+["minTime"] = 92.949,
+["maxTime"] = 95.503,
 ["medianTime"] = 94.523,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2271,10 +2480,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 56,
 ["time"] = 94.733,
-["minTime"] = 94.733,
-["maxTime"] = 94.733,
+["minTime"] = 93.045,
+["maxTime"] = 95.587,
 ["medianTime"] = 94.733,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2282,21 +2491,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 57,
 ["time"] = 94.832,
-["minTime"] = 94.832,
-["maxTime"] = 94.832,
+["minTime"] = 93.071,
+["maxTime"] = 95.965,
 ["medianTime"] = 94.832,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240438,
-["spellId"] = 1246745,
-["name"] = "Exorcism",
-["occurrence"] = 23,
-["time"] = 94.85,
-["minTime"] = 94.85,
-["maxTime"] = 94.85,
-["medianTime"] = 94.85,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2304,20 +2502,9 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 58,
 ["time"] = 94.971,
-["minTime"] = 94.971,
-["maxTime"] = 94.971,
+["minTime"] = 93.099,
+["maxTime"] = 96.124,
 ["medianTime"] = 94.971,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 240438,
-["spellId"] = 1246745,
-["name"] = "Exorcism",
-["occurrence"] = 21,
-["time"] = 94.993,
-["minTime"] = 89.816,
-["maxTime"] = 95.083,
-["medianTime"] = 94.993,
 ["sampleCount"] = 3
 },
 {
@@ -2326,10 +2513,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 59,
 ["time"] = 95.24,
-["minTime"] = 95.24,
-["maxTime"] = 95.24,
+["minTime"] = 93.24,
+["maxTime"] = 96.126,
 ["medianTime"] = 95.24,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2337,10 +2524,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 60,
 ["time"] = 95.413,
-["minTime"] = 95.413,
-["maxTime"] = 95.413,
+["minTime"] = 93.287,
+["maxTime"] = 96.218,
 ["medianTime"] = 95.413,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2348,10 +2535,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 61,
 ["time"] = 95.514,
-["minTime"] = 95.514,
-["maxTime"] = 95.514,
+["minTime"] = 93.336,
+["maxTime"] = 96.259,
 ["medianTime"] = 95.514,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2359,10 +2546,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 62,
 ["time"] = 95.726,
-["minTime"] = 95.726,
-["maxTime"] = 95.726,
+["minTime"] = 93.652,
+["maxTime"] = 96.315,
 ["medianTime"] = 95.726,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2370,10 +2557,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 63,
 ["time"] = 95.778,
-["minTime"] = 95.778,
-["maxTime"] = 95.778,
+["minTime"] = 93.654,
+["maxTime"] = 96.349,
 ["medianTime"] = 95.778,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2381,10 +2568,21 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 64,
 ["time"] = 95.827,
-["minTime"] = 95.827,
-["maxTime"] = 95.827,
+["minTime"] = 94.208,
+["maxTime"] = 96.428,
 ["medianTime"] = 95.827,
-["sampleCount"] = 1
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240438,
+["spellId"] = 1246745,
+["name"] = "Exorcism",
+["occurrence"] = 21,
+["time"] = 96.21,
+["minTime"] = 84.929,
+["maxTime"] = 99.929,
+["medianTime"] = 96.21,
+["sampleCount"] = 16
 },
 {
 ["npcId"] = 240437,
@@ -2392,10 +2590,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 65,
 ["time"] = 96.214,
-["minTime"] = 96.214,
-["maxTime"] = 96.214,
+["minTime"] = 94.345,
+["maxTime"] = 96.453,
 ["medianTime"] = 96.214,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2403,10 +2601,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 66,
 ["time"] = 96.239,
-["minTime"] = 96.239,
-["maxTime"] = 96.239,
+["minTime"] = 94.533,
+["maxTime"] = 96.595,
 ["medianTime"] = 96.239,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2414,10 +2612,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 67,
 ["time"] = 96.413,
-["minTime"] = 96.413,
-["maxTime"] = 96.413,
+["minTime"] = 94.585,
+["maxTime"] = 96.76,
 ["medianTime"] = 96.413,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2425,10 +2623,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 68,
 ["time"] = 96.514,
-["minTime"] = 96.514,
-["maxTime"] = 96.514,
+["minTime"] = 94.691,
+["maxTime"] = 97.044,
 ["medianTime"] = 96.514,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2436,10 +2634,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 69,
 ["time"] = 96.578,
-["minTime"] = 96.578,
-["maxTime"] = 96.578,
+["minTime"] = 94.877,
+["maxTime"] = 97.277,
 ["medianTime"] = 96.578,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2447,10 +2645,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 70,
 ["time"] = 96.745,
-["minTime"] = 96.745,
-["maxTime"] = 96.745,
+["minTime"] = 94.984,
+["maxTime"] = 97.451,
 ["medianTime"] = 96.745,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2458,10 +2656,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 71,
 ["time"] = 96.808,
-["minTime"] = 96.808,
-["maxTime"] = 96.808,
+["minTime"] = 94.986,
+["maxTime"] = 97.615,
 ["medianTime"] = 96.808,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2469,10 +2667,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 72,
 ["time"] = 96.833,
-["minTime"] = 96.833,
-["maxTime"] = 96.833,
+["minTime"] = 95.207,
+["maxTime"] = 97.71,
 ["medianTime"] = 96.833,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2480,10 +2678,10 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 73,
 ["time"] = 96.984,
-["minTime"] = 96.984,
-["maxTime"] = 96.984,
+["minTime"] = 95.346,
+["maxTime"] = 97.804,
 ["medianTime"] = 96.984,
-["sampleCount"] = 1
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 240437,
@@ -2491,10 +2689,21 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 74,
 ["time"] = 96.997,
-["minTime"] = 96.997,
-["maxTime"] = 96.997,
+["minTime"] = 95.53,
+["maxTime"] = 97.903,
 ["medianTime"] = 96.997,
-["sampleCount"] = 1
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 77,
+["time"] = 97.085,
+["minTime"] = 96.185,
+["maxTime"] = 97.985,
+["medianTime"] = 97.085,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240437,
@@ -2502,10 +2711,43 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 75,
 ["time"] = 97.134,
-["minTime"] = 97.134,
-["maxTime"] = 97.134,
+["minTime"] = 95.784,
+["maxTime"] = 97.962,
 ["medianTime"] = 97.134,
-["sampleCount"] = 1
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 78,
+["time"] = 97.144,
+["minTime"] = 96.207,
+["maxTime"] = 98.081,
+["medianTime"] = 97.144,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 79,
+["time"] = 97.227,
+["minTime"] = 96.347,
+["maxTime"] = 98.107,
+["medianTime"] = 97.227,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1278108,
+["name"] = "Retribution",
+["occurrence"] = 2,
+["time"] = 97.315,
+["minTime"] = 41.494,
+["maxTime"] = 118.699,
+["medianTime"] = 97.315,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 240437,
@@ -2513,54 +2755,615 @@ private.BossTimings[3180]["normal"] = {
 ["name"] = "Aura of Wrath",
 ["occurrence"] = 76,
 ["time"] = 97.323,
-["minTime"] = 97.323,
-["maxTime"] = 97.323,
+["minTime"] = 96.107,
+["maxTime"] = 97.983,
 ["medianTime"] = 97.323,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 80,
+["time"] = 97.429,
+["minTime"] = 96.583,
+["maxTime"] = 98.275,
+["medianTime"] = 97.429,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 81,
+["time"] = 97.5115,
+["minTime"] = 96.7,
+["maxTime"] = 98.323,
+["medianTime"] = 97.5115,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 82,
+["time"] = 97.757,
+["minTime"] = 96.926,
+["maxTime"] = 98.588,
+["medianTime"] = 97.757,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 83,
+["time"] = 98.0175,
+["minTime"] = 97.111,
+["maxTime"] = 98.924,
+["medianTime"] = 98.0175,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 84,
+["time"] = 98.1265,
+["minTime"] = 97.205,
+["maxTime"] = 99.048,
+["medianTime"] = 98.1265,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 85,
+["time"] = 98.1965,
+["minTime"] = 97.321,
+["maxTime"] = 99.072,
+["medianTime"] = 98.1965,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 86,
+["time"] = 98.243,
+["minTime"] = 97.361,
+["maxTime"] = 99.125,
+["medianTime"] = 98.243,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 87,
+["time"] = 98.3205,
+["minTime"] = 97.362,
+["maxTime"] = 99.279,
+["medianTime"] = 98.3205,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 96,
+["time"] = 98.445,
+["minTime"] = 98.445,
+["maxTime"] = 98.445,
+["medianTime"] = 98.445,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 88,
+["time"] = 98.5105,
+["minTime"] = 97.422,
+["maxTime"] = 99.599,
+["medianTime"] = 98.5105,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 89,
+["time"] = 98.6195,
+["minTime"] = 97.503,
+["maxTime"] = 99.736,
+["medianTime"] = 98.6195,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 90,
+["time"] = 98.9545,
+["minTime"] = 97.852,
+["maxTime"] = 100.057,
+["medianTime"] = 98.9545,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 91,
+["time"] = 99.026,
+["minTime"] = 97.955,
+["maxTime"] = 100.097,
+["medianTime"] = 99.026,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 97,
+["time"] = 99.026,
+["minTime"] = 99.026,
+["maxTime"] = 99.026,
+["medianTime"] = 99.026,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 98,
+["time"] = 99.029,
+["minTime"] = 99.029,
+["maxTime"] = 99.029,
+["medianTime"] = 99.029,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 99,
+["time"] = 99.071,
+["minTime"] = 99.071,
+["maxTime"] = 99.071,
+["medianTime"] = 99.071,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 100,
+["time"] = 99.075,
+["minTime"] = 99.075,
+["maxTime"] = 99.075,
+["medianTime"] = 99.075,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 92,
+["time"] = 99.2075,
+["minTime"] = 98.198,
+["maxTime"] = 100.217,
+["medianTime"] = 99.2075,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 101,
+["time"] = 99.215,
+["minTime"] = 99.215,
+["maxTime"] = 99.215,
+["medianTime"] = 99.215,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 93,
+["time"] = 99.401,
+["minTime"] = 98.227,
+["maxTime"] = 100.575,
+["medianTime"] = 99.401,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 94,
+["time"] = 99.5435,
+["minTime"] = 98.32,
+["maxTime"] = 100.767,
+["medianTime"] = 99.5435,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 102,
+["time"] = 99.57,
+["minTime"] = 99.57,
+["maxTime"] = 99.57,
+["medianTime"] = 99.57,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 95,
+["time"] = 99.6835,
+["minTime"] = 98.39,
+["maxTime"] = 100.977,
+["medianTime"] = 99.6835,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 103,
+["time"] = 99.71,
+["minTime"] = 99.71,
+["maxTime"] = 99.71,
+["medianTime"] = 99.71,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 104,
+["time"] = 99.797,
+["minTime"] = 99.797,
+["maxTime"] = 99.797,
+["medianTime"] = 99.797,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 105,
+["time"] = 99.858,
+["minTime"] = 99.858,
+["maxTime"] = 99.858,
+["medianTime"] = 99.858,
 ["sampleCount"] = 1
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
-["occurrence"] = 24,
-["time"] = 97.369,
-["minTime"] = 97.369,
-["maxTime"] = 97.369,
-["medianTime"] = 97.369,
+["occurrence"] = 22,
+["time"] = 99.889,
+["minTime"] = 87.454,
+["maxTime"] = 102.45,
+["medianTime"] = 99.889,
+["sampleCount"] = 14
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 106,
+["time"] = 100.204,
+["minTime"] = 100.204,
+["maxTime"] = 100.204,
+["medianTime"] = 100.204,
 ["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 107,
+["time"] = 100.228,
+["minTime"] = 100.228,
+["maxTime"] = 100.228,
+["medianTime"] = 100.228,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 108,
+["time"] = 100.304,
+["minTime"] = 100.304,
+["maxTime"] = 100.304,
+["medianTime"] = 100.304,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 109,
+["time"] = 100.33,
+["minTime"] = 100.33,
+["maxTime"] = 100.33,
+["medianTime"] = 100.33,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 110,
+["time"] = 100.388,
+["minTime"] = 100.388,
+["maxTime"] = 100.388,
+["medianTime"] = 100.388,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 111,
+["time"] = 100.471,
+["minTime"] = 100.471,
+["maxTime"] = 100.471,
+["medianTime"] = 100.471,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 112,
+["time"] = 100.528,
+["minTime"] = 100.528,
+["maxTime"] = 100.528,
+["medianTime"] = 100.528,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 113,
+["time"] = 100.534,
+["minTime"] = 100.534,
+["maxTime"] = 100.534,
+["medianTime"] = 100.534,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 114,
+["time"] = 100.583,
+["minTime"] = 100.583,
+["maxTime"] = 100.583,
+["medianTime"] = 100.583,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 115,
+["time"] = 100.659,
+["minTime"] = 100.659,
+["maxTime"] = 100.659,
+["medianTime"] = 100.659,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 116,
+["time"] = 100.714,
+["minTime"] = 100.714,
+["maxTime"] = 100.714,
+["medianTime"] = 100.714,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1248450,
+["name"] = "Aura of Wrath",
+["occurrence"] = 117,
+["time"] = 100.825,
+["minTime"] = 100.825,
+["maxTime"] = 100.825,
+["medianTime"] = 100.825,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240438,
+["spellId"] = 1246745,
+["name"] = "Exorcism",
+["occurrence"] = 23,
+["time"] = 102.353,
+["minTime"] = 94.85,
+["maxTime"] = 104.959,
+["medianTime"] = 102.353,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1278108,
 ["name"] = "Retribution",
 ["occurrence"] = 2,
-["time"] = 97.378,
+["time"] = 102.932,
 ["minTime"] = 97.378,
-["maxTime"] = 97.378,
-["medianTime"] = 97.378,
-["sampleCount"] = 1
+["maxTime"] = 108.486,
+["medianTime"] = 102.932,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1278108,
+["name"] = "Retribution",
+["occurrence"] = 1,
+["time"] = 103.5315,
+["minTime"] = 93.558,
+["maxTime"] = 113.191,
+["medianTime"] = 103.5315,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 240438,
+["spellId"] = 1246745,
+["name"] = "Exorcism",
+["occurrence"] = 24,
+["time"] = 104.9195,
+["minTime"] = 97.369,
+["maxTime"] = 107.46,
+["medianTime"] = 104.9195,
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 25,
-["time"] = 99.889,
+["time"] = 107.503,
 ["minTime"] = 99.889,
-["maxTime"] = 99.889,
-["medianTime"] = 99.889,
-["sampleCount"] = 1
+["maxTime"] = 109.989,
+["medianTime"] = 107.503,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1278108,
+["name"] = "Retribution",
+["occurrence"] = 2,
+["time"] = 109.8595,
+["minTime"] = 107.491,
+["maxTime"] = 112.228,
+["medianTime"] = 109.8595,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240438,
 ["spellId"] = 1246745,
 ["name"] = "Exorcism",
 ["occurrence"] = 26,
-["time"] = 102.401,
+["time"] = 109.906,
 ["minTime"] = 102.401,
-["maxTime"] = 102.401,
-["medianTime"] = 102.401,
+["maxTime"] = 112.458,
+["medianTime"] = 109.906,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1251857,
+["name"] = "Judgment",
+["occurrence"] = 3,
+["time"] = 110.999,
+["minTime"] = 110.956,
+["maxTime"] = 111.009,
+["medianTime"] = 110.999,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 240438,
+["spellId"] = 1246745,
+["name"] = "Exorcism",
+["occurrence"] = 28,
+["time"] = 111.2835,
+["minTime"] = 107.524,
+["maxTime"] = 115.134,
+["medianTime"] = 111.2835,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1251859,
+["name"] = "Shield of the Righteous",
+["occurrence"] = 3,
+["time"] = 112.2675,
+["minTime"] = 112.229,
+["maxTime"] = 112.287,
+["medianTime"] = 112.2675,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 240438,
+["spellId"] = 1246745,
+["name"] = "Exorcism",
+["occurrence"] = 27,
+["time"] = 112.44,
+["minTime"] = 105.03,
+["maxTime"] = 112.634,
+["medianTime"] = 112.44,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 240438,
+["spellId"] = 1246745,
+["name"] = "Exorcism",
+["occurrence"] = 30,
+["time"] = 112.673,
+["minTime"] = 112.673,
+["maxTime"] = 112.673,
+["medianTime"] = 112.673,
 ["sampleCount"] = 1
+},
+{
+["npcId"] = 240438,
+["spellId"] = 1246745,
+["name"] = "Exorcism",
+["occurrence"] = 29,
+["time"] = 113.8125,
+["minTime"] = 110.147,
+["maxTime"] = 117.64,
+["medianTime"] = 113.8125,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1246736,
+["name"] = "Judgment",
+["occurrence"] = 3,
+["time"] = 115.0045,
+["minTime"] = 114.994,
+["maxTime"] = 115.016,
+["medianTime"] = 115.0045,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 240437,
+["spellId"] = 1251812,
+["name"] = "Final Verdict",
+["occurrence"] = 3,
+["time"] = 116.2545,
+["minTime"] = 116.247,
+["maxTime"] = 116.262,
+["medianTime"] = 116.2545,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240431,
+["spellId"] = 1246497,
+["name"] = "Avenger's Shield",
+["occurrence"] = 3,
+["time"] = 124.741,
+["minTime"] = 124.736,
+["maxTime"] = 124.762,
+["medianTime"] = 124.741,
+["sampleCount"] = 3
 }
 }
 }

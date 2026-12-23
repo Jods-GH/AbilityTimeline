@@ -11,224 +11,312 @@ private.BossTimings[3181]["mythic"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 3,
-["captureDigest"] = "1062ba2d314cb6d0037ffb9bb7de71562ef7146b55a28dba6f8f5c115c1e8296",
+["captureDigest"] = "1287eef3d9d31d78bdb81ef4801dbd8e96af998e33d33bbb5cf5e0db8b657fb7",
 ["stages"] = {
 [1] = {
-["duration"] = 117.415,
+["duration"] = 119.948,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 240430,
 ["spellId"] = 1233865,
 ["name"] = "Null Corona",
 ["occurrence"] = 1,
-["time"] = 3.1875,
+["time"] = 3.185,
 ["minTime"] = 3.129,
 ["maxTime"] = 3.224,
-["medianTime"] = 3.1875,
-["sampleCount"] = 10
+["medianTime"] = 3.185,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1260026,
 ["name"] = "Grasp of Emptiness",
 ["occurrence"] = 1,
-["time"] = 4.94,
+["time"] = 4.939,
 ["minTime"] = 4.879,
 ["maxTime"] = 4.965,
-["medianTime"] = 4.94,
-["sampleCount"] = 10
+["medianTime"] = 4.939,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 243805,
 ["spellId"] = 1233787,
 ["name"] = "Dark Hand",
 ["occurrence"] = 1,
-["time"] = 6.71,
-["minTime"] = 6.467,
-["maxTime"] = 7.059,
-["medianTime"] = 6.71,
-["sampleCount"] = 10
+["time"] = 6.799,
+["minTime"] = 6.446,
+["maxTime"] = 50.38,
+["medianTime"] = 6.799,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1233778,
 ["name"] = "Echoing Darkness",
 ["occurrence"] = 1,
-["time"] = 8.539,
+["time"] = 7.637,
 ["minTime"] = 6.542,
-["maxTime"] = 9.985,
-["medianTime"] = 8.539,
-["sampleCount"] = 10
+["maxTime"] = 36.688,
+["medianTime"] = 7.637,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 243810,
 ["spellId"] = 1243743,
 ["name"] = "Interrupting Tremor",
 ["occurrence"] = 1,
-["time"] = 9.7025,
-["minTime"] = 9.448,
-["maxTime"] = 10.045,
-["medianTime"] = 9.7025,
-["sampleCount"] = 10
+["time"] = 9.723,
+["minTime"] = 9.442,
+["maxTime"] = 10.148,
+["medianTime"] = 9.723,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1233778,
 ["name"] = "Echoing Darkness",
 ["occurrence"] = 2,
-["time"] = 11.5625,
+["time"] = 11.279,
 ["minTime"] = 9.597,
-["maxTime"] = 13.53,
-["medianTime"] = 11.5625,
-["sampleCount"] = 10
+["maxTime"] = 39.112,
+["medianTime"] = 11.279,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 243805,
+["spellId"] = 1233778,
+["name"] = "Echoing Darkness",
+["occurrence"] = 2,
+["time"] = 11.825,
+["minTime"] = 10.987,
+["maxTime"] = 81.474,
+["medianTime"] = 11.825,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1233819,
 ["name"] = "Void Expulsion",
 ["occurrence"] = 1,
-["time"] = 13.026,
-["minTime"] = 12.988,
-["maxTime"] = 13.053,
-["medianTime"] = 13.026,
-["sampleCount"] = 10
+["time"] = 13.027,
+["minTime"] = 12.97,
+["maxTime"] = 13.061,
+["medianTime"] = 13.027,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 243805,
+["spellId"] = 1233778,
+["name"] = "Echoing Darkness",
+["occurrence"] = 3,
+["time"] = 14.521,
+["minTime"] = 13.407,
+["maxTime"] = 14.838,
+["medianTime"] = 14.521,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1233778,
 ["name"] = "Echoing Darkness",
 ["occurrence"] = 3,
-["time"] = 14.564,
+["time"] = 14.556,
 ["minTime"] = 11.389,
-["maxTime"] = 15.957,
-["medianTime"] = 14.564,
-["sampleCount"] = 10
+["maxTime"] = 33.977,
+["medianTime"] = 14.556,
+["sampleCount"] = 23
+},
+{
+["npcId"] = 243805,
+["spellId"] = 1233778,
+["name"] = "Echoing Darkness",
+["occurrence"] = 4,
+["time"] = 16.424,
+["minTime"] = 15.858,
+["maxTime"] = 18.173,
+["medianTime"] = 16.424,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1233778,
 ["name"] = "Echoing Darkness",
 ["occurrence"] = 4,
-["time"] = 17.631,
+["time"] = 17.232,
 ["minTime"] = 13.447,
-["maxTime"] = 19.607,
-["medianTime"] = 17.631,
-["sampleCount"] = 10
+["maxTime"] = 37.64,
+["medianTime"] = 17.232,
+["sampleCount"] = 23
+},
+{
+["npcId"] = 243805,
+["spellId"] = 1233778,
+["name"] = "Echoing Darkness",
+["occurrence"] = 5,
+["time"] = 19.679,
+["minTime"] = 19.493,
+["maxTime"] = 21.829,
+["medianTime"] = 19.679,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1233778,
 ["name"] = "Echoing Darkness",
 ["occurrence"] = 5,
-["time"] = 20.8215,
+["time"] = 20.658,
 ["minTime"] = 16.909,
-["maxTime"] = 22.118,
-["medianTime"] = 20.8215,
-["sampleCount"] = 10
+["maxTime"] = 40.07,
+["medianTime"] = 20.658,
+["sampleCount"] = 23
+},
+{
+["npcId"] = 243805,
+["spellId"] = 1233778,
+["name"] = "Echoing Darkness",
+["occurrence"] = 6,
+["time"] = 23.323,
+["minTime"] = 21.953,
+["maxTime"] = 25.498,
+["medianTime"] = 23.323,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1233778,
 ["name"] = "Echoing Darkness",
 ["occurrence"] = 6,
-["time"] = 23.7,
+["time"] = 24.162,
 ["minTime"] = 19.511,
-["maxTime"] = 25.765,
-["medianTime"] = 23.7,
-["sampleCount"] = 10
+["maxTime"] = 42.519,
+["medianTime"] = 24.162,
+["sampleCount"] = 23
+},
+{
+["npcId"] = 243805,
+["spellId"] = 1233778,
+["name"] = "Echoing Darkness",
+["occurrence"] = 7,
+["time"] = 25.752,
+["minTime"] = 24.358,
+["maxTime"] = 29.129,
+["medianTime"] = 25.752,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1233778,
 ["name"] = "Echoing Darkness",
 ["occurrence"] = 7,
-["time"] = 26.7025,
-["minTime"] = 23.159,
-["maxTime"] = 28.182,
-["medianTime"] = 26.7025,
-["sampleCount"] = 10
+["time"] = 26.678,
+["minTime"] = 23.028,
+["maxTime"] = 44.928,
+["medianTime"] = 26.678,
+["sampleCount"] = 23
+},
+{
+["npcId"] = 243805,
+["spellId"] = 1233778,
+["name"] = "Echoing Darkness",
+["occurrence"] = 8,
+["time"] = 27.676,
+["minTime"] = 27.36,
+["maxTime"] = 27.992,
+["medianTime"] = 27.676,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1260026,
 ["name"] = "Grasp of Emptiness",
 ["occurrence"] = 2,
-["time"] = 28.27,
+["time"] = 28.269,
 ["minTime"] = 28.227,
 ["maxTime"] = 28.337,
-["medianTime"] = 28.27,
-["sampleCount"] = 10
+["medianTime"] = 28.269,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1233778,
 ["name"] = "Echoing Darkness",
 ["occurrence"] = 8,
-["time"] = 29.245,
+["time"] = 29.383,
 ["minTime"] = 25.587,
-["maxTime"] = 30.624,
-["medianTime"] = 29.245,
-["sampleCount"] = 10
+["maxTime"] = 47.342,
+["medianTime"] = 29.383,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 243810,
 ["spellId"] = 1243743,
 ["name"] = "Interrupting Tremor",
 ["occurrence"] = 2,
-["time"] = 30.3425,
+["time"] = 30.301,
 ["minTime"] = 30.091,
-["maxTime"] = 30.464,
-["medianTime"] = 30.3425,
-["sampleCount"] = 10
+["maxTime"] = 30.886,
+["medianTime"] = 30.301,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 243805,
+["spellId"] = 1233778,
+["name"] = "Echoing Darkness",
+["occurrence"] = 9,
+["time"] = 30.5275,
+["minTime"] = 29.41,
+["maxTime"] = 31.645,
+["medianTime"] = 30.5275,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1233778,
 ["name"] = "Echoing Darkness",
 ["occurrence"] = 9,
-["time"] = 31.682,
+["time"] = 31.7705,
 ["minTime"] = 28.025,
-["maxTime"] = 33.894,
-["medianTime"] = 31.682,
-["sampleCount"] = 10
+["maxTime"] = 36.48,
+["medianTime"] = 31.7705,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 243805,
 ["spellId"] = 1233787,
 ["name"] = "Dark Hand",
 ["occurrence"] = 2,
-["time"] = 33.4035,
+["time"] = 33.449,
 ["minTime"] = 33.158,
-["maxTime"] = 33.554,
-["medianTime"] = 33.4035,
-["sampleCount"] = 10
+["maxTime"] = 77.078,
+["medianTime"] = 33.449,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 243805,
+["spellId"] = 1233778,
+["name"] = "Echoing Darkness",
+["occurrence"] = 10,
+["time"] = 33.576,
+["minTime"] = 31.839,
+["maxTime"] = 35.313,
+["medianTime"] = 33.576,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1233778,
 ["name"] = "Echoing Darkness",
 ["occurrence"] = 10,
-["time"] = 34.11,
+["time"] = 34.213,
 ["minTime"] = 30.437,
-["maxTime"] = 36.691,
-["medianTime"] = 34.11,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 243810,
-["spellId"] = 1233778,
-["name"] = "Echoing Darkness",
-["occurrence"] = 1,
-["time"] = 34.238,
-["minTime"] = 34.174,
-["maxTime"] = 41.172,
-["medianTime"] = 34.238,
-["sampleCount"] = 3
+["maxTime"] = 39.146,
+["medianTime"] = 34.213,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 243810,
@@ -236,65 +324,76 @@ private.BossTimings[3181]["mythic"] = {
 ["name"] = "Echoing Darkness",
 ["occurrence"] = 2,
 ["time"] = 36.632,
-["minTime"] = 36.597,
-["maxTime"] = 36.667,
+["minTime"] = 16.094,
+["maxTime"] = 41.561,
 ["medianTime"] = 36.632,
-["sampleCount"] = 2
+["sampleCount"] = 4
+},
+{
+["npcId"] = 243810,
+["spellId"] = 1233778,
+["name"] = "Echoing Darkness",
+["occurrence"] = 1,
+["time"] = 36.687,
+["minTime"] = 12.461,
+["maxTime"] = 41.172,
+["medianTime"] = 36.687,
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1233778,
 ["name"] = "Echoing Darkness",
 ["occurrence"] = 11,
-["time"] = 36.6325,
+["time"] = 37.6875,
 ["minTime"] = 32.863,
-["maxTime"] = 40.349,
-["medianTime"] = 36.6325,
-["sampleCount"] = 10
+["maxTime"] = 42.784,
+["medianTime"] = 37.6875,
+["sampleCount"] = 22
 },
 {
-["npcId"] = 243811,
+["npcId"] = 243805,
 ["spellId"] = 1233778,
 ["name"] = "Echoing Darkness",
-["occurrence"] = 12,
-["time"] = 39.037,
-["minTime"] = 35.31,
-["maxTime"] = 42.786,
-["medianTime"] = 39.037,
-["sampleCount"] = 9
+["occurrence"] = 11,
+["time"] = 38.963,
+["minTime"] = 38.963,
+["maxTime"] = 38.963,
+["medianTime"] = 38.963,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 243810,
 ["spellId"] = 1233778,
 ["name"] = "Echoing Darkness",
 ["occurrence"] = 3,
-["time"] = 39.0635,
-["minTime"] = 39.004,
+["time"] = 39.004,
+["minTime"] = 19.718,
 ["maxTime"] = 39.123,
-["medianTime"] = 39.0635,
-["sampleCount"] = 2
+["medianTime"] = 39.004,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 243811,
+["spellId"] = 1233778,
+["name"] = "Echoing Darkness",
+["occurrence"] = 12,
+["time"] = 40.222,
+["minTime"] = 35.31,
+["maxTime"] = 45.205,
+["medianTime"] = 40.222,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1233865,
 ["name"] = "Null Corona",
 ["occurrence"] = 2,
-["time"] = 40.26,
-["minTime"] = 40.234,
+["time"] = 40.265,
+["minTime"] = 40.225,
 ["maxTime"] = 40.302,
-["medianTime"] = 40.26,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 243811,
-["spellId"] = 1233778,
-["name"] = "Echoing Darkness",
-["occurrence"] = 13,
-["time"] = 41.405,
-["minTime"] = 38.957,
-["maxTime"] = 45.188,
-["medianTime"] = 41.405,
-["sampleCount"] = 8
+["medianTime"] = 40.265,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 243810,
@@ -308,92 +407,147 @@ private.BossTimings[3181]["mythic"] = {
 ["sampleCount"] = 2
 },
 {
+["npcId"] = 243805,
+["spellId"] = 1233778,
+["name"] = "Echoing Darkness",
+["occurrence"] = 12,
+["time"] = 42.558,
+["minTime"] = 42.558,
+["maxTime"] = 42.558,
+["medianTime"] = 42.558,
+["sampleCount"] = 1
+},
+{
 ["npcId"] = 243810,
 ["spellId"] = 1233689,
 ["name"] = "Silver Residue",
 ["occurrence"] = 1,
-["time"] = 43.5165,
-["minTime"] = 43.485,
-["maxTime"] = 43.559,
-["medianTime"] = 43.5165,
-["sampleCount"] = 10
+["time"] = 43.518,
+["minTime"] = 43.47,
+["maxTime"] = 43.571,
+["medianTime"] = 43.518,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 243811,
+["spellId"] = 1233778,
+["name"] = "Echoing Darkness",
+["occurrence"] = 13,
+["time"] = 43.612,
+["minTime"] = 38.957,
+["maxTime"] = 48.831,
+["medianTime"] = 43.612,
+["sampleCount"] = 19
+},
+{
+["npcId"] = 243805,
+["spellId"] = 1233778,
+["name"] = "Echoing Darkness",
+["occurrence"] = 13,
+["time"] = 45.037,
+["minTime"] = 45.037,
+["maxTime"] = 45.037,
+["medianTime"] = 45.037,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1233778,
 ["name"] = "Echoing Darkness",
 ["occurrence"] = 14,
-["time"] = 44.799,
-["minTime"] = 42.597,
-["maxTime"] = 47.608,
-["medianTime"] = 44.799,
-["sampleCount"] = 7
+["time"] = 46.037,
+["minTime"] = 41.472,
+["maxTime"] = 51.282,
+["medianTime"] = 46.037,
+["sampleCount"] = 17
+},
+{
+["npcId"] = 243805,
+["spellId"] = 1233778,
+["name"] = "Echoing Darkness",
+["occurrence"] = 1,
+["time"] = 47.289,
+["minTime"] = 7.35,
+["maxTime"] = 77.846,
+["medianTime"] = 47.289,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 243805,
+["spellId"] = 1233778,
+["name"] = "Echoing Darkness",
+["occurrence"] = 14,
+["time"] = 47.45,
+["minTime"] = 47.45,
+["maxTime"] = 47.45,
+["medianTime"] = 47.45,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1233778,
 ["name"] = "Echoing Darkness",
 ["occurrence"] = 15,
-["time"] = 47.548,
-["minTime"] = 45.12,
-["maxTime"] = 50.032,
-["medianTime"] = 47.548,
-["sampleCount"] = 5
+["time"] = 48.4695,
+["minTime"] = 43.916,
+["maxTime"] = 53.697,
+["medianTime"] = 48.4695,
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1233778,
 ["name"] = "Echoing Darkness",
 ["occurrence"] = 16,
-["time"] = 49.7925,
-["minTime"] = 47.519,
-["maxTime"] = 51.173,
-["medianTime"] = 49.7925,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 243811,
-["spellId"] = 1233778,
-["name"] = "Echoing Darkness",
-["occurrence"] = 17,
-["time"] = 52.8285,
-["minTime"] = 49.981,
-["maxTime"] = 54.815,
-["medianTime"] = 52.8285,
-["sampleCount"] = 4
+["time"] = 50.2905,
+["minTime"] = 46.354,
+["maxTime"] = 57.321,
+["medianTime"] = 50.2905,
+["sampleCount"] = 8
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1233819,
 ["name"] = "Void Expulsion",
 ["occurrence"] = 2,
-["time"] = 53.0085,
+["time"] = 53.016,
 ["minTime"] = 52.978,
-["maxTime"] = 53.056,
-["medianTime"] = 53.0085,
-["sampleCount"] = 10
+["maxTime"] = 53.064,
+["medianTime"] = 53.016,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 243811,
+["spellId"] = 1233778,
+["name"] = "Echoing Darkness",
+["occurrence"] = 17,
+["time"] = 53.303,
+["minTime"] = 49.981,
+["maxTime"] = 54.815,
+["medianTime"] = 53.303,
+["sampleCount"] = 5
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1243753,
 ["name"] = "Ravenous Abyss",
 ["occurrence"] = 1,
-["time"] = 54.0905,
-["minTime"] = 42.12,
+["time"] = 53.371,
+["minTime"] = 8.997,
 ["maxTime"] = 63.569,
-["medianTime"] = 54.0905,
-["sampleCount"] = 10
+["medianTime"] = 53.371,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1260026,
 ["name"] = "Grasp of Emptiness",
 ["occurrence"] = 3,
-["time"] = 54.927,
+["time"] = 54.932,
 ["minTime"] = 54.884,
 ["maxTime"] = 54.963,
-["medianTime"] = 54.927,
-["sampleCount"] = 10
+["medianTime"] = 54.932,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 243811,
@@ -422,153 +576,164 @@ private.BossTimings[3181]["mythic"] = {
 ["spellId"] = 1233787,
 ["name"] = "Dark Hand",
 ["occurrence"] = 3,
-["time"] = 60.1615,
+["time"] = 60.165,
 ["minTime"] = 59.872,
-["maxTime"] = 60.273,
-["medianTime"] = 60.1615,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 243805,
-["spellId"] = 1233778,
-["name"] = "Echoing Darkness",
-["occurrence"] = 1,
-["time"] = 62.7345,
-["minTime"] = 47.623,
-["maxTime"] = 77.846,
-["medianTime"] = 62.7345,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 243805,
-["spellId"] = 1233689,
-["name"] = "Silver Residue",
-["occurrence"] = 1,
-["time"] = 72.2595,
-["minTime"] = 62.669,
-["maxTime"] = 81.899,
-["medianTime"] = 72.2595,
-["sampleCount"] = 10
+["maxTime"] = 103.789,
+["medianTime"] = 60.165,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1243753,
 ["name"] = "Ravenous Abyss",
 ["occurrence"] = 2,
-["time"] = 74.749,
-["minTime"] = 62.777,
+["time"] = 73.613,
+["minTime"] = 29.837,
 ["maxTime"] = 84.206,
-["medianTime"] = 74.749,
-["sampleCount"] = 10
+["medianTime"] = 73.613,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1233865,
 ["name"] = "Null Corona",
 ["occurrence"] = 3,
-["time"] = 80.266,
-["minTime"] = 80.233,
-["maxTime"] = 80.289,
-["medianTime"] = 80.266,
-["sampleCount"] = 10
+["time"] = 80.268,
+["minTime"] = 80.23,
+["maxTime"] = 80.306,
+["medianTime"] = 80.268,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1260026,
 ["name"] = "Grasp of Emptiness",
 ["occurrence"] = 4,
-["time"] = 81.1835,
+["time"] = 81.184,
 ["minTime"] = 81.14,
-["maxTime"] = 81.204,
-["medianTime"] = 81.1835,
-["sampleCount"] = 10
+["maxTime"] = 81.232,
+["medianTime"] = 81.184,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 243805,
-["spellId"] = 1233778,
-["name"] = "Echoing Darkness",
-["occurrence"] = 2,
-["time"] = 81.474,
-["minTime"] = 81.474,
-["maxTime"] = 81.474,
-["medianTime"] = 81.474,
-["sampleCount"] = 1
+["spellId"] = 1233689,
+["name"] = "Silver Residue",
+["occurrence"] = 1,
+["time"] = 81.852,
+["minTime"] = 62.669,
+["maxTime"] = 125.654,
+["medianTime"] = 81.852,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1233819,
 ["name"] = "Void Expulsion",
 ["occurrence"] = 3,
-["time"] = 85.5175,
+["time"] = 85.525,
 ["minTime"] = 85.469,
 ["maxTime"] = 85.554,
-["medianTime"] = 85.5175,
-["sampleCount"] = 10
+["medianTime"] = 85.525,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 243805,
+["spellId"] = 1233787,
+["name"] = "Dark Hand",
+["occurrence"] = 4,
+["time"] = 86.676,
+["minTime"] = 86.676,
+["maxTime"] = 86.676,
+["medianTime"] = 86.676,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 243811,
+["spellId"] = 1243753,
+["name"] = "Ravenous Abyss",
+["occurrence"] = 5,
+["time"] = 91.117,
+["minTime"] = 91.117,
+["maxTime"] = 91.117,
+["medianTime"] = 91.117,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1243753,
 ["name"] = "Ravenous Abyss",
 ["occurrence"] = 3,
-["time"] = 93.531,
-["minTime"] = 83.452,
+["time"] = 94.069,
+["minTime"] = 50.449,
 ["maxTime"] = 104.847,
-["medianTime"] = 93.531,
-["sampleCount"] = 8
+["medianTime"] = 94.069,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 243811,
 ["spellId"] = 1233689,
 ["name"] = "Silver Residue",
 ["occurrence"] = 1,
-["time"] = 99.3435,
-["minTime"] = 99.328,
-["maxTime"] = 125.629,
-["medianTime"] = 99.3435,
-["sampleCount"] = 10
+["time"] = 99.357,
+["minTime"] = 81.867,
+["maxTime"] = 125.637,
+["medianTime"] = 99.357,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1233865,
 ["name"] = "Null Corona",
 ["occurrence"] = 4,
-["time"] = 102.814,
-["minTime"] = 102.803,
+["time"] = 102.799,
+["minTime"] = 102.755,
 ["maxTime"] = 102.825,
-["medianTime"] = 102.814,
-["sampleCount"] = 2
+["medianTime"] = 102.799,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1260026,
 ["name"] = "Grasp of Emptiness",
 ["occurrence"] = 5,
-["time"] = 104.5655,
-["minTime"] = 104.557,
-["maxTime"] = 104.574,
-["medianTime"] = 104.5655,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 240430,
-["spellId"] = 1234546,
-["name"] = "Silversunder Catastrophe",
-["occurrence"] = 1,
-["time"] = 108.142,
-["minTime"] = 108.097,
-["maxTime"] = 134.195,
-["medianTime"] = 108.142,
-["sampleCount"] = 9
+["time"] = 104.547,
+["minTime"] = 104.488,
+["maxTime"] = 104.584,
+["medianTime"] = 104.547,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1233819,
 ["name"] = "Void Expulsion",
 ["occurrence"] = 4,
-["time"] = 112.66,
-["minTime"] = 112.66,
-["maxTime"] = 112.66,
-["medianTime"] = 112.66,
+["time"] = 112.622,
+["minTime"] = 112.576,
+["maxTime"] = 112.661,
+["medianTime"] = 112.622,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 240430,
+["spellId"] = 1234546,
+["name"] = "Silversunder Catastrophe",
+["occurrence"] = 1,
+["time"] = 113.1705,
+["minTime"] = 108.097,
+["maxTime"] = 134.204,
+["medianTime"] = 113.1705,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 243805,
+["spellId"] = 1233787,
+["name"] = "Dark Hand",
+["occurrence"] = 5,
+["time"] = 113.404,
+["minTime"] = 113.404,
+["maxTime"] = 113.404,
+["medianTime"] = 113.404,
 ["sampleCount"] = 1
 },
 {
@@ -576,105 +741,105 @@ private.BossTimings[3181]["mythic"] = {
 ["spellId"] = 1243753,
 ["name"] = "Ravenous Abyss",
 ["occurrence"] = 4,
-["time"] = 117.415,
-["minTime"] = 117.415,
-["maxTime"] = 117.415,
-["medianTime"] = 117.415,
-["sampleCount"] = 1
+["time"] = 114.939,
+["minTime"] = 71.068,
+["maxTime"] = 120.737,
+["medianTime"] = 114.939,
+["sampleCount"] = 12
 }
 }
 },
 [2] = {
-["duration"] = 24.7935,
+["duration"] = 24.796,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 
 }
 },
 [3] = {
-["duration"] = 135.0505,
+["duration"] = 160.258,
 ["sourcePhaseID"] = 3,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 240430,
 ["spellId"] = 1246461,
 ["name"] = "Rift Slash",
 ["occurrence"] = 1,
-["time"] = 15.4885,
-["minTime"] = 13.785,
+["time"] = 15.449,
+["minTime"] = 13.4,
 ["maxTime"] = 16.299,
-["medianTime"] = 15.4885,
-["sampleCount"] = 10
+["medianTime"] = 15.449,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237837,
 ["name"] = "Call of the Void",
 ["occurrence"] = 1,
-["time"] = 15.81,
-["minTime"] = 15.408,
-["maxTime"] = 16.26,
-["medianTime"] = 15.81,
-["sampleCount"] = 10
+["time"] = 15.798,
+["minTime"] = 15.404,
+["maxTime"] = 16.289,
+["medianTime"] = 15.798,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237035,
 ["name"] = "Voidstalker Sting",
 ["occurrence"] = 1,
-["time"] = 19.792,
-["minTime"] = 19.4,
+["time"] = 19.783,
+["minTime"] = 19.388,
 ["maxTime"] = 20.269,
-["medianTime"] = 19.792,
-["sampleCount"] = 10
+["medianTime"] = 19.783,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1260026,
 ["name"] = "Grasp of Emptiness",
 ["occurrence"] = 1,
-["time"] = 21.5515,
-["minTime"] = 21.166,
-["maxTime"] = 22.004,
-["medianTime"] = 21.5515,
-["sampleCount"] = 10
+["time"] = 21.541,
+["minTime"] = 21.143,
+["maxTime"] = 22.035,
+["medianTime"] = 21.541,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237035,
 ["name"] = "Voidstalker Sting",
 ["occurrence"] = 2,
-["time"] = 21.7835,
-["minTime"] = 21.402,
+["time"] = 21.783,
+["minTime"] = 21.391,
 ["maxTime"] = 22.231,
-["medianTime"] = 21.7835,
-["sampleCount"] = 10
+["medianTime"] = 21.783,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1246461,
 ["name"] = "Rift Slash",
 ["occurrence"] = 2,
-["time"] = 25.784,
-["minTime"] = 25.4,
+["time"] = 25.774,
+["minTime"] = 25.38,
 ["maxTime"] = 26.243,
-["medianTime"] = 25.784,
-["sampleCount"] = 10
+["medianTime"] = 25.774,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1233819,
 ["name"] = "Void Expulsion",
 ["occurrence"] = 1,
-["time"] = 30.8035,
-["minTime"] = 30.411,
-["maxTime"] = 31.254,
-["medianTime"] = 30.8035,
-["sampleCount"] = 10
+["time"] = 30.799,
+["minTime"] = 30.379,
+["maxTime"] = 31.269,
+["medianTime"] = 30.799,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
@@ -682,293 +847,359 @@ private.BossTimings[3181]["mythic"] = {
 ["name"] = "Rift Slash",
 ["occurrence"] = 3,
 ["time"] = 37.778,
-["minTime"] = 37.416,
-["maxTime"] = 38.238,
+["minTime"] = 37.379,
+["maxTime"] = 38.258,
 ["medianTime"] = 37.778,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237035,
 ["name"] = "Voidstalker Sting",
 ["occurrence"] = 3,
-["time"] = 44.784,
+["time"] = 44.78,
 ["minTime"] = 44.384,
 ["maxTime"] = 45.225,
-["medianTime"] = 44.784,
-["sampleCount"] = 10
+["medianTime"] = 44.78,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1260026,
 ["name"] = "Grasp of Emptiness",
 ["occurrence"] = 2,
-["time"] = 46.539,
-["minTime"] = 46.153,
+["time"] = 46.538,
+["minTime"] = 46.146,
 ["maxTime"] = 47.008,
-["medianTime"] = 46.539,
-["sampleCount"] = 10
+["medianTime"] = 46.538,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237035,
 ["name"] = "Voidstalker Sting",
 ["occurrence"] = 4,
-["time"] = 46.779,
-["minTime"] = 46.42,
-["maxTime"] = 47.24,
-["medianTime"] = 46.779,
-["sampleCount"] = 10
+["time"] = 46.78,
+["minTime"] = 46.379,
+["maxTime"] = 47.243,
+["medianTime"] = 46.78,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1246461,
 ["name"] = "Rift Slash",
 ["occurrence"] = 4,
-["time"] = 49.7835,
-["minTime"] = 49.407,
+["time"] = 49.786,
+["minTime"] = 49.385,
 ["maxTime"] = 50.25,
-["medianTime"] = 49.7835,
-["sampleCount"] = 10
+["medianTime"] = 49.786,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1233819,
 ["name"] = "Void Expulsion",
 ["occurrence"] = 2,
-["time"] = 55.7925,
-["minTime"] = 55.398,
+["time"] = 55.781,
+["minTime"] = 55.385,
 ["maxTime"] = 56.242,
-["medianTime"] = 55.7925,
-["sampleCount"] = 10
+["medianTime"] = 55.781,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1246461,
 ["name"] = "Rift Slash",
 ["occurrence"] = 5,
-["time"] = 67.502,
-["minTime"] = 65.778,
+["time"] = 67.487,
+["minTime"] = 65.419,
 ["maxTime"] = 68.299,
-["medianTime"] = 67.502,
-["sampleCount"] = 10
+["medianTime"] = 67.487,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237837,
 ["name"] = "Call of the Void",
 ["occurrence"] = 2,
-["time"] = 67.8,
+["time"] = 67.794,
 ["minTime"] = 67.408,
-["maxTime"] = 68.242,
-["medianTime"] = 67.8,
-["sampleCount"] = 10
+["maxTime"] = 68.248,
+["medianTime"] = 67.794,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237035,
 ["name"] = "Voidstalker Sting",
 ["occurrence"] = 5,
-["time"] = 71.8265,
-["minTime"] = 71.424,
+["time"] = 71.808,
+["minTime"] = 71.408,
 ["maxTime"] = 72.243,
-["medianTime"] = 71.8265,
-["sampleCount"] = 10
+["medianTime"] = 71.808,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1260026,
 ["name"] = "Grasp of Emptiness",
 ["occurrence"] = 3,
-["time"] = 73.557,
-["minTime"] = 73.193,
-["maxTime"] = 73.999,
-["medianTime"] = 73.557,
-["sampleCount"] = 10
+["time"] = 73.549,
+["minTime"] = 73.16,
+["maxTime"] = 74.009,
+["medianTime"] = 73.549,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237035,
 ["name"] = "Voidstalker Sting",
 ["occurrence"] = 6,
-["time"] = 73.808,
-["minTime"] = 73.44,
+["time"] = 73.803,
+["minTime"] = 73.403,
 ["maxTime"] = 74.255,
-["medianTime"] = 73.808,
-["sampleCount"] = 10
+["medianTime"] = 73.803,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1246461,
 ["name"] = "Rift Slash",
 ["occurrence"] = 6,
-["time"] = 77.804,
-["minTime"] = 77.423,
+["time"] = 77.795,
+["minTime"] = 77.421,
 ["maxTime"] = 78.261,
-["medianTime"] = 77.804,
-["sampleCount"] = 10
+["medianTime"] = 77.795,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1233819,
 ["name"] = "Void Expulsion",
 ["occurrence"] = 3,
-["time"] = 82.796,
-["minTime"] = 82.44,
+["time"] = 82.792,
+["minTime"] = 82.422,
 ["maxTime"] = 83.259,
-["medianTime"] = 82.796,
-["sampleCount"] = 10
+["medianTime"] = 82.792,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1246461,
 ["name"] = "Rift Slash",
 ["occurrence"] = 7,
-["time"] = 89.808,
-["minTime"] = 89.436,
-["maxTime"] = 90.269,
-["medianTime"] = 89.808,
-["sampleCount"] = 10
+["time"] = 89.803,
+["minTime"] = 89.411,
+["maxTime"] = 90.274,
+["medianTime"] = 89.803,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237035,
 ["name"] = "Voidstalker Sting",
 ["occurrence"] = 7,
-["time"] = 96.7955,
-["minTime"] = 96.424,
-["maxTime"] = 97.244,
-["medianTime"] = 96.7955,
-["sampleCount"] = 10
+["time"] = 96.795,
+["minTime"] = 96.405,
+["maxTime"] = 97.273,
+["medianTime"] = 96.795,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1260026,
 ["name"] = "Grasp of Emptiness",
 ["occurrence"] = 4,
-["time"] = 98.557,
-["minTime"] = 98.179,
+["time"] = 98.551,
+["minTime"] = 98.174,
 ["maxTime"] = 99.026,
-["medianTime"] = 98.557,
-["sampleCount"] = 10
+["medianTime"] = 98.551,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237035,
 ["name"] = "Voidstalker Sting",
 ["occurrence"] = 8,
-["time"] = 98.798,
-["minTime"] = 98.423,
+["time"] = 98.795,
+["minTime"] = 98.42,
 ["maxTime"] = 99.276,
-["medianTime"] = 98.798,
-["sampleCount"] = 9
+["medianTime"] = 98.795,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1246461,
 ["name"] = "Rift Slash",
 ["occurrence"] = 8,
-["time"] = 101.824,
-["minTime"] = 101.44,
+["time"] = 101.8045,
+["minTime"] = 101.402,
 ["maxTime"] = 102.263,
-["medianTime"] = 101.824,
-["sampleCount"] = 9
+["medianTime"] = 101.8045,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1233819,
 ["name"] = "Void Expulsion",
 ["occurrence"] = 4,
-["time"] = 107.806,
-["minTime"] = 107.442,
+["time"] = 107.798,
+["minTime"] = 107.414,
 ["maxTime"] = 108.279,
-["medianTime"] = 107.806,
-["sampleCount"] = 9
+["medianTime"] = 107.798,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1246461,
 ["name"] = "Rift Slash",
 ["occurrence"] = 9,
-["time"] = 119.413,
-["minTime"] = 117.814,
-["maxTime"] = 119.865,
-["medianTime"] = 119.413,
-["sampleCount"] = 7
+["time"] = 119.4695,
+["minTime"] = 117.464,
+["maxTime"] = 120.251,
+["medianTime"] = 119.4695,
+["sampleCount"] = 16
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237837,
 ["name"] = "Call of the Void",
 ["occurrence"] = 3,
-["time"] = 119.818,
+["time"] = 119.814,
 ["minTime"] = 119.412,
-["maxTime"] = 120.252,
-["medianTime"] = 119.818,
-["sampleCount"] = 7
+["maxTime"] = 120.269,
+["medianTime"] = 119.814,
+["sampleCount"] = 16
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237035,
 ["name"] = "Voidstalker Sting",
 ["occurrence"] = 9,
-["time"] = 123.682,
+["time"] = 123.796,
 ["minTime"] = 123.421,
 ["maxTime"] = 124.251,
-["medianTime"] = 123.682,
-["sampleCount"] = 6
+["medianTime"] = 123.796,
+["sampleCount"] = 15
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1260026,
 ["name"] = "Grasp of Emptiness",
 ["occurrence"] = 5,
-["time"] = 125.4325,
+["time"] = 125.528,
 ["minTime"] = 125.185,
-["maxTime"] = 126.016,
-["medianTime"] = 125.4325,
-["sampleCount"] = 6
+["maxTime"] = 126.017,
+["medianTime"] = 125.528,
+["sampleCount"] = 15
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237035,
 ["name"] = "Voidstalker Sting",
 ["occurrence"] = 10,
-["time"] = 125.824,
+["time"] = 125.817,
 ["minTime"] = 125.434,
-["maxTime"] = 126.251,
-["medianTime"] = 125.824,
-["sampleCount"] = 5
+["maxTime"] = 126.256,
+["medianTime"] = 125.817,
+["sampleCount"] = 14
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1246461,
 ["name"] = "Rift Slash",
 ["occurrence"] = 10,
-["time"] = 129.821,
+["time"] = 129.811,
 ["minTime"] = 129.427,
 ["maxTime"] = 130.279,
-["medianTime"] = 129.821,
-["sampleCount"] = 5
+["medianTime"] = 129.811,
+["sampleCount"] = 14
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1233819,
 ["name"] = "Void Expulsion",
 ["occurrence"] = 5,
-["time"] = 135.0505,
-["minTime"] = 134.815,
+["time"] = 134.8405,
+["minTime"] = 134.457,
 ["maxTime"] = 135.286,
-["medianTime"] = 135.0505,
+["medianTime"] = 134.8405,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 240430,
+["spellId"] = 1246461,
+["name"] = "Rift Slash",
+["occurrence"] = 11,
+["time"] = 142.061,
+["minTime"] = 141.444,
+["maxTime"] = 142.278,
+["medianTime"] = 142.061,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 240430,
+["spellId"] = 1237035,
+["name"] = "Voidstalker Sting",
+["occurrence"] = 11,
+["time"] = 149.0595,
+["minTime"] = 148.431,
+["maxTime"] = 149.27,
+["medianTime"] = 149.0595,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 240430,
+["spellId"] = 1260026,
+["name"] = "Grasp of Emptiness",
+["occurrence"] = 6,
+["time"] = 150.67,
+["minTime"] = 150.183,
+["maxTime"] = 151.051,
+["medianTime"] = 150.67,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240430,
+["spellId"] = 1237035,
+["name"] = "Voidstalker Sting",
+["occurrence"] = 12,
+["time"] = 151.078,
+["minTime"] = 150.901,
+["maxTime"] = 151.255,
+["medianTime"] = 151.078,
 ["sampleCount"] = 2
+},
+{
+["npcId"] = 240430,
+["spellId"] = 1246461,
+["name"] = "Rift Slash",
+["occurrence"] = 12,
+["time"] = 154.24,
+["minTime"] = 154.24,
+["maxTime"] = 154.24,
+["medianTime"] = 154.24,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240430,
+["spellId"] = 1233819,
+["name"] = "Void Expulsion",
+["occurrence"] = 6,
+["time"] = 160.258,
+["minTime"] = 160.258,
+["maxTime"] = 160.258,
+["medianTime"] = 160.258,
+["sampleCount"] = 1
 }
 }
 },
 [4] = {
-["duration"] = 15.2065,
+["duration"] = 15.17,
 ["sourcePhaseID"] = 4,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 240430,
@@ -979,36 +1210,36 @@ private.BossTimings[3181]["mythic"] = {
 ["minTime"] = 0,
 ["maxTime"] = 0.001,
 ["medianTime"] = 0.001,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1260448,
 ["name"] = "Dimensional Slash",
 ["occurrence"] = 1,
-["time"] = 9.0585,
+["time"] = 9.02,
 ["minTime"] = 8.042,
-["maxTime"] = 9.424,
-["medianTime"] = 9.0585,
-["sampleCount"] = 10
+["maxTime"] = 10.546,
+["medianTime"] = 9.02,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1260448,
 ["name"] = "Dimensional Slash",
 ["occurrence"] = 2,
-["time"] = 13.1615,
+["time"] = 13.133,
 ["minTime"] = 12.128,
-["maxTime"] = 13.523,
-["medianTime"] = 13.1615,
-["sampleCount"] = 10
+["maxTime"] = 14.678,
+["medianTime"] = 13.133,
+["sampleCount"] = 25
 }
 }
 },
 [5] = {
-["duration"] = 83.083,
+["duration"] = 98.362,
 ["sourcePhaseID"] = 5,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -1016,198 +1247,220 @@ private.BossTimings[3181]["mythic"] = {
 ["spellId"] = 1239080,
 ["name"] = "Aspect of the End",
 ["occurrence"] = 1,
-["time"] = 9.5125,
-["minTime"] = 9.503,
-["maxTime"] = 9.538,
-["medianTime"] = 9.5125,
-["sampleCount"] = 10
+["time"] = 9.52,
+["minTime"] = 9.468,
+["maxTime"] = 9.566,
+["medianTime"] = 9.52,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1260026,
 ["name"] = "Grasp of Emptiness",
 ["occurrence"] = 1,
-["time"] = 10.781,
-["minTime"] = 10.746,
+["time"] = 10.778,
+["minTime"] = 10.723,
 ["maxTime"] = 10.8,
-["medianTime"] = 10.781,
-["sampleCount"] = 10
+["medianTime"] = 10.778,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1261339,
 ["name"] = "Cosmic Portal",
 ["occurrence"] = 1,
-["time"] = 16.011,
-["minTime"] = 16,
-["maxTime"] = 16.041,
-["medianTime"] = 16.011,
-["sampleCount"] = 10
+["time"] = 16.015,
+["minTime"] = 15.959,
+["maxTime"] = 16.061,
+["medianTime"] = 16.015,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237035,
 ["name"] = "Voidstalker Sting",
 ["occurrence"] = 1,
-["time"] = 16.5245,
-["minTime"] = 16.5,
-["maxTime"] = 16.545,
-["medianTime"] = 16.5245,
-["sampleCount"] = 10
+["time"] = 16.524,
+["minTime"] = 16.489,
+["maxTime"] = 16.555,
+["medianTime"] = 16.524,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1260026,
 ["name"] = "Grasp of Emptiness",
 ["occurrence"] = 2,
-["time"] = 19.7675,
-["minTime"] = 19.738,
-["maxTime"] = 19.793,
-["medianTime"] = 19.7675,
-["sampleCount"] = 10
+["time"] = 19.771,
+["minTime"] = 19.733,
+["maxTime"] = 19.802,
+["medianTime"] = 19.771,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1233865,
 ["name"] = "Null Corona",
 ["occurrence"] = 1,
-["time"] = 31.5255,
-["minTime"] = 31.499,
+["time"] = 31.529,
+["minTime"] = 31.481,
 ["maxTime"] = 31.569,
-["medianTime"] = 31.5255,
-["sampleCount"] = 10
+["medianTime"] = 31.529,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237035,
 ["name"] = "Voidstalker Sting",
 ["occurrence"] = 2,
-["time"] = 33.0245,
-["minTime"] = 33.016,
-["maxTime"] = 33.051,
-["medianTime"] = 33.0245,
-["sampleCount"] = 10
+["time"] = 33.024,
+["minTime"] = 32.99,
+["maxTime"] = 33.058,
+["medianTime"] = 33.024,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1233819,
 ["name"] = "Void Expulsion",
 ["occurrence"] = 1,
-["time"] = 40.038,
-["minTime"] = 40.01,
+["time"] = 40.0305,
+["minTime"] = 39.988,
 ["maxTime"] = 40.05,
-["medianTime"] = 40.038,
-["sampleCount"] = 9
+["medianTime"] = 40.0305,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237035,
 ["name"] = "Voidstalker Sting",
 ["occurrence"] = 3,
-["time"] = 45.021,
-["minTime"] = 44.996,
+["time"] = 45.0185,
+["minTime"] = 44.97,
 ["maxTime"] = 45.094,
-["medianTime"] = 45.021,
-["sampleCount"] = 7
+["medianTime"] = 45.0185,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1239080,
 ["name"] = "Aspect of the End",
 ["occurrence"] = 2,
-["time"] = 50.535,
-["minTime"] = 50.517,
-["maxTime"] = 50.538,
-["medianTime"] = 50.535,
-["sampleCount"] = 4
+["time"] = 50.53,
+["minTime"] = 50.487,
+["maxTime"] = 50.548,
+["medianTime"] = 50.53,
+["sampleCount"] = 19
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1260026,
 ["name"] = "Grasp of Emptiness",
 ["occurrence"] = 3,
-["time"] = 54.7885,
-["minTime"] = 54.764,
-["maxTime"] = 54.792,
-["medianTime"] = 54.7885,
-["sampleCount"] = 4
+["time"] = 54.787,
+["minTime"] = 54.74,
+["maxTime"] = 54.813,
+["medianTime"] = 54.787,
+["sampleCount"] = 19
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237035,
 ["name"] = "Voidstalker Sting",
 ["occurrence"] = 4,
-["time"] = 59.0245,
-["minTime"] = 59.011,
-["maxTime"] = 59.039,
-["medianTime"] = 59.0245,
-["sampleCount"] = 4
+["time"] = 59.02,
+["minTime"] = 58.981,
+["maxTime"] = 59.054,
+["medianTime"] = 59.02,
+["sampleCount"] = 19
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1238843,
 ["name"] = "Devouring Cosmos",
 ["occurrence"] = 1,
-["time"] = 64.0235,
-["minTime"] = 64.023,
-["maxTime"] = 64.024,
-["medianTime"] = 64.0235,
-["sampleCount"] = 2
+["time"] = 64.023,
+["minTime"] = 63.994,
+["maxTime"] = 64.074,
+["medianTime"] = 64.023,
+["sampleCount"] = 17
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1239080,
 ["name"] = "Aspect of the End",
 ["occurrence"] = 3,
-["time"] = 69.501,
-["minTime"] = 69.501,
-["maxTime"] = 69.501,
-["medianTime"] = 69.501,
-["sampleCount"] = 1
+["time"] = 69.538,
+["minTime"] = 69.479,
+["maxTime"] = 69.57,
+["medianTime"] = 69.538,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1260026,
 ["name"] = "Grasp of Emptiness",
 ["occurrence"] = 4,
-["time"] = 70.772,
-["minTime"] = 70.772,
-["maxTime"] = 70.772,
-["medianTime"] = 70.772,
-["sampleCount"] = 1
+["time"] = 70.7835,
+["minTime"] = 70.731,
+["maxTime"] = 70.83,
+["medianTime"] = 70.7835,
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1261339,
 ["name"] = "Cosmic Portal",
 ["occurrence"] = 2,
-["time"] = 76.002,
+["time"] = 76.024,
 ["minTime"] = 76.002,
-["maxTime"] = 76.002,
-["medianTime"] = 76.002,
-["sampleCount"] = 1
+["maxTime"] = 76.069,
+["medianTime"] = 76.024,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1237035,
 ["name"] = "Voidstalker Sting",
 ["occurrence"] = 5,
-["time"] = 76.491,
-["minTime"] = 76.491,
-["maxTime"] = 76.491,
-["medianTime"] = 76.491,
-["sampleCount"] = 1
+["time"] = 76.544,
+["minTime"] = 76.474,
+["maxTime"] = 76.567,
+["medianTime"] = 76.544,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 240430,
 ["spellId"] = 1260026,
 ["name"] = "Grasp of Emptiness",
 ["occurrence"] = 5,
-["time"] = 79.794,
-["minTime"] = 79.794,
-["maxTime"] = 79.794,
-["medianTime"] = 79.794,
-["sampleCount"] = 1
+["time"] = 79.795,
+["minTime"] = 79.762,
+["maxTime"] = 79.827,
+["medianTime"] = 79.795,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 240430,
+["spellId"] = 1233865,
+["name"] = "Null Corona",
+["occurrence"] = 2,
+["time"] = 91.57,
+["minTime"] = 91.568,
+["maxTime"] = 91.572,
+["medianTime"] = 91.57,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240430,
+["spellId"] = 1237035,
+["name"] = "Voidstalker Sting",
+["occurrence"] = 6,
+["time"] = 93.016,
+["minTime"] = 93.009,
+["maxTime"] = 93.023,
+["medianTime"] = 93.016,
+["sampleCount"] = 2
 }
 }
 }
