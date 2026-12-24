@@ -321,7 +321,7 @@ do
             local highlight = motion.spec.Highlight
             ThemeApply.PlaceIconArt(frame, motion.Glow, highlight.Glow.Offsets, highlight.Glow.ReferenceSize)
             ThemeApply.PlaceIconArt(frame, motion.Mask, highlight.Mask.Offsets, highlight.Mask.ReferenceSize)
-            local size = highlight.Swirl.Size * frame:GetWidth() / highlight.Swirl.ReferenceSize
+            local size = highlight.Swirl.Size * math.max(frame:GetSize()) / highlight.Swirl.ReferenceSize
             motion.Swirl:SetSize(size, size)
         end
     end
@@ -426,18 +426,21 @@ do
         if ghost.FlashAlpha then host.GhostFlash:SetAlpha(ghost.FlashAlpha * (1 - progress)) end
         if ghost.Flash and ghost.Flash.Offsets then
             local offsets = ghost.Flash.Offsets
-            local factor = scale * (ghost.Flash.ReferenceSize and host:GetWidth() / ghost.Flash.ReferenceSize or 1)
+            local reference = ghost.Flash.ReferenceSize
+            local x = scale * (reference and host:GetWidth() / reference or 1)
+            local y = scale * (reference and host:GetHeight() / reference or 1)
             host.GhostFlash:ClearAllPoints()
-            host.GhostFlash:SetPoint("TOPLEFT", host.Ghost, "TOPLEFT", offsets.left * factor, offsets.top * factor)
-            host.GhostFlash:SetPoint("BOTTOMRIGHT", host.Ghost, "BOTTOMRIGHT", offsets.right * factor, offsets.bottom * factor)
+            host.GhostFlash:SetPoint("TOPLEFT", host.Ghost, "TOPLEFT", offsets.left * x, offsets.top * y)
+            host.GhostFlash:SetPoint("BOTTOMRIGHT", host.Ghost, "BOTTOMRIGHT", offsets.right * x, offsets.bottom * y)
         end
         if host.GhostOverlay then
             local offsets = ghost.Overlay and ghost.Overlay.Offsets or {}
             local reference = ghost.Overlay and ghost.Overlay.ReferenceSize
-            local factor = scale * (reference and host:GetWidth() / reference or 1)
+            local x = scale * (reference and host:GetWidth() / reference or 1)
+            local y = scale * (reference and host:GetHeight() / reference or 1)
             host.GhostOverlay:ClearAllPoints()
-            host.GhostOverlay:SetPoint("TOPLEFT", host.Ghost, "TOPLEFT", (offsets.left or 0) * factor, (offsets.top or 0) * factor)
-            host.GhostOverlay:SetPoint("BOTTOMRIGHT", host.Ghost, "BOTTOMRIGHT", (offsets.right or 0) * factor, (offsets.bottom or 0) * factor)
+            host.GhostOverlay:SetPoint("TOPLEFT", host.Ghost, "TOPLEFT", (offsets.left or 0) * x, (offsets.top or 0) * y)
+            host.GhostOverlay:SetPoint("BOTTOMRIGHT", host.Ghost, "BOTTOMRIGHT", (offsets.right or 0) * x, (offsets.bottom or 0) * y)
             host.GhostOverlay:SetAlpha(1 - progress)
         end
         if ghost.CrossAxis and host.exitX then

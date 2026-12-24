@@ -151,21 +151,28 @@ end
 
 ThemeApply.SetTransitionMask = setMask
 
--- Snapshot the image before its widgets return to the pool. Merge slices divide the icon horizontally. Nothing is read
+-- Snapshot the image before its widgets return to the pool. Merge slices divide the icon's longer side. Nothing is read
 -- back from them, an encounter's textures and their geometry can be secret: the files and crops set on them are kept.
 local snapshotIcon = function(frame)
     local count = frame.mergeKey and frame.atMergeCount
     if not count or not frame.MergeSlices then return end
     local slices = {}
+    local iconWidth, iconHeight = ThemeApply.IconSize(frame)
     for i = 1, count do
         local source = frame.MergeSlices[i]
-        table.insert(slices, { file = source.atFile, coords = source.atCoords, x = (i - 1) / count, width = 1 / count })
+        local x, y, width, height = private.IconPiece(iconWidth, iconHeight, i, count)
+        table.insert(slices, { file = source.atFile, coords = source.atCoords, x = x, y = y, width = width, height = height })
     end
     -- the separators are the theme's, centred on the cuts like on the icon
     local spec = private.GetElementStyle("SpellIcon").MergeSeparator
-    local share = spec.Width / ThemeApply.IconSize(frame)
+    local share = spec.Width / math.max(iconWidth, iconHeight)
     for i = 1, count - 1 do
-        table.insert(slices, { spec = spec, x = i / count - share / 2, width = share, separator = true })
+        local x, y = private.IconPiece(iconWidth, iconHeight, i + 1, count)
+        if y > 0 then
+            table.insert(slices, { spec = spec, x = 0, y = y - share / 2, width = 1, height = share, separator = true })
+        else
+            table.insert(slices, { spec = spec, x = x - share / 2, y = 0, width = share, height = 1, separator = true })
+        end
     end
     return slices
 end
@@ -200,8 +207,8 @@ local drawComposite = function(holder, key, control, slices, shardMask, width, h
             texture.source = slice
         end
         texture:SetDrawLayer("ARTWORK", slice.separator and 1 or 0)
-        texture:SetPoint("TOPLEFT", control, "TOPLEFT", width * slice.x, 0)
-        texture:SetSize(width * slice.width, height)
+        texture:SetPoint("TOPLEFT", control, "TOPLEFT", width * slice.x, -height * slice.y)
+        texture:SetSize(width * slice.width, height * slice.height)
         texture:SetAlpha(alpha)
         for mask in pairs(texture.atMasks or {}) do
             if mask ~= shardMask and mask ~= shape and not (control.atMasks and control.atMasks[mask]) then

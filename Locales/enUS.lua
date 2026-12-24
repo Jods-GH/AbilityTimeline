@@ -104,9 +104,14 @@ if L then
 
     --spell icon editor
     L["IconSize"] = "Icon Size"
-    L["IconSizeDescription"] = "Sets the size of the icon."
+    L["IconSizeDescription"] = "Sets the size of the icon. If it isn't square, this is its longer side."
     L["IconZoom"] = "Icon Zoom"
     L["IconZoomDescription"] = "How far the icon's art is zoomed in, which cuts off its edges."
+    L["IconAspectRatio"] = "Aspect Ratio"
+    L["IconAspectRatioDescription"] = "The icon's width divided by its height: 1 is square, 1.5 is wide (3:2), 0.5 is tall (1:2). Icon Size sets the longer side, the other one gets shorter."
+    L["IconStretch"] = "Stretch Icon Art"
+    L["IconStretchDescription"] = "Squeezes the icon's art into its shape instead of cutting off what doesn't fit. With a Masque skin, the skin decides this for icons that aren't merged."
+    L["IconStretchDisabled"] = "A square icon has nothing to stretch. Change its Aspect Ratio first."
     L["IconDispellBorder"] = "Dispel Type"
     L["IconNoneBorder"] = "None"
     L["IconBossModsBorder"] = "Boss Mods"

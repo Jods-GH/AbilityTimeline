@@ -183,10 +183,10 @@ local drawPips = function(layer, frame, factor, remaining, r, g, b, a)
     end
 end
 
-local drawDial = function(layer, frame, width, region, start, finish, r, g, b, a)
+local drawDial = function(layer, frame, side, region, start, finish, r, g, b, a)
     local spec = layer.spec.Ring
-    local text = region.atCountdownSize or width * 0.4
-    local size = math.min(width * 0.9, text * (spec.Scale or 1.9))
+    local text = region.atCountdownSize or side * 0.4
+    local size = math.min(side * 0.9, text * (spec.Scale or 1.9))
     for _, part in ipairs({ layer.DialTrack, layer.Dial }) do
         part:ClearAllPoints()
         part:SetPoint("CENTER", frame.SpellIcon, "CENTER")
@@ -247,7 +247,7 @@ ThemeApply.UpdateDuration = function(frame, display, style, origins, remaining, 
     end
     layer:SetFrameLevel(layer:GetParent():GetFrameLevel() + 1)
     local width, height = ThemeApply.IconSize(frame)
-    local factor = width / (spec.ReferenceSize or 44)
+    local factor = math.max(width, height) / (spec.ReferenceSize or 44)
     local thickness = math.max(1, (spec.Thickness or 3) * factor)
     local r, g, b, a
     if spec.UseCountdownColor ~= false then r, g, b, a = ThemeApply.Color(style.color or private.CooldownText.BaseColor(display))
@@ -269,8 +269,8 @@ ThemeApply.UpdateDuration = function(frame, display, style, origins, remaining, 
     end
     if kind == "bar" then drawBar(layer, frame, width, thickness, f, r, g, b, a)
     elseif kind == "border" then drawBorder(layer, frame, width, height, thickness, f, r, g, b, a)
-    elseif kind == "pips" then drawPips(layer, frame, factor, remaining, r, g, b, a)
-    elseif kind == "dial" then drawDial(layer, frame, width, region, start, finish, r, g, b, a) end
+    elseif kind == "pips" then drawPips(layer, frame, width / (spec.ReferenceSize or 44), remaining, r, g, b, a)
+    elseif kind == "dial" then drawDial(layer, frame, math.min(width, height), region, start, finish, r, g, b, a) end
     if style.heartbeat then drawBeat(layer, frame, factor, style.heartbeat, remaining, r, g, b)
     elseif layer.Beat:IsShown() then
         layer.Beat.Pulse:Stop()

@@ -121,9 +121,7 @@ local setZone                                  = function(eventID, widget, zone)
    frame.zone = zone
    if not zone then return end
    frame:ClearAllPoints()
-   local size = getZoneIconSize(zone)
-   frame:SetSize(size, size)
-   frame.atIconSize = size
+   private.ThemeApply.SetIconSize(frame, "SpellIcon", getZoneIconSize(zone))
    if groups[zone] then
       groups[zone]:Add(eventID, frame, fromX, fromY)
    end
@@ -213,7 +211,7 @@ local resolveMovingCollisions                  = function(elapsed)
    -- the time one icon takes up on the timeline, later icons are pushed back by that much
    local moveSize = private.TIMELINE_FRAME:GetMoveSize()
    local iconTime = moveSize > 0 and
-       (private.GetElementStyle("SpellIcon").Size + layout.iconMargin) / moveSize * settings.threshold_time or 0
+       (private.TimelineFrame.GetIconExtents(private.GetElementStyle("SpellIcon").Size) + layout.iconMargin) / moveSize * settings.threshold_time or 0
    local previous
    for i = 1, clusterCount do
       local members = clusters[i].members
@@ -296,13 +294,13 @@ local resolveInlinePausedCollisions            = function(elapsed)
    if preventOverlap and queuedSharesPausedColumn() then
       local visible = groups[ZONES.QUEUED]:GetVisibleCount()
       if visible > 0 then
-         local extent = visible * private.QUEUED_FRAME:GetIconSize() +
+         local extent = visible * private.TimelineFrame.GetIconExtents(private.QUEUED_FRAME:GetIconSize()) +
              (visible - 1) * private.QUEUED_FRAME:GetSettings().spacing + layout.iconMargin
          minimum = extent / moveSize * settings.threshold_time
       end
    end
    local iconTime = preventOverlap and
-       (private.GetElementStyle("SpellIcon").Size + layout.iconMargin) / moveSize * settings.threshold_time or 0
+       (private.TimelineFrame.GetIconExtents(private.GetElementStyle("SpellIcon").Size) + layout.iconMargin) / moveSize * settings.threshold_time or 0
    local previous
    for i = 1, clusterCount do
       local members = clusters[i].members
@@ -336,7 +334,7 @@ driver:SetScript("OnUpdate", function(_, elapsed)
    local followsTimeline = waitingFollowsTimeline()
    -- space the icons that entered the timeline still take up in front of the waiting group
    local waitingLeadOffset = 0
-   local waitingSpace = private.GetElementStyle("SpellIcon").Size + private.WAITING_FRAME:GetSettings().spacing
+   local waitingSpace = private.TimelineFrame.GetIconExtents(private.GetElementStyle("SpellIcon").Size) + private.WAITING_FRAME:GetSettings().spacing
    wipe(movingIcons)
    wipe(inlinePausedIcons)
    wipe(zoneIcons)
