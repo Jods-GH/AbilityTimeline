@@ -381,7 +381,7 @@ local function ApplySettings(self)
 	local frame = self.frame
 	local style = private.GetElementStyle("SpellIcon")
 	local iconSettings = private.db.profile.icon_settings
-	private.ThemeApply.SetIconSize(frame, "SpellIcon", style.Size)
+	private.ThemeApply.SetIconSize(frame, "SpellIcon", private.getZoneIconSize(frame.zone))
 	handleAnchors(frame, frame.isStopped)
 	private.ThemeApply.Font(frame.SpellName, style.Text.Font)
 	private.CooldownText.ConfigureFont(frame.Cooldown, "SpellIcon")

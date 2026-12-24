@@ -67,10 +67,10 @@ private.TimelineGroups                         = {
 }
 local groups                                   = private.TimelineGroups
 
----returns the icon size used in a zone
----@param zone string
+---returns the icon size used in a zone, the timeline's for an icon in none
+---@param zone string|nil
 ---@return number
-local getZoneIconSize                          = function(zone)
+private.getZoneIconSize                        = function(zone)
    if zone == ZONES.WAITING then
       return private.WAITING_FRAME:GetIconSize()
    elseif zone == ZONES.QUEUED then
@@ -121,7 +121,7 @@ local setZone                                  = function(eventID, widget, zone)
    frame.zone = zone
    if not zone then return end
    frame:ClearAllPoints()
-   private.ThemeApply.SetIconSize(frame, "SpellIcon", getZoneIconSize(zone))
+   private.ThemeApply.SetIconSize(frame, "SpellIcon", private.getZoneIconSize(zone))
    if groups[zone] then
       groups[zone]:Add(eventID, frame, fromX, fromY)
    end
