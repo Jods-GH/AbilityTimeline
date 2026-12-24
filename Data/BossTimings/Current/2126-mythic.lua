@@ -11,14 +11,14 @@ private.BossTimings[2126]["mythic"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss-or-name",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 1,
-["captureDigest"] = "b8a3e54f8c615a9856d6b937e6657e0711422922a9b5cdbad0f3ea0548367db5",
+["captureDigest"] = "cb5975f66ca45fe016675e9c85bfe2a11f4c6d7761c087db1f19129947fe5d87",
 ["stages"] = {
 [1] = {
-["duration"] = 234.582,
+["duration"] = 240.53,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,110 +26,121 @@ private.BossTimings[2126]["mythic"] = {
 ["spellId"] = 1290531,
 ["name"] = "Induction",
 ["occurrence"] = 1,
-["time"] = 23.6505,
-["minTime"] = 23.406,
-["maxTime"] = 23.954,
-["medianTime"] = 23.6505,
-["sampleCount"] = 10
+["time"] = 23.475,
+["minTime"] = 23.259,
+["maxTime"] = 23.868,
+["medianTime"] = 23.475,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 263658,
 ["spellId"] = 1290531,
 ["name"] = "Induction",
 ["occurrence"] = 2,
-["time"] = 46.7365,
+["time"] = 46.524,
 ["minTime"] = 45.789,
-["maxTime"] = 47.049,
-["medianTime"] = 46.7365,
-["sampleCount"] = 10
+["maxTime"] = 46.98,
+["medianTime"] = 46.524,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 263658,
 ["spellId"] = 1290531,
 ["name"] = "Induction",
 ["occurrence"] = 3,
-["time"] = 69.812,
+["time"] = 69.599,
 ["minTime"] = 68.476,
-["maxTime"] = 70.153,
-["medianTime"] = 69.812,
-["sampleCount"] = 10
+["maxTime"] = 70.069,
+["medianTime"] = 69.599,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 263658,
 ["spellId"] = 1290531,
 ["name"] = "Induction",
 ["occurrence"] = 4,
-["time"] = 92.8205,
-["minTime"] = 91.975,
-["maxTime"] = 93.215,
-["medianTime"] = 92.8205,
-["sampleCount"] = 10
+["time"] = 92.688,
+["minTime"] = 91.803,
+["maxTime"] = 93.179,
+["medianTime"] = 92.688,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 263658,
 ["spellId"] = 1290531,
 ["name"] = "Induction",
 ["occurrence"] = 5,
-["time"] = 115.88,
-["minTime"] = 115.03,
-["maxTime"] = 116.305,
-["medianTime"] = 115.88,
-["sampleCount"] = 10
+["time"] = 115.716,
+["minTime"] = 114.347,
+["maxTime"] = 116.243,
+["medianTime"] = 115.716,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 263658,
+["spellId"] = 266512,
+["name"] = "Consume Charge",
+["occurrence"] = 1,
+["time"] = 131.425,
+["minTime"] = 131.425,
+["maxTime"] = 131.425,
+["medianTime"] = 131.425,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 263658,
 ["spellId"] = 1290531,
 ["name"] = "Induction",
 ["occurrence"] = 6,
-["time"] = 138.9635,
-["minTime"] = 138.132,
-["maxTime"] = 139.366,
-["medianTime"] = 138.9635,
-["sampleCount"] = 10
+["time"] = 138.777,
+["minTime"] = 136.88,
+["maxTime"] = 145.003,
+["medianTime"] = 138.777,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 263658,
 ["spellId"] = 1290531,
 ["name"] = "Induction",
 ["occurrence"] = 7,
-["time"] = 162.0305,
-["minTime"] = 161.195,
-["maxTime"] = 162.445,
-["medianTime"] = 162.0305,
-["sampleCount"] = 10
+["time"] = 161.851,
+["minTime"] = 159.522,
+["maxTime"] = 168.207,
+["medianTime"] = 161.851,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 263658,
 ["spellId"] = 1290531,
 ["name"] = "Induction",
 ["occurrence"] = 8,
-["time"] = 185.0795,
-["minTime"] = 184.26,
-["maxTime"] = 185.491,
-["medianTime"] = 185.0795,
-["sampleCount"] = 10
+["time"] = 184.897,
+["minTime"] = 182.578,
+["maxTime"] = 191.246,
+["medianTime"] = 184.897,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 263658,
 ["spellId"] = 1290531,
 ["name"] = "Induction",
 ["occurrence"] = 9,
-["time"] = 208.1505,
-["minTime"] = 206.89,
-["maxTime"] = 208.619,
-["medianTime"] = 208.1505,
-["sampleCount"] = 10
+["time"] = 208.01,
+["minTime"] = 205.593,
+["maxTime"] = 214.306,
+["medianTime"] = 208.01,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 263658,
 ["spellId"] = 1290531,
 ["name"] = "Induction",
 ["occurrence"] = 10,
-["time"] = 231.117,
-["minTime"] = 231.11,
+["time"] = 230.536,
+["minTime"] = 228.698,
 ["maxTime"] = 231.278,
-["medianTime"] = 231.117,
-["sampleCount"] = 3
+["medianTime"] = 230.536,
+["sampleCount"] = 7
 }
 }
 }
