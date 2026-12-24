@@ -11,100 +11,122 @@ private.BossTimings[3182]["mythic"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 3,
-["captureDigest"] = "1e7f81bfeed47dd957095c9f6d60361a89eedbbd0ac03c0f2bc3b17e7856857e",
+["captureDigest"] = "3d422c4fbff1732ee99b9e18d036bc741833c2dd9ab6c859ee50e5985e33d2f3",
 ["stages"] = {
 [1] = {
-["duration"] = 65.8635,
+["duration"] = 80.415,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 240387,
 ["spellId"] = 1242515,
 ["name"] = "Voidlight Convergence",
 ["occurrence"] = 1,
-["time"] = 1.1595,
+["time"] = 1.167,
 ["minTime"] = 0.831,
 ["maxTime"] = 1.54,
-["medianTime"] = 1.1595,
-["sampleCount"] = 10
+["medianTime"] = 1.167,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240387,
 ["spellId"] = 1242981,
 ["name"] = "Radiant Echoes",
 ["occurrence"] = 1,
-["time"] = 7.1735,
+["time"] = 7.178,
 ["minTime"] = 6.809,
 ["maxTime"] = 7.564,
-["medianTime"] = 7.1735,
-["sampleCount"] = 10
+["medianTime"] = 7.178,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240387,
 ["spellId"] = 1261217,
 ["name"] = "Light Edict",
 ["occurrence"] = 1,
-["time"] = 20.183,
+["time"] = 20.187,
 ["minTime"] = 19.826,
-["maxTime"] = 40.169,
-["medianTime"] = 20.183,
-["sampleCount"] = 10
+["maxTime"] = 40.527,
+["medianTime"] = 20.187,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240387,
 ["spellId"] = 1261218,
 ["name"] = "Void Edict",
 ["occurrence"] = 1,
-["time"] = 40.131,
-["minTime"] = 20.137,
+["time"] = 40.096,
+["minTime"] = 20.054,
 ["maxTime"] = 40.564,
-["medianTime"] = 40.131,
-["sampleCount"] = 10
+["medianTime"] = 40.096,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240387,
 ["spellId"] = 1242515,
 ["name"] = "Voidlight Convergence",
 ["occurrence"] = 2,
-["time"] = 51.121,
+["time"] = 51.139,
 ["minTime"] = 50.809,
-["maxTime"] = 51.549,
-["medianTime"] = 51.121,
-["sampleCount"] = 9
+["maxTime"] = 51.576,
+["medianTime"] = 51.139,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240387,
 ["spellId"] = 1242981,
 ["name"] = "Radiant Echoes",
 ["occurrence"] = 2,
-["time"] = 57.145,
-["minTime"] = 57.145,
-["maxTime"] = 57.145,
-["medianTime"] = 57.145,
+["time"] = 57.158,
+["minTime"] = 56.879,
+["maxTime"] = 57.571,
+["medianTime"] = 57.158,
+["sampleCount"] = 16
+},
+{
+["npcId"] = 240387,
+["spellId"] = 1261218,
+["name"] = "Void Edict",
+["occurrence"] = 2,
+["time"] = 70.086,
+["minTime"] = 70.086,
+["maxTime"] = 70.086,
+["medianTime"] = 70.086,
 ["sampleCount"] = 1
+},
+{
+["npcId"] = 240387,
+["spellId"] = 1261217,
+["name"] = "Light Edict",
+["occurrence"] = 2,
+["time"] = 70.113,
+["minTime"] = 69.931,
+["maxTime"] = 70.298,
+["medianTime"] = 70.113,
+["sampleCount"] = 8
 },
 {
 ["npcId"] = 240387,
 ["spellId"] = 1246709,
 ["name"] = "Death Drop",
 ["occurrence"] = 1,
-["time"] = 65.261,
+["time"] = 79.773,
 ["minTime"] = 59.234,
-["maxTime"] = 69.091,
-["medianTime"] = 65.261,
-["sampleCount"] = 10
+["maxTime"] = 88.426,
+["medianTime"] = 79.773,
+["sampleCount"] = 25
 }
 }
 },
 [2] = {
-["duration"] = 40.543,
+["duration"] = 40.535,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 10,
-["completedSampleCount"] = 5,
+["sampleCount"] = 25,
+["completedSampleCount"] = 12,
 ["casts"] = {
 {
 ["npcId"] = 240387,
@@ -115,25 +137,25 @@ private.BossTimings[3182]["mythic"] = {
 ["minTime"] = 0,
 ["maxTime"] = 0,
 ["medianTime"] = 0,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240387,
 ["spellId"] = 1242981,
 ["name"] = "Radiant Echoes",
 ["occurrence"] = 1,
-["time"] = 13.537,
+["time"] = 13.543,
 ["minTime"] = 13.528,
-["maxTime"] = 13.563,
-["medianTime"] = 13.537,
-["sampleCount"] = 10
+["maxTime"] = 13.573,
+["medianTime"] = 13.543,
+["sampleCount"] = 25
 }
 }
 },
 [3] = {
-["duration"] = 1.252,
+["duration"] = 1.433,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 5,
+["sampleCount"] = 12,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 

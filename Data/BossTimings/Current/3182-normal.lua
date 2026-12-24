@@ -11,66 +11,66 @@ private.BossTimings[3182]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 3,
-["captureDigest"] = "e73884a4567ec9b619ba7b12a5b0d96826c524f8ce42035e13e6b0c98329e520",
+["captureDigest"] = "c1f72de43ac393c14f8e0fa70b4139e2d98fb6547eb2a6395aaacc2f1bdd5fcc",
 ["stages"] = {
 [1] = {
-["duration"] = 37.5565,
+["duration"] = 42.018,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 240387,
 ["spellId"] = 1242515,
 ["name"] = "Voidlight Convergence",
 ["occurrence"] = 1,
-["time"] = 1.145,
-["minTime"] = 0.847,
+["time"] = 1.096,
+["minTime"] = 0.803,
 ["maxTime"] = 1.433,
-["medianTime"] = 1.145,
-["sampleCount"] = 10
+["medianTime"] = 1.096,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240387,
 ["spellId"] = 1261217,
 ["name"] = "Light Edict",
 ["occurrence"] = 1,
-["time"] = 24.529,
-["minTime"] = 24.399,
+["time"] = 24.5615,
+["minTime"] = 24.327,
 ["maxTime"] = 24.925,
-["medianTime"] = 24.529,
-["sampleCount"] = 4
+["medianTime"] = 24.5615,
+["sampleCount"] = 14
 },
 {
 ["npcId"] = 240387,
 ["spellId"] = 1261218,
 ["name"] = "Void Edict",
 ["occurrence"] = 1,
-["time"] = 24.603,
+["time"] = 24.598,
 ["minTime"] = 24.555,
-["maxTime"] = 24.651,
-["medianTime"] = 24.603,
-["sampleCount"] = 2
+["maxTime"] = 24.854,
+["medianTime"] = 24.598,
+["sampleCount"] = 5
 },
 {
 ["npcId"] = 240387,
 ["spellId"] = 1246709,
 ["name"] = "Death Drop",
 ["occurrence"] = 1,
-["time"] = 36.9595,
+["time"] = 41.382,
 ["minTime"] = 20.098,
-["maxTime"] = 49.757,
-["medianTime"] = 36.9595,
-["sampleCount"] = 10
+["maxTime"] = 54.396,
+["medianTime"] = 41.382,
+["sampleCount"] = 25
 }
 }
 },
 [2] = {
 ["duration"] = 35.819,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -82,7 +82,7 @@ private.BossTimings[3182]["normal"] = {
 ["minTime"] = 0,
 ["maxTime"] = 0,
 ["medianTime"] = 0,
-["sampleCount"] = 10
+["sampleCount"] = 25
 }
 }
 }

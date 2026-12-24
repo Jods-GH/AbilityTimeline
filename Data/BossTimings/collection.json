@@ -282,50 +282,50 @@
     },
     "3181-normal": {
       "version": "17fc8dfc15e530272f99463e9e6e073289d528790dbdc76d3de75e3bc26e3de7",
-      "sampleCount": 10,
-      "completedAt": 1796421331.434983,
+      "sampleCount": 25,
+      "completedAt": 1798076100.7252924,
       "revision": 1,
-      "status": "complete",
+      "status": "partial",
       "apiHost": "www.warcraftlogs.com"
     },
     "3182-mythic": {
       "version": "78234b4a36340169b1d6cb25a6127ce4e6395f7741b047d2f2e8797bdd059aa3",
-      "sampleCount": 10,
-      "completedAt": 1796421352.5271742,
+      "sampleCount": 25,
+      "completedAt": 1798076151.7357514,
       "revision": 1,
-      "status": "complete",
+      "status": "partial",
       "apiHost": "www.warcraftlogs.com"
     },
     "3182-heroic": {
       "version": "27fd066251f98adfb4bd895e077221d3de5391d518abccc22192f8d0c414b855",
-      "sampleCount": 10,
-      "completedAt": 1796421373.474466,
+      "sampleCount": 25,
+      "completedAt": 1798076202.7625988,
       "revision": 1,
-      "status": "complete",
+      "status": "partial",
       "apiHost": "www.warcraftlogs.com"
     },
     "3182-normal": {
       "version": "51791a961ab0fff2383d369269511907da053580781f0343c82a1f191cad58c5",
-      "sampleCount": 10,
-      "completedAt": 1796421394.445534,
+      "sampleCount": 25,
+      "completedAt": 1798076253.7263086,
       "revision": 1,
-      "status": "complete",
+      "status": "partial",
       "apiHost": "www.warcraftlogs.com"
     },
     "3183-mythic": {
       "version": "6843b1560420f0e8d81f9381d0afdb4c40f596f48e3a7bd482b33f5d7f49212c",
-      "sampleCount": 10,
-      "completedAt": 1796421415.7826567,
+      "sampleCount": 25,
+      "completedAt": 1798076305.5355308,
       "revision": 1,
-      "status": "complete",
+      "status": "partial",
       "apiHost": "www.warcraftlogs.com"
     },
     "3183-heroic": {
       "version": "b1156d491ae1dd7134b2b1474aaefccd51fa67e1cd97f7f038b56ce6d61db153",
-      "sampleCount": 10,
-      "completedAt": 1796421436.5527005,
+      "sampleCount": 25,
+      "completedAt": 1798076356.368757,
       "revision": 1,
-      "status": "complete",
+      "status": "partial",
       "apiHost": "www.warcraftlogs.com"
     },
     "3497-heroic": {
