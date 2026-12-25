@@ -435,7 +435,7 @@ end
 ---@param ... any values for the message's format
 local function setBusy(message, ...)
     if InChatMessagingLockdown() or not private.db.profile.enableDNDMessage then return end
-    if UnitIsDND("player") and not private.db.char.dndActive then return end
+    if UnitIsDND("player") and not private.db.char.dndActive then return end ---@diagnostic disable-line: secret-condition
     C_ChatInfo.SendChatMessage(message:format(...), "DND")
     private.db.char.dndActive = true
 end
@@ -444,7 +444,7 @@ end
 local function clearBusy()
     if InChatMessagingLockdown() or not private.db.char.dndActive then return end
     -- an empty message turns the status on when it is off
-    if UnitIsDND("player") then
+    if UnitIsDND("player") then ---@diagnostic disable-line: secret-condition
         C_ChatInfo.SendChatMessage("", "DND")
     end
     private.db.char.dndActive = nil
@@ -670,7 +670,7 @@ function AbilityTimeline:CHAT_MSG_ADDON(event, prefix, message, channel, sender)
     seconds = tonumber(seconds)
     if subPrefix ~= "BT" or not seconds or seconds < 0 or seconds > 3600 or (seconds > 0 and seconds < 60) then return end
     sender = Ambiguate(sender, "none")
-    if IsEncounterInProgress() or not (UnitIsGroupLeader(sender) or UnitIsGroupAssistant(sender)) then return end
+    if IsEncounterInProgress() or not (UnitIsGroupLeader(sender) or UnitIsGroupAssistant(sender)) then return end ---@diagnostic disable-line: secret-condition
     startBreak(seconds, sender)
 end
 
@@ -679,7 +679,7 @@ function AbilityTimeline:CHALLENGE_MODE_RESET(event, mapID)
 end
 
 function AbilityTimeline:CHALLENGE_MODE_START()
-    local activeKeystoneLevel, activeAffixIDs, wasActiveKeystoneCharged = C_ChallengeMode.GetActiveKeystoneInfo()
+    local activeKeystoneLevel, activeAffixIDs, wasActiveKeystoneCharged = C_ChallengeMode.GetActiveKeystoneInfo() ---@diagnostic disable-line: wrong-flavor-api
     local challengeMapID = C_ChallengeMode.GetActiveChallengeMapID()
     if challengeMapID then
         local name, id, timeLimit, texture, backgroundTexture, mapID = C_ChallengeMode.GetMapUIInfo(challengeMapID)
