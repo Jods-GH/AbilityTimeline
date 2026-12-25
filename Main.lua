@@ -468,6 +468,9 @@ function AbilityTimeline:PLAYER_ENTERING_WORLD(event, isInitialLogin, isReloadin
         -- Blizzard closes Escape-dismissable windows during PLAYER_ENTERING_WORLD.
         C_Timer.After(0, private.restoreOpenWindows)
     end
+    if isReloadingUi and private.loadEncounterTimelineEvents then
+        C_Timer.After(0, private.loadEncounterTimelineEvents)
+    end
     clearBusyWhenIdle()
 end
 

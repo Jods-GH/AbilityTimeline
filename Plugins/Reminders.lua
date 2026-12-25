@@ -244,6 +244,8 @@ end
 
 private.createReminders = function(encounterID, difficulty)
     private.stopReminderReplay()
+    cancelTimers()
+    private.manager.removeAllEvents(private.manager.SOURCES.Reminder)
     -- the boss timer rules of Plugins/TimerRules.lua follow the same encounter
     private.activeEncounterID = encounterID
     private.activeDifficulty = difficulty

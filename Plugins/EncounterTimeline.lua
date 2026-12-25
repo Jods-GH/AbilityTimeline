@@ -153,6 +153,16 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
     handlers[event](...)
 end)
 
+---adds the events that were already running before the addon loaded
+private.loadEncounterTimelineEvents = function()
+    for _, timelineEventID in ipairs(C_EncounterTimeline.GetEventList()) do
+        local eventInfo = not timelineEvents[timelineEventID] and C_EncounterTimeline.GetEventInfo(timelineEventID)
+        if eventInfo then
+            handlers.ENCOUNTER_TIMELINE_EVENT_ADDED(eventInfo)
+        end
+    end
+end
+
 private.refreshEncounterTimelineVisibility = function()
     for timelineEventID, timelineEvent in pairs(timelineEvents) do
         if timelineEvent.shown and not isAllowed(timelineEvent) then
