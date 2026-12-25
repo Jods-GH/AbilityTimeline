@@ -45,12 +45,22 @@ function AbilityTimeline:OnInitialize()
     end
     private.db = LibStub("AceDB-3.0"):New("AbilityTimeline", private.OptionDefaults, true) -- Generates Saved Variables with default Values (if they don't already exist)
     local onProfileChanged = function()
+        -- the editor still has the reminders of the profile before, its next change would save them to the new one
+        if private.TIMINGS_EDITOR_WINDOW then
+            private.TIMINGS_EDITOR_WINDOW.frame.atReturnToSettings = false
+            private.closeTimingsEditor()
+        end
+        private.stopReminderReplay()
         private.modernize()
         private.RestoreSavedTheme()
         -- the profile has the timeline's time scale and how many icons each group shows
         private.TimelineFrame.applyLayout(private.ACTIVE_EDITMODE_LAYOUT)
         private.evaluateBigIconPositions()
         private.evaluateTextPositions()
+        private.manager.refreshBossModBars()
+        if private.refreshEncounterTimelineVisibility then
+            private.refreshEncounterTimelineVisibility()
+        end
     end
     private.db.RegisterCallback(private, "OnDatabaseShutdown", function()
         private.saveOpenWindows()

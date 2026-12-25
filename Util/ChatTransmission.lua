@@ -16,6 +16,9 @@ local CHAT_REMINDERS_MESSAGE = CHAT_REMINDERS_PREFIX .. "%i-%i-%i-%s"
 local REQUEST_TIMEOUT = 15
 -- what was shared since the last reload, per encounter and difficulty; requests are only answered from here
 local sharedReminders = {}
+-- seconds until the same player gets the same reminders again
+local ANSWER_COOLDOWN = 30
+local recentAnswers = {}
 -- the encounters requested per player, only their replies are accepted
 local requestedReminders = {}
 private.FindComChannel = function()
@@ -51,8 +54,16 @@ local ChatHandler = function(prefix, message, _, sender)
         encounterID = tonumber(encounterID)
         if encounterID then
             local shared = sharedReminders[encounterID]
-            local exportText = shared and shared[private.GetDifficultyFromText(difficulty) or shared.latest]
-            if exportText then
+            difficulty = shared and (private.GetDifficultyFromText(difficulty) or shared.latest)
+            local exportText = shared and shared[difficulty]
+            local answer = ("%s:%d:%s"):format(sender, encounterID, tostring(difficulty))
+            if exportText and recentAnswers[answer] then
+                private.Debug("ChatHandler: Already sent these reminders to " .. sender)
+            elseif exportText then
+                recentAnswers[answer] = true
+                C_Timer.After(ANSWER_COOLDOWN, function()
+                    recentAnswers[answer] = nil
+                end)
                 ExportToChat(exportText, sender)
             else
                 private.Debug("ChatHandler: Reminders were not shared this session for encounter ID " .. encounterID)
