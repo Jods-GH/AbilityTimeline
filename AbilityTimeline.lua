@@ -30,11 +30,16 @@ local groupSettingsKeys = {
    [ZONES.INLINE_PAUSED] = "paused_group",
 }
 
+-- reused, it is read right away
+local mergeSettings = {}
+local getMergeSettings = function(mergeTimers)
+   mergeSettings.merge_timers = mergeTimers
+   mergeSettings.merge_window = getTimelineSettings().merge_window
+   return mergeSettings
+end
+
 local getGroupMergeSettings = function(zone)
-   return {
-      merge_timers = private.db.profile[groupSettingsKeys[zone]].merge_timers,
-      merge_window = getTimelineSettings().merge_window,
-   }
+   return getMergeSettings(private.db.profile[groupSettingsKeys[zone]].merge_timers)
 end
 
 ---@type table<string, AtDynamicGroup>
@@ -195,7 +200,9 @@ local resolveGroupedMerges                     = function()
       end
       for _, widget in ipairs(widgets) do
          local frame = widget.frame
-         widget:UpdateTimeline(frame.currentState, frame.timeRemaining, frame.positionRemaining, zone)
+         local item = groups[zone].index[frame.eventInfo.id]
+         widget:UpdateTimeline(frame.currentState, frame.timeRemaining, frame.positionRemaining, zone,
+            frame.mergedInto or item and item.hiddenByLimit)
       end
    end
 end
@@ -246,10 +253,7 @@ end
 -- Resolve the section for a whole cluster before grouping within sections. A timer slightly later than
 -- its partners must not become a new standalone host at the old section's edge for the merge window.
 local resolveMergedZones                       = function()
-   local count = private.manager.clusterTimers(zoneIcons, clusters, {
-      merge_timers = true,
-      merge_window = getTimelineSettings().merge_window,
-   })
+   local count = private.manager.clusterTimers(zoneIcons, clusters, getMergeSettings(true))
    for i = 1, count do
       local members = clusters[i].members
       local zone = members[1].frame.nextZone
@@ -364,12 +368,12 @@ driver:SetScript("OnUpdate", function(_, elapsed)
    resolveInlinePausedCollisions(elapsed)
    for _, widget in ipairs(inlinePausedIcons) do
       local frame = widget.frame
-      widget:UpdateTimeline(frame.currentState, frame.timeRemaining, frame.displayRemaining, ZONES.INLINE_PAUSED)
+      widget:UpdateTimeline(frame.currentState, frame.timeRemaining, frame.displayRemaining, ZONES.INLINE_PAUSED, frame.mergedInto)
    end
    resolveMovingCollisions(elapsed)
    for _, widget in ipairs(movingIcons) do
       local frame = widget.frame
-      widget:UpdateTimeline(frame.currentState, frame.timeRemaining, frame.displayRemaining, ZONES.MOVING)
+      widget:UpdateTimeline(frame.currentState, frame.timeRemaining, frame.displayRemaining, ZONES.MOVING, frame.mergedInto)
       if followsTimeline and not frame.mergedInto then
          local travelled = (threshold - frame.displayRemaining) / threshold * moveSize
          waitingLeadOffset = math.max(waitingLeadOffset, waitingSpace - travelled)

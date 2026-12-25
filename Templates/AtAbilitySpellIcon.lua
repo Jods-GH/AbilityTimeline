@@ -176,6 +176,7 @@ end
 ---@param remainingTime number
 local HandleCooldown        = function(self, remainingTime)
 	self.atCountdownRemaining = remainingTime
+	self.atCountdownStale = nil
 	private.CooldownText.Apply(self, self.Cooldown, "SpellIcon", remainingTime, self.eventInfo, self.state)
 end
 
@@ -185,7 +186,8 @@ end
 ---@param timeRemaining number -- remaining time of the event
 ---@param positionRemaining number -- remaining time used to position the icon on the timeline
 ---@param zone string -- zone of the icon
-local UpdateTimeline = function(self, state, timeRemaining, positionRemaining, zone)
+---@param isHidden any -- set while it is merged into another icon or over its group's limit
+local UpdateTimeline = function(self, state, timeRemaining, positionRemaining, zone, isHidden)
 	local frame = self.frame
 	private.ThemeApply.IconPriority(frame, zone == ZONES.MOVING and state == private.manager.STATES.Active)
 	private.ThemeApply.IconState(frame, state, frame.eventInfo)
@@ -198,8 +200,15 @@ local UpdateTimeline = function(self, state, timeRemaining, positionRemaining, z
 		frame.isStopped = isStopped
 		handleAnchors(frame, isStopped)
 	end
-	if changed or state ~= private.ENCOUNTER_STATES.Paused or frame.atCountdownGeneration ~= private.CooldownText.Generation() then
-		HandleCooldown(frame, timeRemaining)
+	if changed or state ~= private.ENCOUNTER_STATES.Paused or frame.atCountdownStale or
+		frame.atCountdownGeneration ~= private.CooldownText.Generation() then
+		-- a hidden icon catches up once it shows. Hiding reset its duration display, which starts again at the next draw
+		if isHidden and frame.atDrawnHidden then
+			frame.atCountdownStale = true
+		else
+			HandleCooldown(frame, timeRemaining)
+			frame.atDrawnHidden = isHidden and true or nil
+		end
 	end
 	if zone == ZONES.MOVING or zone == ZONES.INLINE_PAUSED then
 		local along, across = private.TimelineFrame.GetIconExtents(private.GetElementStyle("SpellIcon").Size)
@@ -440,9 +449,8 @@ end
 
 ---@param self AtAbilitySpellIcon
 local function OnAcquire(self)
-	private.modernize()
+	-- SetEventInfo styles it
 	private.Debug(self.frame, "AT_ABILITY_SPELL_ICON_FRAME_ACQUIRED")
-	ApplySettings(self)
 end
 
 ---@param self AtAbilitySpellIcon
@@ -469,6 +477,7 @@ local function OnRelease(self)
 	self.frame.zoneFromX, self.frame.zoneFromY = nil, nil
 	self.frame.nextZone = nil
 	self.frame.mergeState = nil
+	self.frame.atCountdownStale, self.frame.atDrawnHidden = nil, nil
 	hideMergeSlices(self.frame)
 	self.frame.SpellIcon:Show()
 	handleAnchors(self.frame, false)
@@ -484,6 +493,10 @@ local function Constructor()
 	local count = AceGUI:GetNextWidgetNum(Type)
 	local frame = CreateFrame("Frame", Type .. count, UIParent)
 	frame:Show()
+	frame:SetScript("OnShow", function(self)
+		self.atDrawnHidden = nil
+		if self.atCountdownStale then HandleCooldown(self, self.timeRemaining) end
+	end)
 
 	-- spell icon
 	frame.SpellIcon = frame:CreateTexture(nil, "BACKGROUND")

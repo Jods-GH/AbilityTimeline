@@ -109,6 +109,10 @@ end
 handlers.ENCOUNTER_TIMELINE_EVENT_STATE_CHANGED = function(timelineEventID)
     if timelineEvents[timelineEventID] then
         log("state changed", timelineEventID)
+        local eventID = private.manager.getEventIDFromSource(SOURCE, timelineEventID)
+        if eventID then
+            private.manager.forgetEventState(eventID)
+        end
     end
 end
 
