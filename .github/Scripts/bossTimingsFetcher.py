@@ -405,10 +405,9 @@ def aggregate(capture):
         casts = []
         for key, times in sorted(groups.items()):
             npc, spell, occurrence = key
-            median = statistics.median(times)
             casts.append({"npcId": npc, "spellId": spell, "name": names[key], "occurrence": occurrence,
-                          "time": median, "minTime": min(times), "maxTime": max(times),
-                          "medianTime": median, "sampleCount": len(times)})
+                          "time": statistics.median(times), "minTime": min(times), "maxTime": max(times),
+                          "sampleCount": len(times)})
         casts.sort(key=lambda cast: (cast["time"], cast["npcId"], cast["spellId"], cast["occurrence"]))
         # A kill truncates the final stage; only transitions measure a completed stage duration.
         completed = [item["duration"] for item in reached if item["completed"]]

@@ -492,7 +492,8 @@ def publish(state, directory, edition="Retail"):
         text = core.PERMISSION_NOTICE + ('-- Generated WCL cast-success observations.\nlocal _, private = ...\n'
                 'private.BossTimings = private.BossTimings or {}\n'
                 f'private.BossTimings[{encounter}] = private.BossTimings[{encounter}] or {{}}\n'
-                f'private.BossTimings[{encounter}]["{difficulty}"] = ' + core.lua(dataset) + '\n')
+                # a function, so the game only builds the datasets that are read (Util/BossTimings.lua)
+                f'private.BossTimings[{encounter}]["{difficulty}"] = function() return ' + core.lua(dataset) + ' end\n')
         path = output / f'{encounter}-{difficulty}.lua'
         if not path.exists() or path.read_bytes() != text.encode('utf-8'):
             name = target.get('name', str(encounter)) + (f" ({target['instanceName']})" if target.get('instanceName') else '')

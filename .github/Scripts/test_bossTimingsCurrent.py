@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
+from lupa.lua51 import LuaRuntime
 import bossTimingsCurrent as current
 import bossTimingsHotfixes as hotfixes
 import bossTimingsFetcher as core
@@ -206,7 +207,11 @@ class CurrentTests(unittest.TestCase):
             state={'targets':{'3445-mythic':{'status':'complete','folder':'job'}}}
             with patch.object(current,'DATA',data):current.publish(state,folder)
             self.assertIn('123-normal.lua',(data/'Current.xml').read_text())
-            self.assertTrue((data/'Current/3445-mythic.lua').exists())
+            text=(data/'Current/3445-mythic.lua').read_text()
+            self.assertIn('private.BossTimings[3445]["mythic"] = function() return {\n',text)
+            self.assertTrue(text.endswith('} end\n'))
+            private=LuaRuntime().execute('local private = {} assert(loadstring(...))("AbilityTimeline", private) return private',text)
+            self.assertEqual(private.BossTimings[3445]['mythic']()['stages'][1]['casts'][1]['spellId'],123)
             self.assertEqual((data/'Retail.lua').read_text(),'-- pilot')
 
     def test_publish_lists_only_added_or_changed_datasets(self):

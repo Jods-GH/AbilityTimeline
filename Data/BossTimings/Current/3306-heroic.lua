@@ -5,7 +5,7 @@
 local _, private = ...
 private.BossTimings = private.BossTimings or {}
 private.BossTimings[3306] = private.BossTimings[3306] or {}
-private.BossTimings[3306]["heroic"] = {
+private.BossTimings[3306]["heroic"] = function() return {
 ["schemaVersion"] = 2,
 ["source"] = "Warcraft Logs",
 ["eventType"] = "cast",
@@ -29,7 +29,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 9.394,
 ["minTime"] = 9.322,
 ["maxTime"] = 9.73,
-["medianTime"] = 9.394,
 ["sampleCount"] = 28
 },
 {
@@ -40,7 +39,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 18.6575,
 ["minTime"] = 17.36,
 ["maxTime"] = 18.692,
-["medianTime"] = 18.6575,
 ["sampleCount"] = 28
 },
 {
@@ -51,7 +49,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 26.1565,
 ["minTime"] = 24.851,
 ["maxTime"] = 26.207,
-["medianTime"] = 26.1565,
 ["sampleCount"] = 28
 },
 {
@@ -62,7 +59,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 35.73,
 ["minTime"] = 33.838,
 ["maxTime"] = 57.7,
-["medianTime"] = 35.73,
 ["sampleCount"] = 27
 },
 {
@@ -73,7 +69,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 36.376,
 ["minTime"] = 35.092,
 ["maxTime"] = 36.412,
-["medianTime"] = 36.376,
 ["sampleCount"] = 28
 },
 {
@@ -84,7 +79,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 39.8845,
 ["minTime"] = 38.592,
 ["maxTime"] = 39.922,
-["medianTime"] = 39.8845,
 ["sampleCount"] = 28
 },
 {
@@ -95,7 +89,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 45.255,
 ["minTime"] = 36.605,
 ["maxTime"] = 84.49,
-["medianTime"] = 45.255,
 ["sampleCount"] = 27
 },
 {
@@ -106,7 +99,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 52.517,
 ["minTime"] = 51.246,
 ["maxTime"] = 52.597,
-["medianTime"] = 52.517,
 ["sampleCount"] = 28
 },
 {
@@ -117,7 +109,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 67.968,
 ["minTime"] = 66.69,
 ["maxTime"] = 68.184,
-["medianTime"] = 67.968,
 ["sampleCount"] = 27
 },
 {
@@ -128,7 +119,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 83.924,
 ["minTime"] = 82.631,
 ["maxTime"] = 83.979,
-["medianTime"] = 83.924,
 ["sampleCount"] = 27
 },
 {
@@ -139,7 +129,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 85.535,
 ["minTime"] = 37.889,
 ["maxTime"] = 92.823,
-["medianTime"] = 85.535,
 ["sampleCount"] = 27
 },
 {
@@ -150,7 +139,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 88.6935,
 ["minTime"] = 45.468,
 ["maxTime"] = 121.24,
-["medianTime"] = 88.6935,
 ["sampleCount"] = 24
 },
 {
@@ -161,7 +149,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 91.377,
 ["minTime"] = 90.095,
 ["maxTime"] = 91.418,
-["medianTime"] = 91.377,
 ["sampleCount"] = 27
 },
 {
@@ -172,7 +159,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 100.7035,
 ["minTime"] = 99.396,
 ["maxTime"] = 100.732,
-["medianTime"] = 100.7035,
 ["sampleCount"] = 26
 },
 {
@@ -183,7 +169,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 109.109,
 ["minTime"] = 107.809,
 ["maxTime"] = 109.133,
-["medianTime"] = 109.109,
 ["sampleCount"] = 26
 },
 {
@@ -194,7 +179,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 112.6145,
 ["minTime"] = 111.308,
 ["maxTime"] = 112.646,
-["medianTime"] = 112.6145,
 ["sampleCount"] = 26
 },
 {
@@ -205,7 +189,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 120.1125,
 ["minTime"] = 86.642,
 ["maxTime"] = 129.096,
-["medianTime"] = 120.1125,
 ["sampleCount"] = 20
 },
 {
@@ -216,7 +199,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 121.255,
 ["minTime"] = 88.184,
 ["maxTime"] = 128.265,
-["medianTime"] = 121.255,
 ["sampleCount"] = 13
 },
 {
@@ -227,7 +209,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 121.9845,
 ["minTime"] = 120.059,
 ["maxTime"] = 122.952,
-["medianTime"] = 121.9845,
 ["sampleCount"] = 4
 },
 {
@@ -238,7 +219,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 122.513,
 ["minTime"] = 121.234,
 ["maxTime"] = 122.567,
-["medianTime"] = 122.513,
 ["sampleCount"] = 19
 },
 {
@@ -249,7 +229,6 @@ private.BossTimings[3306]["heroic"] = {
 ["time"] = 123.498,
 ["minTime"] = 123.498,
 ["maxTime"] = 123.498,
-["medianTime"] = 123.498,
 ["sampleCount"] = 1
 }
 }
@@ -268,4 +247,4 @@ private.BossTimings[3306]["heroic"] = {
 ["hotfix"] = {
 
 }
-}
+} end

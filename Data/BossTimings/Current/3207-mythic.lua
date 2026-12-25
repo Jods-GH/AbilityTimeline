@@ -5,7 +5,7 @@
 local _, private = ...
 private.BossTimings = private.BossTimings or {}
 private.BossTimings[3207] = private.BossTimings[3207] or {}
-private.BossTimings[3207]["mythic"] = {
+private.BossTimings[3207]["mythic"] = function() return {
 ["schemaVersion"] = 2,
 ["source"] = "Warcraft Logs",
 ["eventType"] = "cast",
@@ -29,7 +29,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 9.539,
 ["minTime"] = 8.993,
 ["maxTime"] = 10.366,
-["medianTime"] = 9.539,
 ["sampleCount"] = 100
 },
 {
@@ -40,7 +39,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 18.957,
 ["minTime"] = 15.243,
 ["maxTime"] = 84.553,
-["medianTime"] = 18.957,
 ["sampleCount"] = 100
 },
 {
@@ -51,7 +49,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 21.446,
 ["minTime"] = 20.815,
 ["maxTime"] = 26.47,
-["medianTime"] = 21.446,
 ["sampleCount"] = 39
 },
 {
@@ -62,7 +59,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 26.316,
 ["minTime"] = 22.573,
 ["maxTime"] = 106.667,
-["medianTime"] = 26.316,
 ["sampleCount"] = 100
 },
 {
@@ -73,7 +69,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 30.956,
 ["minTime"] = 30.242,
 ["maxTime"] = 31.846,
-["medianTime"] = 30.956,
 ["sampleCount"] = 100
 },
 {
@@ -84,7 +79,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 49.814,
 ["minTime"] = 49.018,
 ["maxTime"] = 52.447,
-["medianTime"] = 49.814,
 ["sampleCount"] = 99
 },
 {
@@ -95,7 +89,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 62.8435,
 ["minTime"] = 62.72,
 ["maxTime"] = 62.967,
-["medianTime"] = 62.8435,
 ["sampleCount"] = 2
 },
 {
@@ -106,7 +99,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 62.845,
 ["minTime"] = 61.152,
 ["maxTime"] = 151.672,
-["medianTime"] = 62.845,
 ["sampleCount"] = 100
 },
 {
@@ -117,7 +109,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 63.375,
 ["minTime"] = 25.172,
 ["maxTime"] = 165.707,
-["medianTime"] = 63.375,
 ["sampleCount"] = 100
 },
 {
@@ -128,7 +119,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 69.9775,
 ["minTime"] = 25.365,
 ["maxTime"] = 182.324,
-["medianTime"] = 69.9775,
 ["sampleCount"] = 100
 },
 {
@@ -139,7 +129,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 71.3985,
 ["minTime"] = 70.324,
 ["maxTime"] = 78.631,
-["medianTime"] = 71.3985,
 ["sampleCount"] = 100
 },
 {
@@ -150,7 +139,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 75.46,
 ["minTime"] = 25.489,
 ["maxTime"] = 202.549,
-["medianTime"] = 75.46,
 ["sampleCount"] = 100
 },
 {
@@ -161,7 +149,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 79.8055,
 ["minTime"] = 27.203,
 ["maxTime"] = 241.107,
-["medianTime"] = 79.8055,
 ["sampleCount"] = 100
 },
 {
@@ -172,7 +159,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 82.877,
 ["minTime"] = 28.26,
 ["maxTime"] = 245.32,
-["medianTime"] = 82.877,
 ["sampleCount"] = 100
 },
 {
@@ -183,7 +169,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 83.7045,
 ["minTime"] = 19.182,
 ["maxTime"] = 167.538,
-["medianTime"] = 83.7045,
 ["sampleCount"] = 100
 },
 {
@@ -194,7 +179,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 87.735,
 ["minTime"] = 30.426,
 ["maxTime"] = 245.55,
-["medianTime"] = 87.735,
 ["sampleCount"] = 99
 },
 {
@@ -205,7 +189,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 91.287,
 ["minTime"] = 89.168,
 ["maxTime"] = 95.064,
-["medianTime"] = 91.287,
 ["sampleCount"] = 15
 },
 {
@@ -216,7 +199,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 91.4335,
 ["minTime"] = 50.203,
 ["maxTime"] = 175.238,
-["medianTime"] = 91.4335,
 ["sampleCount"] = 100
 },
 {
@@ -227,7 +209,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 96.966,
 ["minTime"] = 31.378,
 ["maxTime"] = 254.832,
-["medianTime"] = 96.966,
 ["sampleCount"] = 99
 },
 {
@@ -238,7 +219,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 105.647,
 ["minTime"] = 101.865,
 ["maxTime"] = 186.946,
-["medianTime"] = 105.647,
 ["sampleCount"] = 100
 },
 {
@@ -249,7 +229,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 105.7135,
 ["minTime"] = 33.452,
 ["maxTime"] = 252.059,
-["medianTime"] = 105.7135,
 ["sampleCount"] = 96
 },
 {
@@ -260,7 +239,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 111.5135,
 ["minTime"] = 110.369,
 ["maxTime"] = 118.702,
-["medianTime"] = 111.5135,
 ["sampleCount"] = 100
 },
 {
@@ -271,7 +249,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 119.221,
 ["minTime"] = 41.052,
 ["maxTime"] = 242.963,
-["medianTime"] = 119.221,
 ["sampleCount"] = 92
 },
 {
@@ -282,7 +259,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 125.963,
 ["minTime"] = 41.36,
 ["maxTime"] = 246,
-["medianTime"] = 125.963,
 ["sampleCount"] = 91
 },
 {
@@ -293,7 +269,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 130.271,
 ["minTime"] = 129.352,
 ["maxTime"] = 135.147,
-["medianTime"] = 130.271,
 ["sampleCount"] = 13
 },
 {
@@ -304,7 +279,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 130.66,
 ["minTime"] = 93.976,
 ["maxTime"] = 215.344,
-["medianTime"] = 130.66,
 ["sampleCount"] = 100
 },
 {
@@ -315,7 +289,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 139.179,
 ["minTime"] = 44.086,
 ["maxTime"] = 246.442,
-["medianTime"] = 139.179,
 ["sampleCount"] = 87
 },
 {
@@ -326,7 +299,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 146.6805,
 ["minTime"] = 141.85,
 ["maxTime"] = 226.993,
-["medianTime"] = 146.6805,
 ["sampleCount"] = 100
 },
 {
@@ -337,7 +309,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 147.505,
 ["minTime"] = 17.712,
 ["maxTime"] = 173.495,
-["medianTime"] = 147.505,
 ["sampleCount"] = 100
 },
 {
@@ -348,7 +319,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 149.423,
 ["minTime"] = 44.354,
 ["maxTime"] = 246.539,
-["medianTime"] = 149.423,
 ["sampleCount"] = 86
 },
 {
@@ -359,7 +329,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 152.444,
 ["minTime"] = 150.404,
 ["maxTime"] = 159.097,
-["medianTime"] = 152.444,
 ["sampleCount"] = 100
 },
 {
@@ -370,7 +339,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 159.382,
 ["minTime"] = 45.248,
 ["maxTime"] = 255.318,
-["medianTime"] = 159.382,
 ["sampleCount"] = 85
 },
 {
@@ -381,7 +349,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 159.59,
 ["minTime"] = 45.381,
 ["maxTime"] = 248.385,
-["medianTime"] = 159.59,
 ["sampleCount"] = 79
 },
 {
@@ -392,7 +359,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 161.203,
 ["minTime"] = 66.095,
 ["maxTime"] = 248.779,
-["medianTime"] = 161.203,
 ["sampleCount"] = 77
 },
 {
@@ -403,7 +369,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 163.129,
 ["minTime"] = 71.423,
 ["maxTime"] = 248.972,
-["medianTime"] = 163.129,
 ["sampleCount"] = 71
 },
 {
@@ -414,7 +379,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 164.581,
 ["minTime"] = 74.516,
 ["maxTime"] = 254.004,
-["medianTime"] = 164.581,
 ["sampleCount"] = 66
 },
 {
@@ -425,7 +389,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 167.524,
 ["minTime"] = 167.524,
 ["maxTime"] = 167.524,
-["medianTime"] = 167.524,
 ["sampleCount"] = 1
 },
 {
@@ -436,7 +399,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 168.217,
 ["minTime"] = 168.217,
 ["maxTime"] = 168.217,
-["medianTime"] = 168.217,
 ["sampleCount"] = 1
 },
 {
@@ -447,7 +409,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 168.579,
 ["minTime"] = 75.697,
 ["maxTime"] = 248.807,
-["medianTime"] = 168.579,
 ["sampleCount"] = 63
 },
 {
@@ -458,7 +419,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 171.603,
 ["minTime"] = 134.053,
 ["maxTime"] = 255.452,
-["medianTime"] = 171.603,
 ["sampleCount"] = 95
 },
 {
@@ -469,7 +429,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 174.479,
 ["minTime"] = 78.539,
 ["maxTime"] = 250.774,
-["medianTime"] = 174.479,
 ["sampleCount"] = 58
 },
 {
@@ -480,7 +439,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 184.628,
 ["minTime"] = 165.839,
 ["maxTime"] = 203.417,
-["medianTime"] = 184.628,
 ["sampleCount"] = 2
 },
 {
@@ -491,7 +449,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 185.2155,
 ["minTime"] = 166.575,
 ["maxTime"] = 203.856,
-["medianTime"] = 185.2155,
 ["sampleCount"] = 2
 },
 {
@@ -502,7 +459,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 185.5565,
 ["minTime"] = 167.028,
 ["maxTime"] = 204.085,
-["medianTime"] = 185.5565,
 ["sampleCount"] = 2
 },
 {
@@ -513,7 +469,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 186.211,
 ["minTime"] = 181.92,
 ["maxTime"] = 263.265,
-["medianTime"] = 186.211,
 ["sampleCount"] = 99
 },
 {
@@ -524,7 +479,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 192.5135,
 ["minTime"] = 190.476,
 ["maxTime"] = 199.222,
-["medianTime"] = 192.5135,
 ["sampleCount"] = 100
 },
 {
@@ -535,7 +489,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 199.741,
 ["minTime"] = 79.842,
 ["maxTime"] = 247.671,
-["medianTime"] = 199.741,
 ["sampleCount"] = 53
 },
 {
@@ -546,7 +499,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 201.35,
 ["minTime"] = 161.553,
 ["maxTime"] = 248.821,
-["medianTime"] = 201.35,
 ["sampleCount"] = 5
 },
 {
@@ -557,7 +509,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 203.067,
 ["minTime"] = 155.517,
 ["maxTime"] = 262.747,
-["medianTime"] = 203.067,
 ["sampleCount"] = 17
 },
 {
@@ -568,7 +519,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 203.195,
 ["minTime"] = 162.756,
 ["maxTime"] = 249.194,
-["medianTime"] = 203.195,
 ["sampleCount"] = 5
 },
 {
@@ -579,7 +529,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 203.293,
 ["minTime"] = 90.879,
 ["maxTime"] = 250.566,
-["medianTime"] = 203.293,
 ["sampleCount"] = 48
 },
 {
@@ -590,7 +539,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 203.4105,
 ["minTime"] = 90.237,
 ["maxTime"] = 254.657,
-["medianTime"] = 203.4105,
 ["sampleCount"] = 52
 },
 {
@@ -601,7 +549,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 203.5025,
 ["minTime"] = 162.946,
 ["maxTime"] = 249.595,
-["medianTime"] = 203.5025,
 ["sampleCount"] = 4
 },
 {
@@ -612,7 +559,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 203.586,
 ["minTime"] = 119.267,
 ["maxTime"] = 251.338,
-["medianTime"] = 203.586,
 ["sampleCount"] = 43
 },
 {
@@ -623,7 +569,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 203.908,
 ["minTime"] = 157.148,
 ["maxTime"] = 243.446,
-["medianTime"] = 203.908,
 ["sampleCount"] = 13
 },
 {
@@ -634,7 +579,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 204.274,
 ["minTime"] = 204.274,
 ["maxTime"] = 204.274,
-["medianTime"] = 204.274,
 ["sampleCount"] = 1
 },
 {
@@ -645,7 +589,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 204.449,
 ["minTime"] = 204.449,
 ["maxTime"] = 204.449,
-["medianTime"] = 204.449,
 ["sampleCount"] = 1
 },
 {
@@ -656,7 +599,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 204.4535,
 ["minTime"] = 157.924,
 ["maxTime"] = 245.063,
-["medianTime"] = 204.4535,
 ["sampleCount"] = 12
 },
 {
@@ -667,7 +609,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 204.638,
 ["minTime"] = 204.638,
 ["maxTime"] = 204.638,
-["medianTime"] = 204.638,
 ["sampleCount"] = 1
 },
 {
@@ -678,7 +619,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 204.933,
 ["minTime"] = 204.933,
 ["maxTime"] = 204.933,
-["medianTime"] = 204.933,
 ["sampleCount"] = 1
 },
 {
@@ -689,7 +629,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 205.007,
 ["minTime"] = 119.862,
 ["maxTime"] = 253.184,
-["medianTime"] = 205.007,
 ["sampleCount"] = 38
 },
 {
@@ -700,7 +639,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 205.148,
 ["minTime"] = 205.148,
 ["maxTime"] = 205.148,
-["medianTime"] = 205.148,
 ["sampleCount"] = 1
 },
 {
@@ -711,7 +649,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 205.805,
 ["minTime"] = 205.805,
 ["maxTime"] = 205.805,
-["medianTime"] = 205.805,
 ["sampleCount"] = 1
 },
 {
@@ -722,7 +659,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 205.928,
 ["minTime"] = 140.569,
 ["maxTime"] = 251.809,
-["medianTime"] = 205.928,
 ["sampleCount"] = 23
 },
 {
@@ -733,7 +669,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 206.139,
 ["minTime"] = 206.139,
 ["maxTime"] = 206.139,
-["medianTime"] = 206.139,
 ["sampleCount"] = 1
 },
 {
@@ -744,7 +679,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 206.778,
 ["minTime"] = 206.778,
 ["maxTime"] = 206.778,
-["medianTime"] = 206.778,
 ["sampleCount"] = 1
 },
 {
@@ -755,7 +689,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 206.993,
 ["minTime"] = 121.037,
 ["maxTime"] = 247.506,
-["medianTime"] = 206.993,
 ["sampleCount"] = 31
 },
 {
@@ -766,7 +699,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 206.994,
 ["minTime"] = 206.994,
 ["maxTime"] = 206.994,
-["medianTime"] = 206.994,
 ["sampleCount"] = 1
 },
 {
@@ -777,7 +709,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 207.313,
 ["minTime"] = 123.647,
 ["maxTime"] = 251.713,
-["medianTime"] = 207.313,
 ["sampleCount"] = 29
 },
 {
@@ -788,7 +719,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 211.509,
 ["minTime"] = 174.201,
 ["maxTime"] = 249.92,
-["medianTime"] = 211.509,
 ["sampleCount"] = 87
 },
 {
@@ -799,7 +729,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 213.1875,
 ["minTime"] = 160.658,
 ["maxTime"] = 247.453,
-["medianTime"] = 213.1875,
 ["sampleCount"] = 8
 },
 {
@@ -810,7 +739,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 222.2215,
 ["minTime"] = 164.506,
 ["maxTime"] = 253.171,
-["medianTime"] = 222.2215,
 ["sampleCount"] = 4
 },
 {
@@ -821,7 +749,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 223.447,
 ["minTime"] = 159.242,
 ["maxTime"] = 246.792,
-["medianTime"] = 223.447,
 ["sampleCount"] = 10
 },
 {
@@ -832,7 +759,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 224.3505,
 ["minTime"] = 165.412,
 ["maxTime"] = 253.709,
-["medianTime"] = 224.3505,
 ["sampleCount"] = 4
 },
 {
@@ -843,7 +769,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 224.5465,
 ["minTime"] = 222.035,
 ["maxTime"] = 264.292,
-["medianTime"] = 224.5465,
 ["sampleCount"] = 68
 },
 {
@@ -854,7 +779,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 232.7545,
 ["minTime"] = 230.525,
 ["maxTime"] = 239.296,
-["medianTime"] = 232.7545,
 ["sampleCount"] = 98
 },
 {
@@ -865,7 +789,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 233.6145,
 ["minTime"] = 161.133,
 ["maxTime"] = 247.717,
-["medianTime"] = 233.6145,
 ["sampleCount"] = 8
 },
 {
@@ -876,7 +799,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 244.699,
 ["minTime"] = 244.699,
 ["maxTime"] = 244.699,
-["medianTime"] = 244.699,
 ["sampleCount"] = 1
 },
 {
@@ -887,7 +809,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 245.674,
 ["minTime"] = 245.674,
 ["maxTime"] = 245.674,
-["medianTime"] = 245.674,
 ["sampleCount"] = 1
 },
 {
@@ -898,7 +819,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 251.1605,
 ["minTime"] = 214.284,
 ["maxTime"] = 255.332,
-["medianTime"] = 251.1605,
 ["sampleCount"] = 40
 },
 {
@@ -909,7 +829,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 262.409,
 ["minTime"] = 262.376,
 ["maxTime"] = 268.087,
-["medianTime"] = 262.409,
 ["sampleCount"] = 3
 },
 {
@@ -920,7 +839,6 @@ private.BossTimings[3207]["mythic"] = {
 ["time"] = 271.684,
 ["minTime"] = 270.782,
 ["maxTime"] = 272.838,
-["medianTime"] = 271.684,
 ["sampleCount"] = 3
 }
 }
@@ -934,4 +852,4 @@ private.BossTimings[3207]["mythic"] = {
 ["min"] = 24,
 ["max"] = 24
 }
-}
+} end

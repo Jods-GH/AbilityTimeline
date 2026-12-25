@@ -5,7 +5,7 @@
 local _, private = ...
 private.BossTimings = private.BossTimings or {}
 private.BossTimings[3483] = private.BossTimings[3483] or {}
-private.BossTimings[3483]["normal"] = {
+private.BossTimings[3483]["normal"] = function() return {
 ["schemaVersion"] = 2,
 ["source"] = "Warcraft Logs",
 ["eventType"] = "cast",
@@ -29,7 +29,6 @@ private.BossTimings[3483]["normal"] = {
 ["time"] = 13.737,
 ["minTime"] = 13.007,
 ["maxTime"] = 14.149,
-["medianTime"] = 13.737,
 ["sampleCount"] = 25
 },
 {
@@ -40,7 +39,6 @@ private.BossTimings[3483]["normal"] = {
 ["time"] = 18.338,
 ["minTime"] = 15.628,
 ["maxTime"] = 22.982,
-["medianTime"] = 18.338,
 ["sampleCount"] = 25
 },
 {
@@ -51,7 +49,6 @@ private.BossTimings[3483]["normal"] = {
 ["time"] = 24.242,
 ["minTime"] = 22.574,
 ["maxTime"] = 27.793,
-["medianTime"] = 24.242,
 ["sampleCount"] = 25
 },
 {
@@ -62,7 +59,6 @@ private.BossTimings[3483]["normal"] = {
 ["time"] = 30.225,
 ["minTime"] = 29.99,
 ["maxTime"] = 30.758,
-["medianTime"] = 30.225,
 ["sampleCount"] = 25
 },
 {
@@ -73,7 +69,6 @@ private.BossTimings[3483]["normal"] = {
 ["time"] = 36.411,
 ["minTime"] = 31.444,
 ["maxTime"] = 44.848,
-["medianTime"] = 36.411,
 ["sampleCount"] = 25
 },
 {
@@ -84,7 +79,6 @@ private.BossTimings[3483]["normal"] = {
 ["time"] = 44.147,
 ["minTime"] = 43.065,
 ["maxTime"] = 45.11,
-["medianTime"] = 44.147,
 ["sampleCount"] = 25
 },
 {
@@ -95,7 +89,6 @@ private.BossTimings[3483]["normal"] = {
 ["time"] = 52.676,
 ["minTime"] = 46.914,
 ["maxTime"] = 60.133,
-["medianTime"] = 52.676,
 ["sampleCount"] = 25
 },
 {
@@ -106,7 +99,6 @@ private.BossTimings[3483]["normal"] = {
 ["time"] = 54.519,
 ["minTime"] = 49.678,
 ["maxTime"] = 60.637,
-["medianTime"] = 54.519,
 ["sampleCount"] = 25
 },
 {
@@ -117,7 +109,6 @@ private.BossTimings[3483]["normal"] = {
 ["time"] = 70.339,
 ["minTime"] = 30.015,
 ["maxTime"] = 74.136,
-["medianTime"] = 70.339,
 ["sampleCount"] = 25
 },
 {
@@ -128,7 +119,6 @@ private.BossTimings[3483]["normal"] = {
 ["time"] = 70.401,
 ["minTime"] = 70.028,
 ["maxTime"] = 71.727,
-["medianTime"] = 70.401,
 ["sampleCount"] = 12
 },
 {
@@ -139,7 +129,6 @@ private.BossTimings[3483]["normal"] = {
 ["time"] = 70.521,
 ["minTime"] = 70.521,
 ["maxTime"] = 70.521,
-["medianTime"] = 70.521,
 ["sampleCount"] = 1
 },
 {
@@ -150,7 +139,6 @@ private.BossTimings[3483]["normal"] = {
 ["time"] = 74.559,
 ["minTime"] = 73.491,
 ["maxTime"] = 75.495,
-["medianTime"] = 74.559,
 ["sampleCount"] = 25
 },
 {
@@ -161,7 +149,6 @@ private.BossTimings[3483]["normal"] = {
 ["time"] = 75.148,
 ["minTime"] = 65.489,
 ["maxTime"] = 80.05,
-["medianTime"] = 75.148,
 ["sampleCount"] = 25
 },
 {
@@ -172,7 +159,6 @@ private.BossTimings[3483]["normal"] = {
 ["time"] = 81.761,
 ["minTime"] = 70.037,
 ["maxTime"] = 90.419,
-["medianTime"] = 81.761,
 ["sampleCount"] = 25
 },
 {
@@ -183,7 +169,6 @@ private.BossTimings[3483]["normal"] = {
 ["time"] = 93.197,
 ["minTime"] = 93.197,
 ["maxTime"] = 93.197,
-["medianTime"] = 93.197,
 ["sampleCount"] = 1
 },
 {
@@ -194,7 +179,6 @@ private.BossTimings[3483]["normal"] = {
 ["time"] = 93.309,
 ["minTime"] = 83.581,
 ["maxTime"] = 97.962,
-["medianTime"] = 93.309,
 ["sampleCount"] = 25
 },
 {
@@ -205,7 +189,6 @@ private.BossTimings[3483]["normal"] = {
 ["time"] = 104.907,
 ["minTime"] = 104.623,
 ["maxTime"] = 105.19,
-["medianTime"] = 104.907,
 ["sampleCount"] = 7
 }
 }
@@ -222,4 +205,4 @@ private.BossTimings[3483]["normal"] = {
 },
 ["source"] = "https://worldofwarcraft.blizzard.com/en-us/news/24315281/wow-forever-hotfixes-december-18-2026"
 }
-}
+} end

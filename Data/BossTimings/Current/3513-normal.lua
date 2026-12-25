@@ -5,7 +5,7 @@
 local _, private = ...
 private.BossTimings = private.BossTimings or {}
 private.BossTimings[3513] = private.BossTimings[3513] or {}
-private.BossTimings[3513]["normal"] = {
+private.BossTimings[3513]["normal"] = function() return {
 ["schemaVersion"] = 2,
 ["source"] = "Warcraft Logs",
 ["eventType"] = "cast",
@@ -29,7 +29,6 @@ private.BossTimings[3513]["normal"] = {
 ["time"] = 25.999,
 ["minTime"] = 25.639,
 ["maxTime"] = 26.042,
-["medianTime"] = 25.999,
 ["sampleCount"] = 100
 },
 {
@@ -40,7 +39,6 @@ private.BossTimings[3513]["normal"] = {
 ["time"] = 40.0035,
 ["minTime"] = 39.629,
 ["maxTime"] = 40.445,
-["medianTime"] = 40.0035,
 ["sampleCount"] = 100
 },
 {
@@ -51,7 +49,6 @@ private.BossTimings[3513]["normal"] = {
 ["time"] = 48.999,
 ["minTime"] = 48.593,
 ["maxTime"] = 49.039,
-["medianTime"] = 48.999,
 ["sampleCount"] = 100
 },
 {
@@ -62,7 +59,6 @@ private.BossTimings[3513]["normal"] = {
 ["time"] = 61.996,
 ["minTime"] = 61.613,
 ["maxTime"] = 62.047,
-["medianTime"] = 61.996,
 ["sampleCount"] = 99
 },
 {
@@ -73,7 +69,6 @@ private.BossTimings[3513]["normal"] = {
 ["time"] = 70.9995,
 ["minTime"] = 70.614,
 ["maxTime"] = 71.042,
-["medianTime"] = 70.9995,
 ["sampleCount"] = 98
 },
 {
@@ -84,7 +79,6 @@ private.BossTimings[3513]["normal"] = {
 ["time"] = 90.992,
 ["minTime"] = 90.623,
 ["maxTime"] = 91.03,
-["medianTime"] = 90.992,
 ["sampleCount"] = 85
 },
 {
@@ -95,7 +89,6 @@ private.BossTimings[3513]["normal"] = {
 ["time"] = 102.0025,
 ["minTime"] = 101.618,
 ["maxTime"] = 102.357,
-["medianTime"] = 102.0025,
 ["sampleCount"] = 42
 }
 }
@@ -114,7 +107,6 @@ private.BossTimings[3513]["normal"] = {
 ["time"] = 0,
 ["minTime"] = 0,
 ["maxTime"] = 0,
-["medianTime"] = 0,
 ["sampleCount"] = 100
 },
 {
@@ -125,7 +117,6 @@ private.BossTimings[3513]["normal"] = {
 ["time"] = 12.0195,
 ["minTime"] = 11.916,
 ["maxTime"] = 12.051,
-["medianTime"] = 12.0195,
 ["sampleCount"] = 100
 }
 }
@@ -135,4 +126,4 @@ private.BossTimings[3513]["normal"] = {
 ["hotfix"] = {
 
 }
-}
+} end

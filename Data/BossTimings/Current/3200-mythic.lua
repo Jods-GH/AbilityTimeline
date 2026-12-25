@@ -5,7 +5,7 @@
 local _, private = ...
 private.BossTimings = private.BossTimings or {}
 private.BossTimings[3200] = private.BossTimings[3200] or {}
-private.BossTimings[3200]["mythic"] = {
+private.BossTimings[3200]["mythic"] = function() return {
 ["schemaVersion"] = 2,
 ["source"] = "Warcraft Logs",
 ["eventType"] = "cast",
@@ -29,7 +29,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 9.906,
 ["minTime"] = 8.998,
 ["maxTime"] = 12.135,
-["medianTime"] = 9.906,
 ["sampleCount"] = 100
 },
 {
@@ -40,7 +39,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 24.7925,
 ["minTime"] = 24.004,
 ["maxTime"] = 26.925,
-["medianTime"] = 24.7925,
 ["sampleCount"] = 100
 },
 {
@@ -51,7 +49,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 39.123,
 ["minTime"] = 38.133,
 ["maxTime"] = 41.31,
-["medianTime"] = 39.123,
 ["sampleCount"] = 100
 },
 {
@@ -62,7 +59,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 54.744,
 ["minTime"] = 53.996,
 ["maxTime"] = 56.871,
-["medianTime"] = 54.744,
 ["sampleCount"] = 100
 },
 {
@@ -73,7 +69,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 74.277,
 ["minTime"] = 66.058,
 ["maxTime"] = 76.549,
-["medianTime"] = 74.277,
 ["sampleCount"] = 100
 },
 {
@@ -84,7 +79,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 89.1905,
 ["minTime"] = 80.032,
 ["maxTime"] = 91.348,
-["medianTime"] = 89.1905,
 ["sampleCount"] = 100
 },
 {
@@ -95,7 +89,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 103.431,
 ["minTime"] = 95.211,
 ["maxTime"] = 105.706,
-["medianTime"] = 103.431,
 ["sampleCount"] = 100
 },
 {
@@ -106,7 +99,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 119.1385,
 ["minTime"] = 110.807,
 ["maxTime"] = 121.301,
-["medianTime"] = 119.1385,
 ["sampleCount"] = 100
 },
 {
@@ -117,7 +109,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 138.72,
 ["minTime"] = 130.818,
 ["maxTime"] = 140.971,
-["medianTime"] = 138.72,
 ["sampleCount"] = 100
 },
 {
@@ -128,7 +119,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 141.625,
 ["minTime"] = 130.571,
 ["maxTime"] = 170.07,
-["medianTime"] = 141.625,
 ["sampleCount"] = 100
 },
 {
@@ -139,7 +129,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 153.653,
 ["minTime"] = 145.199,
 ["maxTime"] = 155.784,
-["medianTime"] = 153.653,
 ["sampleCount"] = 100
 },
 {
@@ -150,7 +139,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 167.8695,
 ["minTime"] = 161.051,
 ["maxTime"] = 170.229,
-["medianTime"] = 167.8695,
 ["sampleCount"] = 100
 },
 {
@@ -161,7 +149,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 183.5865,
 ["minTime"] = 175.112,
 ["maxTime"] = 185.72,
-["medianTime"] = 183.5865,
 ["sampleCount"] = 100
 },
 {
@@ -172,7 +159,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 203.018,
 ["minTime"] = 194.38,
 ["maxTime"] = 205.39,
-["medianTime"] = 203.018,
 ["sampleCount"] = 100
 },
 {
@@ -183,7 +169,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 217.971,
 ["minTime"] = 209.522,
 ["maxTime"] = 220.189,
-["medianTime"] = 217.971,
 ["sampleCount"] = 100
 },
 {
@@ -194,7 +179,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 232.166,
 ["minTime"] = 223.508,
 ["maxTime"] = 234.544,
-["medianTime"] = 232.166,
 ["sampleCount"] = 100
 },
 {
@@ -205,7 +189,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 247.9065,
 ["minTime"] = 239.452,
 ["maxTime"] = 250.125,
-["medianTime"] = 247.9065,
 ["sampleCount"] = 90
 },
 {
@@ -216,7 +199,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 267.166,
 ["minTime"] = 253.284,
 ["maxTime"] = 268.061,
-["medianTime"] = 267.166,
 ["sampleCount"] = 43
 },
 {
@@ -227,7 +209,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 281.8235,
 ["minTime"] = 274.81,
 ["maxTime"] = 282.84,
-["medianTime"] = 281.8235,
 ["sampleCount"] = 4
 },
 {
@@ -238,7 +219,6 @@ private.BossTimings[3200]["mythic"] = {
 ["time"] = 297.168,
 ["minTime"] = 297.168,
 ["maxTime"] = 297.168,
-["medianTime"] = 297.168,
 ["sampleCount"] = 1
 }
 }
@@ -252,4 +232,4 @@ private.BossTimings[3200]["mythic"] = {
 ["min"] = 24,
 ["max"] = 24
 }
-}
+} end

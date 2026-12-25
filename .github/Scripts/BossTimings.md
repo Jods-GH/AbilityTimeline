@@ -146,7 +146,8 @@ A lock prevents concurrent local collectors; after a crash, remove
 
 `--offline` prohibits network access. `--publish` is always offline, revalidates
 completed captures and partial ones with at least 25 kills, and writes generated `Data/BossTimings/Current/*.lua` files,
-the `Current.xml` loader and `collection.json` freshness metadata. Non-Retail
+the `Current.xml` loader and `collection.json` freshness metadata. Each file holds its
+dataset in a function, which `GetBossTimings` runs when it is first read. Non-Retail
 publication writes `<Edition>/*.lua` and `<Edition>.xml` instead; TOC guards match
 the existing encounter tables so only the current client's timings load. Targets
 below 25 kills leave existing published data intact. A partial dataset replaces one
