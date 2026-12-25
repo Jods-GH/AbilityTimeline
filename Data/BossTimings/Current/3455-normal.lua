@@ -5,32 +5,41 @@
 local _, private = ...
 private.BossTimings = private.BossTimings or {}
 private.BossTimings[3455] = private.BossTimings[3455] or {}
-private.BossTimings[3455]["normal"] = {
+private.BossTimings[3455]["normal"] = function() return {
 ["schemaVersion"] = 2,
 ["source"] = "Warcraft Logs",
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 95,
 ["partition"] = 2,
-["captureDigest"] = "c9cfe591fa91086ac154e977315cc5f2d249c1b62539c5e0d98571f8764a517c",
+["captureDigest"] = "95d5c109d2dbc2fb1a177b357b44f345efe3f290587753c9028cf38f7cd38bf2",
 ["stages"] = {
 [1] = {
-["duration"] = 132.837,
+["duration"] = 180.296,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 95,
 ["completedSampleCount"] = 0,
 ["casts"] = {
+{
+["npcId"] = 259181,
+["spellId"] = 1282516,
+["name"] = "Malignant Catalyst",
+["occurrence"] = 1,
+["time"] = 0.228,
+["minTime"] = 0.228,
+["maxTime"] = 0.228,
+["sampleCount"] = 1
+},
 {
 ["npcId"] = 259181,
 ["spellId"] = 1280935,
 ["name"] = "Dripping Fangs",
 ["occurrence"] = 1,
-["time"] = 10.0115,
-["minTime"] = 9.94,
-["maxTime"] = 10.031,
-["medianTime"] = 10.0115,
-["sampleCount"] = 10
+["time"] = 10.01,
+["minTime"] = 9.786,
+["maxTime"] = 10.297,
+["sampleCount"] = 95
 },
 {
 ["npcId"] = 259181,
@@ -38,65 +47,79 @@ private.BossTimings[3455]["normal"] = {
 ["name"] = "Imbibe",
 ["occurrence"] = 1,
 ["time"] = 24.011,
-["minTime"] = 23.938,
-["maxTime"] = 24.048,
-["medianTime"] = 24.011,
-["sampleCount"] = 10
+["minTime"] = 23.796,
+["maxTime"] = 24.304,
+["sampleCount"] = 95
 },
 {
 ["npcId"] = 259181,
 ["spellId"] = 1280935,
 ["name"] = "Dripping Fangs",
 ["occurrence"] = 2,
-["time"] = 28.017,
-["minTime"] = 27.967,
-["maxTime"] = 28.059,
-["medianTime"] = 28.017,
-["sampleCount"] = 10
+["time"] = 28.027,
+["minTime"] = 27.892,
+["maxTime"] = 28.355,
+["sampleCount"] = 95
 },
 {
 ["npcId"] = 259181,
 ["spellId"] = 1280935,
 ["name"] = "Dripping Fangs",
 ["occurrence"] = 3,
-["time"] = 61.019,
-["minTime"] = 60.952,
-["maxTime"] = 61.058,
-["medianTime"] = 61.019,
-["sampleCount"] = 10
+["time"] = 61.02,
+["minTime"] = 60.856,
+["maxTime"] = 61.315,
+["sampleCount"] = 95
 },
 {
 ["npcId"] = 259181,
 ["spellId"] = 1280935,
 ["name"] = "Dripping Fangs",
 ["occurrence"] = 4,
-["time"] = 91.022,
-["minTime"] = 90.967,
-["maxTime"] = 91.044,
-["medianTime"] = 91.022,
-["sampleCount"] = 10
+["time"] = 91.015,
+["minTime"] = 90.786,
+["maxTime"] = 91.316,
+["sampleCount"] = 95
 },
 {
 ["npcId"] = 259181,
 ["spellId"] = 1284663,
 ["name"] = "Imbibe",
 ["occurrence"] = 2,
-["time"] = 108.033,
-["minTime"] = 107.973,
-["maxTime"] = 108.055,
-["medianTime"] = 108.033,
-["sampleCount"] = 9
+["time"] = 108.034,
+["minTime"] = 107.788,
+["maxTime"] = 108.325,
+["sampleCount"] = 94
 },
 {
 ["npcId"] = 259181,
 ["spellId"] = 1280935,
 ["name"] = "Dripping Fangs",
 ["occurrence"] = 5,
-["time"] = 112.044,
-["minTime"] = 111.98,
-["maxTime"] = 112.078,
-["medianTime"] = 112.044,
-["sampleCount"] = 7
+["time"] = 112.0445,
+["minTime"] = 111.91,
+["maxTime"] = 112.353,
+["sampleCount"] = 92
+},
+{
+["npcId"] = 259181,
+["spellId"] = 1280935,
+["name"] = "Dripping Fangs",
+["occurrence"] = 6,
+["time"] = 145.041,
+["minTime"] = 144.89,
+["maxTime"] = 145.357,
+["sampleCount"] = 75
+},
+{
+["npcId"] = 259181,
+["spellId"] = 1280935,
+["name"] = "Dripping Fangs",
+["occurrence"] = 7,
+["time"] = 175.038,
+["minTime"] = 174.943,
+["maxTime"] = 175.142,
+["sampleCount"] = 19
 }
 }
 }
@@ -105,4 +128,4 @@ private.BossTimings[3455]["normal"] = {
 ["hotfix"] = {
 
 }
-}
+} end

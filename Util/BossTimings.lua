@@ -5,7 +5,13 @@ local private = app
 private.GetBossTimings = function(encounterID, difficulty)
     local encounters = private.BossTimings
     local encounter = encounters and encounters[encounterID]
-    return encounter and encounter[difficulty]
+    local timings = encounter and encounter[difficulty]
+    -- published datasets are functions, each is built when it is first read
+    if type(timings) == "function" then
+        timings = timings()
+        encounter[difficulty] = timings
+    end
+    return timings
 end
 
 -- a cast is reliable within maxSpread seconds over all kills and in at least the minSeen share of them, a spell coming

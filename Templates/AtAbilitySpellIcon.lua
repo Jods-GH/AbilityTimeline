@@ -103,7 +103,8 @@ local handleAnchors      = function(self, isStopped)
 	handleRoleIconAnchors(self, isStopped)
 end
 ---returns a raw icon position without any overlap handling
----@param iconSize number -- the size of the icon
+---@param along number -- the size of the icon along the timeline
+---@param across number -- the size of the icon across the timeline
 ---@param moveHeight number -- the total height of the timeline for position calculation
 ---@param remainingDuration number -- remaining duration of the icon
 ---@param isStopped boolean -- whether the icon is currently stopped (paused/blocked)
@@ -111,16 +112,16 @@ end
 ---@return integer -- x position
 ---@return integer -- y position
 ---@return boolean -- is moving
-local getRawIconPosition = function(iconSize, moveHeight, remainingDuration, isStopped, unclamped)
+local getRawIconPosition = function(along, across, moveHeight, remainingDuration, isStopped, unclamped)
 	local timelineOtherPosition = 0
 	local timelineMainPosition
 	local isMoving = false
 	local margin = private.db.global.timeline_frame[private.ACTIVE_EDITMODE_LAYOUT].iconMargin or 5
 	if isStopped then
 		if private.GetElementStyle("SpellIcon").Text.Anchor == 'RIGHT' then
-			timelineOtherPosition = 0 - iconSize - margin
+			timelineOtherPosition = 0 - across - margin
 		else
-			timelineOtherPosition = iconSize +
+			timelineOtherPosition = across +
 				margin
 		end
 	end
@@ -128,17 +129,17 @@ local getRawIconPosition = function(iconSize, moveHeight, remainingDuration, isS
 	if not unclamped and not (remainingDuration < thresholdTime) then
 		-- We are out of range of the moving timeline
 		if private.db.global.timeline_frame[private.ACTIVE_EDITMODE_LAYOUT].inverse_travel_direction then
-			timelineMainPosition = 0 - (iconSize / 2)
+			timelineMainPosition = 0 - (along / 2)
 		else
-			timelineMainPosition = moveHeight + (iconSize / 2)
+			timelineMainPosition = moveHeight + (along / 2)
 		end
 	else
 		if private.db.global.timeline_frame[private.ACTIVE_EDITMODE_LAYOUT].inverse_travel_direction then
 			timelineMainPosition = moveHeight - ((remainingDuration) / thresholdTime) * moveHeight -
-				(iconSize / 2)
+				(along / 2)
 			isMoving = true
 		else
-			timelineMainPosition = ((remainingDuration) / thresholdTime) * moveHeight + (iconSize / 2)
+			timelineMainPosition = ((remainingDuration) / thresholdTime) * moveHeight + (along / 2)
 			isMoving = true
 		end
 	end
@@ -175,6 +176,7 @@ end
 ---@param remainingTime number
 local HandleCooldown        = function(self, remainingTime)
 	self.atCountdownRemaining = remainingTime
+	self.atCountdownStale = nil
 	private.CooldownText.Apply(self, self.Cooldown, "SpellIcon", remainingTime, self.eventInfo, self.state)
 end
 
@@ -184,7 +186,8 @@ end
 ---@param timeRemaining number -- remaining time of the event
 ---@param positionRemaining number -- remaining time used to position the icon on the timeline
 ---@param zone string -- zone of the icon
-local UpdateTimeline = function(self, state, timeRemaining, positionRemaining, zone)
+---@param isHidden any -- set while it is merged into another icon or over its group's limit
+local UpdateTimeline = function(self, state, timeRemaining, positionRemaining, zone, isHidden)
 	local frame = self.frame
 	private.ThemeApply.IconPriority(frame, zone == ZONES.MOVING and state == private.manager.STATES.Active)
 	private.ThemeApply.IconState(frame, state, frame.eventInfo)
@@ -197,12 +200,19 @@ local UpdateTimeline = function(self, state, timeRemaining, positionRemaining, z
 		frame.isStopped = isStopped
 		handleAnchors(frame, isStopped)
 	end
-	if changed or state ~= private.ENCOUNTER_STATES.Paused or frame.atCountdownGeneration ~= private.CooldownText.Generation() then
-		HandleCooldown(frame, timeRemaining)
+	if changed or state ~= private.ENCOUNTER_STATES.Paused or frame.atCountdownStale or
+		frame.atCountdownGeneration ~= private.CooldownText.Generation() then
+		-- a hidden icon catches up once it shows. Hiding reset its duration display, which starts again at the next draw
+		if isHidden and frame.atDrawnHidden then
+			frame.atCountdownStale = true
+		else
+			HandleCooldown(frame, timeRemaining)
+			frame.atDrawnHidden = isHidden and true or nil
+		end
 	end
 	if zone == ZONES.MOVING or zone == ZONES.INLINE_PAUSED then
-		local iconSize = private.GetElementStyle("SpellIcon").Size
-		local xPos, yPos, isMoving = getRawIconPosition(iconSize, private.TIMELINE_FRAME:GetMoveSize(), positionRemaining,
+		local along, across = private.TimelineFrame.GetIconExtents(private.GetElementStyle("SpellIcon").Size)
+		local xPos, yPos, isMoving = getRawIconPosition(along, across, private.TIMELINE_FRAME:GetMoveSize(), positionRemaining,
 			isStopped, true)
 		frame.frameIsMoving = isMoving
 		if private.db.global.timeline_frame[private.ACTIVE_EDITMODE_LAYOUT].travel_direction == private.TIMELINE_DIRECTIONS.HORIZONTAL then
@@ -291,11 +301,9 @@ local SetMergedIcons        = function(self, members)
 		return
 	end
 
-	local width, height = private.ThemeApply.IconSize(frame)
-	local sliceWidth = width / count
 	for i, slice in ipairs(frame.MergeSlices) do
 		if i <= count then
-			private.ThemeApply.LayoutIconSlice(slice, frame.SpellIcon, i, count, width, height)
+			private.ThemeApply.LayoutIconSlice(slice, frame, i, count)
 			slice:SetTexture(members[i].frame.eventInfo.iconFileID)
 			-- exits copy the merged image from what was set, an encounter's texture can't be read back
 			slice.atFile = members[i].frame.eventInfo.iconFileID
@@ -306,9 +314,7 @@ local SetMergedIcons        = function(self, members)
 	end
 	for i, separator in ipairs(frame.MergeSeparators) do
 		if i < count then
-			separator:ClearAllPoints()
-			separator:SetPoint("TOP", frame.SpellIcon, "TOPLEFT", i * sliceWidth, 0)
-			separator:SetSize(private.GetElementStyle("SpellIcon").MergeSeparator.Width, height)
+			private.ThemeApply.LayoutMergeSeparator(separator, frame, i, count)
 			separator:Show()
 		else
 			separator:Hide()
@@ -384,8 +390,7 @@ local function ApplySettings(self)
 	local frame = self.frame
 	local style = private.GetElementStyle("SpellIcon")
 	local iconSettings = private.db.profile.icon_settings
-	frame:SetSize(style.Size, style.Size)
-	frame.atIconSize = style.Size
+	private.ThemeApply.SetIconSize(frame, "SpellIcon", private.getZoneIconSize(frame.zone))
 	handleAnchors(frame, frame.isStopped)
 	private.ThemeApply.Font(frame.SpellName, style.Text.Font)
 	private.CooldownText.ConfigureFont(frame.Cooldown, "SpellIcon")
@@ -444,9 +449,8 @@ end
 
 ---@param self AtAbilitySpellIcon
 local function OnAcquire(self)
-	private.modernize()
+	-- SetEventInfo styles it
 	private.Debug(self.frame, "AT_ABILITY_SPELL_ICON_FRAME_ACQUIRED")
-	ApplySettings(self)
 end
 
 ---@param self AtAbilitySpellIcon
@@ -473,6 +477,7 @@ local function OnRelease(self)
 	self.frame.zoneFromX, self.frame.zoneFromY = nil, nil
 	self.frame.nextZone = nil
 	self.frame.mergeState = nil
+	self.frame.atCountdownStale, self.frame.atDrawnHidden = nil, nil
 	hideMergeSlices(self.frame)
 	self.frame.SpellIcon:Show()
 	handleAnchors(self.frame, false)
@@ -488,6 +493,10 @@ local function Constructor()
 	local count = AceGUI:GetNextWidgetNum(Type)
 	local frame = CreateFrame("Frame", Type .. count, UIParent)
 	frame:Show()
+	frame:SetScript("OnShow", function(self)
+		self.atDrawnHidden = nil
+		if self.atCountdownStale then HandleCooldown(self, self.timeRemaining) end
+	end)
 
 	-- spell icon
 	frame.SpellIcon = frame:CreateTexture(nil, "BACKGROUND")

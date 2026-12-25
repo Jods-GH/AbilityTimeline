@@ -5,7 +5,7 @@
 local _, private = ...
 private.BossTimings = private.BossTimings or {}
 private.BossTimings[3421] = private.BossTimings[3421] or {}
-private.BossTimings[3421]["normal"] = {
+private.BossTimings[3421]["normal"] = function() return {
 ["schemaVersion"] = 2,
 ["source"] = "Warcraft Logs",
 ["eventType"] = "cast",
@@ -29,7 +29,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 11.008,
 ["minTime"] = 10.866,
 ["maxTime"] = 11.062,
-["medianTime"] = 11.008,
 ["sampleCount"] = 100
 },
 {
@@ -40,7 +39,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 11.0185,
 ["minTime"] = 10.867,
 ["maxTime"] = 11.063,
-["medianTime"] = 11.0185,
 ["sampleCount"] = 100
 },
 {
@@ -51,7 +49,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 11.523,
 ["minTime"] = 11.38,
 ["maxTime"] = 11.558,
-["medianTime"] = 11.523,
 ["sampleCount"] = 100
 },
 {
@@ -62,7 +59,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 12.028,
 ["minTime"] = 11.89,
 ["maxTime"] = 12.077,
-["medianTime"] = 12.028,
 ["sampleCount"] = 100
 },
 {
@@ -73,7 +69,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 12.523,
 ["minTime"] = 12.374,
 ["maxTime"] = 12.56,
-["medianTime"] = 12.523,
 ["sampleCount"] = 100
 },
 {
@@ -84,7 +79,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 13.023,
 ["minTime"] = 12.885,
 ["maxTime"] = 13.064,
-["medianTime"] = 13.023,
 ["sampleCount"] = 100
 },
 {
@@ -95,7 +89,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 13.026,
 ["minTime"] = 12.884,
 ["maxTime"] = 13.124,
-["medianTime"] = 13.026,
 ["sampleCount"] = 100
 },
 {
@@ -106,7 +99,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 13.523,
 ["minTime"] = 13.369,
 ["maxTime"] = 13.574,
-["medianTime"] = 13.523,
 ["sampleCount"] = 100
 },
 {
@@ -117,7 +109,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 13.5865,
 ["minTime"] = 13.325,
 ["maxTime"] = 13.765,
-["medianTime"] = 13.5865,
 ["sampleCount"] = 100
 },
 {
@@ -128,7 +119,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 14.025,
 ["minTime"] = 13.876,
 ["maxTime"] = 14.073,
-["medianTime"] = 14.025,
 ["sampleCount"] = 100
 },
 {
@@ -139,7 +129,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 14.1425,
 ["minTime"] = 13.712,
 ["maxTime"] = 14.504,
-["medianTime"] = 14.1425,
 ["sampleCount"] = 100
 },
 {
@@ -150,7 +139,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 14.5225,
 ["minTime"] = 14.381,
 ["maxTime"] = 14.564,
-["medianTime"] = 14.5225,
 ["sampleCount"] = 100
 },
 {
@@ -161,7 +149,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 14.6995,
 ["minTime"] = 14.073,
 ["maxTime"] = 15.216,
-["medianTime"] = 14.6995,
 ["sampleCount"] = 100
 },
 {
@@ -172,7 +159,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 14.8125,
 ["minTime"] = 13.462,
 ["maxTime"] = 17.079,
-["medianTime"] = 14.8125,
 ["sampleCount"] = 100
 },
 {
@@ -183,7 +169,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 15.023,
 ["minTime"] = 14.898,
 ["maxTime"] = 15.077,
-["medianTime"] = 15.023,
 ["sampleCount"] = 100
 },
 {
@@ -194,7 +179,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 15.2565,
 ["minTime"] = 14.443,
 ["maxTime"] = 15.943,
-["medianTime"] = 15.2565,
 ["sampleCount"] = 100
 },
 {
@@ -205,7 +189,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 15.5205,
 ["minTime"] = 15.394,
 ["maxTime"] = 15.565,
-["medianTime"] = 15.5205,
 ["sampleCount"] = 100
 },
 {
@@ -216,7 +199,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 15.628,
 ["minTime"] = 14.122,
 ["maxTime"] = 18.039,
-["medianTime"] = 15.628,
 ["sampleCount"] = 100
 },
 {
@@ -227,7 +209,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 15.8085,
 ["minTime"] = 14.816,
 ["maxTime"] = 16.627,
-["medianTime"] = 15.8085,
 ["sampleCount"] = 100
 },
 {
@@ -238,7 +219,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 16.025,
 ["minTime"] = 15.874,
 ["maxTime"] = 16.064,
-["medianTime"] = 16.025,
 ["sampleCount"] = 100
 },
 {
@@ -249,7 +229,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 16.225,
 ["minTime"] = 14.828,
 ["maxTime"] = 18.574,
-["medianTime"] = 16.225,
 ["sampleCount"] = 100
 },
 {
@@ -260,7 +239,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 16.358,
 ["minTime"] = 15.178,
 ["maxTime"] = 17.368,
-["medianTime"] = 16.358,
 ["sampleCount"] = 100
 },
 {
@@ -271,7 +249,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 16.9195,
 ["minTime"] = 15.553,
 ["maxTime"] = 89.299,
-["medianTime"] = 16.9195,
 ["sampleCount"] = 100
 },
 {
@@ -282,7 +259,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 16.9355,
 ["minTime"] = 15.548,
 ["maxTime"] = 19.336,
-["medianTime"] = 16.9355,
 ["sampleCount"] = 100
 },
 {
@@ -293,7 +269,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 17.4775,
 ["minTime"] = 15.947,
 ["maxTime"] = 90.033,
-["medianTime"] = 17.4775,
 ["sampleCount"] = 100
 },
 {
@@ -304,7 +279,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 17.507,
 ["minTime"] = 15.972,
 ["maxTime"] = 19.744,
-["medianTime"] = 17.507,
 ["sampleCount"] = 100
 },
 {
@@ -315,7 +289,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 18.1,
 ["minTime"] = 16.858,
 ["maxTime"] = 24.507,
-["medianTime"] = 18.1,
 ["sampleCount"] = 100
 },
 {
@@ -326,7 +299,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 18.614,
 ["minTime"] = 17.171,
 ["maxTime"] = 44.686,
-["medianTime"] = 18.614,
 ["sampleCount"] = 100
 },
 {
@@ -337,7 +309,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 19.567,
 ["minTime"] = 17.302,
 ["maxTime"] = 44.713,
-["medianTime"] = 19.567,
 ["sampleCount"] = 100
 },
 {
@@ -348,7 +319,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 20.9215,
 ["minTime"] = 18.001,
 ["maxTime"] = 44.751,
-["medianTime"] = 20.9215,
 ["sampleCount"] = 100
 },
 {
@@ -359,7 +329,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 29.0135,
 ["minTime"] = 28.86,
 ["maxTime"] = 29.123,
-["medianTime"] = 29.0135,
 ["sampleCount"] = 100
 },
 {
@@ -370,7 +339,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 29.0135,
 ["minTime"] = 28.86,
 ["maxTime"] = 29.122,
-["medianTime"] = 29.0135,
 ["sampleCount"] = 100
 },
 {
@@ -381,7 +349,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 32.5135,
 ["minTime"] = 32.332,
 ["maxTime"] = 32.559,
-["medianTime"] = 32.5135,
 ["sampleCount"] = 100
 },
 {
@@ -392,7 +359,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 32.5135,
 ["minTime"] = 32.331,
 ["maxTime"] = 35.999,
-["medianTime"] = 32.5135,
 ["sampleCount"] = 100
 },
 {
@@ -403,7 +369,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 33.1615,
 ["minTime"] = 3.547,
 ["maxTime"] = 206.565,
-["medianTime"] = 33.1615,
 ["sampleCount"] = 34
 },
 {
@@ -414,7 +379,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 34.466,
 ["minTime"] = 23.289,
 ["maxTime"] = 125.852,
-["medianTime"] = 34.466,
 ["sampleCount"] = 18
 },
 {
@@ -425,7 +389,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 36.0145,
 ["minTime"] = 35.86,
 ["maxTime"] = 36.054,
-["medianTime"] = 36.0145,
 ["sampleCount"] = 100
 },
 {
@@ -436,7 +399,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 36.015,
 ["minTime"] = 35.86,
 ["maxTime"] = 112.233,
-["medianTime"] = 36.015,
 ["sampleCount"] = 100
 },
 {
@@ -447,7 +409,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 38.419,
 ["minTime"] = 38.419,
 ["maxTime"] = 38.419,
-["medianTime"] = 38.419,
 ["sampleCount"] = 1
 },
 {
@@ -458,7 +419,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 44.257,
 ["minTime"] = 44.113,
 ["maxTime"] = 44.292,
-["medianTime"] = 44.257,
 ["sampleCount"] = 100
 },
 {
@@ -469,7 +429,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 44.594,
 ["minTime"] = 18.526,
 ["maxTime"] = 44.9,
-["medianTime"] = 44.594,
 ["sampleCount"] = 100
 },
 {
@@ -480,7 +439,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 44.662,
 ["minTime"] = 18.953,
 ["maxTime"] = 44.923,
-["medianTime"] = 44.662,
 ["sampleCount"] = 100
 },
 {
@@ -491,7 +449,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 44.711,
 ["minTime"] = 20.852,
 ["maxTime"] = 44.941,
-["medianTime"] = 44.711,
 ["sampleCount"] = 100
 },
 {
@@ -502,7 +459,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 44.746,
 ["minTime"] = 21.092,
 ["maxTime"] = 45.034,
-["medianTime"] = 44.746,
 ["sampleCount"] = 100
 },
 {
@@ -513,7 +469,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 44.788,
 ["minTime"] = 44.483,
 ["maxTime"] = 45.102,
-["medianTime"] = 44.788,
 ["sampleCount"] = 100
 },
 {
@@ -524,7 +479,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 44.841,
 ["minTime"] = 44.569,
 ["maxTime"] = 45.184,
-["medianTime"] = 44.841,
 ["sampleCount"] = 100
 },
 {
@@ -535,7 +489,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 44.8845,
 ["minTime"] = 44.596,
 ["maxTime"] = 77.698,
-["medianTime"] = 44.8845,
 ["sampleCount"] = 100
 },
 {
@@ -546,7 +499,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 44.917,
 ["minTime"] = 44.648,
 ["maxTime"] = 92.289,
-["medianTime"] = 44.917,
 ["sampleCount"] = 100
 },
 {
@@ -557,7 +509,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 44.954,
 ["minTime"] = 44.659,
 ["maxTime"] = 93.204,
-["medianTime"] = 44.954,
 ["sampleCount"] = 100
 },
 {
@@ -568,7 +519,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 44.984,
 ["minTime"] = 44.684,
 ["maxTime"] = 93.632,
-["medianTime"] = 44.984,
 ["sampleCount"] = 100
 },
 {
@@ -579,7 +529,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 45.026,
 ["minTime"] = 44.719,
 ["maxTime"] = 94.678,
-["medianTime"] = 45.026,
 ["sampleCount"] = 100
 },
 {
@@ -590,7 +539,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 45.0715,
 ["minTime"] = 44.721,
 ["maxTime"] = 95.508,
-["medianTime"] = 45.0715,
 ["sampleCount"] = 100
 },
 {
@@ -601,7 +549,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 45.163,
 ["minTime"] = 44.787,
 ["maxTime"] = 96.094,
-["medianTime"] = 45.163,
 ["sampleCount"] = 100
 },
 {
@@ -612,7 +559,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 53.0015,
 ["minTime"] = 52.861,
 ["maxTime"] = 53.043,
-["medianTime"] = 53.0015,
 ["sampleCount"] = 100
 },
 {
@@ -623,7 +569,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 58.7675,
 ["minTime"] = 58.599,
 ["maxTime"] = 58.82,
-["medianTime"] = 58.7675,
 ["sampleCount"] = 100
 },
 {
@@ -634,7 +579,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 75.507,
 ["minTime"] = 75.362,
 ["maxTime"] = 75.556,
-["medianTime"] = 75.507,
 ["sampleCount"] = 100
 },
 {
@@ -645,7 +589,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 76.1475,
 ["minTime"] = 44.798,
 ["maxTime"] = 98.365,
-["medianTime"] = 76.1475,
 ["sampleCount"] = 100
 },
 {
@@ -656,7 +599,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 78.4965,
 ["minTime"] = 44.82,
 ["maxTime"] = 111.093,
-["medianTime"] = 78.4965,
 ["sampleCount"] = 100
 },
 {
@@ -667,7 +609,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 83.524,
 ["minTime"] = 49.554,
 ["maxTime"] = 150.159,
-["medianTime"] = 83.524,
 ["sampleCount"] = 3
 },
 {
@@ -678,7 +619,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 87.2525,
 ["minTime"] = 87.124,
 ["maxTime"] = 87.302,
-["medianTime"] = 87.2525,
 ["sampleCount"] = 100
 },
 {
@@ -689,7 +629,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 87.264,
 ["minTime"] = 87.124,
 ["maxTime"] = 87.304,
-["medianTime"] = 87.264,
 ["sampleCount"] = 100
 },
 {
@@ -700,7 +639,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 87.77,
 ["minTime"] = 87.629,
 ["maxTime"] = 87.821,
-["medianTime"] = 87.77,
 ["sampleCount"] = 100
 },
 {
@@ -711,7 +649,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 88.27,
 ["minTime"] = 88.113,
 ["maxTime"] = 88.3,
-["medianTime"] = 88.27,
 ["sampleCount"] = 100
 },
 {
@@ -722,7 +659,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 88.766,
 ["minTime"] = 88.611,
 ["maxTime"] = 88.803,
-["medianTime"] = 88.766,
 ["sampleCount"] = 100
 },
 {
@@ -733,7 +669,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 88.997,
 ["minTime"] = 44.864,
 ["maxTime"] = 120.295,
-["medianTime"] = 88.997,
 ["sampleCount"] = 100
 },
 {
@@ -744,7 +679,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 89.2685,
 ["minTime"] = 89.125,
 ["maxTime"] = 89.315,
-["medianTime"] = 89.2685,
 ["sampleCount"] = 100
 },
 {
@@ -755,7 +689,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 89.274,
 ["minTime"] = 16.255,
 ["maxTime"] = 90.731,
-["medianTime"] = 89.274,
 ["sampleCount"] = 100
 },
 {
@@ -766,7 +699,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 89.7685,
 ["minTime"] = 89.609,
 ["maxTime"] = 89.887,
-["medianTime"] = 89.7685,
 ["sampleCount"] = 100
 },
 {
@@ -777,7 +709,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 89.8295,
 ["minTime"] = 16.597,
 ["maxTime"] = 91.437,
-["medianTime"] = 89.8295,
 ["sampleCount"] = 100
 },
 {
@@ -788,7 +719,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 90.111,
 ["minTime"] = 90.111,
 ["maxTime"] = 90.111,
-["medianTime"] = 90.111,
 ["sampleCount"] = 1
 },
 {
@@ -799,7 +729,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 90.27,
 ["minTime"] = 90.125,
 ["maxTime"] = 90.306,
-["medianTime"] = 90.27,
 ["sampleCount"] = 100
 },
 {
@@ -810,7 +739,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 90.3785,
 ["minTime"] = 16.954,
 ["maxTime"] = 92.184,
-["medianTime"] = 90.3785,
 ["sampleCount"] = 100
 },
 {
@@ -821,7 +749,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 90.769,
 ["minTime"] = 90.64,
 ["maxTime"] = 90.808,
-["medianTime"] = 90.769,
 ["sampleCount"] = 100
 },
 {
@@ -832,7 +759,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 90.942,
 ["minTime"] = 17.336,
 ["maxTime"] = 92.87,
-["medianTime"] = 90.942,
 ["sampleCount"] = 100
 },
 {
@@ -843,7 +769,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 91.079,
 ["minTime"] = 38.774,
 ["maxTime"] = 193.902,
-["medianTime"] = 91.079,
 ["sampleCount"] = 7
 },
 {
@@ -854,7 +779,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 91.2695,
 ["minTime"] = 91.137,
 ["maxTime"] = 91.419,
-["medianTime"] = 91.2695,
 ["sampleCount"] = 100
 },
 {
@@ -865,7 +789,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 91.497,
 ["minTime"] = 17.676,
 ["maxTime"] = 93.586,
-["medianTime"] = 91.497,
 ["sampleCount"] = 100
 },
 {
@@ -876,7 +799,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 91.634,
 ["minTime"] = 44.879,
 ["maxTime"] = 120.914,
-["medianTime"] = 91.634,
 ["sampleCount"] = 100
 },
 {
@@ -887,7 +809,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 91.768,
 ["minTime"] = 91.611,
 ["maxTime"] = 91.815,
-["medianTime"] = 91.768,
 ["sampleCount"] = 100
 },
 {
@@ -898,7 +819,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 92.051,
 ["minTime"] = 89.274,
 ["maxTime"] = 200.575,
-["medianTime"] = 92.051,
 ["sampleCount"] = 92
 },
 {
@@ -909,7 +829,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 92.0555,
 ["minTime"] = 37.384,
 ["maxTime"] = 130.706,
-["medianTime"] = 92.0555,
 ["sampleCount"] = 4
 },
 {
@@ -920,7 +839,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 92.1955,
 ["minTime"] = 44.916,
 ["maxTime"] = 121.069,
-["medianTime"] = 92.1955,
 ["sampleCount"] = 100
 },
 {
@@ -931,7 +849,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 92.268,
 ["minTime"] = 92.1,
 ["maxTime"] = 92.343,
-["medianTime"] = 92.268,
 ["sampleCount"] = 100
 },
 {
@@ -942,7 +859,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 92.515,
 ["minTime"] = 92.515,
 ["maxTime"] = 92.515,
-["medianTime"] = 92.515,
 ["sampleCount"] = 1
 },
 {
@@ -953,7 +869,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 92.56,
 ["minTime"] = 3.281,
 ["maxTime"] = 192.726,
-["medianTime"] = 92.56,
 ["sampleCount"] = 19
 },
 {
@@ -964,7 +879,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 92.6035,
 ["minTime"] = 89.633,
 ["maxTime"] = 201.284,
-["medianTime"] = 92.6035,
 ["sampleCount"] = 90
 },
 {
@@ -975,7 +889,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 92.8165,
 ["minTime"] = 44.93,
 ["maxTime"] = 121.142,
-["medianTime"] = 92.8165,
 ["sampleCount"] = 100
 },
 {
@@ -986,7 +899,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 93.149,
 ["minTime"] = 90.011,
 ["maxTime"] = 202.008,
-["medianTime"] = 93.149,
 ["sampleCount"] = 79
 },
 {
@@ -997,7 +909,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 93.311,
 ["minTime"] = 90.742,
 ["maxTime"] = 203.426,
-["medianTime"] = 93.311,
 ["sampleCount"] = 55
 },
 {
@@ -1008,7 +919,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 93.706,
 ["minTime"] = 90.357,
 ["maxTime"] = 202.817,
-["medianTime"] = 93.706,
 ["sampleCount"] = 78
 },
 {
@@ -1019,7 +929,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 93.734,
 ["minTime"] = 44.931,
 ["maxTime"] = 121.185,
-["medianTime"] = 93.734,
 ["sampleCount"] = 100
 },
 {
@@ -1030,7 +939,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 93.826,
 ["minTime"] = 91.055,
 ["maxTime"] = 204.14,
-["medianTime"] = 93.826,
 ["sampleCount"] = 54
 },
 {
@@ -1041,7 +949,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 94.0185,
 ["minTime"] = 44.968,
 ["maxTime"] = 121.287,
-["medianTime"] = 94.0185,
 ["sampleCount"] = 100
 },
 {
@@ -1052,7 +959,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 94.465,
 ["minTime"] = 51.983,
 ["maxTime"] = 152.599,
-["medianTime"] = 94.465,
 ["sampleCount"] = 3
 },
 {
@@ -1063,7 +969,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 94.5015,
 ["minTime"] = 47.116,
 ["maxTime"] = 144.077,
-["medianTime"] = 94.5015,
 ["sampleCount"] = 4
 },
 {
@@ -1074,7 +979,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 94.5125,
 ["minTime"] = 44.972,
 ["maxTime"] = 121.33,
-["medianTime"] = 94.5125,
 ["sampleCount"] = 100
 },
 {
@@ -1085,7 +989,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 94.951,
 ["minTime"] = 94.951,
 ["maxTime"] = 94.951,
-["medianTime"] = 94.951,
 ["sampleCount"] = 1
 },
 {
@@ -1096,7 +999,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 95.079,
 ["minTime"] = 45.01,
 ["maxTime"] = 121.421,
-["medianTime"] = 95.079,
 ["sampleCount"] = 100
 },
 {
@@ -1107,7 +1009,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 95.935,
 ["minTime"] = 45.045,
 ["maxTime"] = 121.567,
-["medianTime"] = 95.935,
 ["sampleCount"] = 100
 },
 {
@@ -1118,7 +1019,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 96.892,
 ["minTime"] = 54.404,
 ["maxTime"] = 155.05,
-["medianTime"] = 96.892,
 ["sampleCount"] = 3
 },
 {
@@ -1129,7 +1029,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 96.934,
 ["minTime"] = 73.898,
 ["maxTime"] = 153.659,
-["medianTime"] = 96.934,
 ["sampleCount"] = 100
 },
 {
@@ -1140,7 +1039,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 97.618,
 ["minTime"] = 75.889,
 ["maxTime"] = 153.868,
-["medianTime"] = 97.618,
 ["sampleCount"] = 100
 },
 {
@@ -1151,7 +1049,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 98.7505,
 ["minTime"] = 76.881,
 ["maxTime"] = 165.06,
-["medianTime"] = 98.7505,
 ["sampleCount"] = 100
 },
 {
@@ -1162,7 +1059,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 99.817,
 ["minTime"] = 77.422,
 ["maxTime"] = 166.449,
-["medianTime"] = 99.817,
 ["sampleCount"] = 99
 },
 {
@@ -1173,7 +1069,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 101.764,
 ["minTime"] = 101.764,
 ["maxTime"] = 101.764,
-["medianTime"] = 101.764,
 ["sampleCount"] = 1
 },
 {
@@ -1184,7 +1079,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 102.592,
 ["minTime"] = 77.847,
 ["maxTime"] = 166.793,
-["medianTime"] = 102.592,
 ["sampleCount"] = 99
 },
 {
@@ -1195,7 +1089,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 105.259,
 ["minTime"] = 105.115,
 ["maxTime"] = 105.301,
-["medianTime"] = 105.259,
 ["sampleCount"] = 100
 },
 {
@@ -1206,7 +1099,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 105.26,
 ["minTime"] = 35.992,
 ["maxTime"] = 112.259,
-["medianTime"] = 105.26,
 ["sampleCount"] = 99
 },
 {
@@ -1217,7 +1109,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 107.819,
 ["minTime"] = 28.921,
 ["maxTime"] = 128.286,
-["medianTime"] = 107.819,
 ["sampleCount"] = 13
 },
 {
@@ -1228,7 +1119,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 108.683,
 ["minTime"] = 78.287,
 ["maxTime"] = 190.398,
-["medianTime"] = 108.683,
 ["sampleCount"] = 99
 },
 {
@@ -1239,7 +1129,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 108.757,
 ["minTime"] = 108.619,
 ["maxTime"] = 108.812,
-["medianTime"] = 108.757,
 ["sampleCount"] = 100
 },
 {
@@ -1250,7 +1139,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 108.7605,
 ["minTime"] = 105.24,
 ["maxTime"] = 112.263,
-["medianTime"] = 108.7605,
 ["sampleCount"] = 98
 },
 {
@@ -1261,7 +1149,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 111.734,
 ["minTime"] = 78.448,
 ["maxTime"] = 202.185,
-["medianTime"] = 111.734,
 ["sampleCount"] = 99
 },
 {
@@ -1272,7 +1159,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 112.249,
 ["minTime"] = 112.23,
 ["maxTime"] = 112.268,
-["medianTime"] = 112.249,
 ["sampleCount"] = 2
 },
 {
@@ -1283,7 +1169,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 112.2595,
 ["minTime"] = 112.097,
 ["maxTime"] = 112.305,
-["medianTime"] = 112.2595,
 ["sampleCount"] = 100
 },
 {
@@ -1294,7 +1179,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 112.261,
 ["minTime"] = 108.749,
 ["maxTime"] = 112.304,
-["medianTime"] = 112.261,
 ["sampleCount"] = 93
 },
 {
@@ -1305,7 +1189,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 112.895,
 ["minTime"] = 85.241,
 ["maxTime"] = 119.18,
-["medianTime"] = 112.895,
 ["sampleCount"] = 3
 },
 {
@@ -1316,7 +1199,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 116.166,
 ["minTime"] = 87.687,
 ["maxTime"] = 144.645,
-["medianTime"] = 116.166,
 ["sampleCount"] = 2
 },
 {
@@ -1327,7 +1209,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 120.481,
 ["minTime"] = 79.054,
 ["maxTime"] = 202.609,
-["medianTime"] = 120.481,
 ["sampleCount"] = 99
 },
 {
@@ -1338,7 +1219,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 120.507,
 ["minTime"] = 120.327,
 ["maxTime"] = 120.549,
-["medianTime"] = 120.507,
 ["sampleCount"] = 100
 },
 {
@@ -1349,7 +1229,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 120.851,
 ["minTime"] = 90.038,
 ["maxTime"] = 203.024,
-["medianTime"] = 120.851,
 ["sampleCount"] = 99
 },
 {
@@ -1360,7 +1239,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 120.938,
 ["minTime"] = 90.216,
 ["maxTime"] = 204.841,
-["medianTime"] = 120.938,
 ["sampleCount"] = 99
 },
 {
@@ -1371,7 +1249,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 120.989,
 ["minTime"] = 90.529,
 ["maxTime"] = 204.796,
-["medianTime"] = 120.989,
 ["sampleCount"] = 97
 },
 {
@@ -1382,7 +1259,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 121.013,
 ["minTime"] = 91.451,
 ["maxTime"] = 205.651,
-["medianTime"] = 121.013,
 ["sampleCount"] = 96
 },
 {
@@ -1393,7 +1269,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 121.042,
 ["minTime"] = 91.916,
 ["maxTime"] = 184.86,
-["medianTime"] = 121.042,
 ["sampleCount"] = 93
 },
 {
@@ -1404,7 +1279,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 121.061,
 ["minTime"] = 92.303,
 ["maxTime"] = 185.386,
-["medianTime"] = 121.061,
 ["sampleCount"] = 93
 },
 {
@@ -1415,7 +1289,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 121.094,
 ["minTime"] = 92.584,
 ["maxTime"] = 202.398,
-["medianTime"] = 121.094,
 ["sampleCount"] = 92
 },
 {
@@ -1426,7 +1299,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 121.1645,
 ["minTime"] = 92.738,
 ["maxTime"] = 204.386,
-["medianTime"] = 121.1645,
 ["sampleCount"] = 92
 },
 {
@@ -1437,7 +1309,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 121.181,
 ["minTime"] = 92.841,
 ["maxTime"] = 205.741,
-["medianTime"] = 121.181,
 ["sampleCount"] = 91
 },
 {
@@ -1448,7 +1319,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 121.237,
 ["minTime"] = 93.923,
 ["maxTime"] = 205.815,
-["medianTime"] = 121.237,
 ["sampleCount"] = 89
 },
 {
@@ -1459,7 +1329,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 121.246,
 ["minTime"] = 94.279,
 ["maxTime"] = 181.73,
-["medianTime"] = 121.246,
 ["sampleCount"] = 88
 },
 {
@@ -1470,7 +1339,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 121.2965,
 ["minTime"] = 94.861,
 ["maxTime"] = 186.787,
-["medianTime"] = 121.2965,
 ["sampleCount"] = 88
 },
 {
@@ -1481,7 +1349,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 121.3,
 ["minTime"] = 94.945,
 ["maxTime"] = 180.745,
-["medianTime"] = 121.3,
 ["sampleCount"] = 87
 },
 {
@@ -1492,7 +1359,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 121.355,
 ["minTime"] = 95.579,
 ["maxTime"] = 184.667,
-["medianTime"] = 121.355,
 ["sampleCount"] = 85
 },
 {
@@ -1503,7 +1369,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 121.464,
 ["minTime"] = 95.896,
 ["maxTime"] = 204.574,
-["medianTime"] = 121.464,
 ["sampleCount"] = 83
 },
 {
@@ -1514,7 +1379,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 129.251,
 ["minTime"] = 129.114,
 ["maxTime"] = 129.314,
-["medianTime"] = 129.251,
 ["sampleCount"] = 100
 },
 {
@@ -1525,7 +1389,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 135.02,
 ["minTime"] = 134.844,
 ["maxTime"] = 135.056,
-["medianTime"] = 135.02,
 ["sampleCount"] = 100
 },
 {
@@ -1536,7 +1399,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 146.0465,
 ["minTime"] = 99.321,
 ["maxTime"] = 192.772,
-["medianTime"] = 146.0465,
 ["sampleCount"] = 2
 },
 {
@@ -1547,7 +1409,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 151.7575,
 ["minTime"] = 151.616,
 ["maxTime"] = 151.801,
-["medianTime"] = 151.7575,
 ["sampleCount"] = 100
 },
 {
@@ -1558,7 +1419,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 152.308,
 ["minTime"] = 96.029,
 ["maxTime"] = 204.583,
-["medianTime"] = 152.308,
 ["sampleCount"] = 83
 },
 {
@@ -1569,7 +1429,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 153.921,
 ["minTime"] = 96.857,
 ["maxTime"] = 205.218,
-["medianTime"] = 153.921,
 ["sampleCount"] = 81
 },
 {
@@ -1580,7 +1439,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 155.635,
 ["minTime"] = 97.984,
 ["maxTime"] = 205.428,
-["medianTime"] = 155.635,
 ["sampleCount"] = 79
 },
 {
@@ -1591,7 +1449,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 157.534,
 ["minTime"] = 99.047,
 ["maxTime"] = 205.029,
-["medianTime"] = 157.534,
 ["sampleCount"] = 77
 },
 {
@@ -1602,7 +1459,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 160.595,
 ["minTime"] = 99.719,
 ["maxTime"] = 207.316,
-["medianTime"] = 160.595,
 ["sampleCount"] = 77
 },
 {
@@ -1613,7 +1469,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 163.249,
 ["minTime"] = 99.993,
 ["maxTime"] = 206.192,
-["medianTime"] = 163.249,
 ["sampleCount"] = 76
 },
 {
@@ -1624,7 +1479,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 164.8895,
 ["minTime"] = 121.113,
 ["maxTime"] = 204.85,
-["medianTime"] = 164.8895,
 ["sampleCount"] = 22
 },
 {
@@ -1635,7 +1489,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 165.599,
 ["minTime"] = 121.114,
 ["maxTime"] = 205.48,
-["medianTime"] = 165.599,
 ["sampleCount"] = 22
 },
 {
@@ -1646,7 +1499,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 166.35,
 ["minTime"] = 100.912,
 ["maxTime"] = 206.699,
-["medianTime"] = 166.35,
 ["sampleCount"] = 72
 },
 {
@@ -1657,7 +1509,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 166.4205,
 ["minTime"] = 121.149,
 ["maxTime"] = 205.675,
-["medianTime"] = 166.4205,
 ["sampleCount"] = 22
 },
 {
@@ -1668,7 +1519,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 166.51,
 ["minTime"] = 100.76,
 ["maxTime"] = 206.588,
-["medianTime"] = 166.51,
 ["sampleCount"] = 73
 },
 {
@@ -1679,7 +1529,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 166.6725,
 ["minTime"] = 121.112,
 ["maxTime"] = 204.786,
-["medianTime"] = 166.6725,
 ["sampleCount"] = 24
 },
 {
@@ -1690,7 +1539,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 166.774,
 ["minTime"] = 100.941,
 ["maxTime"] = 203.877,
-["medianTime"] = 166.774,
 ["sampleCount"] = 68
 },
 {
@@ -1701,7 +1549,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 166.792,
 ["minTime"] = 101.153,
 ["maxTime"] = 204.922,
-["medianTime"] = 166.792,
 ["sampleCount"] = 63
 },
 {
@@ -1712,7 +1559,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 166.828,
 ["minTime"] = 121.15,
 ["maxTime"] = 206.585,
-["medianTime"] = 166.828,
 ["sampleCount"] = 22
 },
 {
@@ -1723,7 +1569,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 166.885,
 ["minTime"] = 121.233,
 ["maxTime"] = 184.846,
-["medianTime"] = 166.885,
 ["sampleCount"] = 17
 },
 {
@@ -1734,7 +1579,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 166.949,
 ["minTime"] = 120.929,
 ["maxTime"] = 206.425,
-["medianTime"] = 166.949,
 ["sampleCount"] = 27
 },
 {
@@ -1745,7 +1589,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 166.972,
 ["minTime"] = 101.553,
 ["maxTime"] = 205.09,
-["medianTime"] = 166.972,
 ["sampleCount"] = 61
 },
 {
@@ -1756,7 +1599,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 167.192,
 ["minTime"] = 154.919,
 ["maxTime"] = 184.524,
-["medianTime"] = 167.192,
 ["sampleCount"] = 13
 },
 {
@@ -1767,7 +1609,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 167.202,
 ["minTime"] = 121.208,
 ["maxTime"] = 203.625,
-["medianTime"] = 167.202,
 ["sampleCount"] = 19
 },
 {
@@ -1778,7 +1619,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 167.217,
 ["minTime"] = 120.955,
 ["maxTime"] = 206.865,
-["medianTime"] = 167.217,
 ["sampleCount"] = 26
 },
 {
@@ -1789,7 +1629,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 167.286,
 ["minTime"] = 120.982,
 ["maxTime"] = 203.735,
-["medianTime"] = 167.286,
 ["sampleCount"] = 25
 },
 {
@@ -1800,7 +1639,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 167.378,
 ["minTime"] = 102.107,
 ["maxTime"] = 205.879,
-["medianTime"] = 167.378,
 ["sampleCount"] = 59
 },
 {
@@ -1811,7 +1649,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 167.399,
 ["minTime"] = 121.181,
 ["maxTime"] = 186.442,
-["medianTime"] = 167.399,
 ["sampleCount"] = 21
 },
 {
@@ -1822,7 +1659,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 167.418,
 ["minTime"] = 155.278,
 ["maxTime"] = 183.207,
-["medianTime"] = 167.418,
 ["sampleCount"] = 12
 },
 {
@@ -1833,7 +1669,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 167.483,
 ["minTime"] = 121.234,
 ["maxTime"] = 185.906,
-["medianTime"] = 167.483,
 ["sampleCount"] = 17
 },
 {
@@ -1844,7 +1679,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 167.727,
 ["minTime"] = 102.28,
 ["maxTime"] = 206.227,
-["medianTime"] = 167.727,
 ["sampleCount"] = 56
 },
 {
@@ -1855,7 +1689,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 167.7545,
 ["minTime"] = 155.465,
 ["maxTime"] = 193.506,
-["medianTime"] = 167.7545,
 ["sampleCount"] = 12
 },
 {
@@ -1866,7 +1699,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 167.89,
 ["minTime"] = 156.696,
 ["maxTime"] = 203.785,
-["medianTime"] = 167.89,
 ["sampleCount"] = 12
 },
 {
@@ -1877,7 +1709,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 168.0345,
 ["minTime"] = 120.981,
 ["maxTime"] = 207.477,
-["medianTime"] = 168.0345,
 ["sampleCount"] = 26
 },
 {
@@ -1888,7 +1719,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 168.4,
 ["minTime"] = 158.15,
 ["maxTime"] = 203.995,
-["medianTime"] = 168.4,
 ["sampleCount"] = 12
 },
 {
@@ -1899,7 +1729,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 168.4095,
 ["minTime"] = 102.703,
 ["maxTime"] = 205.331,
-["medianTime"] = 168.4095,
 ["sampleCount"] = 54
 },
 {
@@ -1910,7 +1739,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 168.515,
 ["minTime"] = 168.37,
 ["maxTime"] = 168.573,
-["medianTime"] = 168.515,
 ["sampleCount"] = 99
 },
 {
@@ -1921,7 +1749,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 168.6115,
 ["minTime"] = 121.264,
 ["maxTime"] = 189.586,
-["medianTime"] = 168.6115,
 ["sampleCount"] = 16
 },
 {
@@ -1932,7 +1759,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 168.658,
 ["minTime"] = 151.912,
 ["maxTime"] = 204.279,
-["medianTime"] = 168.658,
 ["sampleCount"] = 14
 },
 {
@@ -1943,7 +1769,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 169.04,
 ["minTime"] = 152.871,
 ["maxTime"] = 204.366,
-["medianTime"] = 169.04,
 ["sampleCount"] = 14
 },
 {
@@ -1954,7 +1779,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 169.164,
 ["minTime"] = 121.329,
 ["maxTime"] = 186.775,
-["medianTime"] = 169.164,
 ["sampleCount"] = 15
 },
 {
@@ -1965,7 +1789,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 169.2735,
 ["minTime"] = 153.737,
 ["maxTime"] = 204.603,
-["medianTime"] = 169.2735,
 ["sampleCount"] = 14
 },
 {
@@ -1976,7 +1799,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 169.367,
 ["minTime"] = 109.36,
 ["maxTime"] = 206.282,
-["medianTime"] = 169.367,
 ["sampleCount"] = 37
 },
 {
@@ -1987,7 +1809,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 169.5685,
 ["minTime"] = 154.834,
 ["maxTime"] = 204.672,
-["medianTime"] = 169.5685,
 ["sampleCount"] = 14
 },
 {
@@ -1998,7 +1819,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 170.133,
 ["minTime"] = 160.929,
 ["maxTime"] = 182.994,
-["medianTime"] = 170.133,
 ["sampleCount"] = 11
 },
 {
@@ -2009,7 +1829,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 170.2075,
 ["minTime"] = 120.777,
 ["maxTime"] = 205.85,
-["medianTime"] = 170.2075,
 ["sampleCount"] = 30
 },
 {
@@ -2020,7 +1839,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 170.435,
 ["minTime"] = 150.974,
 ["maxTime"] = 202.891,
-["medianTime"] = 170.435,
 ["sampleCount"] = 15
 },
 {
@@ -2031,7 +1849,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 170.5815,
 ["minTime"] = 103.46,
 ["maxTime"] = 206.336,
-["medianTime"] = 170.5815,
 ["sampleCount"] = 54
 },
 {
@@ -2042,7 +1859,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 171.2295,
 ["minTime"] = 160.021,
 ["maxTime"] = 204.646,
-["medianTime"] = 171.2295,
 ["sampleCount"] = 12
 },
 {
@@ -2053,7 +1869,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 171.253,
 ["minTime"] = 162.038,
 ["maxTime"] = 183.137,
-["medianTime"] = 171.253,
 ["sampleCount"] = 11
 },
 {
@@ -2064,7 +1879,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 172,
 ["minTime"] = 105.438,
 ["maxTime"] = 206.857,
-["medianTime"] = 172,
 ["sampleCount"] = 53
 },
 {
@@ -2075,7 +1889,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 172.003,
 ["minTime"] = 162.704,
 ["maxTime"] = 186.698,
-["medianTime"] = 172.003,
 ["sampleCount"] = 11
 },
 {
@@ -2086,7 +1899,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 172.518,
 ["minTime"] = 172.369,
 ["maxTime"] = 172.572,
-["medianTime"] = 172.518,
 ["sampleCount"] = 94
 },
 {
@@ -2097,7 +1909,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 172.569,
 ["minTime"] = 166.916,
 ["maxTime"] = 188.689,
-["medianTime"] = 172.569,
 ["sampleCount"] = 11
 },
 {
@@ -2108,7 +1919,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 172.587,
 ["minTime"] = 107.257,
 ["maxTime"] = 205.616,
-["medianTime"] = 172.587,
 ["sampleCount"] = 43
 },
 {
@@ -2119,7 +1929,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 172.587,
 ["minTime"] = 109.582,
 ["maxTime"] = 206.936,
-["medianTime"] = 172.587,
 ["sampleCount"] = 36
 },
 {
@@ -2130,7 +1939,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 172.897,
 ["minTime"] = 107.326,
 ["maxTime"] = 205.717,
-["medianTime"] = 172.897,
 ["sampleCount"] = 41
 },
 {
@@ -2141,7 +1949,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 172.9005,
 ["minTime"] = 167.367,
 ["maxTime"] = 184.421,
-["medianTime"] = 172.9005,
 ["sampleCount"] = 10
 },
 {
@@ -2152,7 +1959,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 173.019,
 ["minTime"] = 167.014,
 ["maxTime"] = 188.723,
-["medianTime"] = 173.019,
 ["sampleCount"] = 11
 },
 {
@@ -2163,7 +1969,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 173.0375,
 ["minTime"] = 120.776,
 ["maxTime"] = 206.247,
-["medianTime"] = 173.0375,
 ["sampleCount"] = 32
 },
 {
@@ -2174,7 +1979,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 173.097,
 ["minTime"] = 109.939,
 ["maxTime"] = 207.334,
-["medianTime"] = 173.097,
 ["sampleCount"] = 33
 },
 {
@@ -2185,7 +1989,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 173.198,
 ["minTime"] = 106.403,
 ["maxTime"] = 207.891,
-["medianTime"] = 173.198,
 ["sampleCount"] = 53
 },
 {
@@ -2196,7 +1999,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 173.2915,
 ["minTime"] = 167.424,
 ["maxTime"] = 184.818,
-["medianTime"] = 173.2915,
 ["sampleCount"] = 10
 },
 {
@@ -2207,7 +2009,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 173.4435,
 ["minTime"] = 167.758,
 ["maxTime"] = 184.942,
-["medianTime"] = 173.4435,
 ["sampleCount"] = 10
 },
 {
@@ -2218,7 +2019,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 173.8045,
 ["minTime"] = 169.307,
 ["maxTime"] = 185.323,
-["medianTime"] = 173.8045,
 ["sampleCount"] = 10
 },
 {
@@ -2229,7 +2029,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 174.2865,
 ["minTime"] = 106.684,
 ["maxTime"] = 204.75,
-["medianTime"] = 174.2865,
 ["sampleCount"] = 48
 },
 {
@@ -2240,7 +2039,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 174.7105,
 ["minTime"] = 172.492,
 ["maxTime"] = 185.732,
-["medianTime"] = 174.7105,
 ["sampleCount"] = 10
 },
 {
@@ -2251,7 +2049,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 175.7095,
 ["minTime"] = 173.026,
 ["maxTime"] = 202.475,
-["medianTime"] = 175.7095,
 ["sampleCount"] = 10
 },
 {
@@ -2262,7 +2059,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 178.248,
 ["minTime"] = 178.248,
 ["maxTime"] = 178.248,
-["medianTime"] = 178.248,
 ["sampleCount"] = 1
 },
 {
@@ -2273,7 +2069,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 179.384,
 ["minTime"] = 179.384,
 ["maxTime"] = 179.384,
-["medianTime"] = 179.384,
 ["sampleCount"] = 1
 },
 {
@@ -2284,7 +2079,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 179.489,
 ["minTime"] = 179.489,
 ["maxTime"] = 179.489,
-["medianTime"] = 179.489,
 ["sampleCount"] = 1
 },
 {
@@ -2295,7 +2089,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 179.892,
 ["minTime"] = 179.892,
 ["maxTime"] = 179.892,
-["medianTime"] = 179.892,
 ["sampleCount"] = 1
 },
 {
@@ -2306,7 +2099,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 179.984,
 ["minTime"] = 179.984,
 ["maxTime"] = 179.984,
-["medianTime"] = 179.984,
 ["sampleCount"] = 1
 },
 {
@@ -2317,7 +2109,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 180.249,
 ["minTime"] = 180.249,
 ["maxTime"] = 180.249,
-["medianTime"] = 180.249,
 ["sampleCount"] = 1
 },
 {
@@ -2328,7 +2119,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 180.383,
 ["minTime"] = 180.383,
 ["maxTime"] = 180.383,
-["medianTime"] = 180.383,
 ["sampleCount"] = 1
 },
 {
@@ -2339,7 +2129,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 180.402,
 ["minTime"] = 180.402,
 ["maxTime"] = 180.402,
-["medianTime"] = 180.402,
 ["sampleCount"] = 1
 },
 {
@@ -2350,7 +2139,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 180.48,
 ["minTime"] = 180.48,
 ["maxTime"] = 180.48,
-["medianTime"] = 180.48,
 ["sampleCount"] = 1
 },
 {
@@ -2361,7 +2149,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 180.5715,
 ["minTime"] = 176.854,
 ["maxTime"] = 184.289,
-["medianTime"] = 180.5715,
 ["sampleCount"] = 2
 },
 {
@@ -2372,7 +2159,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 180.733,
 ["minTime"] = 180.733,
 ["maxTime"] = 180.733,
-["medianTime"] = 180.733,
 ["sampleCount"] = 1
 },
 {
@@ -2383,7 +2169,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 180.9055,
 ["minTime"] = 177.044,
 ["maxTime"] = 184.767,
-["medianTime"] = 180.9055,
 ["sampleCount"] = 2
 },
 {
@@ -2394,7 +2179,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 180.991,
 ["minTime"] = 180.991,
 ["maxTime"] = 180.991,
-["medianTime"] = 180.991,
 ["sampleCount"] = 1
 },
 {
@@ -2405,7 +2189,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 181.055,
 ["minTime"] = 181.055,
 ["maxTime"] = 181.055,
-["medianTime"] = 181.055,
 ["sampleCount"] = 1
 },
 {
@@ -2416,7 +2199,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 181.1265,
 ["minTime"] = 177.391,
 ["maxTime"] = 184.862,
-["medianTime"] = 181.1265,
 ["sampleCount"] = 2
 },
 {
@@ -2427,7 +2209,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 181.224,
 ["minTime"] = 181.224,
 ["maxTime"] = 181.224,
-["medianTime"] = 181.224,
 ["sampleCount"] = 1
 },
 {
@@ -2438,7 +2219,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 181.297,
 ["minTime"] = 181.297,
 ["maxTime"] = 181.297,
-["medianTime"] = 181.297,
 ["sampleCount"] = 1
 },
 {
@@ -2449,7 +2229,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 181.467,
 ["minTime"] = 181.467,
 ["maxTime"] = 181.467,
-["medianTime"] = 181.467,
 ["sampleCount"] = 1
 },
 {
@@ -2460,7 +2239,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 181.561,
 ["minTime"] = 181.561,
 ["maxTime"] = 181.561,
-["medianTime"] = 181.561,
 ["sampleCount"] = 1
 },
 {
@@ -2471,7 +2249,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 181.87,
 ["minTime"] = 175.527,
 ["maxTime"] = 203.501,
-["medianTime"] = 181.87,
 ["sampleCount"] = 7
 },
 {
@@ -2482,7 +2259,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 182.1425,
 ["minTime"] = 178.132,
 ["maxTime"] = 186.153,
-["medianTime"] = 182.1425,
 ["sampleCount"] = 2
 },
 {
@@ -2493,7 +2269,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 182.513,
 ["minTime"] = 175.732,
 ["maxTime"] = 189.615,
-["medianTime"] = 182.513,
 ["sampleCount"] = 6
 },
 {
@@ -2504,7 +2279,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 183.1115,
 ["minTime"] = 174.233,
 ["maxTime"] = 202.745,
-["medianTime"] = 183.1115,
 ["sampleCount"] = 10
 },
 {
@@ -2515,7 +2289,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 183.372,
 ["minTime"] = 176.241,
 ["maxTime"] = 191.737,
-["medianTime"] = 183.372,
 ["sampleCount"] = 3
 },
 {
@@ -2526,7 +2299,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 183.595,
 ["minTime"] = 176.55,
 ["maxTime"] = 193.37,
-["medianTime"] = 183.595,
 ["sampleCount"] = 3
 },
 {
@@ -2537,7 +2309,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 183.623,
 ["minTime"] = 174.273,
 ["maxTime"] = 203.811,
-["medianTime"] = 183.623,
 ["sampleCount"] = 10
 },
 {
@@ -2548,7 +2319,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 184.014,
 ["minTime"] = 176.665,
 ["maxTime"] = 202.44,
-["medianTime"] = 184.014,
 ["sampleCount"] = 3
 },
 {
@@ -2559,7 +2329,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 184.083,
 ["minTime"] = 176.162,
 ["maxTime"] = 190.295,
-["medianTime"] = 184.083,
 ["sampleCount"] = 4
 },
 {
@@ -2570,7 +2339,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 184.605,
 ["minTime"] = 174.733,
 ["maxTime"] = 204.151,
-["medianTime"] = 184.605,
 ["sampleCount"] = 10
 },
 {
@@ -2581,7 +2349,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 185.887,
 ["minTime"] = 174.958,
 ["maxTime"] = 204.676,
-["medianTime"] = 185.887,
 ["sampleCount"] = 10
 },
 {
@@ -2592,7 +2359,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 186.157,
 ["minTime"] = 175.449,
 ["maxTime"] = 202.186,
-["medianTime"] = 186.157,
 ["sampleCount"] = 9
 },
 {
@@ -2603,7 +2369,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 186.5205,
 ["minTime"] = 175.246,
 ["maxTime"] = 205.069,
-["medianTime"] = 186.5205,
 ["sampleCount"] = 10
 },
 {
@@ -2614,7 +2379,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 192.305,
 ["minTime"] = 192.305,
 ["maxTime"] = 192.305,
-["medianTime"] = 192.305,
 ["sampleCount"] = 1
 },
 {
@@ -2625,7 +2389,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 198.535,
 ["minTime"] = 198.36,
 ["maxTime"] = 198.583,
-["medianTime"] = 198.535,
 ["sampleCount"] = 49
 },
 {
@@ -2636,7 +2399,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 198.549,
 ["minTime"] = 198.36,
 ["maxTime"] = 198.6,
-["medianTime"] = 198.549,
 ["sampleCount"] = 49
 },
 {
@@ -2647,7 +2409,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 199.054,
 ["minTime"] = 198.879,
 ["maxTime"] = 199.13,
-["medianTime"] = 199.054,
 ["sampleCount"] = 48
 },
 {
@@ -2658,7 +2419,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 199.5565,
 ["minTime"] = 199.364,
 ["maxTime"] = 199.595,
-["medianTime"] = 199.5565,
 ["sampleCount"] = 46
 },
 {
@@ -2669,7 +2429,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 200.054,
 ["minTime"] = 199.861,
 ["maxTime"] = 200.252,
-["medianTime"] = 200.054,
 ["sampleCount"] = 45
 },
 {
@@ -2680,7 +2439,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 200.553,
 ["minTime"] = 200.444,
 ["maxTime"] = 200.6,
-["medianTime"] = 200.553,
 ["sampleCount"] = 41
 },
 {
@@ -2691,7 +2449,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 201.0595,
 ["minTime"] = 200.937,
 ["maxTime"] = 201.095,
-["medianTime"] = 201.0595,
 ["sampleCount"] = 38
 },
 {
@@ -2702,7 +2459,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 201.552,
 ["minTime"] = 201.438,
 ["maxTime"] = 201.6,
-["medianTime"] = 201.552,
 ["sampleCount"] = 35
 },
 {
@@ -2713,7 +2469,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 201.627,
 ["minTime"] = 91.781,
 ["maxTime"] = 203.713,
-["medianTime"] = 201.627,
 ["sampleCount"] = 36
 },
 {
@@ -2724,7 +2479,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 201.637,
 ["minTime"] = 91.439,
 ["maxTime"] = 204.858,
-["medianTime"] = 201.637,
 ["sampleCount"] = 43
 },
 {
@@ -2735,7 +2489,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 202.056,
 ["minTime"] = 201.932,
 ["maxTime"] = 202.095,
-["medianTime"] = 202.056,
 ["sampleCount"] = 35
 },
 {
@@ -2746,7 +2499,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 202.3245,
 ["minTime"] = 93.939,
 ["maxTime"] = 204.072,
-["medianTime"] = 202.3245,
 ["sampleCount"] = 8
 },
 {
@@ -2757,7 +2509,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 202.552,
 ["minTime"] = 202.44,
 ["maxTime"] = 202.6,
-["medianTime"] = 202.552,
 ["sampleCount"] = 30
 },
 {
@@ -2768,7 +2519,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 202.569,
 ["minTime"] = 92.863,
 ["maxTime"] = 203.939,
-["medianTime"] = 202.569,
 ["sampleCount"] = 22
 },
 {
@@ -2779,7 +2529,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 202.6795,
 ["minTime"] = 92.505,
 ["maxTime"] = 204.971,
-["medianTime"] = 202.6795,
 ["sampleCount"] = 26
 },
 {
@@ -2790,7 +2539,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 202.696,
 ["minTime"] = 201.611,
 ["maxTime"] = 203.735,
-["medianTime"] = 202.696,
 ["sampleCount"] = 4
 },
 {
@@ -2801,7 +2549,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 202.7145,
 ["minTime"] = 92.14,
 ["maxTime"] = 204.332,
-["medianTime"] = 202.7145,
 ["sampleCount"] = 28
 },
 {
@@ -2812,7 +2559,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 202.7655,
 ["minTime"] = 201.212,
 ["maxTime"] = 204.567,
-["medianTime"] = 202.7655,
 ["sampleCount"] = 6
 },
 {
@@ -2823,7 +2569,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 203.049,
 ["minTime"] = 93.231,
 ["maxTime"] = 204.503,
-["medianTime"] = 203.049,
 ["sampleCount"] = 19
 },
 {
@@ -2834,7 +2579,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 203.057,
 ["minTime"] = 202.936,
 ["maxTime"] = 203.091,
-["medianTime"] = 203.057,
 ["sampleCount"] = 27
 },
 {
@@ -2845,7 +2589,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 203.1205,
 ["minTime"] = 201.987,
 ["maxTime"] = 204.211,
-["medianTime"] = 203.1205,
 ["sampleCount"] = 4
 },
 {
@@ -2856,7 +2599,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 203.555,
 ["minTime"] = 203.495,
 ["maxTime"] = 203.588,
-["medianTime"] = 203.555,
 ["sampleCount"] = 25
 },
 {
@@ -2867,7 +2609,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 203.5715,
 ["minTime"] = 93.566,
 ["maxTime"] = 205.032,
-["medianTime"] = 203.5715,
 ["sampleCount"] = 16
 },
 {
@@ -2878,7 +2619,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 203.9305,
 ["minTime"] = 202.757,
 ["maxTime"] = 205.104,
-["medianTime"] = 203.9305,
 ["sampleCount"] = 2
 },
 {
@@ -2889,7 +2629,6 @@ private.BossTimings[3421]["normal"] = {
 ["time"] = 204.626,
 ["minTime"] = 202.367,
 ["maxTime"] = 204.659,
-["medianTime"] = 204.626,
 ["sampleCount"] = 3
 }
 }
@@ -2899,4 +2638,4 @@ private.BossTimings[3421]["normal"] = {
 ["hotfix"] = {
 
 }
-}
+} end

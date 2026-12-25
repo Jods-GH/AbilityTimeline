@@ -5,163 +5,180 @@
 local _, private = ...
 private.BossTimings = private.BossTimings or {}
 private.BossTimings[3179] = private.BossTimings[3179] or {}
-private.BossTimings[3179]["normal"] = {
+private.BossTimings[3179]["normal"] = function() return {
 ["schemaVersion"] = 2,
 ["source"] = "Warcraft Logs",
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 95,
 ["partition"] = 3,
-["captureDigest"] = "51fb4458c8dc99e99d362274982f9542f66dc78dea8b69fcbd004f1a1b17f18b",
+["captureDigest"] = "9e372751f2d98b0f667486c61db98bb3bf48f5665ca38540caadd4795f595484",
 ["stages"] = {
 [1] = {
-["duration"] = 90.057,
+["duration"] = 102.132,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 0,
+["sampleCount"] = 95,
+["completedSampleCount"] = 62,
 ["casts"] = {
 {
 ["npcId"] = 240432,
 ["spellId"] = 1243453,
 ["name"] = "Void Convergence",
 ["occurrence"] = 1,
-["time"] = 13.492,
-["minTime"] = 13.221,
-["maxTime"] = 13.641,
-["medianTime"] = 13.492,
-["sampleCount"] = 10
+["time"] = 13.463,
+["minTime"] = 13.211,
+["maxTime"] = 15.09,
+["sampleCount"] = 95
 },
 {
 ["npcId"] = 240432,
 ["spellId"] = 1250686,
 ["name"] = "Twisting Obscurity",
 ["occurrence"] = 1,
-["time"] = 15.634,
-["minTime"] = 15.377,
-["maxTime"] = 15.8,
-["medianTime"] = 15.634,
-["sampleCount"] = 10
+["time"] = 15.594,
+["minTime"] = 15.36,
+["maxTime"] = 17.194,
+["sampleCount"] = 95
 },
 {
 ["npcId"] = 240432,
 ["spellId"] = 1254081,
 ["name"] = "Fractured Projection",
 ["occurrence"] = 1,
-["time"] = 18.193,
-["minTime"] = 18.045,
-["maxTime"] = 19.105,
-["medianTime"] = 18.193,
-["sampleCount"] = 10
+["time"] = 18.207,
+["minTime"] = 18.008,
+["maxTime"] = 19.628,
+["sampleCount"] = 95
 },
 {
 ["npcId"] = 240432,
 ["spellId"] = 1260823,
 ["name"] = "Despotic Command",
 ["occurrence"] = 1,
-["time"] = 28.7825,
-["minTime"] = 28.529,
-["maxTime"] = 28.94,
-["medianTime"] = 28.7825,
-["sampleCount"] = 10
+["time"] = 28.761,
+["minTime"] = 28.019,
+["maxTime"] = 30.312,
+["sampleCount"] = 95
 },
 {
 ["npcId"] = 240432,
 ["spellId"] = 1245592,
 ["name"] = "Torturous Extract",
 ["occurrence"] = 1,
-["time"] = 40.3475,
-["minTime"] = 40.11,
-["maxTime"] = 40.538,
-["medianTime"] = 40.3475,
-["sampleCount"] = 10
+["time"] = 40.314,
+["minTime"] = 36.213,
+["maxTime"] = 41.824,
+["sampleCount"] = 95
 },
 {
 ["npcId"] = 240432,
 ["spellId"] = 1253032,
 ["name"] = "Shattering Twilight",
 ["occurrence"] = 1,
-["time"] = 47.353,
-["minTime"] = 47.1,
-["maxTime"] = 47.572,
-["medianTime"] = 47.353,
-["sampleCount"] = 10
+["time"] = 47.331,
+["minTime"] = 47.057,
+["maxTime"] = 48.853,
+["sampleCount"] = 95
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1251213,
+["name"] = "Twilight Spikes",
+["occurrence"] = 7,
+["time"] = 48.983,
+["minTime"] = 48.983,
+["maxTime"] = 48.983,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 240432,
 ["spellId"] = 1251213,
 ["name"] = "Twilight Spikes",
 ["occurrence"] = 1,
-["time"] = 48.501,
-["minTime"] = 47.606,
-["maxTime"] = 49.996,
-["medianTime"] = 48.501,
-["sampleCount"] = 8
-},
-{
-["npcId"] = 240432,
-["spellId"] = 1251213,
-["name"] = "Twilight Spikes",
-["occurrence"] = 2,
-["time"] = 49.41,
-["minTime"] = 48.804,
-["maxTime"] = 50.016,
-["medianTime"] = 49.41,
-["sampleCount"] = 2
+["time"] = 49.056,
+["minTime"] = 47.552,
+["maxTime"] = 95.969,
+["sampleCount"] = 59
 },
 {
 ["npcId"] = 240432,
 ["spellId"] = 1243453,
 ["name"] = "Void Convergence",
 ["occurrence"] = 2,
-["time"] = 59.544,
-["minTime"] = 58.613,
-["maxTime"] = 59.699,
-["medianTime"] = 59.544,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 240432,
-["spellId"] = 1250686,
-["name"] = "Twisting Obscurity",
-["occurrence"] = 2,
-["time"] = 61.837,
-["minTime"] = 61.576,
-["maxTime"] = 61.979,
-["medianTime"] = 61.837,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 240432,
-["spellId"] = 1254081,
-["name"] = "Fractured Projection",
-["occurrence"] = 2,
-["time"] = 64.309,
-["minTime"] = 64.195,
-["maxTime"] = 65.313,
-["medianTime"] = 64.309,
-["sampleCount"] = 9
+["time"] = 59.606,
+["minTime"] = 58.348,
+["maxTime"] = 61.142,
+["sampleCount"] = 94
 },
 {
 ["npcId"] = 240432,
 ["spellId"] = 1245592,
 ["name"] = "Torturous Extract",
 ["occurrence"] = 2,
-["time"] = 71.183,
-["minTime"] = 40.111,
-["maxTime"] = 86.592,
-["medianTime"] = 71.183,
-["sampleCount"] = 5
+["time"] = 61.206,
+["minTime"] = 40.04,
+["maxTime"] = 86.928,
+["sampleCount"] = 90
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1250686,
+["name"] = "Twisting Obscurity",
+["occurrence"] = 2,
+["time"] = 61.735,
+["minTime"] = 60.49,
+["maxTime"] = 63.262,
+["sampleCount"] = 94
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1254081,
+["name"] = "Fractured Projection",
+["occurrence"] = 2,
+["time"] = 64.36,
+["minTime"] = 63.216,
+["maxTime"] = 65.367,
+["sampleCount"] = 94
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1251213,
+["name"] = "Twilight Spikes",
+["occurrence"] = 6,
+["time"] = 72.016,
+["minTime"] = 48.783,
+["maxTime"] = 95.249,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1251213,
+["name"] = "Twilight Spikes",
+["occurrence"] = 5,
+["time"] = 72.503,
+["minTime"] = 48.542,
+["maxTime"] = 95.51,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 240432,
 ["spellId"] = 1260823,
 ["name"] = "Despotic Command",
 ["occurrence"] = 2,
-["time"] = 74.966,
-["minTime"] = 74.719,
-["maxTime"] = 75.152,
-["medianTime"] = 74.966,
+["time"] = 74.879,
+["minTime"] = 73.479,
+["maxTime"] = 76.415,
+["sampleCount"] = 93
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 9,
+["time"] = 81.1025,
+["minTime"] = 59.813,
+["maxTime"] = 100.904,
 ["sampleCount"] = 8
 },
 {
@@ -169,12 +186,478 @@ private.BossTimings[3179]["normal"] = {
 ["spellId"] = 1245592,
 ["name"] = "Torturous Extract",
 ["occurrence"] = 3,
-["time"] = 83.6815,
-["minTime"] = 80.806,
-["maxTime"] = 86.557,
-["medianTime"] = 83.6815,
+["time"] = 86.3035,
+["minTime"] = 40.078,
+["maxTime"] = 88.38,
+["sampleCount"] = 72
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 4,
+["time"] = 86.431,
+["minTime"] = 40.46,
+["maxTime"] = 98.04,
+["sampleCount"] = 51
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 10,
+["time"] = 86.442,
+["minTime"] = 61.38,
+["maxTime"] = 94.691,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 5,
+["time"] = 86.4715,
+["minTime"] = 41.858,
+["maxTime"] = 97.335,
+["sampleCount"] = 34
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 11,
+["time"] = 86.511,
+["minTime"] = 75.032,
+["maxTime"] = 95.601,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 6,
+["time"] = 86.537,
+["minTime"] = 42.523,
+["maxTime"] = 93.24,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 12,
+["time"] = 86.5745,
+["minTime"] = 75.442,
+["maxTime"] = 92.154,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 13,
+["time"] = 86.627,
+["minTime"] = 84.919,
+["maxTime"] = 86.791,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 8,
+["time"] = 86.708,
+["minTime"] = 49.731,
+["maxTime"] = 100.022,
+["sampleCount"] = 13
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 14,
+["time"] = 86.801,
+["minTime"] = 86.579,
+["maxTime"] = 91.762,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 7,
+["time"] = 87.6765,
+["minTime"] = 43.04,
+["maxTime"] = 99.572,
+["sampleCount"] = 20
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 15,
+["time"] = 88.26,
+["minTime"] = 86.894,
+["maxTime"] = 94.9,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 16,
+["time"] = 89.8095,
+["minTime"] = 88.452,
+["maxTime"] = 91.167,
 ["sampleCount"] = 2
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1253032,
+["name"] = "Shattering Twilight",
+["occurrence"] = 2,
+["time"] = 93.45,
+["minTime"] = 92.157,
+["maxTime"] = 95,
+["sampleCount"] = 83
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1251213,
+["name"] = "Twilight Spikes",
+["occurrence"] = 8,
+["time"] = 93.784,
+["minTime"] = 93.784,
+["maxTime"] = 93.784,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1251213,
+["name"] = "Twilight Spikes",
+["occurrence"] = 9,
+["time"] = 93.877,
+["minTime"] = 93.877,
+["maxTime"] = 93.877,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1251213,
+["name"] = "Twilight Spikes",
+["occurrence"] = 10,
+["time"] = 93.973,
+["minTime"] = 93.973,
+["maxTime"] = 93.973,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1251213,
+["name"] = "Twilight Spikes",
+["occurrence"] = 2,
+["time"] = 94.121,
+["minTime"] = 47.857,
+["maxTime"] = 96.253,
+["sampleCount"] = 37
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1251213,
+["name"] = "Twilight Spikes",
+["occurrence"] = 3,
+["time"] = 94.17,
+["minTime"] = 47.888,
+["maxTime"] = 96.029,
+["sampleCount"] = 17
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1251213,
+["name"] = "Twilight Spikes",
+["occurrence"] = 11,
+["time"] = 94.226,
+["minTime"] = 94.226,
+["maxTime"] = 94.226,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1251213,
+["name"] = "Twilight Spikes",
+["occurrence"] = 12,
+["time"] = 94.229,
+["minTime"] = 94.229,
+["maxTime"] = 94.229,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1251213,
+["name"] = "Twilight Spikes",
+["occurrence"] = 13,
+["time"] = 94.643,
+["minTime"] = 94.643,
+["maxTime"] = 94.643,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1251213,
+["name"] = "Twilight Spikes",
+["occurrence"] = 4,
+["time"] = 95.355,
+["minTime"] = 48.179,
+["maxTime"] = 96.573,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 17,
+["time"] = 95.7025,
+["minTime"] = 94.164,
+["maxTime"] = 97.241,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 18,
+["time"] = 100.72,
+["minTime"] = 100.72,
+["maxTime"] = 100.72,
+["sampleCount"] = 1
 }
+}
+},
+[2] = {
+["duration"] = 8.73,
+["sourcePhaseID"] = 2,
+["sampleCount"] = 62,
+["completedSampleCount"] = 62,
+["casts"] = {
+{
+["npcId"] = 240432,
+["spellId"] = 1246175,
+["name"] = "Entropic Unraveling",
+["occurrence"] = 1,
+["time"] = 0,
+["minTime"] = 0,
+["maxTime"] = 0.028,
+["sampleCount"] = 62
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1260030,
+["name"] = "Umbral Beams",
+["occurrence"] = 1,
+["time"] = 3.3255,
+["minTime"] = 2.518,
+["maxTime"] = 6.397,
+["sampleCount"] = 30
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1260030,
+["name"] = "Umbral Beams",
+["occurrence"] = 2,
+["time"] = 4.4885,
+["minTime"] = 2.723,
+["maxTime"] = 7.606,
+["sampleCount"] = 18
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 2,
+["time"] = 4.582,
+["minTime"] = 2.384,
+["maxTime"] = 7.299,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 1,
+["time"] = 4.642,
+["minTime"] = 0.019,
+["maxTime"] = 11.331,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 3,
+["time"] = 6.187,
+["minTime"] = 2.818,
+["maxTime"] = 8.47,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1260030,
+["name"] = "Umbral Beams",
+["occurrence"] = 7,
+["time"] = 6.4275,
+["minTime"] = 5.471,
+["maxTime"] = 7.384,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 7,
+["time"] = 6.644,
+["minTime"] = 6.049,
+["maxTime"] = 7.239,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 4,
+["time"] = 6.7,
+["minTime"] = 3.765,
+["maxTime"] = 9.361,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 5,
+["time"] = 6.726,
+["minTime"] = 4.185,
+["maxTime"] = 9.401,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1260030,
+["name"] = "Umbral Beams",
+["occurrence"] = 8,
+["time"] = 7.039,
+["minTime"] = 6.504,
+["maxTime"] = 7.574,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 6,
+["time"] = 7.099,
+["minTime"] = 4.796,
+["maxTime"] = 9.928,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1260030,
+["name"] = "Umbral Beams",
+["occurrence"] = 6,
+["time"] = 7.365,
+["minTime"] = 4.93,
+["maxTime"] = 11.634,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 8,
+["time"] = 7.3705,
+["minTime"] = 6.7,
+["maxTime"] = 8.041,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1260030,
+["name"] = "Umbral Beams",
+["occurrence"] = 9,
+["time"] = 7.418,
+["minTime"] = 6.544,
+["maxTime"] = 8.292,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1260030,
+["name"] = "Umbral Beams",
+["occurrence"] = 4,
+["time"] = 7.463,
+["minTime"] = 3.857,
+["maxTime"] = 10.074,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1260030,
+["name"] = "Umbral Beams",
+["occurrence"] = 3,
+["time"] = 7.8095,
+["minTime"] = 3.25,
+["maxTime"] = 11.83,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1260030,
+["name"] = "Umbral Beams",
+["occurrence"] = 10,
+["time"] = 8.074,
+["minTime"] = 7.431,
+["maxTime"] = 8.717,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1260030,
+["name"] = "Umbral Beams",
+["occurrence"] = 5,
+["time"] = 8.08,
+["minTime"] = 4.405,
+["maxTime"] = 11.375,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1245592,
+["name"] = "Torturous Extract",
+["occurrence"] = 9,
+["time"] = 8.292,
+["minTime"] = 8.292,
+["maxTime"] = 8.292,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 240432,
+["spellId"] = 1260030,
+["name"] = "Umbral Beams",
+["occurrence"] = 11,
+["time"] = 8.73,
+["minTime"] = 8.73,
+["maxTime"] = 8.73,
+["sampleCount"] = 1
+}
+}
+},
+[3] = {
+["duration"] = 0.019,
+["sourcePhaseID"] = 1,
+["sampleCount"] = 62,
+["completedSampleCount"] = 0,
+["casts"] = {
+
 }
 }
 },
@@ -182,4 +665,4 @@ private.BossTimings[3179]["normal"] = {
 ["hotfix"] = {
 
 }
-}
+} end

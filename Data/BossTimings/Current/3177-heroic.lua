@@ -5,20 +5,20 @@
 local _, private = ...
 private.BossTimings = private.BossTimings or {}
 private.BossTimings[3177] = private.BossTimings[3177] or {}
-private.BossTimings[3177]["heroic"] = {
+private.BossTimings[3177]["heroic"] = function() return {
 ["schemaVersion"] = 2,
 ["source"] = "Warcraft Logs",
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 62,
 ["partition"] = 3,
-["captureDigest"] = "28fa549f6168e3f9a518bd51a194ecbac650f9349d054f56ac9c13907519fab9",
+["captureDigest"] = "4f9a7f4a8b4105063bb54d29752c847ec816ab182caac642e4324d90bbea41f4",
 ["stages"] = {
 [1] = {
-["duration"] = 140.813,
+["duration"] = 158.442,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 62,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,220 +26,240 @@ private.BossTimings[3177]["heroic"] = {
 ["spellId"] = 1260052,
 ["name"] = "Primordial Roar",
 ["occurrence"] = 1,
-["time"] = 12.0015,
-["minTime"] = 11.078,
-["maxTime"] = 12.213,
-["medianTime"] = 12.0015,
-["sampleCount"] = 10
+["time"] = 12.0515,
+["minTime"] = 10.947,
+["maxTime"] = 12.222,
+["sampleCount"] = 62
 },
 {
 ["npcId"] = 240434,
 ["spellId"] = 1241836,
 ["name"] = "Shadowclaw Slam",
 ["occurrence"] = 1,
-["time"] = 16.8875,
+["time"] = 16.842,
 ["minTime"] = 16.608,
-["maxTime"] = 17.043,
-["medianTime"] = 16.8875,
-["sampleCount"] = 10
+["maxTime"] = 17.082,
+["sampleCount"] = 62
 },
 {
 ["npcId"] = 240434,
 ["spellId"] = 1241692,
 ["name"] = "Shadowclaw Slam",
 ["occurrence"] = 1,
-["time"] = 21.903,
+["time"] = 21.8535,
 ["minTime"] = 21.607,
-["maxTime"] = 22.046,
-["medianTime"] = 21.903,
-["sampleCount"] = 10
+["maxTime"] = 22.109,
+["sampleCount"] = 62
 },
 {
 ["npcId"] = 240434,
 ["spellId"] = 1241686,
 ["name"] = "Shadowclaw Slam",
 ["occurrence"] = 1,
-["time"] = 21.9035,
+["time"] = 21.854,
 ["minTime"] = 21.607,
-["maxTime"] = 22.046,
-["medianTime"] = 21.9035,
-["sampleCount"] = 10
+["maxTime"] = 22.109,
+["sampleCount"] = 62
 },
 {
 ["npcId"] = 240434,
 ["spellId"] = 1241692,
 ["name"] = "Shadowclaw Slam",
 ["occurrence"] = 2,
-["time"] = 31.618,
+["time"] = 31.556,
 ["minTime"] = 31.294,
 ["maxTime"] = 31.771,
-["medianTime"] = 31.618,
-["sampleCount"] = 10
+["sampleCount"] = 62
 },
 {
 ["npcId"] = 240434,
 ["spellId"] = 1244097,
 ["name"] = "Shadowclaw Slam",
 ["occurrence"] = 1,
-["time"] = 31.618,
+["time"] = 31.556,
 ["minTime"] = 31.294,
 ["maxTime"] = 31.771,
-["medianTime"] = 31.618,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 240434,
-["spellId"] = 1272329,
-["name"] = "Shadowclaw Slam",
-["occurrence"] = 1,
-["time"] = 41.3455,
-["minTime"] = 41.022,
-["maxTime"] = 41.496,
-["medianTime"] = 41.3455,
-["sampleCount"] = 10
+["sampleCount"] = 62
 },
 {
 ["npcId"] = 240434,
 ["spellId"] = 1241768,
 ["name"] = "Shadowclaw Slam",
 ["occurrence"] = 1,
-["time"] = 41.346,
+["time"] = 41.264,
 ["minTime"] = 41.023,
 ["maxTime"] = 41.496,
-["medianTime"] = 41.346,
-["sampleCount"] = 10
+["sampleCount"] = 62
 },
 {
 ["npcId"] = 240434,
-["spellId"] = 1241769,
+["spellId"] = 1272329,
 ["name"] = "Shadowclaw Slam",
 ["occurrence"] = 1,
-["time"] = 51.0545,
-["minTime"] = 50.763,
-["maxTime"] = 51.237,
-["medianTime"] = 51.0545,
-["sampleCount"] = 10
+["time"] = 41.264,
+["minTime"] = 41.022,
+["maxTime"] = 41.496,
+["sampleCount"] = 62
 },
 {
 ["npcId"] = 240434,
 ["spellId"] = 1272329,
 ["name"] = "Shadowclaw Slam",
 ["occurrence"] = 2,
-["time"] = 51.0545,
-["minTime"] = 50.763,
+["time"] = 50.98,
+["minTime"] = 50.702,
 ["maxTime"] = 51.236,
-["medianTime"] = 51.0545,
-["sampleCount"] = 10
+["sampleCount"] = 62
+},
+{
+["npcId"] = 240434,
+["spellId"] = 1241769,
+["name"] = "Shadowclaw Slam",
+["occurrence"] = 1,
+["time"] = 50.9805,
+["minTime"] = 50.702,
+["maxTime"] = 51.237,
+["sampleCount"] = 62
 },
 {
 ["npcId"] = 240434,
 ["spellId"] = 1254199,
 ["name"] = "Parasite Expulsion",
 ["occurrence"] = 1,
-["time"] = 60.032,
-["minTime"] = 59.516,
-["maxTime"] = 60.709,
-["medianTime"] = 60.032,
-["sampleCount"] = 10
+["time"] = 60.5235,
+["minTime"] = 59.418,
+["maxTime"] = 60.724,
+["sampleCount"] = 62
 },
 {
 ["npcId"] = 240434,
 ["spellId"] = 1273153,
 ["name"] = "Shadowclaw Slam",
 ["occurrence"] = 1,
-["time"] = 68.4915,
-["minTime"] = 67.989,
-["maxTime"] = 69.109,
-["medianTime"] = 68.4915,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 240434,
-["spellId"] = 1241769,
-["name"] = "Shadowclaw Slam",
-["occurrence"] = 2,
-["time"] = 73.489,
-["minTime"] = 72.992,
-["maxTime"] = 74.123,
-["medianTime"] = 73.489,
-["sampleCount"] = 10
+["time"] = 68.9645,
+["minTime"] = 67.876,
+["maxTime"] = 69.173,
+["sampleCount"] = 62
 },
 {
 ["npcId"] = 240434,
 ["spellId"] = 1272329,
 ["name"] = "Shadowclaw Slam",
 ["occurrence"] = 3,
-["time"] = 73.489,
-["minTime"] = 72.992,
-["maxTime"] = 74.123,
-["medianTime"] = 73.489,
-["sampleCount"] = 10
+["time"] = 73.9685,
+["minTime"] = 72.879,
+["maxTime"] = 74.172,
+["sampleCount"] = 62
 },
 {
 ["npcId"] = 240434,
-["spellId"] = 1241768,
+["spellId"] = 1241769,
 ["name"] = "Shadowclaw Slam",
 ["occurrence"] = 2,
-["time"] = 83.2125,
-["minTime"] = 82.689,
-["maxTime"] = 83.798,
-["medianTime"] = 83.2125,
-["sampleCount"] = 10
+["time"] = 73.969,
+["minTime"] = 72.879,
+["maxTime"] = 74.172,
+["sampleCount"] = 62
 },
 {
 ["npcId"] = 240434,
 ["spellId"] = 1272329,
 ["name"] = "Shadowclaw Slam",
 ["occurrence"] = 4,
-["time"] = 83.2125,
-["minTime"] = 82.689,
-["maxTime"] = 83.797,
-["medianTime"] = 83.2125,
-["sampleCount"] = 10
+["time"] = 83.692,
+["minTime"] = 82.614,
+["maxTime"] = 83.896,
+["sampleCount"] = 62
+},
+{
+["npcId"] = 240434,
+["spellId"] = 1241768,
+["name"] = "Shadowclaw Slam",
+["occurrence"] = 2,
+["time"] = 83.6925,
+["minTime"] = 82.614,
+["maxTime"] = 83.896,
+["sampleCount"] = 62
 },
 {
 ["npcId"] = 240434,
 ["spellId"] = 1257629,
 ["name"] = "Void Breath",
 ["occurrence"] = 1,
-["time"] = 102.0115,
-["minTime"] = 101.803,
+["time"] = 101.9895,
+["minTime"] = 101.753,
 ["maxTime"] = 102.205,
-["medianTime"] = 102.0115,
-["sampleCount"] = 4
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240434,
 ["spellId"] = 1256855,
 ["name"] = "Void Breath",
 ["occurrence"] = 1,
-["time"] = 102.133,
-["minTime"] = 101.762,
+["time"] = 101.999,
+["minTime"] = 101.646,
 ["maxTime"] = 102.311,
-["medianTime"] = 102.133,
-["sampleCount"] = 5
+["sampleCount"] = 37
 },
 {
 ["npcId"] = 240434,
 ["spellId"] = 1260052,
 ["name"] = "Primordial Roar",
 ["occurrence"] = 2,
-["time"] = 131.7745,
-["minTime"] = 131.264,
-["maxTime"] = 132.491,
-["medianTime"] = 131.7745,
-["sampleCount"] = 6
+["time"] = 132.3015,
+["minTime"] = 131.136,
+["maxTime"] = 132.508,
+["sampleCount"] = 58
 },
 {
 ["npcId"] = 240434,
 ["spellId"] = 1244293,
 ["name"] = "Shadowclaw Slam",
 ["occurrence"] = 1,
-["time"] = 137.037,
-["minTime"] = 136.011,
-["maxTime"] = 137.23,
-["medianTime"] = 137.037,
-["sampleCount"] = 4
+["time"] = 137.043,
+["minTime"] = 135.995,
+["maxTime"] = 137.239,
+["sampleCount"] = 56
+},
+{
+["npcId"] = 240434,
+["spellId"] = 1241692,
+["name"] = "Shadowclaw Slam",
+["occurrence"] = 3,
+["time"] = 142.058,
+["minTime"] = 141.008,
+["maxTime"] = 142.233,
+["sampleCount"] = 52
+},
+{
+["npcId"] = 240434,
+["spellId"] = 1244097,
+["name"] = "Shadowclaw Slam",
+["occurrence"] = 2,
+["time"] = 142.058,
+["minTime"] = 141.008,
+["maxTime"] = 142.234,
+["sampleCount"] = 52
+},
+{
+["npcId"] = 240434,
+["spellId"] = 1241686,
+["name"] = "Shadowclaw Slam",
+["occurrence"] = 2,
+["time"] = 151.789,
+["minTime"] = 150.776,
+["maxTime"] = 151.959,
+["sampleCount"] = 26
+},
+{
+["npcId"] = 240434,
+["spellId"] = 1241692,
+["name"] = "Shadowclaw Slam",
+["occurrence"] = 4,
+["time"] = 151.789,
+["minTime"] = 150.776,
+["maxTime"] = 151.959,
+["sampleCount"] = 26
 }
 }
 }
@@ -248,4 +268,4 @@ private.BossTimings[3177]["heroic"] = {
 ["hotfix"] = {
 
 }
-}
+} end

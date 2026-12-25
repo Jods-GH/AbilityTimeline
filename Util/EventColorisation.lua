@@ -18,7 +18,7 @@ private.spellIDColors = {}
 local EventColors = {}
 local SetupEventColorisation = function()
     if EventColors and next(EventColors) then return end -- already setup
-    for eventID in pairs(C_EncounterEvents.GetEventList()) do
+    for _, eventID in ipairs(C_EncounterEvents.GetEventList()) do
         local eventInfo = C_EncounterEvents.GetEventInfo(eventID)
         local icons = eventInfo and eventInfo.icons
         if icons then

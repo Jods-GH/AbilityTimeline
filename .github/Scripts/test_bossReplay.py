@@ -130,6 +130,34 @@ class ReplayTests(unittest.TestCase):
             assert(not app.startReminderReplay(1))
         ''')
 
+    def test_boss_timings_are_built_once_when_first_read(self):
+        lua = self.runtime()
+        lua.execute('''
+            local plain, runs = app.BossTimings[3445].mythic, 0
+            assert(app.GetBossTimings(3445, "mythic") == plain)
+            app.BossTimings[3445].heroic = function()
+                runs = runs + 1
+                return { stages = {} }
+            end
+            local timings = app.GetBossTimings(3445, "heroic")
+            assert(type(timings.stages) == "table")
+            assert(app.GetBossTimings(3445, "heroic") == timings and runs == 1)
+        ''')
+
+    def test_published_boss_timings_load(self):
+        for path in sorted((ROOT / "Data/BossTimings").glob("*/*.lua")):
+            encounter, difficulty = path.stem.split("-")
+            with self.subTest(path=path.name):
+                lua = LuaRuntime()
+                lua.execute("app = {}")
+                for source in [path, ROOT / "Util/BossTimings.lua"]:
+                    lua.execute('assert(loadstring(...))("AbilityTimeline", app)', source.read_text(encoding="utf-8"))
+                lua.execute('''
+                    local encounter, difficulty = ...
+                    assert(type(app.BossTimings[encounter][difficulty]) == "function")
+                    assert(app.GetBossTimings(encounter, difficulty).stages[1].casts)
+                ''', int(encounter), difficulty)
+
     def test_existing_reminder_replay_preserved(self):
         lua = self.runtime()
         lua.execute('''

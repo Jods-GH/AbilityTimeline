@@ -155,10 +155,11 @@ local function ResolveAttach(self)
         return private.RELATIVE_POSITIONS[point], point, 0, 0
     end
     -- automatic places the group besides the timeline end, on the opposite side of the spell names
-    local timelineIconSize = private.GetElementStyle("SpellIcon").Size
+    local _, timelineIconSize = private.TimelineFrame.GetIconExtents(private.GetElementStyle("SpellIcon").Size)
+    local _, groupIconSize = private.TimelineFrame.GetIconExtents(self:GetIconSize())
     local margin = private.db.global.timeline_frame[private.ACTIVE_EDITMODE_LAYOUT].iconMargin or variables.spacing
     local side = private.GetElementStyle("SpellIcon").Text.Anchor == 'RIGHT' and -1 or 1
-    local besides = side * (timelineIconSize / 2 + margin + self:GetIconSize() / 2)
+    local besides = side * (timelineIconSize / 2 + margin + groupIconSize / 2)
     if isHorizontal then
         return point, point, 0, besides
     end
@@ -181,9 +182,9 @@ end
 local function ApplyAnchor(self)
     local settings = self:GetSettings()
     if not settings then return end
-    local size = self:GetIconSize()
-    if self.frame:GetWidth() ~= size or self.frame:GetHeight() ~= size then
-        self.frame:SetSize(size, size)
+    local width, height = private.IconDimensions(self:GetIconSize(), private.GetElementStyle("SpellIcon").AspectRatio)
+    if self.frame:GetWidth() ~= width or self.frame:GetHeight() ~= height then
+        self.frame:SetSize(width, height)
     end
     local key
     if settings.attached and private.TIMELINE_FRAME then
@@ -491,7 +492,8 @@ end
 ---@param config table -- dbKey, title, defaultPosition, atFarEnd, outsideTimeline, growTowardsFarEnd, hasModeSetting, onChange
 local function Setup(self, config)
     self.config = config
-    self.frame:SetSize(private.GetElementStyle("SpellIcon").Size, private.GetElementStyle("SpellIcon").Size)
+    local style = private.GetElementStyle("SpellIcon")
+    self.frame:SetSize(private.IconDimensions(style.Size, style.AspectRatio))
     SetupEditModeSettings(self)
     LibEditMode:RegisterCallback('layout', function(layoutName)
         self:ApplyLayout(layoutName)

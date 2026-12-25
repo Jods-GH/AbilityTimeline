@@ -146,7 +146,8 @@ A lock prevents concurrent local collectors; after a crash, remove
 
 `--offline` prohibits network access. `--publish` is always offline, revalidates
 completed captures and partial ones with at least 25 kills, and writes generated `Data/BossTimings/Current/*.lua` files,
-the `Current.xml` loader and `collection.json` freshness metadata. Non-Retail
+the `Current.xml` loader and `collection.json` freshness metadata. Each file holds its
+dataset in a function, which `GetBossTimings` runs when it is first read. Non-Retail
 publication writes `<Edition>/*.lua` and `<Edition>.xml` instead; TOC guards match
 the existing encounter tables so only the current client's timings load. Targets
 below 25 kills leave existing published data intact. A partial dataset replaces one
@@ -166,8 +167,13 @@ even after a local cache is lost. `/reload` loads published observations.
   [Mythistone's collector](https://github.com/MythiStone/mythistone.github.io/blob/main/backend_scripts/fetchHotfixes.py).
   It discovers the latest **Retail** Blizzard hotfix article, matches dated
   Dungeons and Raids notes to current instances and bosses, and fingerprints
-  the newest relevant notes. Boss-specific headings invalidate that boss;
-  broader or unrecognized headings invalidate the instance conservatively.
+  the newest relevant notes. A bold heading invalidates the bosses it names, also
+  shortened (`Nythus` for Nythus the Dreambound) or through `aliases` in
+  `bossTimingsConfig.json`, for notes that call a boss differently than the encounter
+  (`Anara Chillwind` for Priestess of the Eclipse). A heading that names no tracked
+  boss is ignored with a warning, which asks for an alias if it is one. Notes without
+  a heading, or headed `General`, invalidate the instance conservatively. A day whose
+  notes only became fewer is no new hotfix.
   Prior notes are retained across article rotation. An article whose dated
   entries contain no Dungeons and Raids section announces no encounter hotfix.
   An article with no dated entries is treated as markup drift. Parse/fetch
@@ -191,7 +197,8 @@ even after a local cache is lost. `/reload` loads published observations.
   optional fallback for active zones; unpublished/silent changes cannot be
   detected reliably from public notes alone.
 - `.github/Scripts/bossTimingsConfig.json` supports per-encounter `zoneID` and
-  `rankingID` mapping overrides and a `revision` bump for explicit invalidation.
+  `rankingID` mapping overrides, hotfix `aliases` and a `revision` bump for explicit
+  invalidation. Aliases do not change fingerprints.
   No encounter-specific phase-detection rules are required.
   Collector algorithm changes also invalidate fingerprints.
 
@@ -235,6 +242,9 @@ players hit; the conversion drops targets and player casters before the page rea
 the request cache or the uploaded artifact. Casts without a source or from the
 environment are dropped too. Sources of type `Boss` and `NPC` are kept, sources with
 a class name are players, and any other type rejects the kill instead of guessing.
+WCL cannot classify some NPCs (`Unknown`, such as Averzian's Dark Tear): their cast
+starts are dropped, since only finished casts are timed, while a finished cast from
+such a source still rejects the kill.
 `gameVersion` exists only in `masterData`: it is requested until a target's first
 kill is accepted, stored in the job and reused for its later kills. A later report of
 another version in the same ranking would therefore go unnoticed.
@@ -261,7 +271,9 @@ or deleted reports, `This report has been archived` for archived ones) is skippe
 reports are recorded in the target job. After 10 fights in a row are rejected
 for the same reason, or 20 in a row for any reasons, the target stops as
 `invalid` with `stoppedEarly`; this is
-logged and listed in the data pull request. Missing phase support uses a single-stage fallback rather than rejecting reports. Invalid or insufficient-sample targets are retried no more than daily,
+logged and listed in the data pull request of that run (`run.json` holds its start).
+A target stopped this way keeps its kills when it is retried for the same version: it
+reads the rankings again and skips the kills it already has. Missing phase support uses a single-stage fallback rather than rejecting reports. Invalid or insufficient-sample targets are retried no more than daily,
 unless the collector code (`bossTimingsCurrent.py`, `bossTimingsFetcher.py`,
 `bossTimingsEditions.py`) changed since the failed attempt; then they retry
 on the next run.

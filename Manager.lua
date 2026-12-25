@@ -37,18 +37,20 @@ local activeTimers                             = private.manager.activeTimers
 local sourceIndex                              = {}
 local lastEventID                              = 0
 
+local comparePositions = function(a, b)
+   if a.frame.positionRemaining ~= b.frame.positionRemaining then
+      return a.frame.positionRemaining < b.frame.positionRemaining
+   end
+   return a.frame.eventInfo.id < b.frame.eventInfo.id
+end
+
 ---groups widgets by their positionRemaining, measured from the first event in each cluster
 ---@param widgets table
 ---@param clusters table -- reused storage
 ---@param settings table -- merge settings for this display
 ---@return number clusterCount
 private.manager.clusterTimers = function(widgets, clusters, settings)
-   table.sort(widgets, function(a, b)
-      if a.frame.positionRemaining ~= b.frame.positionRemaining then
-         return a.frame.positionRemaining < b.frame.positionRemaining
-      end
-      return a.frame.eventInfo.id < b.frame.eventInfo.id
-   end)
+   table.sort(widgets, comparePositions)
    local count = 0
    for _, widget in ipairs(widgets) do
       local remaining = widget.frame.positionRemaining
@@ -160,13 +162,39 @@ local getInternalElapsed = function(event)
    return event.pausedElapsed or (GetTime() - event.startTime) * (event.info.timeScale or 1)
 end
 
+-- GetTime() stays the same for a whole frame, so a state and remaining time looked up in it are reused until the next
+local hidesQueued, hidesQueuedTime
+local hidesQueuedCountdowns = function()
+   local now = GetTime()
+   if hidesQueuedTime ~= now then
+      hidesQueued = C_CVar.GetCVar("encounterTimelineHideQueuedCountdowns") == "1"
+      hidesQueuedTime = now
+   end
+   return hidesQueued
+end
+
+---looks the state and remaining time of an event up again, call after changing it
+---@param eventID number
+private.manager.forgetEventState = function(eventID)
+   local event = activeTimers[eventID]
+   if event then
+      event.stateAt, event.remainingAt = nil, nil
+   end
+end
+
 private.manager.getEventRemainingTime = function(eventID)
    local event = activeTimers[eventID]
    if not event then return end
-   if event.provider then
-      return event.provider.getRemaining(event.sourceID)
+   local now = GetTime()
+   if event.remainingAt ~= now then
+      if event.provider then
+         event.frameRemaining = event.provider.getRemaining(event.sourceID)
+      else
+         event.frameRemaining = math.max(event.info.duration - getInternalElapsed(event), 0)
+      end
+      event.remainingAt = now
    end
-   return math.max(event.info.duration - getInternalElapsed(event), 0)
+   return event.frameRemaining
 end
 
 private.manager.getEventTimeElapsed = function(eventID)
@@ -178,9 +206,9 @@ private.manager.getEventTimeElapsed = function(eventID)
    return math.min(getInternalElapsed(event), event.info.duration)
 end
 
-private.manager.getEventState = function(eventID)
-   local event = activeTimers[eventID]
-   if not event then return end
+---@param event table
+---@return number
+local lookUpState = function(event)
    local state
    if event.provider then
       state = event.provider.getState(event.sourceID)
@@ -191,13 +219,24 @@ private.manager.getEventState = function(eventID)
    else
       state = STATES.Active
    end
-   if state ~= STATES.Active or C_CVar.GetCVar("encounterTimelineHideQueuedCountdowns") == "1" then
+   if state ~= STATES.Active or hidesQueuedCountdowns() then
       return state
    end
-   if private.manager.getEventRemainingTime(eventID) == 0 then
+   if private.manager.getEventRemainingTime(event.id) == 0 then
       return STATES.Queued
    end
    return state
+end
+
+private.manager.getEventState = function(eventID)
+   local event = activeTimers[eventID]
+   if not event then return end
+   local now = GetTime()
+   if event.stateAt ~= now then
+      event.frameState = lookUpState(event)
+      event.stateAt = now
+   end
+   return event.frameState
 end
 
 private.manager.getEventTrack = function(eventID)
@@ -416,12 +455,14 @@ private.manager.setEventOverrides = function(eventID, overrides)
    end
    event.customColor = overrides.customColor or event.customColor
    event.borderColor = overrides.borderColor or event.borderColor
+   private.manager.callbacks:Fire("EVENT_CHANGED", eventID)
 end
 
 private.manager.pauseEvent = function(eventID)
    local event = activeTimers[eventID]
    if event and not event.provider and not event.pausedElapsed then
       event.pausedElapsed = getInternalElapsed(event)
+      private.manager.forgetEventState(eventID)
    end
 end
 
@@ -430,6 +471,7 @@ private.manager.resumeEvent = function(eventID)
    if event and event.pausedElapsed then
       event.startTime = GetTime() - event.pausedElapsed / (event.info.timeScale or 1)
       event.pausedElapsed = nil
+      private.manager.forgetEventState(eventID)
    end
 end
 
@@ -571,6 +613,10 @@ local mergedDisplayTimes = { bigIcon = {}, textHighlight = {} }
 local COUNTDOWN_DISPLAYS = { timeline = "SpellIcon", bigIcon = "BigIcon", textHighlight = "TextHighlight" }
 local mergedDisplaySettings = { bigIcon = "big_icon_settings", textHighlight = "highlight_text_settings" }
 local displayClusters = {}
+local displayMergeSettings = { merge_timers = true }
+-- reused every frame, each display has its own entries as mergedDisplayTimes keeps pointing at them
+local displayWidgets = { bigIcon = {}, textHighlight = {} }
+local displayEntries = { bigIcon = {}, textHighlight = {} }
 
 -- A merged display enters and leaves at its first timer's boundary, just like its shared countdown.
 local updateMergedDisplayTimes = function()
@@ -578,7 +624,8 @@ local updateMergedDisplayTimes = function()
       local times = mergedDisplayTimes[display]
       wipe(times)
       if private.db.profile[key].merge_timers then
-         local widgets = {}
+         local widgets, entries = displayWidgets[display], displayEntries[display]
+         wipe(widgets)
          for id, event in pairs(activeTimers) do
             local state = private.manager.getEventState(id)
             local allowed = event.info.allowedDisplays
@@ -586,17 +633,17 @@ local updateMergedDisplayTimes = function()
                 state ~= STATES.Paused and state ~= STATES.Canceled then
                local elapsed = private.manager.getEventTimeElapsed(id)
                if not elapsed or elapsed < 0 then elapsed = event.info.duration end
-               table.insert(widgets, {
-                  frame = { eventInfo = event.info, positionRemaining = event.info.duration - elapsed },
-                  remaining = private.manager.getEventRemainingTime(id),
-                  state = state,
-               })
+               local entry = entries[#widgets + 1] or { frame = {} }
+               entries[#widgets + 1] = entry
+               entry.frame.eventInfo = event.info
+               entry.frame.positionRemaining = event.info.duration - elapsed
+               entry.remaining = private.manager.getEventRemainingTime(id)
+               entry.state = state
+               table.insert(widgets, entry)
             end
          end
-         local count = private.manager.clusterTimers(widgets, displayClusters, {
-            merge_timers = true,
-            merge_window = private.db.profile.timeline_settings.merge_window,
-         })
+         displayMergeSettings.merge_window = private.db.profile.timeline_settings.merge_window
+         local count = private.manager.clusterTimers(widgets, displayClusters, displayMergeSettings)
          for i = 1, count do
             local members = displayClusters[i].members
             for _, widget in ipairs(members) do
@@ -607,64 +654,75 @@ local updateMergedDisplayTimes = function()
    end
 end
 
+---@param eventID number
+---@param event table
+local updateEvent = function(eventID, event)
+   local state = private.manager.getEventState(eventID)
+   if not state or state == STATES.Finished or state == STATES.Canceled then
+      private.manager.removeEvent(eventID)
+   else
+      if state ~= event.state then
+         event.state = state
+         private.manager.callbacks:Fire("EVENT_STATE_CHANGED", eventID, state)
+      end
+      local remaining = private.manager.getEventRemainingTime(eventID)
+      if not event.hidden then
+         local allowed = event.info.allowedDisplays
+         local checkShown = private.CooldownText.HasShown(event.info)
+         for display, shouldDisplay in pairs(private.manager.displays) do
+            local merged = mergedDisplayTimes[display] and mergedDisplayTimes[display][eventID]
+            local ended = event.mergedDisplayEndRemaining and event.mergedDisplayEndRemaining[display]
+            local settingsKey = mergedDisplaySettings[display]
+            if ended and (not private.db.profile[settingsKey].merge_timers or remaining > ended) then
+               event.mergedDisplayEndRemaining[display] = nil
+               ended = nil
+            end
+            -- The first event may be removed before its slightly later partners. Do not restart their
+            -- display for the leftover fraction of the merge window; a timing extension can show it again.
+            if merged and state == STATES.Active and (merged.state ~= STATES.Active or merged.remaining <= 0) then
+               event.mergedDisplayEndRemaining = event.mergedDisplayEndRemaining or {}
+               event.mergedDisplayEndRemaining[display] = remaining
+               ended = remaining
+            end
+            local shown
+            if checkShown and COUNTDOWN_DISPLAYS[display] then
+               -- its own "Shows on" and sections at the time a merged display follows, its first timer's
+               event.countdownContext = event.countdownContext or {}
+               shown = private.CooldownText.Shown(COUNTDOWN_DISPLAYS[display], private.manager.GetCountdownContext(eventID,
+                  merged and merged.remaining or remaining, event.info, merged and merged.state or state,
+                  event.countdownContext, private.CooldownText.Required(event.info)))
+            end
+            -- "Shows on" of the countdown displays is the base of the shown lane, its own sections can override it
+            local isDisplayed = not ended and (COUNTDOWN_DISPLAYS[display] or not allowed or allowed[display] ~= false) and
+               shouldDisplay(event, merged and merged.remaining or remaining, merged and merged.state or state, shown) and
+               true or nil
+            if isDisplayed ~= event.displays[display] then
+               event.displays[display] = isDisplayed
+               private.manager.callbacks:Fire(isDisplayed and "EVENT_DISPLAY_START" or "EVENT_DISPLAY_STOP", eventID,
+                  display)
+            end
+         end
+         if event.lastRemaining and state == STATES.Active then
+            for _, time in ipairs(private.TIMELINE_TICKS) do
+               if event.lastRemaining > time and remaining <= time then
+                  private.manager.callbacks:Fire("EVENT_TICK", eventID, time)
+               end
+            end
+         end
+      end
+      event.lastRemaining = remaining
+   end
+end
+
 ticker:SetScript("OnUpdate", function()
    updateMergedDisplayTimes()
    private.manager.isUpdatingDisplays = true
    for eventID, event in pairs(activeTimers) do
-      local state = private.manager.getEventState(eventID)
-      if not state or state == STATES.Finished or state == STATES.Canceled then
+      -- an event with broken saved values is removed instead of stopping all others
+      local updated, err = pcall(updateEvent, eventID, event)
+      if not updated then
+         geterrorhandler()(err)
          private.manager.removeEvent(eventID)
-      else
-         if state ~= event.state then
-            event.state = state
-            private.manager.callbacks:Fire("EVENT_STATE_CHANGED", eventID, state)
-         end
-         local remaining = private.manager.getEventRemainingTime(eventID)
-         if not event.hidden then
-            local allowed = event.info.allowedDisplays
-            local checkShown = private.CooldownText.HasShown(event.info)
-            for display, shouldDisplay in pairs(private.manager.displays) do
-               local merged = mergedDisplayTimes[display] and mergedDisplayTimes[display][eventID]
-               local ended = event.mergedDisplayEndRemaining and event.mergedDisplayEndRemaining[display]
-               local settingsKey = mergedDisplaySettings[display]
-               if ended and (not private.db.profile[settingsKey].merge_timers or remaining > ended) then
-                  event.mergedDisplayEndRemaining[display] = nil
-                  ended = nil
-               end
-               -- The first event may be removed before its slightly later partners. Do not restart their
-               -- display for the leftover fraction of the merge window; a timing extension can show it again.
-               if merged and state == STATES.Active and (merged.state ~= STATES.Active or merged.remaining <= 0) then
-                  event.mergedDisplayEndRemaining = event.mergedDisplayEndRemaining or {}
-                  event.mergedDisplayEndRemaining[display] = remaining
-                  ended = remaining
-               end
-               local shown
-               if checkShown and COUNTDOWN_DISPLAYS[display] then
-                  -- its own "Shows on" and sections at the time a merged display follows, its first timer's
-                  event.countdownContext = event.countdownContext or {}
-                  shown = private.CooldownText.Shown(COUNTDOWN_DISPLAYS[display], private.manager.GetCountdownContext(eventID,
-                     merged and merged.remaining or remaining, event.info, merged and merged.state or state,
-                     event.countdownContext, private.CooldownText.Required(event.info)))
-               end
-               -- "Shows on" of the countdown displays is the base of the shown lane, its own sections can override it
-               local isDisplayed = not ended and (COUNTDOWN_DISPLAYS[display] or not allowed or allowed[display] ~= false) and
-                  shouldDisplay(event, merged and merged.remaining or remaining, merged and merged.state or state, shown) and
-                  true or nil
-               if isDisplayed ~= event.displays[display] then
-                  event.displays[display] = isDisplayed
-                  private.manager.callbacks:Fire(isDisplayed and "EVENT_DISPLAY_START" or "EVENT_DISPLAY_STOP", eventID,
-                     display)
-               end
-            end
-            if event.lastRemaining and state == STATES.Active then
-               for _, time in ipairs(private.TIMELINE_TICKS) do
-                  if event.lastRemaining > time and remaining <= time then
-                     private.manager.callbacks:Fire("EVENT_TICK", eventID, time)
-                  end
-               end
-            end
-         end
-         event.lastRemaining = remaining
       end
    end
    private.manager.isUpdatingDisplays = nil

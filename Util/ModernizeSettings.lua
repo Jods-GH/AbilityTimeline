@@ -213,17 +213,17 @@ private.modernize = function()
     if not private.db.global.timeline_frame then
         private.db.global.timeline_frame = {}
     end
-    if private.db.profile.timeline_frame then
-        private.db.global.timeline_frame = private.db.profile.timeline_frame
-        private.db.profile.timeline_frame = nil
-    end
-    if private.db.profile.bigicon_frame then
-        private.db.global.bigicon_frame = private.db.profile.bigicon_frame
-        private.db.profile.bigicon_frame = nil
-    end
-    if private.db.profile.text_highlight_frame then
-        private.db.global.text_highlight_frame = private.db.profile.text_highlight_frame
-        private.db.profile.text_highlight_frame = nil
+    -- old profiles have their own positions, only layouts that have none yet take them
+    for _, key in ipairs({ "timeline_frame", "bigicon_frame", "text_highlight_frame" }) do
+        if private.db.profile[key] then
+            private.db.global[key] = private.db.global[key] or {}
+            for layoutName, position in pairs(private.db.profile[key]) do
+                if private.db.global[key][layoutName] == nil then
+                    private.db.global[key][layoutName] = position
+                end
+            end
+            private.db.profile[key] = nil
+        end
     end
     if not private.db.global.timeline_frame[private.ACTIVE_EDITMODE_LAYOUT] then
         private.db.global.timeline_frame[private.ACTIVE_EDITMODE_LAYOUT] = {}

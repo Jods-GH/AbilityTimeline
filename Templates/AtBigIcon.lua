@@ -87,7 +87,7 @@ local SetMergedIcons = function(self, members)
 	frame.atMergeCount = count
 	for i, slice in ipairs(frame.MergeSlices) do
 		if count > 1 and i <= count then
-			private.ThemeApply.LayoutIconSlice(slice, frame.SpellIcon, i, count, width, height)
+			private.ThemeApply.LayoutIconSlice(slice, frame, i, count)
 			slice:SetTexture(members[i].frame.eventInfo.iconFileID)
 			-- exits copy the merged image from what was set, an encounter's texture can't be read back
 			slice.atFile = members[i].frame.eventInfo.iconFileID
@@ -98,9 +98,7 @@ local SetMergedIcons = function(self, members)
 	end
 	for i, separator in ipairs(frame.MergeSeparators) do
 		if i < count then
-			separator:ClearAllPoints()
-			separator:SetPoint("TOP", frame.SpellIcon, "TOPLEFT", i * width / count, 0)
-			separator:SetSize(private.GetElementStyle("SpellIcon").MergeSeparator.Width, height)
+			private.ThemeApply.LayoutMergeSeparator(separator, frame, i, count)
 			separator:Show()
 		else
 			separator:Hide()
@@ -122,8 +120,7 @@ local function ApplySettings(self)
 	local iconSettings = private.db.profile.big_icon_settings
 	frame:SetFrameStrata(iconSettings.strata)
 	local size = private.GetBigIconSize()
-	frame:SetSize(size, size)
-	frame.atIconSize = size
+	private.ThemeApply.SetIconSize(frame, "BigIcon", size)
 	handleAnchors(frame)
 	private.ThemeApply.Font(frame.SpellName, style.Text.Font)
 	applyEventColor(frame)
@@ -181,6 +178,8 @@ end
 
 ---@param self AtBigIcon
 local function OnAcquire(self)
+	-- a preview of the settings can have used it before
+	self.frame:SetParent(private.BIGICON_FRAME.frame)
 	ApplySettings(self)
 end
 

@@ -5,20 +5,20 @@
 local _, private = ...
 private.BossTimings = private.BossTimings or {}
 private.BossTimings[3176] = private.BossTimings[3176] or {}
-private.BossTimings[3176]["heroic"] = {
+private.BossTimings[3176]["heroic"] = function() return {
 ["schemaVersion"] = 2,
 ["source"] = "Warcraft Logs",
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 3,
-["captureDigest"] = "04b2d8a405548fa49f6cc64ccbba4a350f59567670d05f22c14a5f110350fb0a",
+["captureDigest"] = "0a9449d1e8ba548cdbfbc1d8166bb410e1dffcc2367fcbee9947351b240b4bc4",
 ["stages"] = {
 [1] = {
-["duration"] = 98.781,
+["duration"] = 106.636,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,132 +26,130 @@ private.BossTimings[3176]["heroic"] = {
 ["spellId"] = 1249251,
 ["name"] = "Dark Upheaval",
 ["occurrence"] = 1,
-["time"] = 6.5025,
-["minTime"] = 6.477,
+["time"] = 6.504,
+["minTime"] = 6.451,
 ["maxTime"] = 6.542,
-["medianTime"] = 6.5025,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1262776,
 ["name"] = "Shadow's Advance",
 ["occurrence"] = 1,
-["time"] = 15.0205,
-["minTime"] = 14.98,
+["time"] = 15.015,
+["minTime"] = 14.963,
 ["maxTime"] = 15.046,
-["medianTime"] = 15.0205,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249265,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 1,
-["time"] = 20.0035,
-["minTime"] = 19.983,
+["time"] = 20,
+["minTime"] = 19.97,
 ["maxTime"] = 20.034,
-["medianTime"] = 20.0035,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249266,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 1,
-["time"] = 25.5125,
-["minTime"] = 25.491,
+["time"] = 25.506,
+["minTime"] = 25.486,
 ["maxTime"] = 25.584,
-["medianTime"] = 25.5125,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1260206,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 1,
-["time"] = 33.023,
+["time"] = 33.021,
 ["minTime"] = 33.002,
 ["maxTime"] = 33.056,
-["medianTime"] = 33.023,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249251,
 ["name"] = "Dark Upheaval",
 ["occurrence"] = 2,
-["time"] = 42.5035,
-["minTime"] = 42.467,
-["maxTime"] = 42.527,
-["medianTime"] = 42.5035,
-["sampleCount"] = 10
+["time"] = 42.501,
+["minTime"] = 42.456,
+["maxTime"] = 42.542,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1260712,
 ["name"] = "Oblivion's Wrath",
 ["occurrence"] = 1,
-["time"] = 51.005,
-["minTime"] = 50.986,
-["maxTime"] = 51.029,
-["medianTime"] = 51.005,
-["sampleCount"] = 9
+["time"] = 51.001,
+["minTime"] = 50.975,
+["maxTime"] = 51.836,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1260712,
 ["name"] = "Oblivion's Wrath",
 ["occurrence"] = 2,
-["time"] = 69.004,
-["minTime"] = 68.982,
+["time"] = 68.9995,
+["minTime"] = 68.928,
 ["maxTime"] = 69.038,
-["medianTime"] = 69.004,
-["sampleCount"] = 9
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249251,
 ["name"] = "Dark Upheaval",
 ["occurrence"] = 3,
-["time"] = 78.507,
-["minTime"] = 78.486,
+["time"] = 78.505,
+["minTime"] = 78.451,
 ["maxTime"] = 78.541,
-["medianTime"] = 78.507,
-["sampleCount"] = 9
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1251361,
 ["name"] = "Shadow's Advance",
 ["occurrence"] = 1,
-["time"] = 87.011,
-["minTime"] = 86.988,
+["time"] = 87.006,
+["minTime"] = 86.932,
 ["maxTime"] = 87.03,
-["medianTime"] = 87.011,
-["sampleCount"] = 7
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249265,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 2,
-["time"] = 92.004,
-["minTime"] = 91.987,
-["maxTime"] = 92.018,
-["medianTime"] = 92.004,
-["sampleCount"] = 6
+["time"] = 91.992,
+["minTime"] = 91.943,
+["maxTime"] = 92.029,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249266,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 2,
-["time"] = 97.5035,
-["minTime"] = 97.492,
-["maxTime"] = 97.529,
-["medianTime"] = 97.5035,
-["sampleCount"] = 4
+["time"] = 97.495,
+["minTime"] = 97.462,
+["maxTime"] = 97.545,
+["sampleCount"] = 19
+},
+{
+["npcId"] = 240435,
+["spellId"] = 1260206,
+["name"] = "Umbral Collapse",
+["occurrence"] = 2,
+["time"] = 105.015,
+["minTime"] = 104.98,
+["maxTime"] = 105.028,
+["sampleCount"] = 5
 }
 }
 }
@@ -160,4 +158,4 @@ private.BossTimings[3176]["heroic"] = {
 ["hotfix"] = {
 
 }
-}
+} end

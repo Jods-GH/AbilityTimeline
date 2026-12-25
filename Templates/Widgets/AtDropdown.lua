@@ -23,16 +23,6 @@ local ITEM_TYPES = {
     ["Dropdown-Item-Execute"] = "AtDropdownItemExecute",
 }
 
-local function UpdateItemPreview(self)
-    if not self.previewButton then
-        return
-    end
-    local enabled = self.userdata.atPreview ~= nil
-    self.previewButton:SetShown(enabled)
-    self.previewButton:SetEnabled(not self.disabled)
-    self.text:SetPoint("BOTTOMRIGHT", self.frame, "BOTTOMRIGHT", enabled and -28 or -8, 0)
-end
-
 ---@param self table -- an AtDropdownItem widget
 local function ApplyItemSettings(self)
     ThemeApply.Solid(self.highlight, ThemeApply.Color("Highlight"))
@@ -40,7 +30,6 @@ local function ApplyItemSettings(self)
     self.check:SetVertexColor(ThemeApply.Color("Accent"))
     ThemeApply.FontRole(self.text, "MenuItem")
     self.text:SetAlpha(self.disabled and 0.5 or 1)
-    UpdateItemPreview(self)
 end
 
 for stockType, itemType in pairs(ITEM_TYPES) do
@@ -194,42 +183,6 @@ end
 ---@param widget AtDropdown
 local function Skin(widget)
     local frame, dropdown = widget.frame, widget.dropdown
-    widget.SetItemPreview = function(self, callback, excludedValue)
-        for _, item in self.pullout:IterateItems() do
-            local enabled = callback and item.userdata.value ~= excludedValue and
-                item.type == "AtDropdownItemToggle"
-            item.userdata.atPreview = enabled and callback or nil
-            if enabled and not item.previewButton then
-                local button = CreateFrame("Button", nil, item.frame)
-                item.previewButton = button
-                button:SetSize(18, 16)
-                button:SetPoint("RIGHT", item.frame, "RIGHT", -6, 0)
-                button:SetNormalTexture("Interface\\Common\\VoiceChat-Speaker")
-                button:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
-                button:SetScript("OnClick", function()
-                    local preview = item.userdata.atPreview
-                    if preview then
-                        preview(item.userdata.value)
-                    end
-                end)
-                button:SetScript("OnEnter", function()
-                    GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
-                    GameTooltip:SetText(private.getLocalisation("DropdownPreviewSound"))
-                    GameTooltip:Show()
-                    GameTooltip:SetFrameLevel(math.max(GameTooltip:GetFrameLevel(), button:GetFrameLevel() + 1))
-                end)
-                button:SetScript("OnLeave", function()
-                    GameTooltip:Hide()
-                end)
-                button:SetScript("OnHide", function()
-                    if GameTooltip:IsOwned(button) then
-                        GameTooltip:Hide()
-                    end
-                end)
-            end
-            UpdateItemPreview(item)
-        end
-    end
     ThemedWidgets.DiscardTextures(dropdown)
     ThemedWidgets.DiscardTextures(widget.button)
 

@@ -5,95 +5,89 @@
 local _, private = ...
 private.BossTimings = private.BossTimings or {}
 private.BossTimings[3470] = private.BossTimings[3470] or {}
-private.BossTimings[3470]["normal"] = {
+private.BossTimings[3470]["normal"] = function() return {
 ["schemaVersion"] = 2,
 ["source"] = "Warcraft Logs",
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 2,
-["captureDigest"] = "b72d126eacc06d3920ce28650a9e63b37483f100633f4add1769d0c5f80f5a4e",
+["captureDigest"] = "aa6f9340c6dd7d6c015408556f3564783f6454ecd50c2ef7b7f02daae69827b9",
 ["stages"] = {
 [1] = {
-["duration"] = 54.2445,
+["duration"] = 56.672,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 259927,
 ["spellId"] = 1293664,
 ["name"] = "Soulcoil Ignition",
 ["occurrence"] = 1,
-["time"] = 3.013,
+["time"] = 3.012,
 ["minTime"] = 2.844,
-["maxTime"] = 3.026,
-["medianTime"] = 3.013,
-["sampleCount"] = 10
+["maxTime"] = 3.044,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 259927,
 ["spellId"] = 1285681,
 ["name"] = "Soulcoil Ignition",
 ["occurrence"] = 1,
-["time"] = 3.0145,
+["time"] = 3.014,
 ["minTime"] = 2.845,
-["maxTime"] = 3.027,
-["medianTime"] = 3.0145,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 259927,
-["spellId"] = 1295124,
-["name"] = "Ritual of Awakening",
-["occurrence"] = 1,
-["time"] = 32.713,
-["minTime"] = 27.998,
-["maxTime"] = 37.788,
-["medianTime"] = 32.713,
-["sampleCount"] = 10
+["maxTime"] = 3.053,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 259927,
 ["spellId"] = 1284103,
 ["name"] = "Possession Barrage",
 ["occurrence"] = 1,
-["time"] = 34.024,
-["minTime"] = 34.024,
-["maxTime"] = 34.024,
-["medianTime"] = 34.024,
-["sampleCount"] = 1
+["time"] = 34.0165,
+["minTime"] = 34.009,
+["maxTime"] = 34.039,
+["sampleCount"] = 8
 },
 {
 ["npcId"] = 259927,
-["spellId"] = 1289902,
-["name"] = "Soul Transfer",
-["occurrence"] = 2,
-["time"] = 42.01,
-["minTime"] = 41.018,
-["maxTime"] = 48.327,
-["medianTime"] = 42.01,
-["sampleCount"] = 3
+["spellId"] = 1295124,
+["name"] = "Ritual of Awakening",
+["occurrence"] = 1,
+["time"] = 35.127,
+["minTime"] = 27.998,
+["maxTime"] = 44.29,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 259927,
 ["spellId"] = 1289902,
 ["name"] = "Soul Transfer",
 ["occurrence"] = 1,
-["time"] = 43.258,
+["time"] = 45.697,
 ["minTime"] = 38.54,
-["maxTime"] = 48.326,
-["medianTime"] = 43.258,
-["sampleCount"] = 10
+["maxTime"] = 54.865,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 259927,
+["spellId"] = 1289902,
+["name"] = "Soul Transfer",
+["occurrence"] = 2,
+["time"] = 45.856,
+["minTime"] = 40.294,
+["maxTime"] = 54.866,
+["sampleCount"] = 13
 }
 }
 },
 [2] = {
-["duration"] = 44.482,
+["duration"] = 44.2825,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 263050,
@@ -102,71 +96,65 @@ private.BossTimings[3470]["normal"] = {
 ["occurrence"] = 1,
 ["time"] = 4.022,
 ["minTime"] = 3.913,
-["maxTime"] = 4.042,
-["medianTime"] = 4.022,
-["sampleCount"] = 10
+["maxTime"] = 4.406,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 263050,
 ["spellId"] = 1294742,
 ["name"] = "Hungering Pyre",
 ["occurrence"] = 1,
-["time"] = 7.0235,
+["time"] = 7.024,
 ["minTime"] = 6.951,
-["maxTime"] = 7.033,
-["medianTime"] = 7.0235,
-["sampleCount"] = 10
+["maxTime"] = 7.399,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 263050,
 ["spellId"] = 1289855,
 ["name"] = "Hungering Pyre",
 ["occurrence"] = 1,
-["time"] = 14.537,
+["time"] = 14.534,
 ["minTime"] = 14.499,
-["maxTime"] = 40.21,
-["medianTime"] = 14.537,
-["sampleCount"] = 7
+["maxTime"] = 41.003,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 263050,
 ["spellId"] = 1292248,
 ["name"] = "Soul Transfer",
 ["occurrence"] = 2,
-["time"] = 30.6285,
-["minTime"] = 28.367,
-["maxTime"] = 33.987,
-["medianTime"] = 30.6285,
-["sampleCount"] = 10
+["time"] = 32.05,
+["minTime"] = 28.143,
+["maxTime"] = 36.672,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 263050,
 ["spellId"] = 1294742,
 ["name"] = "Hungering Pyre",
 ["occurrence"] = 2,
-["time"] = 33.5675,
-["minTime"] = 31.412,
-["maxTime"] = 36.98,
-["medianTime"] = 33.5675,
-["sampleCount"] = 10
+["time"] = 35.078,
+["minTime"] = 31.165,
+["maxTime"] = 39.697,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 263050,
 ["spellId"] = 1289855,
 ["name"] = "Hungering Pyre",
 ["occurrence"] = 2,
-["time"] = 44.482,
-["minTime"] = 44.482,
-["maxTime"] = 44.482,
-["medianTime"] = 44.482,
-["sampleCount"] = 1
+["time"] = 44.2825,
+["minTime"] = 42.874,
+["maxTime"] = 45.417,
+["sampleCount"] = 4
 }
 }
 },
 [3] = {
-["duration"] = 36.453,
+["duration"] = 36.503,
 ["sourcePhaseID"] = 3,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -174,11 +162,10 @@ private.BossTimings[3470]["normal"] = {
 ["spellId"] = 1299673,
 ["name"] = "Invoke",
 ["occurrence"] = 1,
-["time"] = 18.0435,
+["time"] = 18.044,
 ["minTime"] = 18.021,
-["maxTime"] = 18.064,
-["medianTime"] = 18.0435,
-["sampleCount"] = 10
+["maxTime"] = 18.082,
+["sampleCount"] = 25
 }
 }
 }
@@ -187,4 +174,4 @@ private.BossTimings[3470]["normal"] = {
 ["hotfix"] = {
 
 }
-}
+} end

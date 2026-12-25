@@ -7,6 +7,7 @@ from unittest.mock import Mock, patch
 import bossTimingsCurrent as current
 import bossTimingsFetcher as core
 from bossTimingsEditions import EDITIONS
+from test_bossTimings import sample
 from test_bossTimingsCurrent import args, encounter, response
 
 
@@ -116,6 +117,57 @@ class AutoTests(unittest.TestCase):
         self.roster.side_effect = broken('Mists')
         with self.assertRaisesRegex(ValueError, 'Mists roster broken'):
             self.run_auto(edition='Mists')
+
+    def stop(self, **values):
+        """A Retail target that stopped after repeated rejections, with one kill collected."""
+        version = current.fingerprint(dict(encounter(), partition=1, frozen=False), {})
+        folder = 'targets/3445-mythic/' + version + '/1'
+        job = dict({'version': version, 'generation': '1', 'cacheGeneration': 'old', 'folder': folder, 'status': 'invalid',
+                    'stoppedEarly': True, 'error': 'Stopped', 'lastAttempt': 1, 'collector': 'old', 'samples': ['kept-1.json'],
+                    'signatures': [[1, 1]], 'rejected': [{'report': 'rejected', 'fight': 1, 'reason': 'x'}],
+                    'rejectStreak': {'reason': 'x', 'count': 10, 'any': 10}, 'refs': [['outdated', 1]], 'page': 1}, **values)
+        core.write_json(self.root / folder / 'kept-1.json', sample())
+        core.write_json(self.root / folder / 'job.json', job)
+        core.write_json(self.root / 'state.json', {'targets': {'3445-mythic': job}})
+
+    def retry(self, captures):
+        ranking = [('kept', 1), ('rejected', 1), ('new', 1), ('new', 2)]
+        discover = self.patch(core, 'discover', side_effect=lambda *_: list(ranking))
+        capture = self.patch(current, 'capture_target', side_effect=captures)
+        self.run_auto('--samples', '3', edition='Retail')
+        self.assertNotEqual(discover.call_args.args[0].namespace, 'old')
+        return [c.args[1:3] for c in capture.call_args_list], current.read_json(self.root / 'state.json')['targets']['3445-mythic']
+
+    def test_a_stopped_target_keeps_its_kills_and_reads_the_rankings_again(self):
+        self.stop()
+        # One more rejection must not stop it again right away.
+        fights, job = self.retry([ValueError('x'), sample(100000), sample(200000)])
+        self.assertEqual(fights, [('rejected', 1), ('new', 1), ('new', 2)])
+        self.assertEqual((job['status'], job['samples']), ('complete', ['kept-1.json', 'new-1.json', 'new-2.json']))
+        self.assertEqual(len(job['rejected']), 1)
+        self.assertNotIn('stoppedEarly', job)
+        self.assertNotIn('error', job)
+        self.assertNotEqual(job['cacheGeneration'], 'old')
+
+    def test_a_stopped_target_of_another_version_starts_over(self):
+        self.stop(version='other')
+        fights, job = self.retry([sample(), sample(100000), sample(200000)])
+        self.assertEqual((fights[0], len(job['samples'])), (('kept', 1), 3))
+        self.assertNotEqual(job['generation'], '1')
+
+    def test_only_targets_stopped_in_the_last_run_are_reported(self):
+        self.stop(lastAttempt=self.now - 86400, collector=current.COLLECTOR, name='Old stop')
+        def collect(client, target, job, *_):
+            job.update(status='invalid', stoppedEarly=True, error='Stopped now')
+        self.patch(current, 'collect_target', side_effect=collect)
+        # Retail does not get a turn.
+        self.run_auto(edition='Forever')
+        self.patch(current, 'publish', side_effect=lambda *_: [])
+        summary = self.root / 'summary.md'
+        self.run_auto('--publish', '--summary', str(summary))
+        text = summary.read_text(encoding='utf-8')
+        self.assertIn('Forever: Stopped now', text)
+        self.assertNotIn('Old stop', text)
 
     def test_editions_share_points_and_request_limits(self):
         def query_all(client, target, job, *_):

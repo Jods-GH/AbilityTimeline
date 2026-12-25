@@ -5,7 +5,7 @@
 local _, private = ...
 private.BossTimings = private.BossTimings or {}
 private.BossTimings[604] = private.BossTimings[604] or {}
-private.BossTimings[604]["normal"] = {
+private.BossTimings[604]["normal"] = function() return {
 ["schemaVersion"] = 2,
 ["source"] = "Warcraft Logs",
 ["eventType"] = "cast",
@@ -29,7 +29,6 @@ private.BossTimings[604]["normal"] = {
 ["time"] = 14.0545,
 ["minTime"] = 9.316,
 ["maxTime"] = 38.333,
-["medianTime"] = 14.0545,
 ["sampleCount"] = 100
 },
 {
@@ -40,7 +39,6 @@ private.BossTimings[604]["normal"] = {
 ["time"] = 23.3895,
 ["minTime"] = 6.4,
 ["maxTime"] = 84.108,
-["medianTime"] = 23.3895,
 ["sampleCount"] = 100
 },
 {
@@ -51,7 +49,6 @@ private.BossTimings[604]["normal"] = {
 ["time"] = 27.049,
 ["minTime"] = 15.887,
 ["maxTime"] = 77.588,
-["medianTime"] = 27.049,
 ["sampleCount"] = 99
 },
 {
@@ -62,7 +59,6 @@ private.BossTimings[604]["normal"] = {
 ["time"] = 38.0035,
 ["minTime"] = 2.027,
 ["maxTime"] = 87.782,
-["medianTime"] = 38.0035,
 ["sampleCount"] = 28
 },
 {
@@ -73,7 +69,6 @@ private.BossTimings[604]["normal"] = {
 ["time"] = 42.506,
 ["minTime"] = 16.406,
 ["maxTime"] = 85.792,
-["medianTime"] = 42.506,
 ["sampleCount"] = 92
 },
 {
@@ -84,7 +79,6 @@ private.BossTimings[604]["normal"] = {
 ["time"] = 50.079,
 ["minTime"] = 41.653,
 ["maxTime"] = 72.342,
-["medianTime"] = 50.079,
 ["sampleCount"] = 100
 },
 {
@@ -95,7 +89,6 @@ private.BossTimings[604]["normal"] = {
 ["time"] = 56.6485,
 ["minTime"] = 32.279,
 ["maxTime"] = 88.895,
-["medianTime"] = 56.6485,
 ["sampleCount"] = 92
 },
 {
@@ -106,7 +99,6 @@ private.BossTimings[604]["normal"] = {
 ["time"] = 63.157,
 ["minTime"] = 28.737,
 ["maxTime"] = 92.182,
-["medianTime"] = 63.157,
 ["sampleCount"] = 79
 },
 {
@@ -117,7 +109,6 @@ private.BossTimings[604]["normal"] = {
 ["time"] = 68.621,
 ["minTime"] = 51.71,
 ["maxTime"] = 93.745,
-["medianTime"] = 68.621,
 ["sampleCount"] = 50
 },
 {
@@ -128,7 +119,6 @@ private.BossTimings[604]["normal"] = {
 ["time"] = 71.195,
 ["minTime"] = 42.104,
 ["maxTime"] = 92.216,
-["medianTime"] = 71.195,
 ["sampleCount"] = 43
 },
 {
@@ -139,7 +129,6 @@ private.BossTimings[604]["normal"] = {
 ["time"] = 73.078,
 ["minTime"] = 56.638,
 ["maxTime"] = 90.509,
-["medianTime"] = 73.078,
 ["sampleCount"] = 11
 },
 {
@@ -150,7 +139,6 @@ private.BossTimings[604]["normal"] = {
 ["time"] = 82.4605,
 ["minTime"] = 69.519,
 ["maxTime"] = 90.569,
-["medianTime"] = 82.4605,
 ["sampleCount"] = 10
 },
 {
@@ -161,7 +149,6 @@ private.BossTimings[604]["normal"] = {
 ["time"] = 83.72,
 ["minTime"] = 74.418,
 ["maxTime"] = 91.949,
-["medianTime"] = 83.72,
 ["sampleCount"] = 58
 },
 {
@@ -172,7 +159,6 @@ private.BossTimings[604]["normal"] = {
 ["time"] = 85.725,
 ["minTime"] = 85.725,
 ["maxTime"] = 85.725,
-["medianTime"] = 85.725,
 ["sampleCount"] = 1
 },
 {
@@ -183,7 +169,6 @@ private.BossTimings[604]["normal"] = {
 ["time"] = 91.6135,
 ["minTime"] = 89.277,
 ["maxTime"] = 93.95,
-["medianTime"] = 91.6135,
 ["sampleCount"] = 2
 }
 }
@@ -193,4 +178,4 @@ private.BossTimings[604]["normal"] = {
 ["hotfix"] = {
 
 }
-}
+} end

@@ -19,6 +19,122 @@ local ENCODED_KEYS = {
     "text", "TTS", "useTTS", "TTSTimer", "dur", "countdown", "sound", "glowunit", "displays", "color", "useColor", "glow",
     "glowWhen", "glowSelection", "changes",
 }
+-- the reminder keys of the JSON export's flat objects and what they are called there
+local JSON_KEYS = {
+    time = "CombatTime", spellId = "spellId", name = "name", text = "text", tag = "tag", phase = "phase",
+    duration = "CombatTimeDelay", severity = "severity", effectTypes = "effectTypes",
+}
+-- the keys it lists beside them, in reminderDetails
+local JSON_DETAIL_KEYS = {
+    "StartTimerAfter", "TTS", "useTTS", "TTSTimer", "dur", "countdown", "sound", "glowunit", "displays", "color", "useColor",
+    "glow", "glowWhen", "glowSelection",
+}
+local MAX_IMPORT_LENGTH = 1024 * 1024
+local MAX_IMPORT_ITEMS = 2000
+local MAX_TIME = 7200
+local MAX_ID = 2 ^ 31 - 1
+
+local cleanNumber = function(value)
+    return private.CooldownText.IsFinite(value) and value or nil
+end
+local cleanID = function(value)
+    return cleanNumber(value) and value >= 0 and value <= MAX_ID and value % 1 == 0 and value or nil
+end
+local cleanString = function(value)
+    return type(value) == "string" and value or nil
+end
+local cleanBoolean = function(value)
+    if type(value) == "boolean" then return value end
+end
+local cleanDisplays = function(value)
+    if type(value) ~= "table" then return end
+    local displays
+    for _, display in ipairs({ "timeline", "bigIcon", "textHighlight" }) do
+        if type(value[display]) == "boolean" then
+            displays = displays or {}
+            displays[display] = value[display]
+        end
+    end
+    return displays
+end
+local cleanDifficulties = function(value)
+    if type(value) ~= "table" then return end
+    local difficulties
+    for _, difficulty in ipairs(private.Difficulties) do
+        if value[difficulty] == false then
+            difficulties = difficulties or { normal = true, heroic = true, mythic = true }
+            difficulties[difficulty] = false
+        end
+    end
+    return difficulties
+end
+
+-- what each field of an imported reminder or boss timer rule can hold, nil leaves the field out
+local FIELDS = {
+    spellId = cleanID,
+    iconId = cleanID,
+    CombatTime = cleanNumber,
+    CombatTimeDelay = cleanNumber,
+    StartTimerAfter = cleanNumber,
+    severity = cleanNumber,
+    effectTypes = cleanNumber,
+    phase = cleanNumber,
+    TTSTimer = cleanNumber,
+    dur = cleanNumber,
+    countdown = cleanNumber,
+    name = cleanString,
+    spellName = cleanString,
+    text = cleanString,
+    tag = cleanString,
+    sound = cleanString,
+    glowunit = cleanString,
+    useTTS = cleanBoolean,
+    useColor = cleanBoolean,
+    TTS = function(value) return cleanBoolean(value) or cleanString(value) end,
+    color = function(value) return private.CooldownText.IsColor(value) and value or nil end,
+    glow = function(value) return private.GlowTypes[value] and value or nil end,
+    glowWhen = function(value) return (value == "close" or value == "custom") and value or nil end,
+    displays = cleanDisplays,
+    changes = function(value) return private.CooldownText.CleanChanges(value) end,
+    glowSelection = function(value) return private.CooldownText.CleanSelection(value) end,
+}
+
+---@param item any
+---@return table|nil -- the known fields that hold what they should
+local cleanFields = function(item)
+    if type(item) ~= "table" then return end
+    local clean = {}
+    for key, cleanValue in pairs(FIELDS) do
+        if item[key] ~= nil then
+            clean[key] = cleanValue(item[key])
+        end
+    end
+    return clean
+end
+
+---@param item any
+---@return table|nil -- nil without a usable time or without both a spell and a text
+ImportUtil.CleanReminder = function(item)
+    local clean = cleanFields(item)
+    if not clean or not clean.CombatTime or clean.CombatTime < 0 or clean.CombatTime > MAX_TIME or
+        not clean.spellId and not clean.text then
+        return nil
+    end
+    return clean
+end
+
+---@param item any
+---@return table|nil -- nil without what the rule matches
+ImportUtil.CleanRule = function(item)
+    local clean = cleanFields(item)
+    if not clean or item.match ~= "spell" and item.match ~= "text" or not cleanNumber(item.value) and not cleanString(item.value) then
+        return nil
+    end
+    clean.match = item.match
+    clean.value = tostring(item.value)
+    clean.difficulties = cleanDifficulties(item.difficulties)
+    return clean
+end
 
 -- Parse time string in mm:ss or seconds format
 ---@param timeStr string Time as "mm:ss" or "seconds"
@@ -50,6 +166,7 @@ end
 ---@param phase number
 ---@return table reminder with the spell's name and icon
 local function newReminder(spellId, text, time, phase)
+    spellId = cleanID(spellId)
     local spellInfo = spellId and spellId > 0 and C_Spell.GetSpellInfo(spellId)
     return {
         name = text or spellInfo and spellInfo.name or (spellId and "Spell " .. spellId) or "Unknown",
@@ -64,6 +181,18 @@ local function newReminder(spellId, text, time, phase)
         effectTypes = 0,
         phase = phase,
     }
+end
+
+---@param item any -- the fields of an exported reminder
+---@return table|nil
+local createReminder = function(item)
+    item = ImportUtil.CleanReminder(item)
+    if not item then return nil end
+    local reminder = newReminder(item.spellId, item.text, item.CombatTime, item.phase or 1)
+    for key, value in pairs(item) do
+        reminder[key] = value
+    end
+    return reminder
 end
 
 -- Parse single MRT note line: {time:1:30,p2} Name {spell:123} Name2 {spell:456} or {time:0:25} text
@@ -128,7 +257,7 @@ function ImportUtil:ParseMRTFormat(mrtText)
         local lineReminders = parseMRTLine(line)
         if lineReminders then
             for _, reminder in ipairs(lineReminders) do
-                table.insert(reminders, reminder)
+                table.insert(reminders, ImportUtil.CleanReminder(reminder))
             end
         else
             private.Debug("Failed to parse line " .. i)
@@ -189,11 +318,57 @@ function ImportUtil:ParseViserioFormat(viserioText)
             reminder.countdown = tonumber(params.countdown)
             reminder.sound = params.sound
             reminder.glowunit = params.glowunit
-            table.insert(reminders, reminder)
+            table.insert(reminders, ImportUtil.CleanReminder(reminder))
         end
     end
 
     return reminders, encounterID, encounterName
+end
+
+---the items of a decoded list by their position, with the ones of the lists beside it added
+---@param list any
+---@param read function -- (item) returns the item's fields
+---@param key string -- what the lists beside it call the position
+---@param ... any -- the lists beside it
+---@return table[]
+local readJSONList = function(list, read, key, ...)
+    local items = {}
+    for index, item in ipairs(type(list) == "table" and list or {}) do
+        items[index] = type(item) == "table" and read(item) or {}
+    end
+    for i = 1, select("#", ...) do
+        local beside = select(i, ...)
+        for _, details in ipairs(type(beside) == "table" and beside or {}) do
+            local item = type(details) == "table" and items[details[key]]
+            if item then
+                for _, detailKey in ipairs(JSON_DETAIL_KEYS) do
+                    if details[detailKey] ~= nil then item[detailKey] = details[detailKey] end
+                end
+                item.changes = details.changes or item.changes
+            end
+        end
+    end
+    return items
+end
+
+---@param data table -- the decoded JSON export
+---@param reminders table[] -- gets the reminders
+---@param rules table[] -- gets the boss timer rules
+local readJSONData = function(data, reminders, rules)
+    for _, item in ipairs(readJSONList(data.reminders, function(object)
+        local item = { iconId = object.iconId }
+        for key, field in pairs(JSON_KEYS) do
+            item[field] = object[key]
+        end
+        return item
+    end, "reminder", data.reminderDetails, data.reminderLanes)) do
+        table.insert(reminders, createReminder(item))
+    end
+    for _, item in ipairs(readJSONList(data.rules, function(object)
+        return ImportUtil.ParseJSONRule(object, object.match)
+    end, "rule", data.ruleLanes)) do
+        table.insert(rules, ImportUtil.CleanRule(item))
+    end
 end
 
 -- Parse JSON format
@@ -220,72 +395,57 @@ function ImportUtil:ParseJSONFormat(jsonText)
         encounterID = encounterId
     end
 
-    -- the parsed reminders and rules by their position in the export, for the lanes listed beside them
-    local reminderAt, ruleAt = {}, {}
-    local function findRemindersInJSON(text)
-        local results = {}
-
-        -- Look for array elements: {time:X,spellId:X,...} or {"time":X,"spellId":X,...}
-        -- Pattern matches JSON objects with curly braces, handling nested structures
-        local pattern = "{[^{}]*}"
-
-        for match in text:gmatch(pattern) do
-            local ruleMatch = match:match('"match"%s*:%s*"([^"]*)"')
-            if ruleMatch then
-                table.insert(rules, ImportUtil.ParseJSONRule(match, ruleMatch))
-                table.insert(ruleAt, rules[#rules])
-            end
-            local time = tonumber(match:match('"time"%s*:%s*([%d%.]+)'))
-            if match:match('"time"%s*:') then table.insert(reminderAt, false) end
-            local spellId = tonumber(match:match('"spellId"%s*:%s*(%d+)'))
-            local name = match:match('"name"%s*:%s*"([^"]*)"')
-            local text = match:match('"text"%s*:%s*"([^"]*)"')
-            local iconId = tonumber(match:match('"iconId"%s*:%s*(%d+)'))
-
-            if time and (spellId or text) then
-                local reminder = newReminder(spellId, text, time, tonumber(match:match('"phase"%s*:%s*([%d%.]+)')) or 1)
-                reminder.name = name or reminder.name
-                reminder.iconId = iconId or reminder.iconId
-                reminder.CombatTimeDelay = tonumber(match:match('"duration"%s*:%s*([%d%.]+)')) or 0
-                reminder.severity = tonumber(match:match('"severity"%s*:%s*(%d+)')) or 1
-                reminder.effectTypes = tonumber(match:match('"effectTypes"%s*:%s*(%d+)')) or 0
-                reminder.tag = match:match('"tag"%s*:%s*"([^"]*)"')
-                table.insert(results, reminder)
-                reminderAt[#reminderAt] = reminder
-            end
-        end
-
-        return results
-    end
-
-    local parsed = findRemindersInJSON(jsonText)
-    -- the nested lanes need a full JSON decode, without one the reminders and rules come without their lanes
-    if C_EncodingUtil and C_EncodingUtil.DeserializeJSON and
-        (jsonText:find('"reminderLanes"') or jsonText:find('"ruleLanes"')) then
+    -- the whole text decoded, what is listed beside the reminders and rules belongs to them by position
+    if C_EncodingUtil and C_EncodingUtil.DeserializeJSON then
         local decoded, data = pcall(C_EncodingUtil.DeserializeJSON, jsonText)
         if decoded and type(data) == "table" then
-            for key, items in pairs({ reminder = { data.reminderLanes, reminderAt }, rule = { data.ruleLanes, ruleAt } }) do
-                for _, lanes in ipairs(type(items[1]) == "table" and items[1] or {}) do
-                    local target = type(lanes) == "table" and items[2][tonumber(lanes[key])]
-                    if target then
-                        target.changes = private.CooldownText.CleanChanges(lanes.changes)
-                        if key == "rule" then target.glowSelection = private.CooldownText.CleanSelection(lanes.glowSelection) end
-                    end
-                end
-            end
+            readJSONData(data, reminders, rules)
         end
     end
-    return parsed, encounterID, rules
+    if #reminders > 0 or #rules > 0 then
+        return reminders, encounterID, rules
+    end
+
+    -- notes that are no valid JSON or are built differently: every object without anything nested is looked at
+    for match in jsonText:gmatch("{[^{}]*}") do
+        local ruleMatch = match:match('"match"%s*:%s*"([^"]*)"')
+        if ruleMatch then
+            table.insert(rules, ImportUtil.CleanRule(ImportUtil.ParseJSONRule(match, ruleMatch)))
+        end
+        table.insert(reminders, createReminder({
+            CombatTime = tonumber(match:match('"time"%s*:%s*([%d%.]+)')),
+            spellId = tonumber(match:match('"spellId"%s*:%s*(%d+)')),
+            name = match:match('"name"%s*:%s*"([^"]*)"'),
+            text = match:match('"text"%s*:%s*"([^"]*)"'),
+            iconId = tonumber(match:match('"iconId"%s*:%s*(%d+)')),
+            phase = tonumber(match:match('"phase"%s*:%s*([%d%.]+)')),
+            CombatTimeDelay = tonumber(match:match('"duration"%s*:%s*([%d%.]+)')),
+            severity = tonumber(match:match('"severity"%s*:%s*(%d+)')),
+            effectTypes = tonumber(match:match('"effectTypes"%s*:%s*(%d+)')),
+            tag = match:match('"tag"%s*:%s*"([^"]*)"'),
+        }))
+    end
+    return reminders, encounterID, rules
 end
 
 ---a boss timer rule of the JSON export, its color and displays are flat keys there
----@param object string -- the rule's JSON object
+---@param object string|table -- the rule's JSON object, as text when it could not be decoded
 ---@param match string
 ---@return table
 ImportUtil.ParseJSONRule = function(object, match)
-    local stringOf = function(key) return object:match('"' .. key .. '"%s*:%s*"([^"]*)"') end
-    local numberOf = function(key) return tonumber(object:match('"' .. key .. '"%s*:%s*(%-?[%d%.]+)')) end
-    local boolOf = function(key) return object:match('"' .. key .. '"%s*:%s*(%a+)') end
+    local isText = type(object) == "string"
+    local stringOf = function(key)
+        if isText then return object:match('"' .. key .. '"%s*:%s*"([^"]*)"') end
+        return cleanString(object[key])
+    end
+    local numberOf = function(key)
+        if isText then return tonumber(object:match('"' .. key .. '"%s*:%s*(%-?[%d%.]+)')) end
+        return cleanNumber(object[key])
+    end
+    local boolOf = function(key)
+        if isText then return object:match('"' .. key .. '"%s*:%s*(%a+)') end
+        return tostring(object[key])
+    end
     local rule = {
         match = match,
         value = stringOf("value") or tostring(numberOf("value") or ""),
@@ -321,12 +481,28 @@ ImportUtil.ParseJSONRule = function(object, match)
     return rule
 end
 
--- Auto-detect format and parse
 ---@param importText string Raw import text
 ---@return table parsed reminders
 ---@return string|nil error message if parsing failed
 function ImportUtil:ParseImportText(importText)
     self.lastParsedDifficulty = nil
+    self.lastParsedRules = {}
+    if importText and #importText > MAX_IMPORT_LENGTH then
+        return {}, private.getLocalisation("ImportTooLarge")
+    end
+    local reminders, errorMsg = self:ParseAnyFormat(importText)
+    if #reminders + #self.lastParsedRules > MAX_IMPORT_ITEMS then
+        self.lastParsedRules = {}
+        return {}, private.getLocalisation("ImportTooLarge")
+    end
+    return reminders, errorMsg
+end
+
+-- Auto-detect format and parse
+---@param importText string Raw import text
+---@return table parsed reminders
+---@return string|nil error message if parsing failed
+function ImportUtil:ParseAnyFormat(importText)
     if not importText or importText == "" then
         return {}, "Empty import text"
     end
@@ -335,7 +511,6 @@ function ImportUtil:ParseImportText(importText)
     importText = importText:gsub("^%s+", ""):gsub("%s+$", "")
     self.lastParsedEncounterID = nil
     self.lastParsedEncounterName = nil
-    self.lastParsedRules = {}
     -- the format found: encoded, viserio, json or mrt
     self.lastParsedFormat = nil
 
@@ -512,41 +687,11 @@ function ImportUtil:ParseEncodedFormat(text)
 
     self.lastParsedEncounterID = data.encounterID
     self.lastParsedDifficulty = private.GetDifficultyFromText(data.difficulty)
-    for _, item in ipairs(data.rules or {}) do
-        if type(item) == "table" and item.match then
-            local rule = {}
-            for _, key in ipairs(RULE_KEYS) do
-                rule[key] = item[key]
-            end
-            rule.difficulties = nil
-            if type(item.difficulties) == "table" then
-                for _, difficulty in ipairs(private.Difficulties) do
-                    if item.difficulties[difficulty] == false then
-                        rule.difficulties = rule.difficulties or { normal = true, heroic = true, mythic = true }
-                        rule.difficulties[difficulty] = false
-                    end
-                end
-            end
-            rule.changes = private.CooldownText.CleanChanges(rule.changes)
-            rule.glowSelection = private.CooldownText.CleanSelection(rule.glowSelection)
-            table.insert(rules, rule)
-        end
+    for _, item in ipairs(type(data.rules) == "table" and data.rules or {}) do
+        table.insert(rules, ImportUtil.CleanRule(item))
     end
-    local reminderData = data.reminders or {}
-
-    -- Convert to reminder format
-    for _, item in ipairs(reminderData) do
-        if type(item) == "table" and item.CombatTime and (item.spellId or item.text) then
-            local reminder = newReminder(item.spellId, item.text, item.CombatTime, item.phase or 1)
-            for _, key in ipairs(ENCODED_KEYS) do
-                if item[key] ~= nil then
-                    reminder[key] = item[key]
-                end
-            end
-            reminder.changes = private.CooldownText.CleanChanges(reminder.changes)
-            reminder.glowSelection = private.CooldownText.CleanSelection(reminder.glowSelection)
-            table.insert(reminders, reminder)
-        end
+    for _, item in ipairs(type(data.reminders) == "table" and data.reminders or {}) do
+        table.insert(reminders, createReminder(item))
     end
 
     return reminders, rules
@@ -609,6 +754,7 @@ function ImportUtil:ApplyReminders(encounterID, difficulty, reminders, mergeMode
     end
     if rules and #rules > 0 then
         self:ApplyTimerRules(encounterID, rules, mergeMode)
+        if #reminders == 0 then return true end
     end
 
     local existing = mergeMode and private.GetReminders(encounterID, difficulty) or {}
@@ -754,21 +900,31 @@ function ImportUtil:ExportAsJSON(reminders, encounterID, difficulty)
     export.reminders = {}
 
     for index, reminder in ipairs(reminders) do
+        -- what the flat objects don't hold, added beside them so older versions still read the reminders
+        local details = {}
+        for _, key in ipairs(JSON_DETAIL_KEYS) do
+            details[key] = reminder[key]
+        end
+        if next(details) then
+            details.reminder = index
+            export.reminderDetails = export.reminderDetails or {}
+            table.insert(export.reminderDetails, details)
+        end
         if reminder.changes then
             export.reminderLanes = export.reminderLanes or {}
             table.insert(export.reminderLanes, { reminder = index, changes = reminder.changes })
         end
-        table.insert(export.reminders, {
-            time = reminder.CombatTime,
-            spellId = reminder.spellId,
-            name = reminder.name,
-            text = reminder.text,
-            tag = reminder.tag,
-            phase = reminder.phase,
-            duration = reminder.CombatTimeDelay,
-            severity = reminder.severity,
-            effectTypes = reminder.effectTypes,
-        })
+        local item = {}
+        for key, field in pairs(JSON_KEYS) do
+            item[key] = reminder[field]
+        end
+        table.insert(export.reminders, item)
+    end
+
+    local quote = function(text)
+        return '"' .. text:gsub('[%c"\\]', function(char)
+            return (char == '"' or char == "\\") and "\\" .. char or ("\\u%04x"):format(char:byte())
+        end) .. '"'
     end
 
     local function tableToJson(tbl, indent, isArray)
@@ -808,7 +964,7 @@ function ImportUtil:ExportAsJSON(reminders, encounterID, difficulty)
                 if type(v) == "table" then
                     result = result .. tableToJson(v, indent + 1, false)
                 elseif type(v) == "string" then
-                    result = result .. '"' .. v:gsub('"', '\\"') .. '"'
+                    result = result .. quote(v)
                 elseif type(v) == "number" then
                     result = result .. tostring(v)
                 elseif type(v) == "boolean" then
@@ -828,13 +984,13 @@ function ImportUtil:ExportAsJSON(reminders, encounterID, difficulty)
                 if not first then result = result .. ",\n" end
                 first = false
 
-                result = result .. nextIndentStr .. '"' .. k .. '"'
+                result = result .. nextIndentStr .. quote(tostring(k))
                 result = result .. ": "
 
                 if type(v) == "table" then
                     result = result .. tableToJson(v, indent + 1, false)
                 elseif type(v) == "string" then
-                    result = result .. '"' .. v:gsub('"', '\\"') .. '"'
+                    result = result .. quote(v)
                 elseif type(v) == "number" then
                     result = result .. tostring(v)
                 elseif type(v) == "boolean" then

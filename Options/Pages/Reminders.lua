@@ -16,7 +16,8 @@ local openEditor = function(params)
     if not frame.atHooked then
         frame.atHooked = true
         frame:HookScript("OnHide", function()
-            if frame.atReturnToSettings then
+            -- still shown while only the whole UI is hidden (Alt-Z)
+            if frame.atReturnToSettings and not frame:IsShown() then
                 frame.atReturnToSettings = false
                 private.openSettings("Reminders")
             end

@@ -312,6 +312,18 @@ end
 
 private.TimelineFrame.GetArrivalPoint = GetArrivalPoint
 
+---the sides of a spell icon along and across the timeline
+---@param size number -- its longer side
+---@return number along
+---@return number across
+private.TimelineFrame.GetIconExtents = function(size)
+    local width, height = private.IconDimensions(size, private.GetElementStyle("SpellIcon").AspectRatio)
+    if private.db.global.timeline_frame[private.ACTIVE_EDITMODE_LAYOUT].travel_direction == private.TIMELINE_DIRECTIONS.HORIZONTAL then
+        return width, height
+    end
+    return height, width
+end
+
 ---@param self AtTimelineFrame
 local function ApplySettings(self)
     private.TimelineFrame.ApplyTheme(self.frame, GetArrivalPoint())

@@ -5,7 +5,7 @@
 local _, private = ...
 private.BossTimings = private.BossTimings or {}
 private.BossTimings[1578] = private.BossTimings[1578] or {}
-private.BossTimings[1578]["heroic"] = {
+private.BossTimings[1578]["heroic"] = function() return {
 ["schemaVersion"] = 2,
 ["source"] = "Warcraft Logs",
 ["eventType"] = "cast",
@@ -29,7 +29,6 @@ private.BossTimings[1578]["heroic"] = {
 ["time"] = 7.3315,
 ["minTime"] = 7.095,
 ["maxTime"] = 7.657,
-["medianTime"] = 7.3315,
 ["sampleCount"] = 10
 },
 {
@@ -40,7 +39,6 @@ private.BossTimings[1578]["heroic"] = {
 ["time"] = 7.333,
 ["minTime"] = 7.094,
 ["maxTime"] = 7.655,
-["medianTime"] = 7.333,
 ["sampleCount"] = 10
 },
 {
@@ -51,7 +49,6 @@ private.BossTimings[1578]["heroic"] = {
 ["time"] = 14.49,
 ["minTime"] = 14.482,
 ["maxTime"] = 14.53,
-["medianTime"] = 14.49,
 ["sampleCount"] = 5
 },
 {
@@ -62,7 +59,6 @@ private.BossTimings[1578]["heroic"] = {
 ["time"] = 115.522,
 ["minTime"] = 115.522,
 ["maxTime"] = 115.522,
-["medianTime"] = 115.522,
 ["sampleCount"] = 1
 },
 {
@@ -73,7 +69,6 @@ private.BossTimings[1578]["heroic"] = {
 ["time"] = 115.523,
 ["minTime"] = 115.523,
 ["maxTime"] = 115.523,
-["medianTime"] = 115.523,
 ["sampleCount"] = 1
 }
 }
@@ -83,4 +78,4 @@ private.BossTimings[1578]["heroic"] = {
 ["hotfix"] = {
 
 }
-}
+} end

@@ -58,7 +58,7 @@ local function Setup(self, getPreviewKey)
     local applySettings = icon.ApplySettings
     icon.ApplySettings = function(self)
         applySettings(self)
-        self.frame:SetSize(variables.iconSize, variables.iconSize)
+        private.DrawInTheme(getPreviewKey(), private.ThemeApply.SetIconSize, self.frame, "BigIcon", variables.iconSize)
     end
     icon:ApplySettings()
     self.bar, self.icon = bar, icon

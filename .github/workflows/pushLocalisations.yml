@@ -2,12 +2,15 @@ name: Upload localization strings to CurseForge
 
 on:
   push:
+    branches: [main]
     paths:
       - 'Locales/**'
   workflow_dispatch:
 
 jobs:
   upload:
+    # phrases missing on another branch would be deleted on CurseForge
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Clone project

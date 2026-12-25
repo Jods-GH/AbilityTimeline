@@ -103,7 +103,9 @@ class CollectorTests(unittest.TestCase):
     def test_aggregate_keeps_observed_sequence_and_range(self):
         result = fetcher.aggregate(capture())
         cast = result["stages"][1]["casts"][0]
-        self.assertEqual((cast["time"], cast["minTime"], cast["maxTime"], cast["medianTime"]), (11, 10, 12, 11))
+        self.assertEqual((cast["time"], cast["minTime"], cast["maxTime"]), (11, 10, 12))
+        # the time already is the median, a ninth field would double the size of every cast in the game's memory
+        self.assertNotIn("medianTime", cast)
         self.assertEqual(cast["sampleCount"], 3)
         self.assertEqual(result["stages"][1]["duration"], 60)
 

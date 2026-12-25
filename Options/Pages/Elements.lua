@@ -288,6 +288,9 @@ local refreshPreviews = function()
     for _, widget in ipairs(previews) do
         widget:ApplySettings()
     end
+    for _, widget in ipairs(private.HIGHLIGHT_TEXTS) do
+        widget:ApplySettings()
+    end
 end
 
 ---a checkbox of a profile setting that only changes the previews, e.g. "icon_settings.roleIcons"
@@ -530,6 +533,14 @@ local iconRows = function(kind, settings, withSize)
     end
     table.insert(rows, row("Slider", "IconZoom",
         { themePath = style .. ".Zoom", minValue = 0, maxValue = 1, valueStep = 0.01, isPercent = true }))
+    table.insert(rows, row("Slider", "IconAspectRatio",
+        { themePath = style .. ".AspectRatio", minValue = 0.5, maxValue = 2, valueStep = 0.05 }))
+    -- greyed out instead of hidden, a row that appears renders the page again and ends the drag of the slider
+    table.insert(rows, row("Checkbox", "IconStretch", {
+        themePath = style .. ".Stretch",
+        disabled = function() return private.GetThemeValue(style .. ".AspectRatio") == 1 end,
+        disabledReason = function() return L("IconStretchDisabled") end,
+    }))
     table.insert(rows, row("Dropdown", "Strata", {
         profileKey = settings .. ".strata",
         values = strataValues,

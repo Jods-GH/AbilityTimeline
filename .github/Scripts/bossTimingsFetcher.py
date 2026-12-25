@@ -178,6 +178,9 @@ def convert_casts(data):
         # The environment has no NPC ID; mind-controlled players can be hostile casters.
         if not source or source["guid"] == 0 or source["type"] in PLAYER_SOURCES:
             continue
+        # WCL cannot classify some NPCs. Only finished casts are timed, so their cast starts can be dropped.
+        if source["type"] == "Unknown" and event["type"] == "begincast":
+            continue
         if source["type"] not in NPC_SOURCES:
             raise ValueError(f'Unknown cast source type {source["type"]!r}')
         ability = event["ability"]
@@ -402,10 +405,9 @@ def aggregate(capture):
         casts = []
         for key, times in sorted(groups.items()):
             npc, spell, occurrence = key
-            median = statistics.median(times)
             casts.append({"npcId": npc, "spellId": spell, "name": names[key], "occurrence": occurrence,
-                          "time": median, "minTime": min(times), "maxTime": max(times),
-                          "medianTime": median, "sampleCount": len(times)})
+                          "time": statistics.median(times), "minTime": min(times), "maxTime": max(times),
+                          "sampleCount": len(times)})
         casts.sort(key=lambda cast: (cast["time"], cast["npcId"], cast["spellId"], cast["occurrence"]))
         # A kill truncates the final stage; only transitions measure a completed stage duration.
         completed = [item["duration"] for item in reached if item["completed"]]

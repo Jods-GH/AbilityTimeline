@@ -47,7 +47,7 @@ private.GetTimerRuleOverrides = function(rule)
         customColor = color,
         borderColor = color,
         allowedDisplays = rule.displays,
-        countdown = rule.countdown,
+        countdown = tonumber(rule.countdown),
         glow = rule.glow,
         glowColor = ownColor and { r = ownColor.r, g = ownColor.g, b = ownColor.b, a = 1 },
         -- glowWhen "close" glows only below the big icon's threshold, "custom" while its timer selection matches

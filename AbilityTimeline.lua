@@ -30,11 +30,16 @@ local groupSettingsKeys = {
    [ZONES.INLINE_PAUSED] = "paused_group",
 }
 
+-- reused, it is read right away
+local mergeSettings = {}
+local getMergeSettings = function(mergeTimers)
+   mergeSettings.merge_timers = mergeTimers
+   mergeSettings.merge_window = getTimelineSettings().merge_window
+   return mergeSettings
+end
+
 local getGroupMergeSettings = function(zone)
-   return {
-      merge_timers = private.db.profile[groupSettingsKeys[zone]].merge_timers,
-      merge_window = getTimelineSettings().merge_window,
-   }
+   return getMergeSettings(private.db.profile[groupSettingsKeys[zone]].merge_timers)
 end
 
 ---@type table<string, AtDynamicGroup>
@@ -67,10 +72,10 @@ private.TimelineGroups                         = {
 }
 local groups                                   = private.TimelineGroups
 
----returns the icon size used in a zone
----@param zone string
+---returns the icon size used in a zone, the timeline's for an icon in none
+---@param zone string|nil
 ---@return number
-local getZoneIconSize                          = function(zone)
+private.getZoneIconSize                        = function(zone)
    if zone == ZONES.WAITING then
       return private.WAITING_FRAME:GetIconSize()
    elseif zone == ZONES.QUEUED then
@@ -121,9 +126,7 @@ local setZone                                  = function(eventID, widget, zone)
    frame.zone = zone
    if not zone then return end
    frame:ClearAllPoints()
-   local size = getZoneIconSize(zone)
-   frame:SetSize(size, size)
-   frame.atIconSize = size
+   private.ThemeApply.SetIconSize(frame, "SpellIcon", private.getZoneIconSize(zone))
    if groups[zone] then
       groups[zone]:Add(eventID, frame, fromX, fromY)
    end
@@ -197,7 +200,9 @@ local resolveGroupedMerges                     = function()
       end
       for _, widget in ipairs(widgets) do
          local frame = widget.frame
-         widget:UpdateTimeline(frame.currentState, frame.timeRemaining, frame.positionRemaining, zone)
+         local item = groups[zone].index[frame.eventInfo.id]
+         widget:UpdateTimeline(frame.currentState, frame.timeRemaining, frame.positionRemaining, zone,
+            frame.mergedInto or item and item.hiddenByLimit)
       end
    end
 end
@@ -213,7 +218,7 @@ local resolveMovingCollisions                  = function(elapsed)
    -- the time one icon takes up on the timeline, later icons are pushed back by that much
    local moveSize = private.TIMELINE_FRAME:GetMoveSize()
    local iconTime = moveSize > 0 and
-       (private.GetElementStyle("SpellIcon").Size + layout.iconMargin) / moveSize * settings.threshold_time or 0
+       (private.TimelineFrame.GetIconExtents(private.GetElementStyle("SpellIcon").Size) + layout.iconMargin) / moveSize * settings.threshold_time or 0
    local previous
    for i = 1, clusterCount do
       local members = clusters[i].members
@@ -248,10 +253,7 @@ end
 -- Resolve the section for a whole cluster before grouping within sections. A timer slightly later than
 -- its partners must not become a new standalone host at the old section's edge for the merge window.
 local resolveMergedZones                       = function()
-   local count = private.manager.clusterTimers(zoneIcons, clusters, {
-      merge_timers = true,
-      merge_window = getTimelineSettings().merge_window,
-   })
+   local count = private.manager.clusterTimers(zoneIcons, clusters, getMergeSettings(true))
    for i = 1, count do
       local members = clusters[i].members
       local zone = members[1].frame.nextZone
@@ -296,13 +298,13 @@ local resolveInlinePausedCollisions            = function(elapsed)
    if preventOverlap and queuedSharesPausedColumn() then
       local visible = groups[ZONES.QUEUED]:GetVisibleCount()
       if visible > 0 then
-         local extent = visible * private.QUEUED_FRAME:GetIconSize() +
+         local extent = visible * private.TimelineFrame.GetIconExtents(private.QUEUED_FRAME:GetIconSize()) +
              (visible - 1) * private.QUEUED_FRAME:GetSettings().spacing + layout.iconMargin
          minimum = extent / moveSize * settings.threshold_time
       end
    end
    local iconTime = preventOverlap and
-       (private.GetElementStyle("SpellIcon").Size + layout.iconMargin) / moveSize * settings.threshold_time or 0
+       (private.TimelineFrame.GetIconExtents(private.GetElementStyle("SpellIcon").Size) + layout.iconMargin) / moveSize * settings.threshold_time or 0
    local previous
    for i = 1, clusterCount do
       local members = clusters[i].members
@@ -336,7 +338,7 @@ driver:SetScript("OnUpdate", function(_, elapsed)
    local followsTimeline = waitingFollowsTimeline()
    -- space the icons that entered the timeline still take up in front of the waiting group
    local waitingLeadOffset = 0
-   local waitingSpace = private.GetElementStyle("SpellIcon").Size + private.WAITING_FRAME:GetSettings().spacing
+   local waitingSpace = private.TimelineFrame.GetIconExtents(private.GetElementStyle("SpellIcon").Size) + private.WAITING_FRAME:GetSettings().spacing
    wipe(movingIcons)
    wipe(inlinePausedIcons)
    wipe(zoneIcons)
@@ -366,12 +368,12 @@ driver:SetScript("OnUpdate", function(_, elapsed)
    resolveInlinePausedCollisions(elapsed)
    for _, widget in ipairs(inlinePausedIcons) do
       local frame = widget.frame
-      widget:UpdateTimeline(frame.currentState, frame.timeRemaining, frame.displayRemaining, ZONES.INLINE_PAUSED)
+      widget:UpdateTimeline(frame.currentState, frame.timeRemaining, frame.displayRemaining, ZONES.INLINE_PAUSED, frame.mergedInto)
    end
    resolveMovingCollisions(elapsed)
    for _, widget in ipairs(movingIcons) do
       local frame = widget.frame
-      widget:UpdateTimeline(frame.currentState, frame.timeRemaining, frame.displayRemaining, ZONES.MOVING)
+      widget:UpdateTimeline(frame.currentState, frame.timeRemaining, frame.displayRemaining, ZONES.MOVING, frame.mergedInto)
       if followsTimeline and not frame.mergedInto then
          local travelled = (threshold - frame.displayRemaining) / threshold * moveSize
          waitingLeadOffset = math.max(waitingLeadOffset, waitingSpace - travelled)

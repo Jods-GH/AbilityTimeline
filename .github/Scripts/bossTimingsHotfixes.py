@@ -39,6 +39,12 @@ def discover_article(html, edition='Retail'):
     return "https://worldofwarcraft.blizzard.com" + (link if link.startswith('/en-us/') else '/en-us' + link)
 
 
+def names_encounter(heading, encounter):
+    """Notes shorten boss names (Nythus for Nythus the Dreambound) or use another one, configured as alias."""
+    names = [name_key(name) for name in (encounter['name'], encounter['instanceName'], *encounter.get('aliases', []))]
+    return any(re.match(re.escape(heading) + r'(?!\w)', name) for name in names)
+
+
 def parse_notes(html, encounters, edition='Retail'):
     detail = BeautifulSoup(html, "html.parser").find("div", class_="detail")
     if detail is None:
@@ -80,9 +86,14 @@ def parse_notes(html, encounters, edition='Retail'):
                 continue
             for bullet in nested.find_all('li', recursive=False):
                 text = bullet.get_text(' ', strip=True)
-                boss = bullet.find('strong')
-                named = [e for e in scoped if boss and name_key(boss.get_text(' ', strip=True)) == name_key(e['name'])]
-                # Unknown/unscoped wording conservatively invalidates the whole instance.
+                # A note can list further bosses below the first one.
+                headings = [h for h in (name_key(strong.get_text(' ', strip=True)) for strong in bullet.find_all('strong')) if h]
+                named = [e for e in scoped if any(names_encounter(h, e) for h in headings)]
+                if not named and headings and headings[0] != 'general' and name_key(text).startswith(headings[0]):
+                    log.warning('Hotfix note names no tracked boss and is ignored: %s (%s). If it is one, add it to "aliases" '
+                                'of its encounter in bossTimingsConfig.json', bullet.find('strong').get_text(' ', strip=True), label.get_text(' ', strip=True))
+                    continue
+                # Notes without a name conservatively invalidate the whole instance.
                 affected = named or scoped
                 for encounter in affected:
                     key = str(encounter['encounterID'])
@@ -115,6 +126,9 @@ def refresh(previous, encounters, edition='Retail'):
         if newest < old.get('date', 0):
             continue
         texts = sorted({name_key(e['text']) for e in entries if e['date'] == newest})
+        # Neither is a day with fewer notes than before.
+        if newest == old.get('date') and set(texts) <= set(old.get('notes', [])):
+            continue
         digest = hashlib.sha256(json.dumps([newest, texts], ensure_ascii=False).encode()).hexdigest()
         merged[key] = {'date': newest, 'digest': digest, 'notes': texts, 'source': article}
     return {'encounters': merged, 'source': article}

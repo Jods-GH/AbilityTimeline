@@ -43,7 +43,8 @@ end
 
 ThemeApply.ResetQueuedMarkers = function(frame)
     local markers = frame.queuedMarkers
-    if not markers then return end
+    if not markers or markers.reset then return end
+    markers.reset = true
     private.StopTween(markers)
     for _, dot in ipairs(markers.Dots) do
         dot.ShowMotion:Stop()
@@ -90,6 +91,7 @@ ThemeApply.ConfigureQueuedMarkers = function(frame, spec)
                 layoutHop(frame)
             end
         end)
+        ThemeApply.ResetQueuedMarkers(frame)
     end
     markers.spec = spec
     if not spec then return end
@@ -112,6 +114,7 @@ ThemeApply.UpdateQueuedMarkers = function(frame, state, blocked)
     local queued = state == private.manager.STATES.Queued
     if markers.queued == queued then return end
     markers.queued = queued
+    markers.reset = nil
     markers:Show()
     local full = private.GetAnimationLevel() == private.ANIMATION_LEVELS.FULL
     local motion = markers.spec.Enter

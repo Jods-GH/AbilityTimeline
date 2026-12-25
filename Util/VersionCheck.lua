@@ -9,11 +9,12 @@ local VERSION = C_AddOns.GetAddOnMetadata(appName, "Version")
 
 ---returns a key of the release tag that compares as a string, nil for anything that isn't a tag
 ---@param version string
----@return string|nil
+---@return string|nil key
+---@return string|nil tag -- only the tag itself, without anything that follows it
 local sortKey = function(version)
-    local major, minor, patch, letter = string.match(version, "^v?(%d+)%.(%d+)%.?(%d*)(%a?)")
-    if not major then return nil end
-    return ("%04d%04d%04d%s"):format(major, minor, tonumber(patch) or 0, letter)
+    local tag, major, minor, patch, letter = string.match(version, "^(v?(%d+)%.(%d+)%.?(%d*)(%a?))")
+    if not major or #major > 4 or #minor > 4 or #patch > 4 then return nil end
+    return ("%04d%04d%04d%s"):format(major, minor, tonumber(patch) or 0, letter), tag
 end
 
 local OWN_KEY = sortKey(VERSION)
@@ -31,7 +32,7 @@ end
 
 AceCom:RegisterComm(VERSION_PREFIX, function(prefix, message, distribution, sender)
     if not OWN_KEY or InChatMessagingLockdown() or issecretvalue(message) then return end
-    local key = sortKey(message)
+    local key, tag = sortKey(message)
     if not key then return end
     if key >= OWN_KEY then
         if pendingReplies[distribution] then
@@ -40,7 +41,7 @@ AceCom:RegisterComm(VERSION_PREFIX, function(prefix, message, distribution, send
         end
         if key > OWN_KEY and not notified and not private.db.profile.disableVersionCheckMessage then
             notified = true
-            private.Print(private.getLocalisation("NewVersionAvailableMessage"):format(message, VERSION))
+            private.Print(private.getLocalisation("NewVersionAvailableMessage"):format(tag, VERSION))
         end
     elseif not pendingReplies[distribution] then
         -- everyone newer would answer at once, the first answer cancels the others since it already informs everyone older

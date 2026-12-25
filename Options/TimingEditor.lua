@@ -39,7 +39,8 @@ private.openTimingsEditor = function(encounterParams)
     if not frame.frame.atTourHooked then
         frame.frame.atTourHooked = true
         frame.frame:HookScript("OnHide", function()
-            private.OnTourEvent("editorClosed")
+            -- still shown while only the whole UI is hidden (Alt-Z)
+            if not frame.frame:IsShown() then private.OnTourEvent("editorClosed") end
         end)
     end
     private.OnTourEvent("editorOpen")

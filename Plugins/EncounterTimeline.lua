@@ -109,6 +109,10 @@ end
 handlers.ENCOUNTER_TIMELINE_EVENT_STATE_CHANGED = function(timelineEventID)
     if timelineEvents[timelineEventID] then
         log("state changed", timelineEventID)
+        local eventID = private.manager.getEventIDFromSource(SOURCE, timelineEventID)
+        if eventID then
+            private.manager.forgetEventState(eventID)
+        end
     end
 end
 
@@ -152,6 +156,16 @@ end
 eventFrame:SetScript("OnEvent", function(self, event, ...)
     handlers[event](...)
 end)
+
+---adds the events that were already running before the addon loaded
+private.loadEncounterTimelineEvents = function()
+    for _, timelineEventID in ipairs(C_EncounterTimeline.GetEventList()) do
+        local eventInfo = not timelineEvents[timelineEventID] and C_EncounterTimeline.GetEventInfo(timelineEventID)
+        if eventInfo then
+            handlers.ENCOUNTER_TIMELINE_EVENT_ADDED(eventInfo)
+        end
+    end
+end
 
 private.refreshEncounterTimelineVisibility = function()
     for timelineEventID, timelineEvent in pairs(timelineEvents) do

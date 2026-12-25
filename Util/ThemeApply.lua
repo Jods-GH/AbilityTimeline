@@ -445,23 +445,59 @@ ThemeApply.CooldownArt = function(frame, style, skinned)
     cooldown:SetDrawBling(false)
 end
 
-local FULL_CROP = { 0, 1, 0, 1 }
-
----cuts a merged image from the icon's own crop (atCrop), never read back from the image; the slice keeps its crop
----(atCoords) for the exits that copy it
-ThemeApply.LayoutIconSlice = function(slice, icon, index, count, width, height)
+---cuts a piece of a merged icon from the middle of its image; the slice keeps its crop (atCoords) for the exits that
+---copy it
+---@param slice Texture
+---@param frame Frame
+---@param index number
+---@param count number
+ThemeApply.LayoutIconSlice = function(slice, frame, index, count)
+    local width, height = ThemeApply.IconSize(frame)
+    local style = frame.atIconStyle
+    local x, y, w, h = private.IconPiece(width, height, index, count)
     slice:ClearAllPoints()
-    slice:SetPoint("TOPLEFT", icon, "TOPLEFT", (index - 1) * width / count, 0)
-    slice:SetSize(width / count, height)
-    local crop = icon.atCrop or FULL_CROP
-    local span = crop[2] - crop[1]
-    slice.atCoords = { crop[1] + span * (index - 1) / count, crop[1] + span * index / count, crop[3], crop[4] }
+    slice:SetPoint("TOPLEFT", frame.SpellIcon, "TOPLEFT", x * width, -y * height)
+    slice:SetSize(w * width, h * height)
+    -- stretched, a piece is as distorted as a single icon of that shape
+    slice.atCoords = { private.ZoomCrop(1 - style.Zoom, style.Stretch and w / h or w * width / (h * height)) }
     slice:SetTexCoord(unpack(slice.atCoords))
 end
 
+---places the separator between the index-th piece of a merged icon and the next one
+---@param separator Texture
+---@param frame Frame
+---@param index number
+---@param count number
+ThemeApply.LayoutMergeSeparator = function(separator, frame, index, count)
+    local width, height = ThemeApply.IconSize(frame)
+    local thickness = private.GetElementStyle("SpellIcon").MergeSeparator.Width
+    local x, y = private.IconPiece(width, height, index + 1, count)
+    separator:ClearAllPoints()
+    if y > 0 then
+        separator:SetPoint("LEFT", frame.SpellIcon, "TOPLEFT", 0, -y * height)
+        separator:SetSize(width, thickness)
+    else
+        separator:SetPoint("TOP", frame.SpellIcon, "TOPLEFT", x * width, 0)
+        separator:SetSize(thickness, height)
+    end
+end
+
+---sizes an icon in the theme's aspect ratio
+---@param frame Frame
+---@param kind string -- SpellIcon or BigIcon
+---@param size number -- the longer side
+ThemeApply.SetIconSize = function(frame, kind, size)
+    local width, height = private.IconDimensions(size, private.GetElementStyle(kind).AspectRatio)
+    frame:SetSize(width, height)
+    frame.atIconWidth, frame.atIconHeight = width, height
+end
+
 ---the size the icon was set to: an icon showing an encounter's texture is never measured, its size can be secret
+---@param frame Frame
+---@return number width
+---@return number height
 ThemeApply.IconSize = function(frame)
-    return frame.atIconSize, frame.atIconSize
+    return frame.atIconWidth, frame.atIconHeight
 end
 
 ---places a texture around the icon image, offsets scale per axis with the icon against referenceSize
@@ -507,18 +543,15 @@ ThemeApply.IconArt = function(frame, icon, style, overlayParent, skinned)
         frame:HookScript("OnSizeChanged", ThemeApply.LayoutIconArt)
         frame.atIconLayoutHook = true
     end
+    local iconWidth, iconHeight = ThemeApply.IconSize(frame)
+    local aspect = style.Stretch and 1 or iconWidth / iconHeight
     if skinned then
-        icon.zoomApplied = nil
         -- Masque crops the image itself, merged images and exits use the theme's crop as it can't be read back
-        icon.atCrop = { private.ZoomCrop(1 - style.Zoom) }
+        icon.atCrop = { private.ZoomCrop(1 - style.Zoom, aspect) }
     else
         icon:ClearAllPoints()
         icon:SetAllPoints(frame)
-        if icon.zoomApplied ~= 1 - style.Zoom then
-            private.ResetZoom(icon)
-            private.SetZoom(icon, 1 - style.Zoom)
-            icon.zoomApplied = 1 - style.Zoom
-        end
+        private.SetZoom(icon, 1 - style.Zoom, aspect)
     end
 
     if not frame.AtIconMask then
@@ -600,7 +633,8 @@ ThemeApply.DebugIconGeometry = function(print)
     for frame in pairs(iconFrames) do
         if frame:IsShown() then
             local width, height = frame:GetSize()
-            print("icon:", frame:GetName(), "frame:", width, height, "image:", ThemeApply.IconSize(frame),
+            local iconWidth, iconHeight = ThemeApply.IconSize(frame)
+            print("icon:", frame:GetName(), "frame:", width, height, "image:", iconWidth, iconHeight,
                 "scale:", frame:GetScale(), "Masque:", frame.atIconSkinned, "masked:", frame.iconMasked)
             local source = frame.atBorderSource
             print("border:", source and (source:GetAtlas() or source:GetTexture()) or frame.atIconBorder.File,

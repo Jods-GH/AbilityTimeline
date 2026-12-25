@@ -84,6 +84,42 @@ ThemedWidgets.HookHover = function(frame, state, draw)
     end)
 end
 
+---the speaker button at the right of a sound's row, it plays the sound without picking it
+---@param parent Frame
+---@param onClick fun()
+---@return Button
+ThemedWidgets.CreatePreviewButton = function(parent, onClick)
+    local button = CreateFrame("Button", nil, parent)
+    button:SetSize(18, 16)
+    button:SetPoint("RIGHT", parent, "RIGHT", -6, 0)
+    button.Icon = button:CreateTexture(nil, "ARTWORK")
+    button.Icon:SetTexture("Interface\\Common\\VoiceChat-Speaker")
+    button.Icon:SetDesaturated(true)
+    button.Icon:SetAllPoints(button)
+    button.AtDraw = function()
+        button.Icon:SetVertexColor(ThemeApply.MixColor("Muted", "Accent", button.hover or 0))
+    end
+    button:SetScript("OnClick", onClick)
+    button:SetScript("OnEnter", function()
+        GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
+        GameTooltip:SetText(private.getLocalisation("DropdownPreviewSound"))
+        GameTooltip:Show()
+        GameTooltip:SetFrameLevel(math.max(GameTooltip:GetFrameLevel(), button:GetFrameLevel() + 1))
+    end)
+    button:SetScript("OnLeave", function()
+        GameTooltip:Hide()
+    end)
+    button:SetScript("OnHide", function()
+        if GameTooltip:IsOwned(button) then
+            GameTooltip:Hide()
+        end
+    end)
+    -- hooked after the scripts above, setting a script drops the hooks
+    ThemedWidgets.HookHover(button, button, button.AtDraw)
+    button.AtDraw()
+    return button
+end
+
 ---creates a rounded field (fill and edge) around anchor, extended by the insets
 ---@param parent Frame
 ---@param anchor Region

@@ -5,20 +5,20 @@
 local _, private = ...
 private.BossTimings = private.BossTimings or {}
 private.BossTimings[3178] = private.BossTimings[3178] or {}
-private.BossTimings[3178]["normal"] = {
+private.BossTimings[3178]["normal"] = function() return {
 ["schemaVersion"] = 2,
 ["source"] = "Warcraft Logs",
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 3,
-["captureDigest"] = "0fdb8790cd69347e0f5ca877018f6a17180c39f12bb796b6629f452502039b5b",
+["captureDigest"] = "6900e44fe72031cba4b3a7974be072024ca8cff8702b01dffad2140982196a81",
 ["stages"] = {
 [1] = {
-["duration"] = 113.53,
+["duration"] = 120.647,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,11 +26,10 @@ private.BossTimings[3178]["normal"] = {
 ["spellId"] = 1265131,
 ["name"] = "Vaelwing",
 ["occurrence"] = 1,
-["time"] = 8.0725,
+["time"] = 8.082,
 ["minTime"] = 3.711,
-["maxTime"] = 8.102,
-["medianTime"] = 8.0725,
-["sampleCount"] = 10
+["maxTime"] = 8.112,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 242056,
@@ -39,372 +38,328 @@ private.BossTimings[3178]["normal"] = {
 ["occurrence"] = 1,
 ["time"] = 8.589,
 ["minTime"] = 4.23,
-["maxTime"] = 8.61,
-["medianTime"] = 8.589,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 244552,
-["spellId"] = 1245645,
-["name"] = "Rakfang",
-["occurrence"] = 1,
-["time"] = 14.796,
-["minTime"] = 10.085,
-["maxTime"] = 14.885,
-["medianTime"] = 14.796,
-["sampleCount"] = 10
+["maxTime"] = 8.624,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 242056,
 ["spellId"] = 1262623,
 ["name"] = "Nullbeam",
 ["occurrence"] = 1,
-["time"] = 14.7985,
+["time"] = 14.806,
 ["minTime"] = 10.464,
 ["maxTime"] = 14.849,
-["medianTime"] = 14.7985,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 242056,
 ["spellId"] = 1262651,
 ["name"] = "Nullbeam",
 ["occurrence"] = 1,
-["time"] = 14.7985,
+["time"] = 14.806,
 ["minTime"] = 10.464,
 ["maxTime"] = 14.849,
-["medianTime"] = 14.7985,
-["sampleCount"] = 10
+["sampleCount"] = 25
+},
+{
+["npcId"] = 244552,
+["spellId"] = 1245645,
+["name"] = "Rakfang",
+["occurrence"] = 1,
+["time"] = 14.856,
+["minTime"] = 10.085,
+["maxTime"] = 14.94,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 244552,
 ["spellId"] = 1265152,
 ["name"] = "Impale",
 ["occurrence"] = 1,
-["time"] = 15.3055,
+["time"] = 15.36,
 ["minTime"] = 10.573,
-["maxTime"] = 15.388,
-["medianTime"] = 15.3055,
-["sampleCount"] = 10
+["maxTime"] = 15.448,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 244552,
 ["spellId"] = 1280458,
 ["name"] = "Grappling Maw",
 ["occurrence"] = 1,
-["time"] = 20.799,
+["time"] = 20.775,
 ["minTime"] = 16.463,
 ["maxTime"] = 21.277,
-["medianTime"] = 20.799,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 244552,
-["spellId"] = 1244917,
-["name"] = "Void Howl",
-["occurrence"] = 1,
-["time"] = 34.573,
-["minTime"] = 30.276,
-["maxTime"] = 34.708,
-["medianTime"] = 34.573,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 242056,
 ["spellId"] = 1244221,
 ["name"] = "Dread Breath",
 ["occurrence"] = 1,
-["time"] = 34.5765,
+["time"] = 34.585,
 ["minTime"] = 30.225,
 ["maxTime"] = 34.62,
-["medianTime"] = 34.5765,
-["sampleCount"] = 10
+["sampleCount"] = 25
+},
+{
+["npcId"] = 244552,
+["spellId"] = 1244917,
+["name"] = "Void Howl",
+["occurrence"] = 1,
+["time"] = 34.597,
+["minTime"] = 30.276,
+["maxTime"] = 34.761,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 242056,
 ["spellId"] = 1265131,
 ["name"] = "Vaelwing",
 ["occurrence"] = 2,
-["time"] = 36.116,
-["minTime"] = 36.091,
-["maxTime"] = 36.164,
-["medianTime"] = 36.116,
-["sampleCount"] = 9
+["time"] = 36.117,
+["minTime"] = 36.063,
+["maxTime"] = 36.182,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 242056,
 ["spellId"] = 1264467,
 ["name"] = "Tail Lash",
 ["occurrence"] = 2,
-["time"] = 36.629,
+["time"] = 36.625,
 ["minTime"] = 36.594,
-["maxTime"] = 36.664,
-["medianTime"] = 36.629,
-["sampleCount"] = 9
+["maxTime"] = 36.698,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 244552,
 ["spellId"] = 1245645,
 ["name"] = "Rakfang",
 ["occurrence"] = 2,
-["time"] = 41.0275,
+["time"] = 41.033,
 ["minTime"] = 39.284,
 ["maxTime"] = 48.314,
-["medianTime"] = 41.0275,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 244552,
 ["spellId"] = 1265152,
 ["name"] = "Impale",
 ["occurrence"] = 2,
-["time"] = 41.526,
+["time"] = 41.54,
 ["minTime"] = 39.777,
 ["maxTime"] = 48.819,
-["medianTime"] = 41.526,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 244552,
 ["spellId"] = 1280458,
 ["name"] = "Grappling Maw",
 ["occurrence"] = 2,
-["time"] = 47.385,
+["time"] = 47.413,
 ["minTime"] = 47.312,
-["maxTime"] = 47.46,
-["medianTime"] = 47.385,
-["sampleCount"] = 5
+["maxTime"] = 47.577,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 242056,
 ["spellId"] = 1244221,
 ["name"] = "Dread Breath",
 ["occurrence"] = 2,
-["time"] = 55.643,
-["minTime"] = 55.631,
-["maxTime"] = 55.654,
-["medianTime"] = 55.643,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 244552,
-["spellId"] = 1244917,
-["name"] = "Void Howl",
-["occurrence"] = 2,
-["time"] = 60.034,
-["minTime"] = 44.271,
-["maxTime"] = 81.981,
-["medianTime"] = 60.034,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 244552,
-["spellId"] = 1245645,
-["name"] = "Rakfang",
-["occurrence"] = 3,
-["time"] = 60.345,
-["minTime"] = 51.785,
-["maxTime"] = 74.493,
-["medianTime"] = 60.345,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 242056,
-["spellId"] = 1265131,
-["name"] = "Vaelwing",
-["occurrence"] = 3,
-["time"] = 60.7,
-["minTime"] = 60.687,
-["maxTime"] = 60.713,
-["medianTime"] = 60.7,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 244552,
-["spellId"] = 1265152,
-["name"] = "Impale",
-["occurrence"] = 3,
-["time"] = 61.179,
-["minTime"] = 52.258,
-["maxTime"] = 75.002,
-["medianTime"] = 61.179,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 242056,
-["spellId"] = 1264467,
-["name"] = "Tail Lash",
-["occurrence"] = 3,
-["time"] = 61.211,
-["minTime"] = 61.2,
-["maxTime"] = 61.222,
-["medianTime"] = 61.211,
-["sampleCount"] = 2
+["time"] = 55.638,
+["minTime"] = 55.582,
+["maxTime"] = 55.673,
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 244552,
 ["spellId"] = 1245391,
 ["name"] = "Gloom",
 ["occurrence"] = 1,
-["time"] = 63.969,
+["time"] = 57.38,
 ["minTime"] = 56.278,
-["maxTime"] = 77.142,
-["medianTime"] = 63.969,
-["sampleCount"] = 10
+["maxTime"] = 80.683,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 242056,
+["spellId"] = 1265131,
+["name"] = "Vaelwing",
+["occurrence"] = 3,
+["time"] = 60.719,
+["minTime"] = 60.676,
+["maxTime"] = 60.74,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 242056,
+["spellId"] = 1264467,
+["name"] = "Tail Lash",
+["occurrence"] = 3,
+["time"] = 61.222,
+["minTime"] = 61.16,
+["maxTime"] = 61.242,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 244552,
+["spellId"] = 1245645,
+["name"] = "Rakfang",
+["occurrence"] = 3,
+["time"] = 63.631,
+["minTime"] = 51.785,
+["maxTime"] = 74.493,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 242056,
 ["spellId"] = 1262623,
 ["name"] = "Nullbeam",
 ["occurrence"] = 2,
-["time"] = 67.44,
-["minTime"] = 67.44,
-["maxTime"] = 67.44,
-["medianTime"] = 67.44,
-["sampleCount"] = 1
+["time"] = 67.455,
+["minTime"] = 67.382,
+["maxTime"] = 67.487,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 242056,
 ["spellId"] = 1262651,
 ["name"] = "Nullbeam",
 ["occurrence"] = 2,
-["time"] = 67.44,
-["minTime"] = 67.44,
-["maxTime"] = 67.44,
-["medianTime"] = 67.44,
-["sampleCount"] = 1
+["time"] = 67.455,
+["minTime"] = 67.382,
+["maxTime"] = 67.487,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 244552,
-["spellId"] = 1245645,
-["name"] = "Rakfang",
-["occurrence"] = 4,
-["time"] = 73.341,
-["minTime"] = 64.605,
-["maxTime"] = 93.768,
-["medianTime"] = 73.341,
-["sampleCount"] = 9
+["spellId"] = 1265152,
+["name"] = "Impale",
+["occurrence"] = 3,
+["time"] = 67.638,
+["minTime"] = 52.258,
+["maxTime"] = 75.002,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 244552,
+["spellId"] = 1244917,
+["name"] = "Void Howl",
+["occurrence"] = 2,
+["time"] = 68.64,
+["minTime"] = 44.271,
+["maxTime"] = 90.09,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 244552,
 ["spellId"] = 1280458,
 ["name"] = "Grappling Maw",
 ["occurrence"] = 3,
-["time"] = 73.558,
-["minTime"] = 73.558,
-["maxTime"] = 73.558,
-["medianTime"] = 73.558,
-["sampleCount"] = 1
+["time"] = 73.607,
+["minTime"] = 73.544,
+["maxTime"] = 73.682,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 244552,
-["spellId"] = 1265152,
-["name"] = "Impale",
+["spellId"] = 1245645,
+["name"] = "Rakfang",
 ["occurrence"] = 4,
-["time"] = 76.089,
-["minTime"] = 65.1,
-["maxTime"] = 94.274,
-["medianTime"] = 76.089,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 244552,
-["spellId"] = 1244917,
-["name"] = "Void Howl",
-["occurrence"] = 3,
-["time"] = 77.605,
-["minTime"] = 64.763,
-["maxTime"] = 109.318,
-["medianTime"] = 77.605,
-["sampleCount"] = 9
+["time"] = 75.9905,
+["minTime"] = 64.605,
+["maxTime"] = 93.867,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 242056,
 ["spellId"] = 1244221,
 ["name"] = "Dread Breath",
 ["occurrence"] = 3,
-["time"] = 80.952,
-["minTime"] = 80.952,
-["maxTime"] = 80.952,
-["medianTime"] = 80.952,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 244552,
-["spellId"] = 1245645,
-["name"] = "Rakfang",
-["occurrence"] = 5,
-["time"] = 85.566,
-["minTime"] = 76.806,
-["maxTime"] = 104.306,
-["medianTime"] = 85.566,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 244552,
-["spellId"] = 1265152,
-["name"] = "Impale",
-["occurrence"] = 5,
-["time"] = 86.297,
-["minTime"] = 77.306,
-["maxTime"] = 104.814,
-["medianTime"] = 86.297,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 242056,
-["spellId"] = 1265131,
-["name"] = "Vaelwing",
-["occurrence"] = 4,
-["time"] = 87.061,
-["minTime"] = 87.061,
-["maxTime"] = 87.061,
-["medianTime"] = 87.061,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 242056,
-["spellId"] = 1264467,
-["name"] = "Tail Lash",
-["occurrence"] = 4,
-["time"] = 87.576,
-["minTime"] = 87.576,
-["maxTime"] = 87.576,
-["medianTime"] = 87.576,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 244552,
-["spellId"] = 1245391,
-["name"] = "Gloom",
-["occurrence"] = 2,
-["time"] = 90.2005,
-["minTime"] = 81.304,
-["maxTime"] = 102.126,
-["medianTime"] = 90.2005,
+["time"] = 80.9465,
+["minTime"] = 80.884,
+["maxTime"] = 80.997,
 ["sampleCount"] = 8
 },
 {
 ["npcId"] = 244552,
+["spellId"] = 1265152,
+["name"] = "Impale",
+["occurrence"] = 4,
+["time"] = 82.809,
+["minTime"] = 65.1,
+["maxTime"] = 94.374,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 244552,
 ["spellId"] = 1244917,
 ["name"] = "Void Howl",
+["occurrence"] = 3,
+["time"] = 85.182,
+["minTime"] = 64.763,
+["maxTime"] = 110.576,
+["sampleCount"] = 17
+},
+{
+["npcId"] = 242056,
+["spellId"] = 1265131,
+["name"] = "Vaelwing",
 ["occurrence"] = 4,
-["time"] = 94.321,
-["minTime"] = 85.288,
-["maxTime"] = 106.112,
-["medianTime"] = 94.321,
-["sampleCount"] = 7
+["time"] = 87.045,
+["minTime"] = 86.998,
+["maxTime"] = 87.106,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 244552,
+["spellId"] = 1245645,
+["name"] = "Rakfang",
+["occurrence"] = 5,
+["time"] = 87.213,
+["minTime"] = 76.806,
+["maxTime"] = 104.306,
+["sampleCount"] = 17
+},
+{
+["npcId"] = 242056,
+["spellId"] = 1264467,
+["name"] = "Tail Lash",
+["occurrence"] = 4,
+["time"] = 87.5575,
+["minTime"] = 87.499,
+["maxTime"] = 87.576,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 244552,
+["spellId"] = 1265152,
+["name"] = "Impale",
+["occurrence"] = 5,
+["time"] = 88.144,
+["minTime"] = 77.306,
+["maxTime"] = 113.107,
+["sampleCount"] = 17
 },
 {
 ["npcId"] = 244552,
 ["spellId"] = 1245645,
 ["name"] = "Rakfang",
 ["occurrence"] = 6,
-["time"] = 96.72,
+["time"] = 97.426,
 ["minTime"] = 89.289,
-["maxTime"] = 106.433,
-["medianTime"] = 96.72,
-["sampleCount"] = 8
+["maxTime"] = 112.589,
+["sampleCount"] = 16
+},
+{
+["npcId"] = 242056,
+["spellId"] = 1244221,
+["name"] = "Dread Breath",
+["occurrence"] = 4,
+["time"] = 97.746,
+["minTime"] = 97.736,
+["maxTime"] = 97.78,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 244552,
@@ -413,31 +368,138 @@ private.BossTimings[3178]["normal"] = {
 ["occurrence"] = 6,
 ["time"] = 98.348,
 ["minTime"] = 89.785,
-["maxTime"] = 102.588,
-["medianTime"] = 98.348,
-["sampleCount"] = 6
+["maxTime"] = 108.692,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 244552,
+["spellId"] = 1245391,
+["name"] = "Gloom",
+["occurrence"] = 2,
+["time"] = 98.786,
+["minTime"] = 81.304,
+["maxTime"] = 105.684,
+["sampleCount"] = 16
+},
+{
+["npcId"] = 244552,
+["spellId"] = 1280458,
+["name"] = "Grappling Maw",
+["occurrence"] = 4,
+["time"] = 99.815,
+["minTime"] = 99.67,
+["maxTime"] = 100.16,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 244552,
+["spellId"] = 1244917,
+["name"] = "Void Howl",
+["occurrence"] = 4,
+["time"] = 104.1925,
+["minTime"] = 85.288,
+["maxTime"] = 116.701,
+["sampleCount"] = 14
 },
 {
 ["npcId"] = 244552,
 ["spellId"] = 1245645,
 ["name"] = "Rakfang",
 ["occurrence"] = 7,
-["time"] = 107.933,
+["time"] = 109.706,
 ["minTime"] = 101.774,
-["maxTime"] = 110.792,
-["medianTime"] = 107.933,
-["sampleCount"] = 5
+["maxTime"] = 113.628,
+["sampleCount"] = 11
 },
 {
 ["npcId"] = 244552,
 ["spellId"] = 1265152,
 ["name"] = "Impale",
 ["occurrence"] = 7,
-["time"] = 109.5225,
+["time"] = 110.251,
 ["minTime"] = 102.261,
-["maxTime"] = 111.3,
-["medianTime"] = 109.5225,
-["sampleCount"] = 4
+["maxTime"] = 114.167,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 244552,
+["spellId"] = 1245391,
+["name"] = "Gloom",
+["occurrence"] = 3,
+["time"] = 112.715,
+["minTime"] = 112.715,
+["maxTime"] = 112.715,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 242056,
+["spellId"] = 1265131,
+["name"] = "Vaelwing",
+["occurrence"] = 5,
+["time"] = 113.717,
+["minTime"] = 113.717,
+["maxTime"] = 113.717,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 242056,
+["spellId"] = 1264467,
+["name"] = "Tail Lash",
+["occurrence"] = 5,
+["time"] = 114.247,
+["minTime"] = 114.247,
+["maxTime"] = 114.247,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 244552,
+["spellId"] = 1245645,
+["name"] = "Rakfang",
+["occurrence"] = 8,
+["time"] = 118.092,
+["minTime"] = 118.092,
+["maxTime"] = 118.092,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 242056,
+["spellId"] = 1262623,
+["name"] = "Nullbeam",
+["occurrence"] = 3,
+["time"] = 118.242,
+["minTime"] = 118.242,
+["maxTime"] = 118.242,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 242056,
+["spellId"] = 1262651,
+["name"] = "Nullbeam",
+["occurrence"] = 3,
+["time"] = 118.242,
+["minTime"] = 118.242,
+["maxTime"] = 118.242,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 244552,
+["spellId"] = 1265152,
+["name"] = "Impale",
+["occurrence"] = 8,
+["time"] = 118.604,
+["minTime"] = 118.604,
+["maxTime"] = 118.604,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 242056,
+["spellId"] = 1244221,
+["name"] = "Dread Breath",
+["occurrence"] = 5,
+["time"] = 118.775,
+["minTime"] = 118.768,
+["maxTime"] = 118.782,
+["sampleCount"] = 2
 }
 }
 }
@@ -446,4 +508,4 @@ private.BossTimings[3178]["normal"] = {
 ["hotfix"] = {
 
 }
-}
+} end

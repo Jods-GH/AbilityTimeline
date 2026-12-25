@@ -129,6 +129,8 @@ private.RegisterTheme({
                 Enter = { Time = 0.16, Stagger = 0.05 },
             },
             Zoom = 0.3,
+            AspectRatio = 1,
+            Stretch = false,
             BorderWidth = 3,
             Mask = false,
             Overlay = false,
@@ -151,6 +153,8 @@ private.RegisterTheme({
         BigIcon = {
             Size = 100,
             Zoom = 0.3,
+            AspectRatio = 1,
+            Stretch = false,
             BorderWidth = 3,
             Mask = false,
             Overlay = false,

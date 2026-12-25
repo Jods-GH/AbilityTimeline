@@ -7,7 +7,7 @@ local ThemeApply = private.ThemeApply
 local ThemedWidgets = private.ThemedWidgets
 
 -- a dropdown of SharedMedia: the field shows the name, its list a search and a preview of every texture, border or
--- font, drawn on a neutral gray so light and dark textures can be seen in every theme
+-- font, drawn on a neutral gray so light and dark textures can be seen in every theme, or a button playing a sound
 local Type = "AtMediaPicker"
 local Version = 1
 local variables = {
@@ -23,12 +23,36 @@ local variables = {
     fontSize = 14,
     borderSize = 12,
     scrollBarWidth = 10,
+    -- the game loads a font file as it is first used, a text set before that stays blank until its font is set again
+    fontLoadDelays = { 0.1, 0.5, 1.5 },
 }
 
 local popup
+local usedFonts = {}
 
 local getMediaName = function(widget)
     return widget.value or "None"
+end
+
+---@param name string
+---@return string
+local getMediaText = function(name)
+    return name == "None" and private.getLocalisation("EditorNone") or name
+end
+
+---the names of the widget's media type, the one without a preview comes first
+---@param widget AtMediaPicker
+---@return string[]
+local getMediaList = function(widget)
+    local names = SharedMedia:List(widget.mediaType)
+    if not widget.excludedValue then return names end
+    local list = { widget.excludedValue }
+    for _, name in ipairs(names) do
+        if name ~= widget.excludedValue then
+            table.insert(list, name)
+        end
+    end
+    return list
 end
 
 ---@param item Button
@@ -39,12 +63,13 @@ local drawItem = function(item)
 end
 
 ---shows the media of the owner's type whose name contains the search, from popup.offset on
-local refreshPopup = function()
+local refreshPopup
+refreshPopup = function()
     local owner = popup.owner
     local query = popup.Search:GetText():lower()
     local names = {}
-    for _, name in ipairs(SharedMedia:List(owner.mediaType)) do
-        if query == "" or name:lower():find(query, 1, true) then
+    for _, name in ipairs(getMediaList(owner)) do
+        if query == "" or getMediaText(name):lower():find(query, 1, true) then
             table.insert(names, name)
         end
     end
@@ -54,6 +79,7 @@ local refreshPopup = function()
     end
     popup.offset = math.max(0, math.min(popup.offset, #names - variables.visibleItems))
     popup.SearchHint:SetShown(query == "")
+    local hasNewFont = false
     for i, item in ipairs(popup.Items) do
         local name = names[i + popup.offset]
         item:SetShown(name ~= nil)
@@ -64,8 +90,12 @@ local refreshPopup = function()
             ThemeApply.FontRole(item.Text, "Control")
             -- a font previewed in the row before stays over the font object, so the role's own font is set again
             item.Text:SetFont(ThemeApply.FontObject("Control"):GetFont())
-            item.Text:SetText(name)
-            item.Preview:SetShown(owner.mediaType ~= "font")
+            item.Text:SetText(getMediaText(name))
+            local isSound = owner.mediaType == "sound"
+            item.Text:SetPoint("RIGHT", isSound and item.PreviewButton or item.Preview, "LEFT", -6, 0)
+            item.PreviewButton:SetShown(owner.itemPreview ~= nil and name ~= owner.excludedValue)
+            item.PreviewButton.AtDraw()
+            item.Preview:SetShown(owner.mediaType ~= "font" and not isSound)
             item.Preview.Texture:SetShown(owner.mediaType ~= "border")
             item.Preview:SetBackdrop(nil)
             if item.Preview.atMediaPreview then item.Preview.atMediaPreview.Reset(item.Preview) end
@@ -74,15 +104,24 @@ local refreshPopup = function()
                 item.Preview.atMediaPreview.Draw(item.Preview)
             elseif owner.mediaType == "font" then
                 item.Text:SetFont(path, variables.fontSize, "")
+                if not usedFonts[path] then
+                    usedFonts[path] = true
+                    hasNewFont = true
+                end
             elseif owner.mediaType == "border" then
                 if path and path ~= "" then
                     item.Preview:SetBackdrop({ edgeFile = path, edgeSize = variables.borderSize })
                 end
-            else
+            elseif not isSound then
                 item.Preview.Texture:SetTexture(path)
             end
             drawItem(item)
         end
+    end
+    for _, delay in ipairs(hasNewFont and variables.fontLoadDelays or {}) do
+        C_Timer.After(delay, function()
+            if popup:IsShown() then refreshPopup() end
+        end)
     end
     -- the scroll bar follows without scrolling the list again
     local maxOffset = math.max(0, #names - variables.visibleItems)
@@ -135,7 +174,7 @@ local createPopup = function()
     popup.Search = search
     popup.SearchHint = search:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     popup.SearchHint:SetPoint("LEFT", search, "LEFT", 6, 0)
-    popup.SearchHint:SetText(private.getLocalisation("SettingsSearch"))
+    popup.SearchHint:SetText(private.getLocalisation("DropdownSearch"))
 
     popup.Items = {}
     for i = 1, variables.visibleItems do
@@ -156,7 +195,9 @@ local createPopup = function()
         item.Preview.Texture:SetAllPoints(item.Preview)
         item.Text = item:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
         item.Text:SetPoint("LEFT", item, "LEFT", 6, 0)
-        item.Text:SetPoint("RIGHT", item.Preview, "LEFT", -6, 0)
+        item.PreviewButton = ThemedWidgets.CreatePreviewButton(item, function()
+            popup.owner.itemPreview(item.name)
+        end)
         item.Text:SetJustifyH("LEFT")
         item.Text:SetWordWrap(false)
         item:SetScript("OnEnter", function()
@@ -224,7 +265,7 @@ local openPopup = function(widget)
     popup:SetPoint("TOPRIGHT", widget.frame, "BOTTOMRIGHT", 0, -2)
     popup.Search:SetText("")
     -- the selected one is in the middle of the list
-    local index = tIndexOf(SharedMedia:List(widget.mediaType), getMediaName(widget)) or 1
+    local index = tIndexOf(getMediaList(widget), getMediaName(widget)) or 1
     popup.offset = index - math.ceil(variables.visibleItems / 2)
     popup:Show()
     refreshPopup()
@@ -281,6 +322,8 @@ local function OnAcquire(self)
     self:SetWidth(200)
     self:SetDisabled(false)
     self.value = nil
+    self.itemPreview = nil
+    self.excludedValue = nil
     self.frame.Text:SetText("")
 end
 
@@ -294,17 +337,25 @@ local function OnRelease(self)
 end
 
 ---@param self AtMediaPicker
----@param mediaType string -- a SharedMedia type: background, border, statusbar or font
+---@param mediaType string -- a SharedMedia type: background, border, statusbar, font or sound
 local function SetMediaType(self, mediaType)
     self.mediaType = mediaType
+end
+
+---shows a button in every row that previews its media
+---@param self AtMediaPicker
+---@param callback fun(name: string)|nil
+---@param excludedValue string|nil -- comes first and has no preview
+local function SetItemPreview(self, callback, excludedValue)
+    self.itemPreview = callback
+    self.excludedValue = excludedValue
 end
 
 ---@param self AtMediaPicker
 ---@param value string|nil
 local function SetValue(self, value)
     self.value = value
-    local name = getMediaName(self)
-    self.frame.Text:SetText(name == "None" and private.getLocalisation("EditorNone") or name or "")
+    self.frame.Text:SetText(getMediaText(getMediaName(self)))
 end
 
 ---@param self AtMediaPicker
@@ -339,6 +390,7 @@ local function Constructor()
         OnRelease = OnRelease,
         ApplySettings = ApplySettings,
         SetMediaType = SetMediaType,
+        SetItemPreview = SetItemPreview,
         SetValue = SetValue,
         OpenList = OpenList,
         StepList = StepList,

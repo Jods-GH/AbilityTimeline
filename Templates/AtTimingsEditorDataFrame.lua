@@ -56,6 +56,10 @@ local variables = {
     replaySpeedWidth = 70,
     minLength = 60,
     lengthMargin = 30,
+    -- the longest time in seconds, as for imports (Util/ImportUtil.lua MAX_TIME)
+    maxTime = 7200,
+    -- how long after the last typed letter the view is drawn again
+    drawDelay = 0.15,
     undoSteps = 50,
     -- typing into the same field within this time is one undo step
     undoMergeTime = 2,
@@ -85,6 +89,8 @@ local INSPECTOR_TABS = { "basics", "look", "sound" }
 -- the words a reminder's "for" knows besides names and classes (Util/ImportUtil.lua DoesTagApplyToPlayer)
 local TAG_WORDS = { "everyone", "tank", "healer", "damager", "melee", "ranged" }
 local NONE = "NONE"
+-- SharedMedia's name for no sound
+local NO_SOUND = "None"
 
 ---@param seconds number
 ---@return string
@@ -101,11 +107,8 @@ end
 ---@return number|nil -- seconds from "75", "1:15" or "1:15.5"
 local parseTime = function(text)
     local minutes, seconds = strtrim(text):match("^(%d+):(%d+%.?%d*)$")
-    if minutes then
-        return tonumber(minutes) * 60 + tonumber(seconds)
-    end
-    local value = tonumber(text)
-    return value and value >= 0 and value or nil
+    local value = minutes and tonumber(minutes) * 60 + tonumber(seconds) or tonumber(text)
+    return value and value >= 0 and value <= variables.maxTime and value or nil
 end
 
 local copyReminder = function(reminder)
@@ -483,7 +486,7 @@ local getLength = function(self)
             length = math.max(length, (reminder.CombatTime or 0) + stays + variables.lengthMargin)
         end
     end
-    return length
+    return math.min(length, variables.maxTime)
 end
 
 ---@param self AtTimingsEditorDataFrame
@@ -639,11 +642,28 @@ Select = function(self, reminder)
     ShowInspector(self)
 end
 
+---@param self AtTimingsEditorDataFrame
+local cancelDraw = function(self)
+    if self.drawTimer then
+        self.drawTimer:Cancel()
+        self.drawTimer = nil
+    end
+end
+
 ---the reminder changed in the panel or by dragging
 ---@param self AtTimingsEditorDataFrame
-local changed = function(self)
+---@param typing boolean|nil -- the view is drawn once the typing stops
+local changed = function(self, typing)
     SaveReminders(self)
-    refreshView(self)
+    cancelDraw(self)
+    if typing then
+        self.drawTimer = C_Timer.NewTimer(variables.drawDelay, function()
+            self.drawTimer = nil
+            refreshView(self)
+        end)
+    else
+        refreshView(self)
+    end
     refreshHeader(self)
     private.RefreshItemLanes()
 end
@@ -657,7 +677,7 @@ local update = function(self, key, apply)
     if not reminder then return end
     record(self, key and key .. tostring(reminder))
     apply(reminder)
-    changed(self)
+    changed(self, key ~= nil)
 end
 
 ---@param self AtTimingsEditorDataFrame
@@ -1611,7 +1631,7 @@ local addBasics = function(self, reminder)
         setTag(text)
     end)
     addEditBox(self, "EditorStays", tostring(reminder.CombatTimeDelay or 0), function(text)
-        update(self, "stays", function(r) r.CombatTimeDelay = tonumber(text) or 0 end)
+        update(self, "stays", function(r) r.CombatTimeDelay = math.min(tonumber(text) or 0, variables.maxTime) end)
     end, "ReminderDelayDescription")
     addEditBox(self, "EditorShowAfter", tostring(reminder.StartTimerAfter or 0), function(text)
         update(self, "showAfter", function(r) r.StartTimerAfter = tonumber(text) or 0 end)
@@ -1631,6 +1651,7 @@ local openItemLanes = function(self)
         source = isRule and private.manager.SOURCES.BigWigs or private.manager.SOURCES.Reminder,
         -- "Shows on" and glow edited as the lanes' unchanged look show here again, as does which of them sections override
         edit = function(apply, own)
+            if self.selected ~= reminder then return end
             update(self, not own and "lanes" or nil, apply)
             ShowInspector(self)
         end,
@@ -1793,7 +1814,7 @@ local previewSound = function(value)
         StopSound(soundPreviewHandle)
         soundPreviewHandle = nil
     end
-    if value ~= NONE then
+    if value ~= NO_SOUND then
         local soundFile = SharedMedia:Fetch("sound", value, true)
         if soundFile then
             local _, handle = PlaySoundFile(soundFile, "Master")
@@ -1836,18 +1857,15 @@ local addSound = function(self, reminder)
             update(self, "spoken", function(r) r.TTS = text ~= "" and text or true end)
         end, "EditorSpokenTextDescription")
     end
-    local soundList, soundOrder = { [NONE] = L("EditorNone") }, { NONE }
-    for _, name in ipairs(SharedMedia:List("sound")) do
-        soundList[name] = name
-        table.insert(soundOrder, name)
-    end
-    local sound = addDropdown(self, "EditorSound", soundList, soundOrder)
-    sound:SetItemPreview(previewSound, NONE)
-    sound:SetValue(reminder.sound and soundList[reminder.sound] and reminder.sound or NONE)
+    local sound = AceGUI:Create("AtMediaPicker")
+    sound:SetMediaType("sound")
+    sound:SetItemPreview(previewSound, NO_SOUND)
+    sound:SetValue(reminder.sound and SharedMedia:IsValid("sound", reminder.sound) and reminder.sound or NO_SOUND)
+    addRow(self, "EditorSound", sound)
     sound:SetCallback("OnValueChanged", function(_, _, value)
         previewSound(value)
         local hadSound = reminder.sound ~= nil
-        update(self, nil, function(r) r.sound = value ~= NONE and value or nil end)
+        update(self, nil, function(r) r.sound = value ~= NO_SOUND and value or nil end)
         if hadSound ~= (reminder.sound ~= nil) then
             ShowInspector(self)
         end
@@ -2161,6 +2179,7 @@ end
 
 ---@param self AtTimingsEditorDataFrame
 local function OnRelease(self)
+    cancelDraw(self)
     private.HideAutoComplete()
     private.CloseItemLanes()
     private.CloseGlowSelection()

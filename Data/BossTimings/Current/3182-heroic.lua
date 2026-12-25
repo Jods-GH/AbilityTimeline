@@ -5,72 +5,68 @@
 local _, private = ...
 private.BossTimings = private.BossTimings or {}
 private.BossTimings[3182] = private.BossTimings[3182] or {}
-private.BossTimings[3182]["heroic"] = {
+private.BossTimings[3182]["heroic"] = function() return {
 ["schemaVersion"] = 2,
 ["source"] = "Warcraft Logs",
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 3,
-["captureDigest"] = "8eabf592b13cd1c4961b127055dd3b7e6fcbb2afd883e0f8e1bbe39b69364138",
+["captureDigest"] = "84b53447d770e65bff6a2ac04f03bc920d39460af04b9c065ab55e90f3b8e0b0",
 ["stages"] = {
 [1] = {
-["duration"] = 46.777,
+["duration"] = 52.394,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 240387,
 ["spellId"] = 1242515,
 ["name"] = "Voidlight Convergence",
 ["occurrence"] = 1,
-["time"] = 1.1115,
-["minTime"] = 0.953,
+["time"] = 1.087,
+["minTime"] = 0.813,
 ["maxTime"] = 1.588,
-["medianTime"] = 1.1115,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240387,
 ["spellId"] = 1261217,
 ["name"] = "Light Edict",
 ["occurrence"] = 1,
-["time"] = 24.076,
-["minTime"] = 23.976,
-["maxTime"] = 24.615,
-["medianTime"] = 24.076,
-["sampleCount"] = 5
+["time"] = 24.113,
+["minTime"] = 23.835,
+["maxTime"] = 42.337,
+["sampleCount"] = 16
 },
 {
 ["npcId"] = 240387,
 ["spellId"] = 1261218,
 ["name"] = "Void Edict",
 ["occurrence"] = 1,
-["time"] = 24.351,
-["minTime"] = 23.926,
-["maxTime"] = 42.063,
-["medianTime"] = 24.351,
-["sampleCount"] = 5
+["time"] = 24.423,
+["minTime"] = 23.798,
+["maxTime"] = 42.571,
+["sampleCount"] = 18
 },
 {
 ["npcId"] = 240387,
 ["spellId"] = 1246709,
 ["name"] = "Death Drop",
 ["occurrence"] = 1,
-["time"] = 46.1745,
+["time"] = 51.814,
 ["minTime"] = 25.361,
-["maxTime"] = 52.422,
-["medianTime"] = 46.1745,
-["sampleCount"] = 10
+["maxTime"] = 58.567,
+["sampleCount"] = 25
 }
 }
 },
 [2] = {
 ["duration"] = 37.07,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -81,8 +77,7 @@ private.BossTimings[3182]["heroic"] = {
 ["time"] = 0,
 ["minTime"] = 0,
 ["maxTime"] = 0,
-["medianTime"] = 0,
-["sampleCount"] = 10
+["sampleCount"] = 25
 }
 }
 }
@@ -91,4 +86,4 @@ private.BossTimings[3182]["heroic"] = {
 ["hotfix"] = {
 
 }
-}
+} end

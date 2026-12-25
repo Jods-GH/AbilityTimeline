@@ -282,6 +282,7 @@ local function colorValue(value)
     return type(value) == "table" and finite(value.r) and finite(value.g) and finite(value.b) and
         (value.a == nil or finite(value.a))
 end
+Countdown.IsColor = colorValue
 
 local values = {
     shown = function(value) return type(value) == "boolean" end,
@@ -327,19 +328,23 @@ function Countdown.CleanChanges(changes)
     if #clean > 0 then return clean end
 end
 
+-- these run for every shown timer on every frame, so they create no functions or tables
+local function applies(change, context, skip, display)
+    if context.previewChange and context.previewChange.id == change.id then change = context.previewChange end
+    return change.id ~= skip and (not change.displays or change.displays[display]) and
+        context.remaining <= change.start and (not change.exclusiveStart or context.remaining < change.start) and
+        (not change.finish or context.remaining > change.finish) and Countdown.Match(change.selection, context) == true and change
+end
+
 local function choose(list, context, skip, display)
-    if not finite(context.remaining) then return end
-    local function applies(change)
-        if context.previewChange and context.previewChange.id == change.id then change = context.previewChange end
-        return change.id ~= skip and (not change.displays or change.displays[display]) and
-            context.remaining <= change.start and (not change.exclusiveStart or context.remaining < change.start) and
-            (not change.finish or context.remaining > change.finish) and Countdown.Match(change.selection, context) == true and change
-    end
-    for _, entry in ipairs(list or {}) do
-        local change = applies(entry.change)
+    if not list or not finite(context.remaining) then return end
+    for _, entry in ipairs(list) do
+        local change = applies(entry.change, context, skip, display)
         local yields = false
-        for _, other in ipairs(change and change.yields and list or {}) do
-            if change.yields[other.change.id] and applies(other.change) then yields = true; break end
+        if change and change.yields then
+            for _, other in ipairs(list) do
+                if change.yields[other.change.id] and applies(other.change, context, skip, display) then yields = true; break end
+            end
         end
         if change and not yields then return change end
     end
@@ -413,20 +418,21 @@ function Countdown.Resolve(display, context, result, origins, skip)
     return result, origins
 end
 
+local function roundTo(number, rounding)
+    return rounding == "down" and math.floor(number) or rounding == "nearest" and math.floor(number + 0.5) or math.ceil(number)
+end
+
 function Countdown.Format(remaining, style)
     if not finite(remaining) or remaining <= 0 then return "" end
     local precision = math.max(0, math.min(3, math.floor(tonumber(style.precision) or 0)))
     local mode, rounding = style.format or "seconds", style.rounding or "up"
-    local function round(number)
-        return rounding == "down" and math.floor(number) or rounding == "nearest" and math.floor(number + 0.5) or math.ceil(number)
-    end
-    if mode == "minutes" then return string.format(private.getLocalisation("CountdownMinutes"), round(remaining / 60)) end
+    if mode == "minutes" then return string.format(private.getLocalisation("CountdownMinutes"), roundTo(remaining / 60, rounding)) end
     local factor = 10 ^ precision
     local scaled = remaining * factor
     -- only floating point noise at a whole display step is compensated
     local nearest = math.floor(scaled + 0.5)
     if nearest > 0 and math.abs(scaled - nearest) < 0.0000001 then scaled = nearest end
-    local value = round(scaled) / factor
+    local value = roundTo(scaled, rounding) / factor
     local format = "%0." .. precision .. "f"
     if (mode == "clock" or mode == "units") and value >= 60 then
         local minutes = math.floor(value / 60)
@@ -451,6 +457,8 @@ function Countdown.ConfigureFont(region, display, spec)
     size = own and own > 0 and own or size * (display == "BigIcon" and (style.BigIconScale or 2) or 1)
     region.atCountdownFont = { path = path, size = size, flags = flags }
     region.atCountdownSize = nil
+    -- the font brought its own color
+    region.atCountdownRed = nil
 end
 
 function Countdown.Context(frame, remaining, info, state)
@@ -482,7 +490,11 @@ function Countdown.Apply(frame, region, display, remaining, info, state)
     end
     local color = style.color or Countdown.BaseColor(display)
     region.atCountdownColor = color
-    region:SetTextColor(private.ThemeApply.Color(color))
+    local r, g, b, a = private.ThemeApply.Color(color)
+    if r ~= region.atCountdownRed or g ~= region.atCountdownGreen or b ~= region.atCountdownBlue or a ~= region.atCountdownAlpha then
+        region:SetTextColor(r, g, b, a)
+        region.atCountdownRed, region.atCountdownGreen, region.atCountdownBlue, region.atCountdownAlpha = r, g, b, a
+    end
     if style.glow and remaining > 0 and state ~= private.manager.STATES.Queued and
         (not frame.countdownPreview or frame:IsVisible()) then
         local duration = remaining
@@ -516,6 +528,7 @@ function Countdown.Reset(frame, region)
     frame.atShownDimmed = nil
     private.ThemeApply.ResetDuration(frame)
     region.atCountdownFont, region.atCountdownSize, region.atCountdownText, region.atCountdownColor = nil, nil, nil, nil
+    region.atCountdownRed = nil
 end
 
 Countdown.Generation = function() return generation end

@@ -5,7 +5,7 @@
 local _, private = ...
 private.BossTimings = private.BossTimings or {}
 private.BossTimings[1118] = private.BossTimings[1118] or {}
-private.BossTimings[1118]["normal"] = {
+private.BossTimings[1118]["normal"] = function() return {
 ["schemaVersion"] = 2,
 ["source"] = "Warcraft Logs",
 ["eventType"] = "cast",
@@ -29,7 +29,6 @@ private.BossTimings[1118]["normal"] = {
 ["time"] = 100.534,
 ["minTime"] = 30.394,
 ["maxTime"] = 128.535,
-["medianTime"] = 100.534,
 ["sampleCount"] = 5
 },
 {
@@ -40,7 +39,6 @@ private.BossTimings[1118]["normal"] = {
 ["time"] = 101.719,
 ["minTime"] = 31.627,
 ["maxTime"] = 129.753,
-["medianTime"] = 101.719,
 ["sampleCount"] = 5
 },
 {
@@ -51,7 +49,6 @@ private.BossTimings[1118]["normal"] = {
 ["time"] = 102.95,
 ["minTime"] = 32.824,
 ["maxTime"] = 130.975,
-["medianTime"] = 102.95,
 ["sampleCount"] = 5
 },
 {
@@ -62,7 +59,6 @@ private.BossTimings[1118]["normal"] = {
 ["time"] = 134.6385,
 ["minTime"] = 126.651,
 ["maxTime"] = 137.17,
-["medianTime"] = 134.6385,
 ["sampleCount"] = 10
 }
 }
@@ -72,4 +68,4 @@ private.BossTimings[1118]["normal"] = {
 ["hotfix"] = {
 
 }
-}
+} end

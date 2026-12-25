@@ -1229,6 +1229,11 @@ local createWindow = function()
         window.frame:SetScript("OnGamePadButtonDown", onGamePadButton)
     end
     window.frame:HookScript("OnHide", function()
+        -- still shown while only the whole UI is hidden (Alt-Z)
+        if window.frame:IsShown() then return end
+        if searchTimer then
+            searchTimer:Cancel()
+        end
         gamePadFocus = false
         gamePadMode = nil
         if gamePadRing then
@@ -1331,7 +1336,7 @@ private.openSettings = function(key)
     if not window then
         createWindow()
     end
-    if EditModeManagerFrame and EditModeManagerFrame:IsShown() then
+    if EditModeManagerFrame and EditModeManagerFrame:IsShown() and not InCombatLockdown() then
         wasEditModeOpen = true
         HideUIPanel(EditModeManagerFrame)
     end

@@ -139,6 +139,26 @@ class NamedEventTests(unittest.TestCase):
             core.capture_fight(self.client(FakeWcl(item, [events])), 'synthetic', 1)
         self.assertNotIn(PLAYER, self.files())
 
+    def test_casts_started_by_unclassified_npcs_do_not_reject_the_kill(self):
+        item = rich_sample()
+        events = named(item)
+        tear = {'name': 'Dark Tear', 'id': 9, 'guid': 249478, 'type': 'Unknown', 'icon': 'x'}
+        events.append({'timestamp': 15000, 'type': 'begincast', 'source': tear, 'ability': {'name': 'Void Rupture', 'guid': 1261249}})
+        result = core.capture_fight(self.client(FakeWcl(item, [events])), 'synthetic', 1)
+        for actor_filter in core.ACTOR_FILTERS:
+            target = dict(core.PILOT, name='Storm Adept')
+            self.assertEqual(core.normalize(result, target, actor_filter=actor_filter),
+                             core.normalize(item, target, actor_filter=actor_filter))
+
+    def test_finished_casts_of_unclassified_sources_raise(self):
+        item = rich_sample()
+        events = named(item)
+        events.append({'timestamp': 15000, 'type': 'cast', 'ability': {'name': 'Moonfire', 'guid': 8921},
+                       'source': {'name': PLAYER, 'id': 9, 'guid': 98717481, 'type': 'Unknown'}})
+        with self.assertRaisesRegex(ValueError, 'source type.*Unknown'):
+            core.capture_fight(self.client(FakeWcl(item, [events])), 'synthetic', 1)
+        self.assertNotIn(PLAYER, self.files())
+
     def test_the_pilot_client_converts_before_caching(self):
         client = core.Client(self.folder / 'cache', 10, 100)
         client.token, client.session = 'synthetic', FakeWcl(rich_sample())
