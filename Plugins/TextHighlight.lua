@@ -68,6 +68,14 @@ private.manager.RegisterCallback("AtTextHighlight", "EVENT_DISPLAY_START", funct
    end
 end)
 
+-- a boss timer rule can rename or color a timer that is already shown
+private.manager.RegisterCallback("AtTextHighlight", "EVENT_CHANGED", function(_, eventID)
+   local frame = textHighlights[eventID]
+   if frame then
+      frame:UpdateName(private.manager.getEventInfo(eventID))
+   end
+end)
+
 private.manager.RegisterCallback("AtTextHighlight", "EVENT_DISPLAYS_UPDATED", function()
    if textHighlightGroup:IsDirty() then textHighlightGroup:Layout() end
 end)

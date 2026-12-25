@@ -288,6 +288,9 @@ local refreshPreviews = function()
     for _, widget in ipairs(previews) do
         widget:ApplySettings()
     end
+    for _, widget in ipairs(private.HIGHLIGHT_TEXTS) do
+        widget:ApplySettings()
+    end
 end
 
 ---a checkbox of a profile setting that only changes the previews, e.g. "icon_settings.roleIcons"

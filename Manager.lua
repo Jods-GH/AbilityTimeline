@@ -416,6 +416,7 @@ private.manager.setEventOverrides = function(eventID, overrides)
    end
    event.customColor = overrides.customColor or event.customColor
    event.borderColor = overrides.borderColor or event.borderColor
+   private.manager.callbacks:Fire("EVENT_CHANGED", eventID)
 end
 
 private.manager.pauseEvent = function(eventID)

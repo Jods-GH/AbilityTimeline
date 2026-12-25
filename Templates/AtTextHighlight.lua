@@ -57,22 +57,40 @@ local function OnRelease(self)
 end
 
 
----comment
----@param self any
----@param remainingTime any
----@return unknown
-HandleTexts = function(widget, eventInfo, remainingDuration)
+---the name with its color and dispel icons, nothing of it changes while the timer counts down
+---@param widget AtTextHighlight
+---@param eventInfo table
+local UpdateName = function(widget, eventInfo)
     local frame = widget.frame
-    frame.atCountdownRemaining = remainingDuration
     local count = widget.frame.mergeCount or 1
     local name = count > 1 and string.format(private.getLocalisation("MultipleTimers"), count) or eventInfo.spellName
     frame.SpellName:SetText(string.format(private.getLocalisation("CountdownSpellPrefix"), name))
     if eventInfo.id then private.manager.SetEventIconTextures(eventInfo.id, 126, frame.dispellTypeIcons) end
     frame.dispellTypeTexture:SetShown(private.db.profile.highlight_text_settings.dispellIcons)
+    frame.SpellName:SetTextColor(private.ThemeApply.Color(private.GetElementStyle("TextHighlight").Text.Font.Color))
+    if count == 1 then
+        local color = private.manager.getEventColor(eventInfo.id, private.db.profile.highlight_text_settings.colorOrder)
+        if color then
+            frame.SpellName:SetTextColor(color.r, color.g, color.b)
+        end
+    end
+    -- the name's font can have changed as well, it is placed again
+    frame.atMeasureText = nil
+end
+
+---@param widget AtTextHighlight
+---@param eventInfo table
+---@param remainingDuration number
+local UpdateCountdown = function(widget, eventInfo, remainingDuration)
+    local frame = widget.frame
+    frame.atCountdownRemaining = remainingDuration
     private.CooldownText.Apply(frame, frame.CooldownText, "TextHighlight", remainingDuration, eventInfo)
     local font = frame.CooldownText.atCountdownFont
     if font then
-        if frame.atMeasureSize ~= frame.CooldownText.atCountdownSize or frame.atMeasurePath ~= font.path or frame.atMeasureFlags ~= font.flags then
+        local fontChanged = frame.atMeasureSize ~= frame.CooldownText.atCountdownSize or frame.atMeasurePath ~= font.path or frame.atMeasureFlags ~= font.flags
+        if not fontChanged and frame.atMeasureText == frame.CooldownText.atCountdownText then return end
+        frame.atMeasureText = frame.CooldownText.atCountdownText
+        if fontChanged then
             frame.CountdownMeasure:SetFont(font.path, frame.CooldownText.atCountdownSize, font.flags)
             frame.atMeasureSize, frame.atMeasurePath, frame.atMeasureFlags = frame.CooldownText.atCountdownSize, font.path, font.flags
         end
@@ -90,13 +108,14 @@ HandleTexts = function(widget, eventInfo, remainingDuration)
             if not frame.countdownPreview and private.refreshTextHighlightSize then private.refreshTextHighlightSize() end
         end
     end
-    frame.SpellName:SetTextColor(private.ThemeApply.Color(private.GetElementStyle("TextHighlight").Text.Font.Color))
-    if count == 1 then
-        local color = private.manager.getEventColor(eventInfo.id, private.db.profile.highlight_text_settings.colorOrder)
-        if color then
-            frame.SpellName:SetTextColor(color.r, color.g, color.b)
-        end
-    end
+end
+
+---@param widget AtTextHighlight
+---@param eventInfo table
+---@param remainingDuration number
+HandleTexts = function(widget, eventInfo, remainingDuration)
+    UpdateName(widget, eventInfo)
+    UpdateCountdown(widget, eventInfo, remainingDuration)
 end
 
 local SetMergedIcons = function(widget, members)
@@ -120,7 +139,7 @@ local SetEventInfo = function(widget, eventInfo, disableOnUpdate, deferDisplay)
         widget.frame:SetScript("OnUpdate", function(self)
             local remainingDuration = private.manager.getEventRemainingTime(widget.eventInfo.id)
             if remainingDuration and remainingDuration > 0 then
-                HandleTexts(widget, eventInfo, remainingDuration)
+                UpdateCountdown(widget, eventInfo, remainingDuration)
             end
         end)
     end
@@ -163,6 +182,7 @@ local function Constructor()
         SetMergedIcons = SetMergedIcons,
         eventInfo = {},
         HandleTexts = HandleTexts,
+        UpdateName = UpdateName,
         ApplySettings = ApplySettings,
     }
     private.RegisterThemed(widget)
