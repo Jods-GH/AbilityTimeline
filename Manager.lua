@@ -607,64 +607,75 @@ local updateMergedDisplayTimes = function()
    end
 end
 
+---@param eventID number
+---@param event table
+local updateEvent = function(eventID, event)
+   local state = private.manager.getEventState(eventID)
+   if not state or state == STATES.Finished or state == STATES.Canceled then
+      private.manager.removeEvent(eventID)
+   else
+      if state ~= event.state then
+         event.state = state
+         private.manager.callbacks:Fire("EVENT_STATE_CHANGED", eventID, state)
+      end
+      local remaining = private.manager.getEventRemainingTime(eventID)
+      if not event.hidden then
+         local allowed = event.info.allowedDisplays
+         local checkShown = private.CooldownText.HasShown(event.info)
+         for display, shouldDisplay in pairs(private.manager.displays) do
+            local merged = mergedDisplayTimes[display] and mergedDisplayTimes[display][eventID]
+            local ended = event.mergedDisplayEndRemaining and event.mergedDisplayEndRemaining[display]
+            local settingsKey = mergedDisplaySettings[display]
+            if ended and (not private.db.profile[settingsKey].merge_timers or remaining > ended) then
+               event.mergedDisplayEndRemaining[display] = nil
+               ended = nil
+            end
+            -- The first event may be removed before its slightly later partners. Do not restart their
+            -- display for the leftover fraction of the merge window; a timing extension can show it again.
+            if merged and state == STATES.Active and (merged.state ~= STATES.Active or merged.remaining <= 0) then
+               event.mergedDisplayEndRemaining = event.mergedDisplayEndRemaining or {}
+               event.mergedDisplayEndRemaining[display] = remaining
+               ended = remaining
+            end
+            local shown
+            if checkShown and COUNTDOWN_DISPLAYS[display] then
+               -- its own "Shows on" and sections at the time a merged display follows, its first timer's
+               event.countdownContext = event.countdownContext or {}
+               shown = private.CooldownText.Shown(COUNTDOWN_DISPLAYS[display], private.manager.GetCountdownContext(eventID,
+                  merged and merged.remaining or remaining, event.info, merged and merged.state or state,
+                  event.countdownContext, private.CooldownText.Required(event.info)))
+            end
+            -- "Shows on" of the countdown displays is the base of the shown lane, its own sections can override it
+            local isDisplayed = not ended and (COUNTDOWN_DISPLAYS[display] or not allowed or allowed[display] ~= false) and
+               shouldDisplay(event, merged and merged.remaining or remaining, merged and merged.state or state, shown) and
+               true or nil
+            if isDisplayed ~= event.displays[display] then
+               event.displays[display] = isDisplayed
+               private.manager.callbacks:Fire(isDisplayed and "EVENT_DISPLAY_START" or "EVENT_DISPLAY_STOP", eventID,
+                  display)
+            end
+         end
+         if event.lastRemaining and state == STATES.Active then
+            for _, time in ipairs(private.TIMELINE_TICKS) do
+               if event.lastRemaining > time and remaining <= time then
+                  private.manager.callbacks:Fire("EVENT_TICK", eventID, time)
+               end
+            end
+         end
+      end
+      event.lastRemaining = remaining
+   end
+end
+
 ticker:SetScript("OnUpdate", function()
    updateMergedDisplayTimes()
    private.manager.isUpdatingDisplays = true
    for eventID, event in pairs(activeTimers) do
-      local state = private.manager.getEventState(eventID)
-      if not state or state == STATES.Finished or state == STATES.Canceled then
+      -- an event with broken saved values is removed instead of stopping all others
+      local updated, err = pcall(updateEvent, eventID, event)
+      if not updated then
+         geterrorhandler()(err)
          private.manager.removeEvent(eventID)
-      else
-         if state ~= event.state then
-            event.state = state
-            private.manager.callbacks:Fire("EVENT_STATE_CHANGED", eventID, state)
-         end
-         local remaining = private.manager.getEventRemainingTime(eventID)
-         if not event.hidden then
-            local allowed = event.info.allowedDisplays
-            local checkShown = private.CooldownText.HasShown(event.info)
-            for display, shouldDisplay in pairs(private.manager.displays) do
-               local merged = mergedDisplayTimes[display] and mergedDisplayTimes[display][eventID]
-               local ended = event.mergedDisplayEndRemaining and event.mergedDisplayEndRemaining[display]
-               local settingsKey = mergedDisplaySettings[display]
-               if ended and (not private.db.profile[settingsKey].merge_timers or remaining > ended) then
-                  event.mergedDisplayEndRemaining[display] = nil
-                  ended = nil
-               end
-               -- The first event may be removed before its slightly later partners. Do not restart their
-               -- display for the leftover fraction of the merge window; a timing extension can show it again.
-               if merged and state == STATES.Active and (merged.state ~= STATES.Active or merged.remaining <= 0) then
-                  event.mergedDisplayEndRemaining = event.mergedDisplayEndRemaining or {}
-                  event.mergedDisplayEndRemaining[display] = remaining
-                  ended = remaining
-               end
-               local shown
-               if checkShown and COUNTDOWN_DISPLAYS[display] then
-                  -- its own "Shows on" and sections at the time a merged display follows, its first timer's
-                  event.countdownContext = event.countdownContext or {}
-                  shown = private.CooldownText.Shown(COUNTDOWN_DISPLAYS[display], private.manager.GetCountdownContext(eventID,
-                     merged and merged.remaining or remaining, event.info, merged and merged.state or state,
-                     event.countdownContext, private.CooldownText.Required(event.info)))
-               end
-               -- "Shows on" of the countdown displays is the base of the shown lane, its own sections can override it
-               local isDisplayed = not ended and (COUNTDOWN_DISPLAYS[display] or not allowed or allowed[display] ~= false) and
-                  shouldDisplay(event, merged and merged.remaining or remaining, merged and merged.state or state, shown) and
-                  true or nil
-               if isDisplayed ~= event.displays[display] then
-                  event.displays[display] = isDisplayed
-                  private.manager.callbacks:Fire(isDisplayed and "EVENT_DISPLAY_START" or "EVENT_DISPLAY_STOP", eventID,
-                     display)
-               end
-            end
-            if event.lastRemaining and state == STATES.Active then
-               for _, time in ipairs(private.TIMELINE_TICKS) do
-                  if event.lastRemaining > time and remaining <= time then
-                     private.manager.callbacks:Fire("EVENT_TICK", eventID, time)
-                  end
-               end
-            end
-         end
-         event.lastRemaining = remaining
       end
    end
    private.manager.isUpdatingDisplays = nil

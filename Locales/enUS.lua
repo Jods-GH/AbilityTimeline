@@ -320,6 +320,7 @@ if L then
     L["ImportMergeMode"] = "Keep my other reminders"
     L["ImportMergeModeDescription"] = "Adds the imported reminders and boss timers to the ones you have, the same ones are updated. Off, they replace all of them."
     L["ImportError"] = "Import failed: %s"
+    L["ImportTooLarge"] = "This import is too large."
     L["ImportPreviewEmpty"] = "Paste a Better Timeline, Viserio, MRT or JSON export above."
     L["ImportNewerVersion"] = "These reminders were made with a newer version of Better Timeline and can't be imported. Update Better Timeline to import them."
     L["ReminderRequestTimeout"] = "%s has not sent the reminders, they could not be imported. They may not be shared anymore, ask them to send the reminders to the group chat again."

@@ -282,6 +282,7 @@ local function colorValue(value)
     return type(value) == "table" and finite(value.r) and finite(value.g) and finite(value.b) and
         (value.a == nil or finite(value.a))
 end
+Countdown.IsColor = colorValue
 
 local values = {
     shown = function(value) return type(value) == "boolean" end,

@@ -30,7 +30,7 @@ end
 ---@param item table
 ---@return table|nil
 private.GetUsedColor = function(item)
-    return item.useColor ~= false and item.color or nil
+    return item.useColor ~= false and type(item.color) == "table" and item.color or nil
 end
 
 ---a reminder's or boss timer rule's speech (true for its text or a text to speak), kept unused while useTTS is false
@@ -87,7 +87,7 @@ local addReminder = function(reminder)
         customColor = color,
         borderColor = color,
         allowedDisplays = reminder.displays,
-        countdown = reminder.countdown,
+        countdown = tonumber(reminder.countdown),
         glow = reminder.glow,
         -- glowWhen "close" glows only below the big icon's threshold, "custom" while its timer selection matches
         glowAlways = reminder.glow ~= nil and reminder.glowWhen ~= "close" and reminder.glowWhen ~= "custom" or nil,
