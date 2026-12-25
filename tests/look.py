@@ -89,7 +89,8 @@ def main() -> int:
     parser.add_argument("--period", choices=["Morning", "Midday", "Evening", "Night"], help="time of day of weather themes")
     parser.add_argument("--client", choices=["retail", *CLIENTS], default="retail", help="the game client to simulate")
     parser.add_argument("--no-game", action="store_true", help="without the installed game's icons and fonts")
-    parser.add_argument("--jobs", type=int, default=3, help="simulators running at once")
+    parser.add_argument("--jobs", type=int, default=1,
+                        help="simulators running at once, they often hang forever with more than one")
     parser.add_argument("--addon", type=Path, default=simulator.ROOT, help="the addon's folder, with its libraries")
     options = parser.parse_args()
     addon = options.addon.resolve()

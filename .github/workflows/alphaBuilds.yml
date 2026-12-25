@@ -73,32 +73,6 @@ jobs:
           name: simulator-output
           path: work/sim/*.log
 
-  # what every theme looks like, to look through. "release" doesn't wait for them, and nothing fails because of them
-  pictures:
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    steps:
-      - name: Clone project
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-
-      # the libraries players get, without uploading anything
-      - name: Download libraries
-        uses: BigWigsMods/packager@v2
-        with:
-          args: -d -z
-
-      - name: Take pictures
-        run: python3 tests/look.py all --no-game --addon .release/AbilityTimeline
-
-      - name: Keep the pictures
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: pictures
-          path: work/look/*.png
-
   # "release" is a job, you can name it anything you want
   release:
     needs: [checks, simulator]
