@@ -1941,6 +1941,62 @@
       "revision": 1,
       "status": "partial",
       "apiHost": "forever.warcraftlogs.com"
+    },
+    "3484-normal": {
+      "version": "e492384781ccf9b5bf06a21d9d33cf6f67855a4922b2ca8a967da76bb6fd013b",
+      "sampleCount": 25,
+      "completedAt": 1798216876.378078,
+      "revision": 1,
+      "status": "partial",
+      "apiHost": "forever.warcraftlogs.com"
+    },
+    "3489-normal": {
+      "version": "95d17e1d49b369efa0e6e0a7b6e550a2baa00a7b41c19b874de3c54a68b5dd8d",
+      "sampleCount": 25,
+      "completedAt": 1798216927.330411,
+      "revision": 1,
+      "status": "partial",
+      "apiHost": "forever.warcraftlogs.com"
+    },
+    "3486-normal": {
+      "version": "d4d591e1f7f8a1f3e0a906196c378af996b2d760eb144765c67f83105f258d7f",
+      "sampleCount": 25,
+      "completedAt": 1798216978.3281393,
+      "revision": 1,
+      "status": "partial",
+      "apiHost": "forever.warcraftlogs.com"
+    },
+    "3485-normal": {
+      "version": "ed6db9e9e3981a045961e06518f07da1fb27bd6a0a255a98c9a1cb447f540690",
+      "sampleCount": 25,
+      "completedAt": 1798217029.419967,
+      "revision": 1,
+      "status": "partial",
+      "apiHost": "forever.warcraftlogs.com"
+    },
+    "3487-normal": {
+      "version": "cc8df055810c0f22e25e4142bced4d443a68be612643a2ddc49bb02113d5b784",
+      "sampleCount": 25,
+      "completedAt": 1798217080.3990335,
+      "revision": 1,
+      "status": "partial",
+      "apiHost": "forever.warcraftlogs.com"
+    },
+    "3490-normal": {
+      "version": "2b8920b44d1f1bac5451a4105cc5e8115ab8658e7609f354f656b926c5bfeede",
+      "sampleCount": 25,
+      "completedAt": 1798217131.4755385,
+      "revision": 1,
+      "status": "partial",
+      "apiHost": "forever.warcraftlogs.com"
+    },
+    "3488-normal": {
+      "version": "2793668d03875fd9ba18558eb71ba4b730ffa29328ec5ee5a2f67a518abba2cd",
+      "sampleCount": 25,
+      "completedAt": 1798217184.5730276,
+      "revision": 1,
+      "status": "partial",
+      "apiHost": "forever.warcraftlogs.com"
     }
   }
 }
