@@ -178,6 +178,8 @@ end
 
 ---@param self AtBigIcon
 local function OnAcquire(self)
+	-- a preview of the settings can have used it before
+	self.frame:SetParent(private.BIGICON_FRAME.frame)
 	ApplySettings(self)
 end
 

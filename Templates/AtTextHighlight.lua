@@ -40,6 +40,8 @@ end
 
 ---@param self AtTextHighlight
 local function OnAcquire(self)
+    -- a preview of the settings can have used it before
+    self.frame:SetParent(private.TEXT_HIGHLIGHT_FRAME.frame)
     ApplySettings(self)
 end
 

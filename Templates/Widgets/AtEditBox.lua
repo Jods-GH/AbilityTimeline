@@ -13,14 +13,15 @@ local hookField = function(editbox, field)
     ThemedWidgets.HookHover(editbox, field, function()
         ThemedWidgets.DrawField(field)
     end)
+    -- tweened by the edit box, the field's own tween is its hover
     editbox:HookScript("OnEditFocusGained", function()
-        private.TweenMotion(field, "Hover", field.focus or 0, 1, function(progress)
+        private.TweenMotion(editbox, "Hover", field.focus or 0, 1, function(progress)
             field.focus = progress
             ThemedWidgets.DrawField(field)
         end)
     end)
     editbox:HookScript("OnEditFocusLost", function()
-        private.TweenMotion(field, "Hover", field.focus or 1, 0, function(progress)
+        private.TweenMotion(editbox, "Hover", field.focus or 1, 0, function(progress)
             field.focus = progress
             ThemedWidgets.DrawField(field)
         end)

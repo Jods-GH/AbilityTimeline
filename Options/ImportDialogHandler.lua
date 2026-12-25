@@ -273,7 +273,8 @@ private.showExportDialog = function(encounterID, difficulty)
     hint:SetText(L("ExportCopyHint"))
     dialog:AddChild(hint)
 
-    local encounterName = EJ_GetEncounterInfo and EJ_GetEncounterInfo(encounterID) or ""
+    local encounter = private.GetEncounterInfo(encounterID)
+    local encounterName = encounter and encounter.name or ""
     local buttons = {}
     local show = function(format)
         private.db.profile.exportFormat = format

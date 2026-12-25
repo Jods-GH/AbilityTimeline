@@ -1630,6 +1630,7 @@ local openItemLanes = function(self)
         source = isRule and private.manager.SOURCES.BigWigs or private.manager.SOURCES.Reminder,
         -- "Shows on" and glow edited as the lanes' unchanged look show here again, as does which of them sections override
         edit = function(apply, own)
+            if self.selected ~= reminder then return end
             update(self, not own and "lanes" or nil, apply)
             ShowInspector(self)
         end,
