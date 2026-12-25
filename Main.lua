@@ -420,6 +420,32 @@ local function checkLoginPrompts()
     })
 end
 
+---sets the do not disturb message, a status the player set themselves is kept
+---@param message string
+---@param ... any values for the message's format
+local function setBusy(message, ...)
+    if InChatMessagingLockdown() or not private.db.profile.enableDNDMessage then return end
+    if UnitIsDND("player") and not private.db.char.dndActive then return end
+    C_ChatInfo.SendChatMessage(message:format(...), "DND")
+    private.db.char.dndActive = true
+end
+
+---clears the message of setBusy, during chat lockdown it stays for clearBusyWhenIdle
+local function clearBusy()
+    if InChatMessagingLockdown() or not private.db.char.dndActive then return end
+    -- an empty message turns the status on when it is off
+    if UnitIsDND("player") then
+        C_ChatInfo.SendChatMessage("", "DND")
+    end
+    private.db.char.dndActive = nil
+end
+
+---clears a message that could not be cleared when the encounter or key ended
+local function clearBusyWhenIdle()
+    if IsEncounterInProgress() or (private.isRetail and C_ChallengeMode.IsChallengeModeActive()) then return end
+    clearBusy()
+end
+
 function AbilityTimeline:PLAYER_ENTERING_WORLD(event, isInitialLogin, isReloadingUi)
     if isInitialLogin or isReloadingUi then
         local breakTimer = private.db.global.breakTimer
@@ -442,6 +468,7 @@ function AbilityTimeline:PLAYER_ENTERING_WORLD(event, isInitialLogin, isReloadin
         -- Blizzard closes Escape-dismissable windows during PLAYER_ENTERING_WORLD.
         C_Timer.After(0, private.restoreOpenWindows)
     end
+    clearBusyWhenIdle()
 end
 
 function AbilityTimeline:ENCOUNTER_START(event, encounterID, encounterName, difficultyID, groupSize, playerDifficultyID)
@@ -453,12 +480,8 @@ function AbilityTimeline:ENCOUNTER_START(event, encounterID, encounterName, diff
         encounterName = encounterName,
     }
 
-    if not InChatMessagingLockdown() and private.db.profile.enableDNDMessage then
-        local name, groupType, isHeroic, isChallengeMode, displayHeroic, displayMythic, toggleDifficultyID, isLFR, minPlayers, maxPlayers =
-        GetDifficultyInfo(difficultyID)
-        private.db.global.active = true
-        C_ChatInfo.SendChatMessage(private.getLocalisation("CurrentlyBusyInEncounter"):format(encounterName, name), "DND")
-    end
+    local name = GetDifficultyInfo(difficultyID)
+    setBusy(private.getLocalisation("CurrentlyBusyInEncounter"), encounterName, name)
 
     local difficulty = private.GetDifficultyKey(difficultyID)
     private.createReminders(encounterID, difficulty)
@@ -475,19 +498,12 @@ function AbilityTimeline:ENCOUNTER_END(event, encounterID, encounterName, diffic
     if private.db.profile.disableAllOnEncounterEnd then
         private.manager.removeAllEvents(private.manager.SOURCES.Reminder)
     end
-    C_Timer.After(1, function() -- since for some reason encounter end fires before combat lockdown is over we delay
-        if not InChatMessagingLockdown() and private.db.profile.enableDNDMessage then
-            if private.db.global.active then
-                C_ChatInfo.SendChatMessage("", "DND") -- clear dnd message
-                private.db.global.active = false
-            end
-        end
-    end
-    )
+    C_Timer.After(1, clearBusy) -- since for some reason encounter end fires before combat lockdown is over we delay
 end
 
 function AbilityTimeline:PLAYER_REGEN_ENABLED()
     checkLoginPrompts()
+    clearBusyWhenIdle()
 end
 
 function AbilityTimeline:PLAYER_SPECIALIZATION_CHANGED(event, unit)
@@ -646,33 +662,27 @@ function AbilityTimeline:CHAT_MSG_ADDON(event, prefix, message, channel, sender)
 end
 
 function AbilityTimeline:CHALLENGE_MODE_RESET(event, mapID)
-    if not InChatMessagingLockdown() and private.db.profile.enableDNDMessage and private.db.global.active then
-        C_ChatInfo.SendChatMessage(private.getLocalisation("CurrentlyDoingMplusKeyFallback"), "DND")
-        private.db.global.active = false
-    end
+    clearBusy()
 end
 
 function AbilityTimeline:CHALLENGE_MODE_START()
-    if not InChatMessagingLockdown() and private.db.profile.enableDNDMessage then
-        local message = private.getLocalisation("CurrentlyDoingMplusKeyFallback")
-        local activeKeystoneLevel, activeAffixIDs, wasActiveKeystoneCharged = C_ChallengeMode.GetActiveKeystoneInfo()
-        local challengeMapID = C_ChallengeMode.GetActiveChallengeMapID()
-        if challengeMapID then
-            local name, id, timeLimit, texture, backgroundTexture, mapID = C_ChallengeMode.GetMapUIInfo(challengeMapID)
-            if name and timeLimit then
-                local calenderTime = C_DateAndTime.GetCurrentCalendarTime()
-                local adjustedTime = C_DateAndTime.AdjustTimeByMinutes(calenderTime, timeLimit / 60)
-                local timeToDisplay = adjustedTime.hour .. ":" .. (adjustedTime.minute)
-                message = private.getLocalisation("CurrentlyDoingMplusKey"):format(activeKeystoneLevel, name,
-                    timeToDisplay)
-            end
+    local activeKeystoneLevel, activeAffixIDs, wasActiveKeystoneCharged = C_ChallengeMode.GetActiveKeystoneInfo()
+    local challengeMapID = C_ChallengeMode.GetActiveChallengeMapID()
+    if challengeMapID then
+        local name, id, timeLimit, texture, backgroundTexture, mapID = C_ChallengeMode.GetMapUIInfo(challengeMapID)
+        if name and timeLimit then
+            local calenderTime = C_DateAndTime.GetCurrentCalendarTime()
+            local adjustedTime = C_DateAndTime.AdjustTimeByMinutes(calenderTime, timeLimit / 60)
+            local timeToDisplay = adjustedTime.hour .. ":" .. (adjustedTime.minute)
+            setBusy(private.getLocalisation("CurrentlyDoingMplusKey"), activeKeystoneLevel, name, timeToDisplay)
+            return
         end
-        C_ChatInfo.SendChatMessage(message, "DND")
-        private.db.global.active = true
     end
+    setBusy(private.getLocalisation("CurrentlyDoingMplusKeyFallback"))
 end
 
 function AbilityTimeline:CHALLENGE_MODE_COMPLETED()
+    clearBusy()
     if private.db.profile.enableKeyRerollTimer then
         local info = C_ChallengeMode.GetChallengeCompletionInfo()
         if not info or not info.onTime then
@@ -694,10 +704,6 @@ function AbilityTimeline:CHALLENGE_MODE_COMPLETED()
         private.Debug("Challenge mode completed Adding timer for key reroll: 5 minutes.")
         private.RerollKeyEventId = private.manager.addEvent(eventinfo)
     end
-    if private.db.profile.enableDNDMessage and private.db.global.active then
-        C_ChatInfo.SendChatMessage("", "DND")
-        private.db.global.active = false
-    end
 end
 
 -- TODO cancel the event if the player actually rerolls the key before the timer ends
@@ -706,8 +712,5 @@ function AbilityTimeline:ZONE_CHANGED_NEW_AREA()
         private.manager.removeEvent(private.RerollKeyEventId)
         private.RerollKeyEventId = nil
     end
-    if private.db.profile.enableDNDMessage and private.db.global.active and not InChatMessagingLockdown() then
-        C_ChatInfo.SendChatMessage("", "DND")
-        private.db.global.active = false
-    end
+    clearBusy()
 end
