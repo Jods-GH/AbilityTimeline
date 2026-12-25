@@ -1,0 +1,5 @@
+T.test("passes", function()
+    C_Timer.After(1, function() error("late") end)
+    T.step(2)
+end)
+T.finish()

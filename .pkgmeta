@@ -24,4 +24,8 @@ externals:
 ignore:
     - tools
     - docs
+    - tests
+    - work
+    - .luacheckrc
+    - .wowluarc.json
     - Data/BossTimings/collection.json

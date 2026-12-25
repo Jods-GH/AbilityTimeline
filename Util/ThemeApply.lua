@@ -786,7 +786,7 @@ end
 ---@param enter table|nil
 ---@param keepSize boolean|nil
 ---@param icon Texture|nil -- the texture a Ghost with Source "Icon" shows
----@param iconFile any -- the file icon shows
+---@param iconFile any|nil -- the file icon shows
 ThemeApply.PlayEnter = function(frame, enter, keepSize, icon, iconFile)
     if not enter or private.GetAnimationLevel() == private.ANIMATION_LEVELS.OFF then return end
     if not frame.AtEnterAnimation then
@@ -819,7 +819,7 @@ end
 ---@param frame Frame
 ---@param pulse table|nil
 ---@param icon Texture|nil -- the texture a Ghost with Source "Icon" shows
----@param iconFile any -- the file icon shows
+---@param iconFile any|nil -- the file icon shows
 ThemeApply.PlayPulse = function(frame, pulse, icon, iconFile)
     if not pulse or private.GetAnimationLevel() == private.ANIMATION_LEVELS.OFF then return end
     if not frame.AtPulse then

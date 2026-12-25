@@ -6,10 +6,10 @@ local L = private.getLocalisation
 
 -- the welcome tour: a callout walks through the settings window, Edit Mode, the Adventure Guide and the timings editor.
 -- Steps are { key, context (settings, editmode, journal or editor), page, prepare, target, targetOptional, anchor, side,
--- box, waitFor, advanceOn, isDone, skip, skipsAhead, onShow, onLeave, onNext }, their texts the localisations Tour<key>Title
--- and Tour<key>Text. target returns a frame or a list of them. A step out of its context or with none of its targets
--- shown is passed over, unless targetOptional. A step with waitFor goes on once the player did what it asks and its Next
--- skips it, advanceOn (an event or a list of them) goes on as Next does. Next reads "Skip Step" where it skips what the
+-- box, waitFor, advanceOn, isDone, skip, skipsAhead, onShow, onLeave, onNext, onBack }, their texts the localisations
+-- Tour<key>Title and Tour<key>Text. target returns a frame or a list of them. A step out of its context or with none of
+-- its targets shown is passed over, unless targetOptional. A step with waitFor goes on once the player did what it asks
+-- and its Next skips it, advanceOn (an event or a list of them) goes on as Next does. Next reads "Skip Step" where it skips what the
 -- step asks for: a waitFor without an onNext doing it, or skipsAhead when the following steps need it done
 local active = false
 local paused = false
@@ -515,6 +515,7 @@ local steps = {
         target = dialogFrame("EXPORT_DIALOG_WINDOW"),
         advanceOn = "exportClosed",
         onNext = function() private.EXPORT_DIALOG_WINDOW.closeButton:Click() end,
+        onBack = function() private.EXPORT_DIALOG_WINDOW.closeButton:Click() end,
     },
     { key = "EditorImport", context = "editor", target = editorPart("importButton"),
         waitFor = "importOpen", onNext = function() end },
@@ -524,6 +525,7 @@ local steps = {
         target = dialogFrame("IMPORT_DIALOG_WINDOW"),
         advanceOn = "importClosed",
         onNext = function() private.IMPORT_DIALOG_WINDOW.closeButton:Click() end,
+        onBack = function() private.IMPORT_DIALOG_WINDOW.closeButton:Click() end,
     },
     {
         key = "EditorCleanup",
@@ -623,6 +625,13 @@ end
 local showStep
 
 local back = function()
+    local step = steps[index]
+    if step.onBack then
+        -- closing a dialog would go on with the tour
+        showing = true
+        step.onBack()
+        showing = false
+    end
     showStep(index - 1, -1)
 end
 

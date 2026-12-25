@@ -84,7 +84,7 @@ function mergedMixin:Layout()
       if widget and not item.hiddenByLimit then
          if widget.frame.pendingEnter then
             widget.frame.pendingEnter = nil
-            self.playEnter(widget)
+            self.playEnter(widget) ---@diagnostic disable-line: cannot-call
          end
          widget.frame:Show()
       end

@@ -1101,7 +1101,8 @@ RefreshTimeline = function(self)
         label:SetText(row.name or displayTag(row.tag))
         local _, classFile
         if not row.isBoss then _, classFile = UnitClass(row.tag) end
-        local classColor = classFile and RAID_CLASS_COLORS[classFile]
+        -- the class of a group member is never secret, that of a tag like "target" can be
+        local classColor = not issecretvalue(classFile) and classFile and RAID_CLASS_COLORS[classFile]
         if classColor then
             label:SetTextColor(classColor.r, classColor.g, classColor.b)
         end
@@ -2139,7 +2140,7 @@ local function ApplySettings(self)
         ThemeApply.Solid(track.Thumb, ThemeApply.Color("Accent2", 0.8))
     end
     for _, text in ipairs({ self.canvas.Empty, self.inspectorPanel.Empty, self.help, self.lengthLabel,
-        self.inspectorPanel.Header.Where, self.rulesView.Empty }) do
+        self.bossFilterLabel, self.inspectorPanel.Header.Where, self.rulesView.Empty }) do
         ThemeApply.FontRole(text, "Muted")
     end
     ThemeApply.FontRole(self.inspectorPanel.Header.Title, "Heading")
@@ -2538,6 +2539,7 @@ local function Constructor()
     local bossFilterLabel = difficultyBar:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     bossFilterLabel:SetPoint("RIGHT", bossFilter.frame, "LEFT", -gap, 0)
     bossFilterLabel:SetText(L("EditorBossAbilities"))
+    widget.bossFilterLabel = bossFilterLabel
     bossFilter.frame:Show()
     bossFilter:SetCallback("OnValueChanged", function(_, _, spellId, checked)
         if isReplaying(widget) then private.stopReminderReplay() end

@@ -751,11 +751,25 @@ private.CheckThemeConditions = function()
     private.RefreshIntensityLevel(WEATHER_FADE)
 end
 
+---whether anything is left below node besides empty tables
+---@param node any
+---@return boolean
+local function hasValues(node)
+    if type(node) ~= "table" then
+        return node ~= nil
+    end
+    for _, value in pairs(node) do
+        if hasValues(value) then
+            return true
+        end
+    end
+    return false
+end
+
 ---@param key string|nil defaults to the current theme
 ---@return boolean
 private.HasThemeModifications = function(key)
-    local modifications = private.GetThemeSettings().modifications[key or private.GetCurrentThemeKey()]
-    return modifications ~= nil and next(modifications) ~= nil
+    return hasValues(private.GetThemeSettings().modifications[key or private.GetCurrentThemeKey()])
 end
 
 ---whether the player changed the value at path of the current theme
@@ -803,17 +817,21 @@ private.ResetThemeModifications = function(path)
         modifications[key] = nil
     elseif modifications[key] then
         local node = modifications[key]
-        local parent, last
+        local parents = {}
         for part in path:gmatch("[^%.]+") do
             if type(node) ~= "table" then
                 node = nil
                 break
             end
-            parent, last = node, part
+            table.insert(parents, { node = node, key = part })
             node = node[part]
         end
-        if parent and node ~= nil then
-            parent[last] = nil
+        if node ~= nil then
+            -- the tables above it go too once they are empty
+            for i = #parents, 1, -1 do
+                parents[i].node[parents[i].key] = nil
+                if next(parents[i].node) then break end
+            end
         end
     end
     private.RefreshTheme()

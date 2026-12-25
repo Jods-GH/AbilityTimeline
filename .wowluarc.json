@@ -1,0 +1,11 @@
+{
+    "ignore": ["Libs/", "tests/", "work/"],
+    "flavors": ["retail", "forever", "classic", "classic_era"],
+    "globals": {
+        "read": [
+            "AddOnSkins", "BigWigs", "BigWigsLoader", "DBM", "DBT", "DevTool", "EllesmereUI", "EllesmereUIDB",
+            "ElvUI", "EUI_CLIENT_BLOCKED", "GW2_ADDON"
+        ],
+        "write": ["AbilityTimeline_AddonCompartmentFunction"]
+    }
+}
