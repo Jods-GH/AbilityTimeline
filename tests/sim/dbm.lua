@@ -78,6 +78,23 @@ T.test("DBM's own setting to hide its bars comes back", function()
     T.eq(DBM.Options.HideDBMBars, false, "bars hidden by a player who shows them")
 end)
 
+T.test("hiding DBM's bars follows both settings", function()
+    local profile = P.db.profile
+    local bars, emphasised = profile.disableBossModsBars, profile.disableBossModsEmphasisedBars
+    for _, case in ipairs({ { true, true }, { true, false }, { false, true }, { true, true } }) do
+        profile.disableBossModsBars, profile.disableBossModsEmphasisedBars = case[1], case[2]
+        M.refreshBossModBars()
+        local name = (" with %s and %s"):format(tostring(case[1]), tostring(case[2]))
+        T.eq(DBT.Options.Alpha < 0.01, case[1], "bars hidden" .. name)
+        T.eq(DBT.Options.HugeAlpha < 0.01, case[2], "huge bars hidden" .. name)
+    end
+    profile.disableBossModsBars, profile.disableBossModsEmphasisedBars = false, false
+    M.refreshBossModBars()
+    T.eq(DBT.Options.Skin, "DBM", "skin with both shown")
+    profile.disableBossModsBars, profile.disableBossModsEmphasisedBars = bars, emphasised
+    M.refreshBossModBars()
+end)
+
 T.test("left out bars", function()
     T.eq(start("p1", "pull"), nil, "pull timer")
     DBM:FireEvent("DBM_TimerBegin", "t2", "Smash", 12, 136025, "cd", 1254530, 0, nil, false, false)

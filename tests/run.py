@@ -92,6 +92,12 @@ def report(case: Case, result: Result, repeats: int = 0) -> None:
 def run_cases(cases: list[Case], addon: Path, jobs: int) -> bool:
     success = True
     limited = []
+    # alone, the simulator often hangs forever while it takes a picture beside others
+    for case in [case for case in cases if case.file == rendering.SCENE]:
+        cases = [other for other in cases if other is not case]
+        result = run_case(case, addon)
+        report(case, result)
+        success = success and result.passed
     with ThreadPoolExecutor(jobs) as pool:
         for case, result in zip(cases, pool.map(lambda case: run_case(case, addon), cases)):
             if result.reason == simulator.TIME_LIMIT:

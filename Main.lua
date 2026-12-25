@@ -686,7 +686,7 @@ function AbilityTimeline:CHALLENGE_MODE_START()
         if name and timeLimit then
             local calenderTime = C_DateAndTime.GetCurrentCalendarTime()
             local adjustedTime = C_DateAndTime.AdjustTimeByMinutes(calenderTime, timeLimit / 60)
-            local timeToDisplay = adjustedTime.hour .. ":" .. (adjustedTime.minute)
+            local timeToDisplay = ("%d:%02d"):format(adjustedTime.hour, adjustedTime.minute)
             setBusy(private.getLocalisation("CurrentlyDoingMplusKey"), activeKeystoneLevel, name, timeToDisplay)
             return
         end

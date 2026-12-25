@@ -206,24 +206,20 @@ DBM:RegisterCallback("DBM_ResumeBlizzAPI", EnableBlizApi)
 
 local function refreshBars()
     if DBT and (private.db.profile.disableBossModsBars or private.db.profile.disableBossModsEmphasisedBars) then
-        if not DBT:GetSkins().Better_Timeline_Skin then
-            local skin = DBT:RegisterSkin("Better_Timeline_Skin")
-            skin.Options = {
-                HugeAlpha = private.db.profile.disableBossModsEmphasisedBars and 0.0001 or 1,
-                Alpha = private.db.profile.disableBossModsBars and 0.0001 or 1,
-                IconLeft = false,
-                IconRight = false,
-                InlineIcons = false,
-                Bar7CustomInline = false,
-                ClickThrough = true,
-                DisableRightClick = true,
-            }
-        end
-        if DBT:GetSkins().Better_Timeline_Skin then
-            private.Debug("Applying Better Timeline Skin to DBM bars to settings")
-            DBT:SetSkin("Better_Timeline_Skin")
-            DBT:Rearrange()
-        end
+        local skin = DBT:GetSkins().Better_Timeline_Skin or DBT:RegisterSkin("Better_Timeline_Skin")
+        skin.Options = {
+            HugeAlpha = private.db.profile.disableBossModsEmphasisedBars and 0.0001 or 1,
+            Alpha = private.db.profile.disableBossModsBars and 0.0001 or 1,
+            IconLeft = false,
+            IconRight = false,
+            InlineIcons = false,
+            Bar7CustomInline = false,
+            ClickThrough = true,
+            DisableRightClick = true,
+        }
+        private.Debug("Applying Better Timeline Skin to DBM bars to settings")
+        DBT:SetSkin("Better_Timeline_Skin")
+        DBT:Rearrange()
         if AddOnSkins and AddOnSkins[1]:CheckOption('DBM-Core') == true then
             assert(false, "Hiding DBM bars while AddonSkins skinning is turned on doesn't work pls either disable the DBM-Core option or the addon and try again")
         end
