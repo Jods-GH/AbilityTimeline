@@ -11,14 +11,14 @@ private.BossTimings[3176]["normal"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 3,
-["captureDigest"] = "a6dc498dafe74037cad346cc2f8c193e7f648ab1a97aae279e5676d11e8d4646",
+["captureDigest"] = "15285363e855192f61e81bfe50a05e79979a4247e8b6e36a6fa08683e67840ea",
 ["stages"] = {
 [1] = {
-["duration"] = 56.301,
+["duration"] = 67.502,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,77 +26,77 @@ private.BossTimings[3176]["normal"] = {
 ["spellId"] = 1249251,
 ["name"] = "Dark Upheaval",
 ["occurrence"] = 1,
-["time"] = 6.4955,
+["time"] = 6.502,
 ["minTime"] = 6.447,
 ["maxTime"] = 6.557,
-["medianTime"] = 6.4955,
-["sampleCount"] = 10
+["medianTime"] = 6.502,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1262776,
 ["name"] = "Shadow's Advance",
 ["occurrence"] = 1,
-["time"] = 15.0065,
+["time"] = 15.007,
 ["minTime"] = 14.924,
-["maxTime"] = 15.037,
-["medianTime"] = 15.0065,
-["sampleCount"] = 10
+["maxTime"] = 15.075,
+["medianTime"] = 15.007,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249265,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 1,
-["time"] = 19.9975,
+["time"] = 20.005,
 ["minTime"] = 19.897,
-["maxTime"] = 20.021,
-["medianTime"] = 19.9975,
-["sampleCount"] = 10
+["maxTime"] = 20.028,
+["medianTime"] = 20.005,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249266,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 1,
-["time"] = 25.5105,
+["time"] = 25.513,
 ["minTime"] = 25.445,
 ["maxTime"] = 25.537,
-["medianTime"] = 25.5105,
-["sampleCount"] = 10
+["medianTime"] = 25.513,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1260206,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 1,
-["time"] = 33.015,
+["time"] = 33.0165,
 ["minTime"] = 32.949,
 ["maxTime"] = 33.053,
-["medianTime"] = 33.015,
-["sampleCount"] = 9
+["medianTime"] = 33.0165,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249251,
 ["name"] = "Dark Upheaval",
 ["occurrence"] = 2,
-["time"] = 42.5105,
+["time"] = 42.503,
 ["minTime"] = 42.439,
-["maxTime"] = 42.524,
-["medianTime"] = 42.5105,
-["sampleCount"] = 8
+["maxTime"] = 42.557,
+["medianTime"] = 42.503,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1260712,
 ["name"] = "Oblivion's Wrath",
 ["occurrence"] = 1,
-["time"] = 50.993,
+["time"] = 51.0025,
 ["minTime"] = 50.962,
 ["maxTime"] = 51.041,
-["medianTime"] = 50.993,
-["sampleCount"] = 5
+["medianTime"] = 51.0025,
+["sampleCount"] = 20
 }
 }
 }
