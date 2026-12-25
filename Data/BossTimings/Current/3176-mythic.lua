@@ -11,14 +11,14 @@ private.BossTimings[3176]["mythic"] = {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 3,
-["captureDigest"] = "11f136d8c230c55de4d81e80ced7a02d99b4d3504534b9b64318da50b364ad81",
+["captureDigest"] = "afe9d0ec215b9867eee1e03899bfdeeeaa752a2d231ae41d50d804a69d5296a3",
 ["stages"] = {
 [1] = {
-["duration"] = 133.557,
+["duration"] = 157.246,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,165 +26,165 @@ private.BossTimings[3176]["mythic"] = {
 ["spellId"] = 1249251,
 ["name"] = "Dark Upheaval",
 ["occurrence"] = 1,
-["time"] = 6.5085,
+["time"] = 6.507,
 ["minTime"] = 6.431,
 ["maxTime"] = 6.548,
-["medianTime"] = 6.5085,
-["sampleCount"] = 10
+["medianTime"] = 6.507,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1262776,
 ["name"] = "Shadow's Advance",
 ["occurrence"] = 1,
-["time"] = 17.007,
+["time"] = 17.008,
 ["minTime"] = 16.966,
 ["maxTime"] = 17.074,
-["medianTime"] = 17.007,
-["sampleCount"] = 10
+["medianTime"] = 17.008,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1280015,
 ["name"] = "Void Marked",
 ["occurrence"] = 1,
-["time"] = 23.015,
-["minTime"] = 22.964,
-["maxTime"] = 23.039,
-["medianTime"] = 23.015,
-["sampleCount"] = 10
+["time"] = 23.016,
+["minTime"] = 22.959,
+["maxTime"] = 23.041,
+["medianTime"] = 23.016,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249265,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 1,
-["time"] = 31.987,
+["time"] = 31.99,
 ["minTime"] = 31.943,
 ["maxTime"] = 32.043,
-["medianTime"] = 31.987,
-["sampleCount"] = 10
+["medianTime"] = 31.99,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249266,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 1,
-["time"] = 37.494,
+["time"] = 37.5,
 ["minTime"] = 37.449,
-["maxTime"] = 37.56,
-["medianTime"] = 37.494,
-["sampleCount"] = 10
+["maxTime"] = 37.572,
+["medianTime"] = 37.5,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1260206,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 1,
-["time"] = 45.0155,
+["time"] = 45.023,
 ["minTime"] = 44.953,
 ["maxTime"] = 45.135,
-["medianTime"] = 45.0155,
-["sampleCount"] = 10
+["medianTime"] = 45.023,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249251,
 ["name"] = "Dark Upheaval",
 ["occurrence"] = 2,
-["time"] = 54.5035,
-["minTime"] = 54.467,
+["time"] = 54.509,
+["minTime"] = 54.456,
 ["maxTime"] = 54.555,
-["medianTime"] = 54.5035,
-["sampleCount"] = 10
+["medianTime"] = 54.509,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1260712,
 ["name"] = "Oblivion's Wrath",
 ["occurrence"] = 1,
-["time"] = 62.9985,
+["time"] = 63.012,
 ["minTime"] = 62.954,
-["maxTime"] = 63.045,
-["medianTime"] = 62.9985,
-["sampleCount"] = 10
+["maxTime"] = 63.049,
+["medianTime"] = 63.012,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1260712,
 ["name"] = "Oblivion's Wrath",
 ["occurrence"] = 2,
-["time"] = 81.007,
+["time"] = 81.021,
 ["minTime"] = 80.967,
 ["maxTime"] = 81.133,
-["medianTime"] = 81.007,
-["sampleCount"] = 10
+["medianTime"] = 81.021,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249251,
 ["name"] = "Dark Upheaval",
 ["occurrence"] = 3,
-["time"] = 90.493,
+["time"] = 90.5,
 ["minTime"] = 90.459,
-["maxTime"] = 90.546,
-["medianTime"] = 90.493,
-["sampleCount"] = 10
+["maxTime"] = 90.554,
+["medianTime"] = 90.5,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1251361,
 ["name"] = "Shadow's Advance",
 ["occurrence"] = 1,
-["time"] = 96.998,
+["time"] = 96.999,
 ["minTime"] = 96.942,
 ["maxTime"] = 97.067,
-["medianTime"] = 96.998,
-["sampleCount"] = 10
+["medianTime"] = 96.999,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1280015,
 ["name"] = "Void Marked",
 ["occurrence"] = 2,
-["time"] = 103.0035,
+["time"] = 103.007,
 ["minTime"] = 102.95,
 ["maxTime"] = 103.071,
-["medianTime"] = 103.0035,
-["sampleCount"] = 10
+["medianTime"] = 103.007,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249265,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 2,
-["time"] = 111.996,
+["time"] = 112.007,
 ["minTime"] = 111.944,
 ["maxTime"] = 112.039,
-["medianTime"] = 111.996,
-["sampleCount"] = 9
+["medianTime"] = 112.007,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249266,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 2,
-["time"] = 117.512,
+["time"] = 117.522,
 ["minTime"] = 117.464,
-["maxTime"] = 117.546,
-["medianTime"] = 117.512,
-["sampleCount"] = 9
+["maxTime"] = 117.553,
+["medianTime"] = 117.522,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1260206,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 2,
-["time"] = 125.034,
+["time"] = 125.033,
 ["minTime"] = 124.96,
-["maxTime"] = 125.042,
-["medianTime"] = 125.034,
-["sampleCount"] = 6
+["maxTime"] = 125.061,
+["medianTime"] = 125.033,
+["sampleCount"] = 21
 }
 }
 }
