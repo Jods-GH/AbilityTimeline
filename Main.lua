@@ -76,8 +76,8 @@ function AbilityTimeline:OnInitialize()
     AceConfigDialog:AddToBlizOptions(private.PROFILES_OPTIONS, private.getLocalisation("SettingsPageProfiles"), category)
     self:RegisterChatCommand("at", "SlashCommand")
     self:RegisterChatCommand("AT", "SlashCommand")
-    self:RegisterChatCommand("pull", "PullCommand")
     if not private.manager.hasBossMod() then
+        self:RegisterChatCommand("pull", "PullCommand")
         C_ChatInfo.RegisterAddonMessagePrefix(BREAK_PREFIX)
         AbilityTimeline:RegisterEvent("CHAT_MSG_ADDON")
         self:RegisterChatCommand("break", "BreakCommand")
@@ -326,7 +326,7 @@ function AbilityTimeline:SlashCommand(msg) -- called when slash command is used
             difficulty = private.GetDifficultyFromText(difficulty) or private.db.profile.editor.difficulty }) then
             AbilityTimeline:Print(private.getLocalisation("ReplayNothing"))
         end
-    elseif string.find(string.lower(msg), "rect") then
+    elseif string.lower(msg) == "rect" then
         private.Debug(private.TIMELINE_FRAME.frame:GetBoundsRect())
     elseif msg == "eventlist" then
         private.Debug(private.manager.getEventList(), "EventList")
@@ -338,17 +338,12 @@ function AbilityTimeline:SlashCommand(msg) -- called when slash command is used
         private.manager.printDebugInfo()
     elseif msg == "debugtimeline" and private.toggleEncounterTimelineDebug then
         private.toggleEncounterTimelineDebug()
-    elseif string.find(string.lower(msg), "pause (.-)") then
-        local eventID = tonumber(string.match(string.lower(msg), "pause (%d+)"))
-        if eventID then
-            private.manager.pauseEvent(eventID)
-            private.Debug(private.manager.getEventInfo(eventID), "EventInfo")
-        end
-    elseif string.find(string.lower(msg), "resume (.-)") then
-        local eventID = tonumber(string.match(string.lower(msg), "resume (%d+)"))
-        if eventID then
-            private.manager.resumeEvent(eventID)
-        end
+    elseif string.find(string.lower(msg), "^pause %d+$") then
+        local eventID = tonumber(string.match(msg, "%d+"))
+        private.manager.pauseEvent(eventID)
+        private.Debug(private.manager.getEventInfo(eventID), "EventInfo")
+    elseif string.find(string.lower(msg), "^resume %d+$") then
+        private.manager.resumeEvent(tonumber(string.match(msg, "%d+")))
     else
         private.openSettings()
     end
@@ -458,9 +453,6 @@ function AbilityTimeline:ENCOUNTER_START(event, encounterID, encounterName, diff
         encounterName = encounterName,
     }
 
-    if private.db.profile.debugMode and encounterID == 3463 then
-        encounterID = 1701
-    end
     if not InChatMessagingLockdown() and private.db.profile.enableDNDMessage then
         local name, groupType, isHeroic, isChallengeMode, displayHeroic, displayMythic, toggleDifficultyID, isLFR, minPlayers, maxPlayers =
         GetDifficultyInfo(difficultyID)
@@ -521,18 +513,20 @@ function AbilityTimeline:READY_CHECK(event, initiator, readyCheckTimeLeft)
         private.Debug("Ready check detected but reminders on ready check are disabled, not showing reminder.")
         return
     end
-    local timeleft = tonumber(readyCheckTimeLeft) or 35
-    local _, classFilename, _ = UnitClass(initiator)
-    local _, _, _, argbHex = GetClassColor(classFilename)
-    local initiatorName
-    if CustomNames and not issecretvalue(initiator) then
-        initiatorName = CustomNames.Get(initiator)
-    else
-        initiatorName = initiator
-    end
+    local timeleft = 35
     local overrideName = private.getLocalisation("ReadyCheck")
-    if issecretvalue(initiatorName) or initiatorName then
-        overrideName = private.getLocalisation("ReadyCheckBy") .. " " .. WrapTextInColorCode(initiatorName, argbHex)
+    -- both are secret during chat lockdown, the ready check then shows without a name for the default time
+    if not issecretvalue(initiator) and not issecretvalue(readyCheckTimeLeft) then
+        timeleft = tonumber(readyCheckTimeLeft) or timeleft
+        local initiatorName = initiator
+        if CustomNames and initiator then
+            initiatorName = CustomNames.Get(initiator)
+        end
+        if initiatorName then
+            local _, classFilename, _ = UnitClass(initiator)
+            local _, _, _, argbHex = GetClassColor(classFilename)
+            overrideName = private.getLocalisation("ReadyCheckBy") .. " " .. WrapTextInColorCode(initiatorName, argbHex)
+        end
     end
     local eventinfo = {
         source = private.manager.SOURCES.Addon,
@@ -546,8 +540,7 @@ function AbilityTimeline:READY_CHECK(event, initiator, readyCheckTimeLeft)
         paused = false
 
     }
-    private.Debug("Ready check started by " ..
-    WrapTextInColorCode(initiatorName, argbHex) .. ", time left: " .. tostring(readyCheckTimeLeft) .. " seconds.")
+    private.Debug(overrideName .. ", time left: " .. timeleft .. " seconds.")
     private.ReadyCheckEventId = private.manager.addEvent(eventinfo)
 end
 
@@ -614,8 +607,7 @@ function AbilityTimeline:START_PLAYER_COUNTDOWN(event, initiatedBy, timeRemainin
         paused = false
 
     }
-    private.Debug("Pull timer started by " ..
-    WrapTextInColorCode(name, color) .. ", time left: " .. tostring(timeRemaining) .. " seconds.")
+    private.Debug(overrideName .. ", time left: " .. tostring(timeRemaining) .. " seconds.")
     private.PullTimerEventId = private.manager.addEvent(eventinfo)
 end
 
