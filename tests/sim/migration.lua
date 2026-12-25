@@ -15,17 +15,17 @@ end
 
 T.test("layout frames move out of the profile", function()
     local keys = { "timeline_frame", "bigicon_frame", "text_highlight_frame" }
-    local kept = {}
     for _, key in ipairs(keys) do
-        kept[key] = global[key]
-        profile[key] = { [P.ACTIVE_EDITMODE_LAYOUT] = CopyTable(kept[key] and kept[key][P.ACTIVE_EDITMODE_LAYOUT] or {}) }
-        profile[key][P.ACTIVE_EDITMODE_LAYOUT].x = 77
+        global[key] = global[key] or {}
+        global[key].Placed = { x = 5 }
+        profile[key] = { Placed = { x = 77 }, New = { x = 77 } }
     end
     P.modernize()
     for _, key in ipairs(keys) do
         T.eq(rawget(profile, key), nil, key .. " in the profile")
-        T.eq(global[key][P.ACTIVE_EDITMODE_LAYOUT].x, 77, key .. " in global")
-        global[key] = kept[key]
+        T.eq(global[key].New.x, 77, key .. " of a layout without a position")
+        T.eq(global[key].Placed.x, 5, key .. " of a layout that has one")
+        global[key].New, global[key].Placed = nil, nil
     end
 end)
 

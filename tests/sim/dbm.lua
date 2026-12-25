@@ -37,6 +37,47 @@ T.test("pausing and resuming", function()
     T.reset()
 end)
 
+T.test("a bar gets another duration", function()
+    local played = {}
+    local original = PlaySoundFile
+    PlaySoundFile = function(file) table.insert(played, file) end
+    local success, message = pcall(function()
+        P.db.profile.timerRules = { [999999] = { { value = "1254530", sound = "Interface/smash.ogg" } } }
+        P.createReminders(999999, P.Difficulties[1])
+        start("t1")
+        T.step(1.8)
+        DBM:FireEvent("DBM_TimerUpdate", "t1", 2, 20)
+        T.ok(math.abs(M.getEventRemainingTime(M.getEventIDFromSource(SOURCE, "t1")) - 18) < 0.1, "time left")
+        T.step(11)
+        T.eq(#played, 0, "sounds at the time of the old duration")
+        T.step(3)
+        T.eq(#played, 1, "sounds 5 s before the end")
+    end)
+    PlaySoundFile = original
+    P.db.profile.timerRules = nil
+    P.cancelSheduledReminders()
+    if not success then error(message, 0) end
+    T.reset()
+end)
+
+T.test("DBM's own setting to hide its bars comes back", function()
+    local give = {
+        ["after the encounter"] = function() DBM:FireEvent("DBM_ResumeBlizzAPI") end,
+        ["at a logout"] = function() P.db.callbacks:Fire("OnDatabaseShutdown", P.db) end,
+    }
+    for name, back in pairs(give) do
+        DBM.Options.HideDBMBars = true
+        DBM:FireEvent("DBM_IgnoreBlizzAPI")
+        T.eq(DBM.Options.HideDBMBars, false, "bars hidden during the encounter")
+        back()
+        T.eq(DBM.Options.HideDBMBars, true, "bars hidden " .. name)
+    end
+    DBM.Options.HideDBMBars = false
+    DBM:FireEvent("DBM_IgnoreBlizzAPI")
+    DBM:FireEvent("DBM_ResumeBlizzAPI")
+    T.eq(DBM.Options.HideDBMBars, false, "bars hidden by a player who shows them")
+end)
+
 T.test("left out bars", function()
     T.eq(start("p1", "pull"), nil, "pull timer")
     DBM:FireEvent("DBM_TimerBegin", "t2", "Smash", 12, 136025, "cd", 1254530, 0, nil, false, false)

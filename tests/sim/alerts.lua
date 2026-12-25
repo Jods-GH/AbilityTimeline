@@ -5,8 +5,10 @@ P.db.global.bigicon_enabled[P.ACTIVE_EDITMODE_LAYOUT] = true
 P.db.global.text_highlight_enabled[P.ACTIVE_EDITMODE_LAYOUT] = true
 
 local alerts = {
-    { name = "big icon", display = "bigIcon", shown = P.BIG_ICONS, settings = profile.big_icon_settings },
-    { name = "text highlight", display = "textHighlight", shown = P.HIGHLIGHT_TEXTS, settings = profile.highlight_text_settings },
+    { name = "big icon", display = "bigIcon", shown = P.BIG_ICONS, settings = profile.big_icon_settings,
+        kind = "BigIcon", parent = P.BIGICON_FRAME },
+    { name = "text highlight", display = "textHighlight", shown = P.HIGHLIGHT_TEXTS, settings = profile.highlight_text_settings,
+        kind = "TextHighlight", parent = P.TEXT_HIGHLIGHT_FRAME },
 }
 
 for _, alert in ipairs(alerts) do
@@ -26,7 +28,29 @@ for _, alert in ipairs(alerts) do
         T.eq(#alert.shown, 0, "shown")
         T.reset()
     end)
+
+    T.test(alert.name .. " shows after a preview used its frame", function()
+        local preview = P.CreateSettingsPreview(alert.kind)
+        local frame = preview.frame
+        frame:SetParent(CreateFrame("Frame"))
+        preview:Release()
+        T.timer({ duration = 3 })
+        T.step(0.2)
+        T.eq(alert.shown[1].frame, frame, "frame")
+        T.eq(frame:GetParent(), alert.parent.frame, "parent")
+        T.reset()
+    end)
 end
+
+T.test("a text that is shown gets another name", function()
+    local id = T.timer({ spellName = "Smash", duration = 3 })
+    T.step(0.2)
+    local name = P.HIGHLIGHT_TEXTS[1].frame.SpellName
+    T.ok(name:GetText():find("Smash", 1, true), "name")
+    M.setEventOverrides(id, { spellName = "Move" })
+    T.ok(name:GetText():find("Move", 1, true), "name after the change")
+    T.reset()
+end)
 
 T.test("displays turned off show nothing", function()
     P.db.global.bigicon_enabled[P.ACTIVE_EDITMODE_LAYOUT] = false
@@ -62,6 +86,7 @@ T.test("audio countdown", function()
     profile.useAudioCountdowns = false
     T.eq(#soundsOf({ duration = 7, countdown = 3 }), 3, "sounds of a timer with its own countdown")
     T.eq(#soundsOf({ duration = 7, countdown = 0 }), 0, "sounds of a timer without one")
+    T.eq(#soundsOf({ duration = 2.5, countdown = 5 }), 3, "sounds of a timer that starts within its countdown")
 end)
 
 T.test("countdown text", function()
@@ -110,10 +135,16 @@ T.test("glow", function()
 end)
 
 T.test("a ready check, also by someone whose name is secret", function()
-    for name, initiator in pairs({ known = UnitName("player"), secret = secretwrap(UnitName("player")) }) do
-        T.addon:READY_CHECK("READY_CHECK", initiator, 35)
+    local player = UnitName("player")
+    for name, check in pairs({
+        known = { initiator = player, time = 20, duration = 20, named = true },
+        secret = { initiator = secretwrap(player), time = secretwrap(20), duration = 35, named = false },
+    }) do
+        T.addon:READY_CHECK("READY_CHECK", check.initiator, check.time)
         T.step(0.1)
-        T.ok(P.manager.getEventInfo(P.ReadyCheckEventId), name .. " name")
+        local info = M.getEventInfo(P.ReadyCheckEventId)
+        T.eq(info.duration, check.duration, name .. " name, seconds")
+        T.eq(info.spellName:find(player, 1, true) ~= nil, check.named, name .. " name shown")
         T.addon:READY_CHECK_FINISHED()
         T.eq(P.ReadyCheckEventId, nil, name .. " name, finished")
     end

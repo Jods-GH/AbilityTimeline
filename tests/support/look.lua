@@ -108,7 +108,15 @@ local scenes = {
     ["timeline-vertical"] = function() L.timeline(P.TIMELINE_DIRECTIONS.VERTICAL) end,
     ["timeline-horizontal"] = function() L.timeline(P.TIMELINE_DIRECTIONS.HORIZONTAL) end,
     ["timeline-animation"] = function() L.moments("Timeline") end,
+    ["timeline-tall"] = function()
+        P.SetThemeModification("Elements.SpellIcon.AspectRatio", 0.5)
+        L.timeline(P.TIMELINE_DIRECTIONS.VERTICAL)
+    end,
     icons = function() L.moments("SpellIcon") end,
+    ["icons-wide"] = function()
+        P.SetThemeModification("Elements.SpellIcon.AspectRatio", 2)
+        L.moments("SpellIcon")
+    end,
     bigicon = function() L.moments("BigIcon") end,
     text = function() L.moments("TextHighlight") end,
     countdown = function()

@@ -20,8 +20,8 @@ SCENE = simulator.SUPPORT / "look.lua"
 # scene: (made of copies next to each other, part of the 1600x1200 screen that is kept)
 SCENES = {
     "timeline": {"timeline-vertical": (False, None), "timeline-horizontal": (False, None),
-                 "timeline-animation": (True, "1600x600+0+0")},
-    "icons": {"icons": (True, "1600x600+0+0")},
+                 "timeline-tall": (False, None), "timeline-animation": (True, "1600x600+0+0")},
+    "icons": {"icons": (True, "1600x600+0+0"), "icons-wide": (True, "1600x600+0+0")},
     "alerts": {"bigicon": (True, "1600x600+0+0"), "text": (True, "1600x600+0+0"), "countdown": (True, "1600x300+0+0")},
     "windows": {name: (False, "1160x700+220+250") for name in (
         "opening", "closing", "general", "theme", "options", "timelinepage", "spellicons", "bigicons", "highlights", "cooldown",

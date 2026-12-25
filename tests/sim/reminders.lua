@@ -47,6 +47,18 @@ T.test("cancelled reminders don't start any more", function()
     stop()
 end)
 
+T.test("a pull right after another starts the reminders anew", function()
+    local reminders = { { text = "Soak", CombatTime = 12 }, { text = "Later", CombatTime = 30, StartTimerAfter = 5 } }
+    start(reminders)
+    T.step(3)
+    start(reminders)
+    T.eq(#running(), 1, "reminders at the start")
+    T.ok(M.getEventRemainingTime(running()[1].id) > 11, "it starts over")
+    T.step(6)
+    T.eq(#running(), 2, "reminders after 6 s")
+    stop()
+end)
+
 T.test("reminders of a stage", function()
     start({ { text = "First", CombatTime = 20 }, { text = "Second", CombatTime = 20, phase = 2 } })
     T.eq(running()[1].spellName, "First", "stage 1")
@@ -95,9 +107,26 @@ T.test("boss timer rules", function()
     stop()
 end)
 
+T.test("broken values of saved reminders and rules are left out", function()
+    start({ { text = "Soak", CombatTime = 12, color = "red", countdown = "3" } })
+    T.eq(running()[1].countdown, 3, "countdown")
+    T.eq(running()[1].glowColor, nil, "color")
+    local overrides = P.GetTimerRuleOverrides({ color = "red", countdown = "3" })
+    T.eq(overrides.countdown, 3, "countdown of a rule")
+    T.eq(overrides.customColor, nil, "color of a rule")
+    stop()
+end)
+
 T.test("shipped boss timings", function()
+    T.eq(type(P.BossTimings[ENCOUNTER][difficulty]), "function", "timings before they are read")
     local timings = P.GetBossTimings(ENCOUNTER, difficulty)
     T.ok(timings and #timings.stages[1].casts > 0, "casts")
+    T.eq(P.GetBossTimings(ENCOUNTER, difficulty), timings, "read again")
+    for encounterID, difficulties in pairs(P.BossTimings) do
+        for key in pairs(difficulties) do
+            T.ok(next(P.GetBossTimings(encounterID, key).stages), "stages of " .. encounterID .. " " .. key)
+        end
+    end
     T.eq(P.GetBossTimings(OTHER, difficulty), nil, "of an unknown encounter")
 end)
 
