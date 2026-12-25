@@ -14,6 +14,7 @@ private.manager.registerColorSource("dbm", {
 })
 local timerInfos = {}
 local hidesBlizzTimers = false
+local changedHideBars = false
 local excludedTimers = {
     ["pull"] = true,
 }
@@ -76,7 +77,7 @@ local function TimerStarted(event, timerId, timerMsg, timerDuration, timerIcon, 
                 eventinfo.iconFileID = 134400 -- 134400 is the ? icon
             end
         elseif string.find(timerIcon, "/") then
-            local icon = GetFileIDFromPath(iconpath)
+            local icon = GetFileIDFromPath(timerIcon)
             if icon then
                 eventinfo.iconFileID = icon
             else
@@ -115,6 +116,8 @@ local function TimerStarted(event, timerId, timerMsg, timerDuration, timerIcon, 
         eventinfo = eventinfo,
         timerDuration = timerDuration,
         timerKeep = timerKeep,
+        timerMsg = timerMsg,
+        rule = rule,
     }
 end
 
@@ -147,10 +150,25 @@ local function TimerUpdated(event, timerId, timerElapsed, timerModified)
         end
     elseif timerInfos[timerId] then
         local timerInfo = timerInfos[timerId]
-        timerInfo.timerDuration = timerInfo.timerDuration + timerModified
-        timerInfo.eventinfo.duration = timerInfo.timerDuration - timerElapsed
+        local remaining = eventID and private.manager.getEventRemainingTime(eventID) or 0
+        -- timerModified is the new total duration
+        timerInfo.timerDuration = timerModified
+        timerInfo.eventinfo.duration = math.max(timerModified - timerElapsed, 0)
         timerInfo.eventinfo.maxQueueDuration = timerInfo.timerKeep and timerInfo.timerDuration or 0
-        private.manager.addEvent(timerInfo.eventinfo)
+        local addedID = private.manager.addEvent(timerInfo.eventinfo)
+        local rule = timerInfo.rule
+        -- with both times below the lead the sound already played
+        if rule and math.max(remaining, timerInfo.eventinfo.duration) > (tonumber(rule.TTSTimer) or 5) then
+            private.ScheduleTimerRuleSound(rule, timerInfo.eventinfo.duration, addedID, timerInfo.timerMsg)
+        end
+    end
+end
+
+---gives DBM its own bar setting back
+private.restoreDbmBars = function()
+    if changedHideBars then
+        DBM.Options.HideDBMBars = true
+        changedHideBars = false
     end
 end
 
@@ -158,6 +176,7 @@ local function DisableBlizApi(event)
     if DBM.Options.HideDBMBars then
         private.Debug("DBM bars are hidden by settings, force enabling them")
         DBM.Options.HideDBMBars = false
+        changedHideBars = true
     end
     hidesBlizzTimers = true
     if private.refreshEncounterTimelineVisibility then
@@ -166,6 +185,7 @@ local function DisableBlizApi(event)
 end
 
 local function EnableBlizApi(event)
+    private.restoreDbmBars()
     hidesBlizzTimers = false
     if private.refreshEncounterTimelineVisibility then
         private.refreshEncounterTimelineVisibility()

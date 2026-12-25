@@ -54,6 +54,9 @@ function AbilityTimeline:OnInitialize()
     end
     private.db.RegisterCallback(private, "OnDatabaseShutdown", function()
         private.saveOpenWindows()
+        if private.restoreDbmBars then
+            private.restoreDbmBars()
+        end
     end)
     private.db.RegisterCallback(private, "OnProfileChanged", onProfileChanged)
     private.db.RegisterCallback(private, "OnProfileCopied", onProfileChanged)
