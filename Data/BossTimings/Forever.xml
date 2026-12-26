@@ -1,5 +1,7 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
   <Script file="Forever\1084-normal.lua"/>
+  <Script file="Forever\3337-normal.lua"/>
+  <Script file="Forever\3338-normal.lua"/>
   <Script file="Forever\3340-normal.lua"/>
   <Script file="Forever\3341-normal.lua"/>
   <Script file="Forever\3342-normal.lua"/>
@@ -11,5 +13,12 @@
   <Script file="Forever\3348-normal.lua"/>
   <Script file="Forever\3349-normal.lua"/>
   <Script file="Forever\3483-normal.lua"/>
+  <Script file="Forever\3484-normal.lua"/>
+  <Script file="Forever\3485-normal.lua"/>
+  <Script file="Forever\3486-normal.lua"/>
+  <Script file="Forever\3487-normal.lua"/>
+  <Script file="Forever\3488-normal.lua"/>
+  <Script file="Forever\3489-normal.lua"/>
+  <Script file="Forever\3490-normal.lua"/>
   <Script file="Forever\3491-normal.lua"/>
 </Ui>
