@@ -1225,6 +1225,22 @@
       "revision": 1,
       "status": "partial",
       "apiHost": "classic.warcraftlogs.com"
+    },
+    "1499-normal": {
+      "version": "be0b7aff48198c42971455bed06cde8647440308a61b321bdf1b33dc9ea27bd6",
+      "sampleCount": 25,
+      "completedAt": 1798388529.2880676,
+      "revision": 1,
+      "status": "partial",
+      "apiHost": "classic.warcraftlogs.com"
+    },
+    "1501-heroic": {
+      "version": "c3a6e86b1417d4d9d6c8b1a178011006bae4f4ab9b300b2986d3827735e08a07",
+      "sampleCount": 25,
+      "completedAt": 1798388580.2922106,
+      "revision": 1,
+      "status": "partial",
+      "apiHost": "classic.warcraftlogs.com"
     }
   },
   "Vanilla": {
