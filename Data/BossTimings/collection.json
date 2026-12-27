@@ -1193,6 +1193,38 @@
       "revision": 1,
       "status": "partial",
       "apiHost": "classic.warcraftlogs.com"
+    },
+    "1463-normal": {
+      "version": "4147194abf1d6455de963a6ddf8936a6d2abacf12c2f7d10e0d79db005e7c16f",
+      "sampleCount": 25,
+      "completedAt": 1798333045.1606107,
+      "revision": 1,
+      "status": "partial",
+      "apiHost": "classic.warcraftlogs.com"
+    },
+    "1498-heroic": {
+      "version": "a0138b2dd387f1a64b7113927f4b79366865b1c123e2005e63444a9e6a407d1b",
+      "sampleCount": 25,
+      "completedAt": 1798333096.3025436,
+      "revision": 1,
+      "status": "partial",
+      "apiHost": "classic.warcraftlogs.com"
+    },
+    "1498-normal": {
+      "version": "266bed19ef8d33f0fc5358cc5f8428dbe596f62719caa2c97ff645fef019eac5",
+      "sampleCount": 25,
+      "completedAt": 1798333147.2961812,
+      "revision": 1,
+      "status": "partial",
+      "apiHost": "classic.warcraftlogs.com"
+    },
+    "1499-heroic": {
+      "version": "57bd9757b42f06b8abe1516bce0e4d1db68fda2d22c8026719e4b04a3677067e",
+      "sampleCount": 25,
+      "completedAt": 1798333198.2398708,
+      "revision": 1,
+      "status": "partial",
+      "apiHost": "classic.warcraftlogs.com"
     }
   },
   "Vanilla": {
