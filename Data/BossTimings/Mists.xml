@@ -9,6 +9,7 @@
   <Script file="Mists\1499-normal.lua"/>
   <Script file="Mists\1500-normal.lua"/>
   <Script file="Mists\1501-heroic.lua"/>
+  <Script file="Mists\1501-normal.lua"/>
   <Script file="Mists\1504-heroic.lua"/>
   <Script file="Mists\1504-normal.lua"/>
   <Script file="Mists\1507-heroic.lua"/>

@@ -11,14 +11,14 @@ private.BossTimings[1577]["heroic"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 4,
-["captureDigest"] = "567800ae6f0318bbd34d48fc25878804d345e0d4aaece44659aa3aeaf1b00622",
+["captureDigest"] = "eabc3aa7fcfc2d8bbbfc76b9ccdf35b0f2151faca3030e930710da3880511b95",
 ["stages"] = {
 [1] = {
-["duration"] = 74.206,
+["duration"] = 77.108,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,100 +26,100 @@ private.BossTimings[1577]["heroic"] = function() return {
 ["spellId"] = 137399,
 ["name"] = "Focused Lightning",
 ["occurrence"] = 1,
-["time"] = 9.244,
-["minTime"] = 9.034,
-["maxTime"] = 16.932,
-["sampleCount"] = 10
+["time"] = 9.327,
+["minTime"] = 8.875,
+["maxTime"] = 17.217,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 69465,
 ["spellId"] = 137162,
 ["name"] = "Static Burst",
 ["occurrence"] = 1,
-["time"] = 12.894,
+["time"] = 12.874,
 ["minTime"] = 9.323,
 ["maxTime"] = 14.375,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 69465,
 ["spellId"] = 137399,
 ["name"] = "Focused Lightning",
 ["occurrence"] = 2,
-["time"] = 21.17,
-["minTime"] = 20.35,
-["maxTime"] = 28.286,
-["sampleCount"] = 10
+["time"] = 20.649,
+["minTime"] = 20.202,
+["maxTime"] = 28.615,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 69465,
 ["spellId"] = 137180,
 ["name"] = "Thundering Throw",
 ["occurrence"] = 1,
-["time"] = 34,
-["minTime"] = 33.775,
-["maxTime"] = 35.337,
-["sampleCount"] = 10
+["time"] = 34.02,
+["minTime"] = 33.744,
+["maxTime"] = 35.689,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 69465,
 ["spellId"] = 137162,
 ["name"] = "Static Burst",
 ["occurrence"] = 2,
-["time"] = 38.487,
-["minTime"] = 37.147,
+["time"] = 37.429,
+["minTime"] = 36.883,
 ["maxTime"] = 42.697,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 69465,
 ["spellId"] = 137399,
 ["name"] = "Focused Lightning",
 ["occurrence"] = 3,
-["time"] = 44.736,
+["time"] = 44.725,
 ["minTime"] = 38.025,
-["maxTime"] = 46.116,
-["sampleCount"] = 10
+["maxTime"] = 46.215,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 69465,
 ["spellId"] = 137399,
 ["name"] = "Focused Lightning",
 ["occurrence"] = 4,
-["time"] = 56.116,
+["time"] = 56.132,
 ["minTime"] = 49.374,
-["maxTime"] = 57.496,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 69465,
-["spellId"] = 137399,
-["name"] = "Focused Lightning",
-["occurrence"] = 5,
-["time"] = 60.803,
-["minTime"] = 60.708,
-["maxTime"] = 60.898,
-["sampleCount"] = 2
+["maxTime"] = 73.488,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 69465,
 ["spellId"] = 138732,
 ["name"] = "Ionization",
 ["occurrence"] = 1,
-["time"] = 62.414,
+["time"] = 62.381,
 ["minTime"] = 60.982,
 ["maxTime"] = 64.201,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 69465,
 ["spellId"] = 137162,
 ["name"] = "Static Burst",
 ["occurrence"] = 3,
-["time"] = 71.307,
-["minTime"] = 59.834,
-["maxTime"] = 72.716,
-["sampleCount"] = 7
+["time"] = 65.656,
+["minTime"] = 56.721,
+["maxTime"] = 73.798,
+["sampleCount"] = 22
+},
+{
+["npcId"] = 69465,
+["spellId"] = 137399,
+["name"] = "Focused Lightning",
+["occurrence"] = 5,
+["time"] = 73.688,
+["minTime"] = 60.708,
+["maxTime"] = 75.156,
+["sampleCount"] = 9
 }
 }
 }
