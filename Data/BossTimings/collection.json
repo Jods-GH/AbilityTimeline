@@ -708,18 +708,18 @@
   "Mists": {
     "1577-heroic": {
       "version": "f31aea55f6e1c38ee96154f8099bd681e4879ae9be12cb78833118cf40c5d9a6",
-      "sampleCount": 10,
-      "completedAt": 1796424346.4211044,
+      "sampleCount": 25,
+      "completedAt": 1798420960.413298,
       "revision": 1,
-      "status": "complete",
+      "status": "partial",
       "apiHost": "classic.warcraftlogs.com"
     },
     "1577-normal": {
       "version": "df6e971e68cdab814c407e71a22a71ad471d95f8726c2df3f68988117514523f",
-      "sampleCount": 10,
-      "completedAt": 1796424367.5430315,
+      "sampleCount": 25,
+      "completedAt": 1798421011.3247159,
       "revision": 1,
-      "status": "complete",
+      "status": "partial",
       "apiHost": "classic.warcraftlogs.com"
     },
     "1575-heroic": {
@@ -1238,6 +1238,14 @@
       "version": "c3a6e86b1417d4d9d6c8b1a178011006bae4f4ab9b300b2986d3827735e08a07",
       "sampleCount": 25,
       "completedAt": 1798388580.2922106,
+      "revision": 1,
+      "status": "partial",
+      "apiHost": "classic.warcraftlogs.com"
+    },
+    "1501-normal": {
+      "version": "702c3e88793cc45c4a53afaf027dad9a862f4e52586541c4cc85129b6c352d46",
+      "sampleCount": 25,
+      "completedAt": 1798420909.226541,
       "revision": 1,
       "status": "partial",
       "apiHost": "classic.warcraftlogs.com"
