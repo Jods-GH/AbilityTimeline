@@ -11,54 +11,154 @@ private.BossTimings[1578]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 4,
-["captureDigest"] = "40b27a616c5ba87c07e8849eecf7e6e6930c7932f6f04fa5a9562d3bd91b1d9f",
+["captureDigest"] = "dbd75a4be50204f69d68912efc347ba0f1611126fa5397ec0d6c07a6fe02ab5b",
 ["stages"] = {
 [1] = {
-["duration"] = 236.322,
+["duration"] = 255.136,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
-{
-["npcId"] = 70247,
-["spellId"] = 139838,
-["name"] = "Rot Armor",
-["occurrence"] = 1,
-["time"] = 7.0995,
-["minTime"] = 6.136,
-["maxTime"] = 7.341,
-["sampleCount"] = 10
-},
 {
 ["npcId"] = 70235,
 ["spellId"] = 139841,
 ["name"] = "Arctic Freeze",
 ["occurrence"] = 1,
-["time"] = 7.1005,
-["minTime"] = 6.135,
-["maxTime"] = 7.341,
-["sampleCount"] = 10
+["time"] = 7.188,
+["minTime"] = 5.976,
+["maxTime"] = 7.565,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 70247,
+["spellId"] = 139838,
+["name"] = "Rot Armor",
+["occurrence"] = 1,
+["time"] = 7.191,
+["minTime"] = 6.136,
+["maxTime"] = 7.594,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 70247,
+["spellId"] = 139838,
+["name"] = "Rot Armor",
+["occurrence"] = 2,
+["time"] = 95.393,
+["minTime"] = 23.468,
+["maxTime"] = 138.554,
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 70212,
 ["spellId"] = 137729,
 ["name"] = "Ignite Flesh",
 ["occurrence"] = 1,
-["time"] = 198.364,
-["minTime"] = 198.364,
+["time"] = 96.407,
+["minTime"] = 55.956,
 ["maxTime"] = 198.364,
-["sampleCount"] = 1
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 70235,
 ["spellId"] = 139841,
 ["name"] = "Arctic Freeze",
 ["occurrence"] = 2,
-["time"] = 198.365,
-["minTime"] = 198.365,
+["time"] = 96.503,
+["minTime"] = 55.93,
 ["maxTime"] = 198.365,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 70247,
+["spellId"] = 139838,
+["name"] = "Rot Armor",
+["occurrence"] = 3,
+["time"] = 119.793,
+["minTime"] = 62.344,
+["maxTime"] = 225.224,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 70235,
+["spellId"] = 139841,
+["name"] = "Arctic Freeze",
+["occurrence"] = 4,
+["time"] = 141.735,
+["minTime"] = 138.104,
+["maxTime"] = 175.578,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 70212,
+["spellId"] = 137729,
+["name"] = "Ignite Flesh",
+["occurrence"] = 2,
+["time"] = 141.74,
+["minTime"] = 135.667,
+["maxTime"] = 144.789,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 70247,
+["spellId"] = 139838,
+["name"] = "Rot Armor",
+["occurrence"] = 4,
+["time"] = 144.788,
+["minTime"] = 102.816,
+["maxTime"] = 180.442,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 70212,
+["spellId"] = 137729,
+["name"] = "Ignite Flesh",
+["occurrence"] = 3,
+["time"] = 176.816,
+["minTime"] = 172.928,
+["maxTime"] = 180.704,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 70235,
+["spellId"] = 139841,
+["name"] = "Arctic Freeze",
+["occurrence"] = 3,
+["time"] = 179.621,
+["minTime"] = 95.986,
+["maxTime"] = 185.309,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 70247,
+["spellId"] = 139838,
+["name"] = "Rot Armor",
+["occurrence"] = 5,
+["time"] = 183.348,
+["minTime"] = 143.267,
+["maxTime"] = 185.307,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 70247,
+["spellId"] = 139838,
+["name"] = "Rot Armor",
+["occurrence"] = 6,
+["time"] = 185.302,
+["minTime"] = 185.302,
+["maxTime"] = 185.302,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 70212,
+["spellId"] = 137729,
+["name"] = "Ignite Flesh",
+["occurrence"] = 4,
+["time"] = 226.03,
+["minTime"] = 226.03,
+["maxTime"] = 226.03,
 ["sampleCount"] = 1
 }
 }
