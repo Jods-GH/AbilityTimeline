@@ -11,14 +11,14 @@ private.BossTimings[1572]["heroic"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 4,
-["captureDigest"] = "f055090522ac0c6855db0af1e7f2f10be29c2d87e51225b4ca727cac844d8eff",
+["captureDigest"] = "2a8b9c14f519a2ff8a387a3f0b2653f609a945ea194d330a24b6979ba99fbc81",
 ["stages"] = {
 [1] = {
-["duration"] = 162.069,
+["duration"] = 175.143,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,120 +26,120 @@ private.BossTimings[1572]["heroic"] = function() return {
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 1,
-["time"] = 7.231,
-["minTime"] = 6.067,
-["maxTime"] = 7.454,
-["sampleCount"] = 10
+["time"] = 7.206,
+["minTime"] = 6.038,
+["maxTime"] = 7.658,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 2,
-["time"] = 18.6395,
-["minTime"] = 18.502,
-["maxTime"] = 18.817,
-["sampleCount"] = 10
+["time"] = 18.555,
+["minTime"] = 18.361,
+["maxTime"] = 20.231,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 3,
-["time"] = 30.037,
-["minTime"] = 29.813,
-["maxTime"] = 30.451,
-["sampleCount"] = 10
+["time"] = 29.932,
+["minTime"] = 29.709,
+["maxTime"] = 31.538,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 4,
-["time"] = 41.368,
-["minTime"] = 41.165,
-["maxTime"] = 41.837,
-["sampleCount"] = 10
+["time"] = 41.296,
+["minTime"] = 41.043,
+["maxTime"] = 43.281,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 5,
-["time"] = 52.8415,
-["minTime"] = 52.499,
-["maxTime"] = 53.294,
-["sampleCount"] = 10
+["time"] = 52.77,
+["minTime"] = 52.36,
+["maxTime"] = 54.631,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 6,
-["time"] = 64.0525,
-["minTime"] = 63.838,
+["time"] = 64.123,
+["minTime"] = 63.678,
 ["maxTime"] = 66.007,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 7,
-["time"] = 75.346,
-["minTime"] = 75.154,
+["time"] = 75.426,
+["minTime"] = 74.91,
 ["maxTime"] = 78.979,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 8,
-["time"] = 86.6815,
-["minTime"] = 86.48,
+["time"] = 86.77,
+["minTime"] = 86.326,
 ["maxTime"] = 90.293,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 9,
-["time"] = 98.0465,
-["minTime"] = 97.805,
+["time"] = 98.12,
+["minTime"] = 97.675,
 ["maxTime"] = 101.629,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 10,
-["time"] = 109.379,
-["minTime"] = 109.141,
+["time"] = 109.436,
+["minTime"] = 108.991,
 ["maxTime"] = 114.634,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 11,
-["time"] = 120.697,
-["minTime"] = 120.472,
+["time"] = 120.763,
+["minTime"] = 120.308,
 ["maxTime"] = 125.955,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 12,
-["time"] = 132.077,
-["minTime"] = 131.803,
-["maxTime"] = 133.888,
-["sampleCount"] = 9
+["time"] = 132.3735,
+["minTime"] = 131.641,
+["maxTime"] = 136.794,
+["sampleCount"] = 24
 }
 }
 }

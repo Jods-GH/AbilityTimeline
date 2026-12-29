@@ -11,14 +11,14 @@ private.BossTimings[1578]["heroic"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 4,
-["captureDigest"] = "7b77e6f507797aa734cbac5869f87e0301ae19e01bb95e4bec6982c4bf24ca24",
+["captureDigest"] = "1229565974de564dcf07920401dab1af41997720d898403d556a15920961ac63",
 ["stages"] = {
 [1] = {
-["duration"] = 212.321,
+["duration"] = 218.927,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,29 +26,39 @@ private.BossTimings[1578]["heroic"] = function() return {
 ["spellId"] = 139841,
 ["name"] = "Arctic Freeze",
 ["occurrence"] = 1,
-["time"] = 7.3315,
-["minTime"] = 7.095,
+["time"] = 7.287,
+["minTime"] = 6.048,
 ["maxTime"] = 7.657,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 70247,
 ["spellId"] = 139838,
 ["name"] = "Rot Armor",
 ["occurrence"] = 1,
-["time"] = 7.333,
-["minTime"] = 7.094,
+["time"] = 7.288,
+["minTime"] = 6.048,
 ["maxTime"] = 7.655,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 70212,
 ["spellId"] = 139822,
 ["name"] = "Cinders",
 ["occurrence"] = 1,
-["time"] = 14.49,
-["minTime"] = 14.482,
-["maxTime"] = 14.53,
+["time"] = 14.482,
+["minTime"] = 14.309,
+["maxTime"] = 14.539,
+["sampleCount"] = 13
+},
+{
+["npcId"] = 70247,
+["spellId"] = 139838,
+["name"] = "Rot Armor",
+["occurrence"] = 2,
+["time"] = 120.607,
+["minTime"] = 115.501,
+["maxTime"] = 120.885,
 ["sampleCount"] = 5
 },
 {
@@ -56,20 +66,30 @@ private.BossTimings[1578]["heroic"] = function() return {
 ["spellId"] = 139841,
 ["name"] = "Arctic Freeze",
 ["occurrence"] = 2,
-["time"] = 115.522,
+["time"] = 134.9735,
 ["minTime"] = 115.522,
-["maxTime"] = 115.522,
-["sampleCount"] = 1
+["maxTime"] = 154.425,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 70247,
 ["spellId"] = 139838,
 ["name"] = "Rot Armor",
-["occurrence"] = 2,
-["time"] = 115.523,
-["minTime"] = 115.523,
-["maxTime"] = 115.523,
+["occurrence"] = 3,
+["time"] = 154.424,
+["minTime"] = 154.424,
+["maxTime"] = 154.424,
 ["sampleCount"] = 1
+},
+{
+["npcId"] = 70248,
+["spellId"] = 139991,
+["name"] = "Diffusion",
+["occurrence"] = 1,
+["time"] = 187.1115,
+["minTime"] = 186.932,
+["maxTime"] = 187.291,
+["sampleCount"] = 2
 }
 }
 }

@@ -11,14 +11,14 @@ private.BossTimings[1565]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 4,
-["captureDigest"] = "58a67fc94a3ec9146d52c984059b31b00937be57864647f6a8629a96cf18e4cf",
+["captureDigest"] = "a17cc95d0e5e1be14e1f5f37e9d968b05c3a2611727563a8d0769fb3268158b4",
 ["stages"] = {
 [1] = {
-["duration"] = 118.307,
+["duration"] = 151.668,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,180 +26,250 @@ private.BossTimings[1565]["normal"] = function() return {
 ["spellId"] = 135251,
 ["name"] = "Snapping Bite",
 ["occurrence"] = 1,
-["time"] = 8.2365,
-["minTime"] = 7.569,
-["maxTime"] = 9.424,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 67977,
-["spellId"] = 135251,
-["name"] = "Snapping Bite",
-["occurrence"] = 2,
-["time"] = 17.7505,
-["minTime"] = 16.297,
-["maxTime"] = 19.208,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 67977,
-["spellId"] = 136294,
-["name"] = "Call of Tortos",
-["occurrence"] = 1,
-["time"] = 21.9715,
-["minTime"] = 21.715,
-["maxTime"] = 22.342,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 67977,
-["spellId"] = 135251,
-["name"] = "Snapping Bite",
-["occurrence"] = 3,
-["time"] = 28.836,
-["minTime"] = 28.583,
-["maxTime"] = 35.197,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 67977,
-["spellId"] = 134920,
-["name"] = "Quake Stomp",
-["occurrence"] = 1,
-["time"] = 31.351,
-["minTime"] = 29.608,
-["maxTime"] = 33.099,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 67977,
-["spellId"] = 135251,
-["name"] = "Snapping Bite",
-["occurrence"] = 4,
-["time"] = 37.768,
-["minTime"] = 36.666,
-["maxTime"] = 43.311,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 67977,
-["spellId"] = 135251,
-["name"] = "Snapping Bite",
-["occurrence"] = 5,
-["time"] = 46.41,
-["minTime"] = 44.76,
-["maxTime"] = 51.644,
-["sampleCount"] = 10
+["time"] = 9.107,
+["minTime"] = 7.451,
+["maxTime"] = 12.422,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 67977,
 ["spellId"] = 136010,
 ["name"] = "Growing Fury",
-["occurrence"] = 1,
-["time"] = 47.8825,
-["minTime"] = 43.329,
-["maxTime"] = 52.436,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 67977,
-["spellId"] = 135251,
-["name"] = "Snapping Bite",
-["occurrence"] = 6,
-["time"] = 54.9485,
-["minTime"] = 53.15,
-["maxTime"] = 60.956,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 67977,
-["spellId"] = 135251,
-["name"] = "Snapping Bite",
-["occurrence"] = 7,
-["time"] = 63.041,
-["minTime"] = 61.219,
-["maxTime"] = 80.609,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 67977,
-["spellId"] = 135251,
-["name"] = "Snapping Bite",
-["occurrence"] = 8,
-["time"] = 70.906,
-["minTime"] = 70.638,
-["maxTime"] = 82.148,
-["sampleCount"] = 7
-},
-{
-["npcId"] = 67977,
-["spellId"] = 136294,
-["name"] = "Call of Tortos",
 ["occurrence"] = 2,
-["time"] = 73.6465,
-["minTime"] = 62.418,
-["maxTime"] = 83.42,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 67977,
-["spellId"] = 134920,
-["name"] = "Quake Stomp",
-["occurrence"] = 2,
-["time"] = 80.323,
-["minTime"] = 79.705,
-["maxTime"] = 83.145,
-["sampleCount"] = 5
-},
-{
-["npcId"] = 67977,
-["spellId"] = 136294,
-["name"] = "Call of Tortos",
-["occurrence"] = 3,
-["time"] = 83.445,
-["minTime"] = 73.723,
-["maxTime"] = 100.003,
-["sampleCount"] = 7
-},
-{
-["npcId"] = 67977,
-["spellId"] = 135251,
-["name"] = "Snapping Bite",
-["occurrence"] = 9,
-["time"] = 90.329,
-["minTime"] = 77.582,
-["maxTime"] = 90.676,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 67977,
-["spellId"] = 136294,
-["name"] = "Call of Tortos",
-["occurrence"] = 4,
-["time"] = 95.7575,
-["minTime"] = 85.088,
-["maxTime"] = 106.427,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 67977,
-["spellId"] = 135251,
-["name"] = "Snapping Bite",
-["occurrence"] = 11,
-["time"] = 99.781,
-["minTime"] = 99.781,
-["maxTime"] = 99.781,
+["time"] = 10.528,
+["minTime"] = 10.528,
+["maxTime"] = 10.528,
 ["sampleCount"] = 1
 },
 {
 ["npcId"] = 67977,
 ["spellId"] = 135251,
 ["name"] = "Snapping Bite",
+["occurrence"] = 2,
+["time"] = 17.653,
+["minTime"] = 15.829,
+["maxTime"] = 35.581,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 67977,
+["spellId"] = 136294,
+["name"] = "Call of Tortos",
+["occurrence"] = 1,
+["time"] = 21.949,
+["minTime"] = 21.612,
+["maxTime"] = 22.35,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 67977,
+["spellId"] = 135251,
+["name"] = "Snapping Bite",
+["occurrence"] = 3,
+["time"] = 28.926,
+["minTime"] = 28.526,
+["maxTime"] = 45.283,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 67977,
+["spellId"] = 134920,
+["name"] = "Quake Stomp",
+["occurrence"] = 1,
+["time"] = 31.187,
+["minTime"] = 29.463,
+["maxTime"] = 33.099,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 67977,
+["spellId"] = 135251,
+["name"] = "Snapping Bite",
+["occurrence"] = 4,
+["time"] = 38.55,
+["minTime"] = 36.666,
+["maxTime"] = 54.611,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 67977,
+["spellId"] = 135251,
+["name"] = "Snapping Bite",
+["occurrence"] = 5,
+["time"] = 49.847,
+["minTime"] = 44.76,
+["maxTime"] = 64.333,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 67977,
+["spellId"] = 133939,
+["name"] = "Furious Stone Breath",
+["occurrence"] = 1,
+["time"] = 51.617,
+["minTime"] = 51.617,
+["maxTime"] = 51.617,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 67977,
+["spellId"] = 136010,
+["name"] = "Growing Fury",
+["occurrence"] = 1,
+["time"] = 54.1025,
+["minTime"] = 9.409,
+["maxTime"] = 109.494,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 67977,
+["spellId"] = 135251,
+["name"] = "Snapping Bite",
+["occurrence"] = 6,
+["time"] = 57.856,
+["minTime"] = 51.769,
+["maxTime"] = 72.789,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 67977,
+["spellId"] = 135251,
+["name"] = "Snapping Bite",
+["occurrence"] = 7,
+["time"] = 67.346,
+["minTime"] = 61.219,
+["maxTime"] = 82.115,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 67977,
+["spellId"] = 135251,
+["name"] = "Snapping Bite",
+["occurrence"] = 8,
+["time"] = 75.8185,
+["minTime"] = 70.638,
+["maxTime"] = 94.977,
+["sampleCount"] = 22
+},
+{
+["npcId"] = 67977,
+["spellId"] = 134920,
+["name"] = "Quake Stomp",
+["occurrence"] = 2,
+["time"] = 79.8735,
+["minTime"] = 76.922,
+["maxTime"] = 83.145,
+["sampleCount"] = 20
+},
+{
+["npcId"] = 67977,
+["spellId"] = 136294,
+["name"] = "Call of Tortos",
+["occurrence"] = 2,
+["time"] = 83.217,
+["minTime"] = 62.418,
+["maxTime"] = 83.708,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 67977,
+["spellId"] = 135251,
+["name"] = "Snapping Bite",
+["occurrence"] = 9,
+["time"] = 90.4615,
+["minTime"] = 77.582,
+["maxTime"] = 103.097,
+["sampleCount"] = 18
+},
+{
+["npcId"] = 67977,
+["spellId"] = 135251,
+["name"] = "Snapping Bite",
 ["occurrence"] = 10,
-["time"] = 101.706,
+["time"] = 101.555,
 ["minTime"] = 90.081,
 ["maxTime"] = 113.331,
-["sampleCount"] = 2
+["sampleCount"] = 17
+},
+{
+["npcId"] = 67977,
+["spellId"] = 135251,
+["name"] = "Snapping Bite",
+["occurrence"] = 11,
+["time"] = 109.9795,
+["minTime"] = 99.781,
+["maxTime"] = 126.01,
+["sampleCount"] = 16
+},
+{
+["npcId"] = 67977,
+["spellId"] = 136294,
+["name"] = "Call of Tortos",
+["occurrence"] = 3,
+["time"] = 117.3615,
+["minTime"] = 73.723,
+["maxTime"] = 144.847,
+["sampleCount"] = 22
+},
+{
+["npcId"] = 67977,
+["spellId"] = 135251,
+["name"] = "Snapping Bite",
+["occurrence"] = 12,
+["time"] = 122.407,
+["minTime"] = 113.004,
+["maxTime"] = 143.574,
+["sampleCount"] = 15
+},
+{
+["npcId"] = 67977,
+["spellId"] = 134920,
+["name"] = "Quake Stomp",
+["occurrence"] = 3,
+["time"] = 128.725,
+["minTime"] = 125.089,
+["maxTime"] = 143.052,
+["sampleCount"] = 15
+},
+{
+["npcId"] = 67977,
+["spellId"] = 136294,
+["name"] = "Call of Tortos",
+["occurrence"] = 4,
+["time"] = 128.878,
+["minTime"] = 85.088,
+["maxTime"] = 146.746,
+["sampleCount"] = 15
+},
+{
+["npcId"] = 67977,
+["spellId"] = 135251,
+["name"] = "Snapping Bite",
+["occurrence"] = 13,
+["time"] = 134.2885,
+["minTime"] = 121.104,
+["maxTime"] = 142.011,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 67977,
+["spellId"] = 135251,
+["name"] = "Snapping Bite",
+["occurrence"] = 14,
+["time"] = 142.384,
+["minTime"] = 140.533,
+["maxTime"] = 151.609,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 67977,
+["spellId"] = 136294,
+["name"] = "Call of Tortos",
+["occurrence"] = 5,
+["time"] = 144.991,
+["minTime"] = 144.991,
+["maxTime"] = 144.991,
+["sampleCount"] = 1
 }
 }
 }
