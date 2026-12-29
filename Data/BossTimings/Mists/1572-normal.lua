@@ -11,14 +11,14 @@ private.BossTimings[1572]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 4,
-["captureDigest"] = "3de36120f6b112ed0a4a8143c0df38b92e079deebbf025787612a8fafe766e76",
+["captureDigest"] = "5617758d1aac71903261d23ad1893a06cb017aeedfd632acaf05a8f0500d6688",
 ["stages"] = {
 [1] = {
-["duration"] = 190.306,
+["duration"] = 223.485,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,120 +26,150 @@ private.BossTimings[1572]["normal"] = function() return {
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 1,
-["time"] = 7.162,
+["time"] = 7.225,
 ["minTime"] = 6.006,
-["maxTime"] = 7.318,
-["sampleCount"] = 10
+["maxTime"] = 7.54,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 2,
-["time"] = 18.6045,
+["time"] = 18.602,
 ["minTime"] = 18.241,
-["maxTime"] = 18.993,
-["sampleCount"] = 10
+["maxTime"] = 20.078,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 3,
-["time"] = 29.9025,
+["time"] = 29.898,
 ["minTime"] = 29.59,
-["maxTime"] = 30.339,
-["sampleCount"] = 10
+["maxTime"] = 31.404,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 4,
-["time"] = 41.25,
+["time"] = 41.247,
 ["minTime"] = 40.973,
 ["maxTime"] = 43.223,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 5,
-["time"] = 52.7845,
+["time"] = 52.926,
 ["minTime"] = 52.282,
 ["maxTime"] = 56.175,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 6,
-["time"] = 64.098,
+["time"] = 64.219,
 ["minTime"] = 63.621,
 ["maxTime"] = 69.209,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 7,
-["time"] = 75.415,
-["minTime"] = 74.984,
+["time"] = 75.536,
+["minTime"] = 74.858,
 ["maxTime"] = 81.703,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 8,
-["time"] = 86.7695,
+["time"] = 86.915,
 ["minTime"] = 86.262,
 ["maxTime"] = 93.479,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 9,
-["time"] = 98.091,
+["time"] = 98.235,
 ["minTime"] = 97.586,
 ["maxTime"] = 104.78,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 10,
-["time"] = 109.443,
+["time"] = 109.558,
 ["minTime"] = 108.928,
 ["maxTime"] = 116.106,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 11,
-["time"] = 120.775,
+["time"] = 120.928,
 ["minTime"] = 120.271,
 ["maxTime"] = 129.083,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68036,
 ["spellId"] = 133765,
 ["name"] = "Hard Stare",
 ["occurrence"] = 12,
-["time"] = 132.142,
+["time"] = 132.3095,
 ["minTime"] = 131.594,
 ["maxTime"] = 135.113,
-["sampleCount"] = 9
+["sampleCount"] = 24
+},
+{
+["npcId"] = 68036,
+["spellId"] = 133765,
+["name"] = "Hard Stare",
+["occurrence"] = 13,
+["time"] = 193.366,
+["minTime"] = 193.13,
+["maxTime"] = 193.955,
+["sampleCount"] = 15
+},
+{
+["npcId"] = 68036,
+["spellId"] = 133765,
+["name"] = "Hard Stare",
+["occurrence"] = 14,
+["time"] = 204.785,
+["minTime"] = 204.538,
+["maxTime"] = 205.28,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 68036,
+["spellId"] = 133765,
+["name"] = "Hard Stare",
+["occurrence"] = 15,
+["time"] = 216.091,
+["minTime"] = 216.014,
+["maxTime"] = 216.282,
+["sampleCount"] = 3
 }
 }
 }
