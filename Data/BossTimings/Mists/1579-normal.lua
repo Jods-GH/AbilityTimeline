@@ -11,105 +11,115 @@ private.BossTimings[1579]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 4,
-["captureDigest"] = "2296a8dd73ed589b4849be77f2a04928530c14e964f506c3bd43417aebc772f3",
+["captureDigest"] = "d60528279048f68a459355a9aadf6e8ce668981ad2884c728b9c56a0257614b0",
 ["stages"] = {
 [1] = {
-["duration"] = 61.4945,
+["duration"] = 74.693,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 68397,
 ["spellId"] = 135151,
 ["name"] = "Crashing Thunder",
 ["occurrence"] = 1,
-["time"] = 7.263,
-["minTime"] = 6.969,
+["time"] = 7.202,
+["minTime"] = 6.707,
 ["maxTime"] = 7.437,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 135151,
 ["name"] = "Crashing Thunder",
 ["occurrence"] = 2,
-["time"] = 8.268,
-["minTime"] = 7.965,
+["time"] = 8.191,
+["minTime"] = 7.709,
 ["maxTime"] = 8.433,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136295,
 ["name"] = "Overcharged",
 ["occurrence"] = 1,
-["time"] = 10.558,
-["minTime"] = 10.106,
+["time"] = 10.2705,
+["minTime"] = 9.999,
 ["maxTime"] = 11.01,
-["sampleCount"] = 2
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 135695,
 ["name"] = "Static Shock",
 ["occurrence"] = 1,
-["time"] = 11.241,
-["minTime"] = 11.241,
+["time"] = 11.146,
+["minTime"] = 11.051,
 ["maxTime"] = 11.241,
-["sampleCount"] = 1
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 135991,
 ["name"] = "Diffusion Chain",
 ["occurrence"] = 1,
-["time"] = 11.269,
-["minTime"] = 11.153,
+["time"] = 11.278,
+["minTime"] = 10.538,
 ["maxTime"] = 53.199,
-["sampleCount"] = 3
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 135095,
 ["name"] = "Thunderstruck",
 ["occurrence"] = 1,
-["time"] = 29.679,
-["minTime"] = 29.422,
+["time"] = 29.626,
+["minTime"] = 29.153,
 ["maxTime"] = 29.882,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 135151,
 ["name"] = "Crashing Thunder",
 ["occurrence"] = 3,
-["time"] = 37.983,
-["minTime"] = 37.732,
+["time"] = 37.952,
+["minTime"] = 37.466,
 ["maxTime"] = 38.181,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 135151,
 ["name"] = "Crashing Thunder",
 ["occurrence"] = 4,
-["time"] = 38.9785,
-["minTime"] = 38.725,
+["time"] = 38.951,
+["minTime"] = 38.468,
 ["maxTime"] = 39.182,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 134912,
 ["name"] = "Decapitate",
 ["occurrence"] = 1,
-["time"] = 40.2755,
-["minTime"] = 40.112,
-["maxTime"] = 43.18,
-["sampleCount"] = 10
+["time"] = 40.211,
+["minTime"] = 39.723,
+["maxTime"] = 46.621,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 68397,
+["spellId"] = 136295,
+["name"] = "Overcharged",
+["occurrence"] = 2,
+["time"] = 51.289,
+["minTime"] = 51.289,
+["maxTime"] = 51.289,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 68397,
@@ -120,202 +130,252 @@ private.BossTimings[1579]["normal"] = function() return {
 ["minTime"] = 51.461,
 ["maxTime"] = 51.461,
 ["sampleCount"] = 1
+},
+{
+["npcId"] = 68397,
+["spellId"] = 135151,
+["name"] = "Crashing Thunder",
+["occurrence"] = 5,
+["time"] = 68.347,
+["minTime"] = 68.225,
+["maxTime"] = 68.469,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 68397,
+["spellId"] = 135151,
+["name"] = "Crashing Thunder",
+["occurrence"] = 6,
+["time"] = 69.463,
+["minTime"] = 69.463,
+["maxTime"] = 69.463,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 68397,
+["spellId"] = 135095,
+["name"] = "Thunderstruck",
+["occurrence"] = 2,
+["time"] = 74.693,
+["minTime"] = 74.693,
+["maxTime"] = 74.693,
+["sampleCount"] = 1
 }
 }
 },
 [2] = {
-["duration"] = 41.5045,
+["duration"] = 41.503,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 68397,
 ["spellId"] = 137045,
 ["name"] = "Supercharge Conduits",
 ["occurrence"] = 1,
-["time"] = 0,
+["time"] = 0.001,
 ["minTime"] = 0,
-["maxTime"] = 0.001,
-["sampleCount"] = 10
+["maxTime"] = 0.002,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136295,
 ["name"] = "Overcharged",
 ["occurrence"] = 1,
-["time"] = 2.8265,
+["time"] = 3.621,
 ["minTime"] = 0.381,
-["maxTime"] = 5.275,
-["sampleCount"] = 10
+["maxTime"] = 6.812,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 135991,
 ["name"] = "Diffusion Chain",
 ["occurrence"] = 1,
-["time"] = 2.8325,
-["minTime"] = 0.384,
-["maxTime"] = 10.117,
-["sampleCount"] = 10
+["time"] = 3.628,
+["minTime"] = 0.379,
+["maxTime"] = 12.16,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 135695,
 ["name"] = "Static Shock",
 ["occurrence"] = 1,
-["time"] = 15.774,
-["minTime"] = 13.35,
-["maxTime"] = 23.06,
-["sampleCount"] = 10
+["time"] = 16.571,
+["minTime"] = 13.302,
+["maxTime"] = 25.121,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 68397,
+["spellId"] = 135991,
+["name"] = "Diffusion Chain",
+["occurrence"] = 2,
+["time"] = 29.556,
+["minTime"] = 26.271,
+["maxTime"] = 40.866,
+["sampleCount"] = 17
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136295,
 ["name"] = "Overcharged",
 ["occurrence"] = 2,
-["time"] = 30.2975,
+["time"] = 31.12,
 ["minTime"] = 26.299,
-["maxTime"] = 34.393,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 68397,
-["spellId"] = 135991,
-["name"] = "Diffusion Chain",
-["occurrence"] = 2,
-["time"] = 34.438,
-["minTime"] = 27.858,
-["maxTime"] = 40.866,
-["sampleCount"] = 9
+["maxTime"] = 36.443,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 135695,
 ["name"] = "Static Shock",
 ["occurrence"] = 2,
-["time"] = 40.801,
-["minTime"] = 40.801,
+["time"] = 39.288,
+["minTime"] = 39.185,
 ["maxTime"] = 40.801,
-["sampleCount"] = 1
+["sampleCount"] = 5
 }
 }
 },
 [3] = {
-["duration"] = 99.3075,
+["duration"] = 105.627,
 ["sourcePhaseID"] = 3,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 68397,
 ["spellId"] = 134820,
 ["name"] = "Discharged Energy",
 ["occurrence"] = 1,
-["time"] = 12.327,
-["minTime"] = 12.325,
-["maxTime"] = 12.375,
-["sampleCount"] = 3
+["time"] = 12.326,
+["minTime"] = 10.769,
+["maxTime"] = 12.386,
+["sampleCount"] = 8
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136543,
 ["name"] = "Summon Ball Lightning",
 ["occurrence"] = 1,
-["time"] = 17.1715,
-["minTime"] = 17.08,
-["maxTime"] = 18.801,
-["sampleCount"] = 10
+["time"] = 17.155,
+["minTime"] = 15.287,
+["maxTime"] = 18.873,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136543,
 ["name"] = "Summon Ball Lightning",
 ["occurrence"] = 2,
-["time"] = 17.1915,
-["minTime"] = 17.081,
-["maxTime"] = 18.802,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 68397,
-["spellId"] = 136543,
-["name"] = "Summon Ball Lightning",
-["occurrence"] = 5,
-["time"] = 17.192,
-["minTime"] = 17.086,
-["maxTime"] = 62.466,
-["sampleCount"] = 9
+["time"] = 17.189,
+["minTime"] = 15.288,
+["maxTime"] = 18.874,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136543,
 ["name"] = "Summon Ball Lightning",
 ["occurrence"] = 3,
-["time"] = 17.195,
-["minTime"] = 17.084,
-["maxTime"] = 62.451,
-["sampleCount"] = 10
+["time"] = 17.19,
+["minTime"] = 15.289,
+["maxTime"] = 62.571,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136543,
 ["name"] = "Summon Ball Lightning",
 ["occurrence"] = 4,
-["time"] = 17.196,
-["minTime"] = 17.085,
-["maxTime"] = 62.452,
-["sampleCount"] = 10
+["time"] = 17.213,
+["minTime"] = 15.302,
+["maxTime"] = 62.572,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 68397,
+["spellId"] = 136543,
+["name"] = "Summon Ball Lightning",
+["occurrence"] = 5,
+["time"] = 17.224,
+["minTime"] = 15.303,
+["maxTime"] = 62.573,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136543,
 ["name"] = "Summon Ball Lightning",
 ["occurrence"] = 6,
-["time"] = 17.229,
-["minTime"] = 17.087,
+["time"] = 17.25,
+["minTime"] = 15.304,
 ["maxTime"] = 64.061,
-["sampleCount"] = 9
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 135991,
 ["name"] = "Diffusion Chain",
 ["occurrence"] = 1,
-["time"] = 18.712,
-["minTime"] = 17.188,
+["time"] = 18.773,
+["minTime"] = 15.424,
 ["maxTime"] = 99.788,
-["sampleCount"] = 3
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136850,
 ["name"] = "Lightning Whip",
 ["occurrence"] = 1,
-["time"] = 35.7465,
-["minTime"] = 35.668,
-["maxTime"] = 35.85,
-["sampleCount"] = 10
+["time"] = 35.74,
+["minTime"] = 34.393,
+["maxTime"] = 35.867,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
-["spellId"] = 135695,
-["name"] = "Static Shock",
-["occurrence"] = 1,
-["time"] = 37.4095,
-["minTime"] = 17.176,
-["maxTime"] = 57.705,
-["sampleCount"] = 4
+["spellId"] = 136543,
+["name"] = "Summon Ball Lightning",
+["occurrence"] = 7,
+["time"] = 40.0075,
+["minTime"] = 15.651,
+["maxTime"] = 64.062,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136478,
 ["name"] = "Fusion Slash",
 ["occurrence"] = 1,
-["time"] = 48.296,
-["minTime"] = 48.209,
+["time"] = 48.303,
+["minTime"] = 46.553,
 ["maxTime"] = 48.441,
-["sampleCount"] = 10
+["sampleCount"] = 25
+},
+{
+["npcId"] = 68397,
+["spellId"] = 136295,
+["name"] = "Overcharged",
+["occurrence"] = 1,
+["time"] = 56.038,
+["minTime"] = 17.084,
+["maxTime"] = 60.798,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 68397,
+["spellId"] = 135695,
+["name"] = "Static Shock",
+["occurrence"] = 1,
+["time"] = 56.113,
+["minTime"] = 17.176,
+["maxTime"] = 94.785,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 68397,
@@ -332,148 +392,188 @@ private.BossTimings[1579]["normal"] = function() return {
 ["spellId"] = 135991,
 ["name"] = "Diffusion Chain",
 ["occurrence"] = 2,
-["time"] = 59.155,
+["time"] = 59.242,
 ["minTime"] = 59.155,
-["maxTime"] = 59.155,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 68397,
-["spellId"] = 136543,
-["name"] = "Summon Ball Lightning",
-["occurrence"] = 7,
-["time"] = 62.44,
-["minTime"] = 17.088,
-["maxTime"] = 64.062,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 68397,
-["spellId"] = 136543,
-["name"] = "Summon Ball Lightning",
-["occurrence"] = 14,
-["time"] = 62.448,
-["minTime"] = 62.428,
-["maxTime"] = 62.468,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 68397,
-["spellId"] = 136543,
-["name"] = "Summon Ball Lightning",
-["occurrence"] = 8,
-["time"] = 62.4515,
-["minTime"] = 17.231,
-["maxTime"] = 64.063,
-["sampleCount"] = 8
-},
-{
-["npcId"] = 68397,
-["spellId"] = 136543,
-["name"] = "Summon Ball Lightning",
-["occurrence"] = 13,
-["time"] = 62.467,
-["minTime"] = 62.427,
-["maxTime"] = 62.567,
+["maxTime"] = 59.343,
 ["sampleCount"] = 3
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136543,
 ["name"] = "Summon Ball Lightning",
-["occurrence"] = 11,
-["time"] = 62.469,
-["minTime"] = 62.425,
-["maxTime"] = 64.265,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 68397,
-["spellId"] = 136543,
-["name"] = "Summon Ball Lightning",
-["occurrence"] = 15,
-["time"] = 62.469,
-["minTime"] = 62.469,
-["maxTime"] = 62.469,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 68397,
-["spellId"] = 136543,
-["name"] = "Summon Ball Lightning",
-["occurrence"] = 12,
-["time"] = 62.47,
-["minTime"] = 62.426,
-["maxTime"] = 62.548,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 68397,
-["spellId"] = 136543,
-["name"] = "Summon Ball Lightning",
-["occurrence"] = 16,
-["time"] = 62.47,
-["minTime"] = 62.47,
-["maxTime"] = 62.47,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 68397,
-["spellId"] = 136543,
-["name"] = "Summon Ball Lightning",
-["occurrence"] = 17,
-["time"] = 62.471,
-["minTime"] = 62.471,
-["maxTime"] = 62.471,
-["sampleCount"] = 1
+["occurrence"] = 8,
+["time"] = 62.407,
+["minTime"] = 15.652,
+["maxTime"] = 64.193,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136543,
 ["name"] = "Summon Ball Lightning",
 ["occurrence"] = 9,
-["time"] = 62.4875,
-["minTime"] = 62.4,
-["maxTime"] = 64.263,
-["sampleCount"] = 8
+["time"] = 62.471,
+["minTime"] = 17.238,
+["maxTime"] = 107.762,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136543,
 ["name"] = "Summon Ball Lightning",
 ["occurrence"] = 10,
-["time"] = 62.4885,
-["minTime"] = 62.401,
-["maxTime"] = 64.264,
-["sampleCount"] = 8
+["time"] = 62.506,
+["minTime"] = 17.239,
+["maxTime"] = 107.763,
+["sampleCount"] = 20
+},
+{
+["npcId"] = 68397,
+["spellId"] = 136543,
+["name"] = "Summon Ball Lightning",
+["occurrence"] = 11,
+["time"] = 62.508,
+["minTime"] = 17.24,
+["maxTime"] = 107.764,
+["sampleCount"] = 17
+},
+{
+["npcId"] = 68397,
+["spellId"] = 136543,
+["name"] = "Summon Ball Lightning",
+["occurrence"] = 12,
+["time"] = 62.51,
+["minTime"] = 17.241,
+["maxTime"] = 107.765,
+["sampleCount"] = 13
+},
+{
+["npcId"] = 68397,
+["spellId"] = 136543,
+["name"] = "Summon Ball Lightning",
+["occurrence"] = 14,
+["time"] = 62.512,
+["minTime"] = 61.02,
+["maxTime"] = 64.214,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 68397,
+["spellId"] = 136543,
+["name"] = "Summon Ball Lightning",
+["occurrence"] = 15,
+["time"] = 62.513,
+["minTime"] = 61.021,
+["maxTime"] = 62.605,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 68397,
+["spellId"] = 136543,
+["name"] = "Summon Ball Lightning",
+["occurrence"] = 16,
+["time"] = 62.5195,
+["minTime"] = 62.47,
+["maxTime"] = 62.606,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 68397,
+["spellId"] = 136543,
+["name"] = "Summon Ball Lightning",
+["occurrence"] = 13,
+["time"] = 62.522,
+["minTime"] = 61.019,
+["maxTime"] = 107.766,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 68397,
+["spellId"] = 136543,
+["name"] = "Summon Ball Lightning",
+["occurrence"] = 17,
+["time"] = 62.526,
+["minTime"] = 62.471,
+["maxTime"] = 62.528,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 68397,
+["spellId"] = 136543,
+["name"] = "Summon Ball Lightning",
+["occurrence"] = 19,
+["time"] = 62.528,
+["minTime"] = 62.528,
+["maxTime"] = 62.528,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 68397,
+["spellId"] = 136543,
+["name"] = "Summon Ball Lightning",
+["occurrence"] = 18,
+["time"] = 62.5285,
+["minTime"] = 62.527,
+["maxTime"] = 62.53,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 68397,
+["spellId"] = 136543,
+["name"] = "Summon Ball Lightning",
+["occurrence"] = 20,
+["time"] = 62.533,
+["minTime"] = 62.533,
+["maxTime"] = 62.533,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 68397,
+["spellId"] = 136543,
+["name"] = "Summon Ball Lightning",
+["occurrence"] = 21,
+["time"] = 62.534,
+["minTime"] = 62.534,
+["maxTime"] = 62.534,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136850,
 ["name"] = "Lightning Whip",
 ["occurrence"] = 2,
-["time"] = 81.0465,
-["minTime"] = 81,
+["time"] = 81.05,
+["minTime"] = 79.994,
 ["maxTime"] = 81.228,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136478,
 ["name"] = "Fusion Slash",
 ["occurrence"] = 2,
-["time"] = 90.3795,
-["minTime"] = 90.355,
+["time"] = 90.374,
+["minTime"] = 88.615,
 ["maxTime"] = 90.561,
-["sampleCount"] = 6
+["sampleCount"] = 21
+},
+{
+["npcId"] = 68397,
+["spellId"] = 135991,
+["name"] = "Diffusion Chain",
+["occurrence"] = 3,
+["time"] = 99.766,
+["minTime"] = 99.701,
+["maxTime"] = 99.831,
+["sampleCount"] = 2
 }
 }
 },
 [4] = {
-["duration"] = 41.5015,
+["duration"] = 41.502,
 ["sourcePhaseID"] = 4,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 68397,
@@ -482,38 +582,38 @@ private.BossTimings[1579]["normal"] = function() return {
 ["occurrence"] = 1,
 ["time"] = 0.001,
 ["minTime"] = 0,
-["maxTime"] = 0.001,
-["sampleCount"] = 10
+["maxTime"] = 0.002,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136295,
 ["name"] = "Overcharged",
 ["occurrence"] = 1,
-["time"] = 1.984,
+["time"] = 1.9905,
 ["minTime"] = 0.368,
-["maxTime"] = 5.195,
-["sampleCount"] = 7
+["maxTime"] = 5.647,
+["sampleCount"] = 18
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 135991,
 ["name"] = "Diffusion Chain",
 ["occurrence"] = 1,
-["time"] = 3.613,
+["time"] = 3.666,
 ["minTime"] = 0.368,
-["maxTime"] = 8.488,
-["sampleCount"] = 5
+["maxTime"] = 14.956,
+["sampleCount"] = 17
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 135695,
 ["name"] = "Static Shock",
 ["occurrence"] = 1,
-["time"] = 12.5235,
+["time"] = 14.929,
 ["minTime"] = 8.467,
-["maxTime"] = 16.581,
-["sampleCount"] = 8
+["maxTime"] = 24.693,
+["sampleCount"] = 18
 },
 {
 ["npcId"] = 68397,
@@ -522,35 +622,35 @@ private.BossTimings[1579]["normal"] = function() return {
 ["occurrence"] = 2,
 ["time"] = 26.286,
 ["minTime"] = 24.637,
-["maxTime"] = 29.512,
-["sampleCount"] = 7
+["maxTime"] = 36.008,
+["sampleCount"] = 18
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 135991,
 ["name"] = "Diffusion Chain",
 ["occurrence"] = 2,
-["time"] = 29.513,
+["time"] = 31.957,
 ["minTime"] = 26.234,
-["maxTime"] = 34.356,
-["sampleCount"] = 5
+["maxTime"] = 41.236,
+["sampleCount"] = 16
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 135695,
 ["name"] = "Static Shock",
 ["occurrence"] = 2,
-["time"] = 34.355,
+["time"] = 34.374,
 ["minTime"] = 32.744,
 ["maxTime"] = 37.614,
-["sampleCount"] = 5
+["sampleCount"] = 8
 }
 }
 },
 [5] = {
 ["duration"] = 82.944,
 ["sourcePhaseID"] = 5,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -558,109 +658,129 @@ private.BossTimings[1579]["normal"] = function() return {
 ["spellId"] = 136913,
 ["name"] = "Overwhelming Power",
 ["occurrence"] = 1,
-["time"] = 10.8175,
-["minTime"] = 10.8,
-["maxTime"] = 10.908,
-["sampleCount"] = 10
+["time"] = 10.824,
+["minTime"] = 9.6,
+["maxTime"] = 11.221,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136850,
 ["name"] = "Lightning Whip",
 ["occurrence"] = 1,
-["time"] = 27.6395,
-["minTime"] = 27.253,
-["maxTime"] = 27.719,
-["sampleCount"] = 10
+["time"] = 27.647,
+["minTime"] = 26.034,
+["maxTime"] = 27.741,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 135095,
 ["name"] = "Thunderstruck",
 ["occurrence"] = 1,
-["time"] = 42.199,
-["minTime"] = 41.729,
+["time"] = 42.196,
+["minTime"] = 40.582,
 ["maxTime"] = 42.282,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136543,
 ["name"] = "Summon Ball Lightning",
 ["occurrence"] = 1,
-["time"] = 44.669,
+["time"] = 44.666,
 ["minTime"] = 43.023,
-["maxTime"] = 44.719,
-["sampleCount"] = 9
+["maxTime"] = 44.749,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136543,
 ["name"] = "Summon Ball Lightning",
 ["occurrence"] = 2,
-["time"] = 44.67,
+["time"] = 44.667,
 ["minTime"] = 43.024,
-["maxTime"] = 44.72,
-["sampleCount"] = 9
+["maxTime"] = 44.75,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136543,
 ["name"] = "Summon Ball Lightning",
 ["occurrence"] = 3,
-["time"] = 44.6815,
+["time"] = 44.671,
 ["minTime"] = 43.025,
-["maxTime"] = 44.745,
-["sampleCount"] = 8
+["maxTime"] = 44.751,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136543,
 ["name"] = "Summon Ball Lightning",
 ["occurrence"] = 4,
-["time"] = 44.693,
-["minTime"] = 44.613,
+["time"] = 44.673,
+["minTime"] = 43.056,
 ["maxTime"] = 44.746,
-["sampleCount"] = 7
-},
-{
-["npcId"] = 68397,
-["spellId"] = 136543,
-["name"] = "Summon Ball Lightning",
-["occurrence"] = 6,
-["time"] = 44.695,
-["minTime"] = 44.664,
-["maxTime"] = 44.748,
-["sampleCount"] = 5
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136543,
 ["name"] = "Summon Ball Lightning",
 ["occurrence"] = 5,
-["time"] = 44.6975,
-["minTime"] = 44.663,
+["time"] = 44.674,
+["minTime"] = 43.057,
 ["maxTime"] = 44.747,
-["sampleCount"] = 6
+["sampleCount"] = 18
+},
+{
+["npcId"] = 68397,
+["spellId"] = 136543,
+["name"] = "Summon Ball Lightning",
+["occurrence"] = 6,
+["time"] = 44.674,
+["minTime"] = 43.058,
+["maxTime"] = 44.748,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136543,
 ["name"] = "Summon Ball Lightning",
 ["occurrence"] = 7,
-["time"] = 44.6985,
-["minTime"] = 44.665,
+["time"] = 44.675,
+["minTime"] = 43.059,
 ["maxTime"] = 75.435,
-["sampleCount"] = 4
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136543,
 ["name"] = "Summon Ball Lightning",
 ["occurrence"] = 8,
-["time"] = 44.723,
-["minTime"] = 44.682,
+["time"] = 44.7025,
+["minTime"] = 44.671,
 ["maxTime"] = 75.436,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 68397,
+["spellId"] = 136543,
+["name"] = "Summon Ball Lightning",
+["occurrence"] = 9,
+["time"] = 44.724,
+["minTime"] = 44.673,
+["maxTime"] = 75.437,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 68397,
+["spellId"] = 136543,
+["name"] = "Summon Ball Lightning",
+["occurrence"] = 10,
+["time"] = 44.725,
+["minTime"] = 44.674,
+["maxTime"] = 75.438,
 ["sampleCount"] = 3
 },
 {
@@ -668,29 +788,19 @@ private.BossTimings[1579]["normal"] = function() return {
 ["spellId"] = 136850,
 ["name"] = "Lightning Whip",
 ["occurrence"] = 2,
-["time"] = 58.388,
-["minTime"] = 58.355,
-["maxTime"] = 58.418,
-["sampleCount"] = 3
+["time"] = 58.4075,
+["minTime"] = 56.764,
+["maxTime"] = 58.871,
+["sampleCount"] = 16
 },
 {
 ["npcId"] = 68397,
 ["spellId"] = 136543,
 ["name"] = "Summon Ball Lightning",
-["occurrence"] = 9,
-["time"] = 60.0805,
-["minTime"] = 44.724,
-["maxTime"] = 75.437,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 68397,
-["spellId"] = 136543,
-["name"] = "Summon Ball Lightning",
-["occurrence"] = 10,
-["time"] = 60.0815,
-["minTime"] = 44.725,
-["maxTime"] = 75.438,
+["occurrence"] = 11,
+["time"] = 60.057,
+["minTime"] = 44.675,
+["maxTime"] = 75.439,
 ["sampleCount"] = 2
 },
 {
@@ -698,20 +808,10 @@ private.BossTimings[1579]["normal"] = function() return {
 ["spellId"] = 135095,
 ["name"] = "Thunderstruck",
 ["occurrence"] = 2,
-["time"] = 72.968,
-["minTime"] = 72.968,
+["time"] = 72.391,
+["minTime"] = 71.814,
 ["maxTime"] = 72.968,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 68397,
-["spellId"] = 136543,
-["name"] = "Summon Ball Lightning",
-["occurrence"] = 11,
-["time"] = 75.439,
-["minTime"] = 75.439,
-["maxTime"] = 75.439,
-["sampleCount"] = 1
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 68397,

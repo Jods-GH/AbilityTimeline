@@ -11,14 +11,14 @@ private.BossTimings[1598]["heroic"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 5,
-["captureDigest"] = "b0e7b5170af6f1c23d98d4b7d6d3bfd70474b456dcbb55e2d9bfef2fc53675bc",
+["captureDigest"] = "2b341e9e58eac89b12402e7fb9e2e0360b3711979b10734ada5e902969c37cf4",
 ["stages"] = {
 [1] = {
-["duration"] = 135.784,
+["duration"] = 164.918,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,729 +26,789 @@ private.BossTimings[1598]["heroic"] = function() return {
 ["spellId"] = 143423,
 ["name"] = "Sha Sear",
 ["occurrence"] = 1,
-["time"] = 3.9625,
-["minTime"] = 2.242,
-["maxTime"] = 5.583,
-["sampleCount"] = 10
+["time"] = 3.688,
+["minTime"] = 2.223,
+["maxTime"] = 7.074,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 1,
-["time"] = 3.967,
+["time"] = 3.698,
 ["minTime"] = 2.247,
-["maxTime"] = 5.606,
-["sampleCount"] = 10
+["maxTime"] = 7.11,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 2,
-["time"] = 5.0665,
-["minTime"] = 4.361,
-["maxTime"] = 7.248,
-["sampleCount"] = 10
+["time"] = 4.911,
+["minTime"] = 3.231,
+["maxTime"] = 8.069,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 3,
-["time"] = 6.0695,
-["minTime"] = 5.348,
-["maxTime"] = 8.303,
-["sampleCount"] = 10
+["time"] = 5.906,
+["minTime"] = 4.22,
+["maxTime"] = 9.107,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 4,
-["time"] = 7.069,
-["minTime"] = 6.325,
-["maxTime"] = 9.273,
-["sampleCount"] = 10
+["time"] = 7.054,
+["minTime"] = 5.263,
+["maxTime"] = 10.075,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 5,
-["time"] = 8.093,
-["minTime"] = 7.333,
-["maxTime"] = 10.263,
-["sampleCount"] = 10
+["time"] = 8.067,
+["minTime"] = 6.27,
+["maxTime"] = 11.118,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71475,
 ["spellId"] = 144396,
 ["name"] = "Vengeful Strikes",
 ["occurrence"] = 1,
-["time"] = 8.775,
+["time"] = 8.857,
 ["minTime"] = 8.548,
-["maxTime"] = 9.061,
-["sampleCount"] = 10
+["maxTime"] = 9.101,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 6,
-["time"] = 9.078,
-["minTime"] = 8.332,
-["maxTime"] = 11.244,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71479,
-["spellId"] = 143262,
-["name"] = "Shadowstep",
-["occurrence"] = 1,
-["time"] = 9.37,
-["minTime"] = 7.549,
-["maxTime"] = 43.488,
-["sampleCount"] = 10
+["time"] = 9.062,
+["minTime"] = 7.275,
+["maxTime"] = 12.082,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143423,
 ["name"] = "Sha Sear",
 ["occurrence"] = 2,
-["time"] = 10.2725,
+["time"] = 9.338,
 ["minTime"] = 4.322,
-["maxTime"] = 15.331,
-["sampleCount"] = 10
+["maxTime"] = 16.742,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143262,
+["name"] = "Shadowstep",
+["occurrence"] = 1,
+["time"] = 9.602,
+["minTime"] = 7.549,
+["maxTime"] = 61.222,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 7,
-["time"] = 10.518,
-["minTime"] = 9.315,
-["maxTime"] = 15.333,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71479,
-["spellId"] = 143267,
-["name"] = "Shadowstep",
-["occurrence"] = 1,
-["time"] = 11.4655,
-["minTime"] = 9.656,
-["maxTime"] = 45.591,
-["sampleCount"] = 10
+["time"] = 10.3,
+["minTime"] = 8.379,
+["maxTime"] = 16.773,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 8,
-["time"] = 11.52,
-["minTime"] = 10.439,
-["maxTime"] = 16.976,
-["sampleCount"] = 10
+["time"] = 11.321,
+["minTime"] = 9.39,
+["maxTime"] = 20.027,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143267,
+["name"] = "Shadowstep",
+["occurrence"] = 1,
+["time"] = 11.717,
+["minTime"] = 9.656,
+["maxTime"] = 63.329,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 9,
-["time"] = 12.5295,
-["minTime"] = 11.433,
-["maxTime"] = 44.501,
-["sampleCount"] = 10
+["time"] = 12.388,
+["minTime"] = 10.483,
+["maxTime"] = 52.415,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 10,
-["time"] = 13.741,
-["minTime"] = 12.426,
-["maxTime"] = 47.431,
-["sampleCount"] = 10
+["time"] = 13.79,
+["minTime"] = 11.465,
+["maxTime"] = 53.409,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71479,
 ["spellId"] = 143210,
 ["name"] = "Instant Poison",
 ["occurrence"] = 1,
-["time"] = 15.256,
+["time"] = 13.934,
 ["minTime"] = 6.957,
 ["maxTime"] = 68.956,
-["sampleCount"] = 9
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 11,
-["time"] = 16.407,
-["minTime"] = 13.421,
+["time"] = 15.706,
+["minTime"] = 12.481,
 ["maxTime"] = 54.645,
-["sampleCount"] = 10
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143446,
+["name"] = "Shadow Word: Bane",
+["occurrence"] = 1,
+["time"] = 17.23,
+["minTime"] = 14.021,
+["maxTime"] = 57.301,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143423,
+["name"] = "Sha Sear",
+["occurrence"] = 3,
+["time"] = 18.451,
+["minTime"] = 8.289,
+["maxTime"] = 54.615,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 12,
-["time"] = 17.3935,
-["minTime"] = 14.435,
-["maxTime"] = 55.637,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71480,
-["spellId"] = 143446,
-["name"] = "Shadow Word: Bane",
-["occurrence"] = 1,
-["time"] = 17.706,
-["minTime"] = 14.066,
-["maxTime"] = 57.301,
-["sampleCount"] = 10
+["time"] = 18.533,
+["minTime"] = 13.483,
+["maxTime"] = 55.98,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71479,
 ["spellId"] = 143812,
 ["name"] = "Mark of Anguish",
 ["occurrence"] = 1,
-["time"] = 18.4635,
+["time"] = 19.413,
 ["minTime"] = 15.999,
-["maxTime"] = 24.232,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71480,
-["spellId"] = 143423,
-["name"] = "Sha Sear",
-["occurrence"] = 3,
-["time"] = 20.38,
-["minTime"] = 10.419,
-["maxTime"] = 54.615,
-["sampleCount"] = 10
+["maxTime"] = 25.759,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143546,
 ["name"] = "Dark Meditation",
 ["occurrence"] = 1,
-["time"] = 20.6665,
+["time"] = 21.456,
 ["minTime"] = 17.432,
-["maxTime"] = 22.578,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71475,
-["spellId"] = 143955,
-["name"] = "Misery, Sorrow, and Gloom",
-["occurrence"] = 1,
-["time"] = 23.224,
-["minTime"] = 20.714,
-["maxTime"] = 27.176,
-["sampleCount"] = 10
+["maxTime"] = 29.129,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 13,
-["time"] = 45.1845,
-["minTime"] = 15.43,
-["maxTime"] = 56.641,
-["sampleCount"] = 10
+["time"] = 22.195,
+["minTime"] = 14.479,
+["maxTime"] = 58.301,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71475,
-["spellId"] = 144396,
-["name"] = "Vengeful Strikes",
-["occurrence"] = 2,
-["time"] = 47.674,
-["minTime"] = 44.359,
-["maxTime"] = 52.482,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71480,
-["spellId"] = 143423,
-["name"] = "Sha Sear",
-["occurrence"] = 4,
-["time"] = 49.097,
-["minTime"] = 44.48,
-["maxTime"] = 59.068,
-["sampleCount"] = 10
+["spellId"] = 143955,
+["name"] = "Misery, Sorrow, and Gloom",
+["occurrence"] = 1,
+["time"] = 24.185,
+["minTime"] = 15.973,
+["maxTime"] = 30.595,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 14,
-["time"] = 49.2145,
-["minTime"] = 21.43,
-["maxTime"] = 59.085,
-["sampleCount"] = 10
+["time"] = 46.068,
+["minTime"] = 15.472,
+["maxTime"] = 59.284,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143423,
+["name"] = "Sha Sear",
+["occurrence"] = 4,
+["time"] = 48.959,
+["minTime"] = 15.55,
+["maxTime"] = 65.804,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71475,
+["spellId"] = 144396,
+["name"] = "Vengeful Strikes",
+["occurrence"] = 2,
+["time"] = 49.561,
+["minTime"] = 29.799,
+["maxTime"] = 55.678,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 15,
-["time"] = 50.8055,
-["minTime"] = 46.881,
+["time"] = 50.808,
+["minTime"] = 20.39,
 ["maxTime"] = 93.078,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71479,
-["spellId"] = 143262,
-["name"] = "Shadowstep",
-["occurrence"] = 2,
-["time"] = 51.6225,
-["minTime"] = 43.395,
-["maxTime"] = 95.301,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 16,
-["time"] = 51.7935,
-["minTime"] = 47.877,
+["time"] = 52.17,
+["minTime"] = 21.421,
 ["maxTime"] = 96.319,
-["sampleCount"] = 10
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143262,
+["name"] = "Shadowstep",
+["occurrence"] = 2,
+["time"] = 53.101,
+["minTime"] = 43.395,
+["maxTime"] = 95.301,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143267,
+["name"] = "Shadowstep",
+["occurrence"] = 2,
+["time"] = 55.196,
+["minTime"] = 45.506,
+["maxTime"] = 97.413,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 17,
-["time"] = 53.6755,
-["minTime"] = 48.887,
+["time"] = 56.461,
+["minTime"] = 22.414,
 ["maxTime"] = 97.316,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71479,
-["spellId"] = 143267,
-["name"] = "Shadowstep",
-["occurrence"] = 2,
-["time"] = 53.725,
-["minTime"] = 45.506,
-["maxTime"] = 97.413,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143423,
 ["name"] = "Sha Sear",
 ["occurrence"] = 5,
-["time"] = 55.156,
-["minTime"] = 47.404,
+["time"] = 57.089,
+["minTime"] = 20.955,
 ["maxTime"] = 93.057,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 18,
-["time"] = 56.2505,
-["minTime"] = 49.882,
+["time"] = 58.327,
+["minTime"] = 23.381,
 ["maxTime"] = 98.304,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 19,
-["time"] = 57.247,
-["minTime"] = 50.876,
+["time"] = 59.324,
+["minTime"] = 24.519,
 ["maxTime"] = 99.311,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 20,
-["time"] = 58.733,
-["minTime"] = 52.735,
+["time"] = 60.327,
+["minTime"] = 25.513,
 ["maxTime"] = 100.304,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71480,
-["spellId"] = 143446,
-["name"] = "Shadow Word: Bane",
-["occurrence"] = 2,
-["time"] = 60.247,
-["minTime"] = 53.874,
-["maxTime"] = 105.154,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 21,
-["time"] = 61.123,
-["minTime"] = 53.727,
+["time"] = 61.335,
+["minTime"] = 27.907,
 ["maxTime"] = 101.314,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
-["spellId"] = 143546,
-["name"] = "Dark Meditation",
+["spellId"] = 143446,
+["name"] = "Shadow Word: Bane",
 ["occurrence"] = 2,
-["time"] = 63.0985,
-["minTime"] = 53.198,
-["maxTime"] = 69.329,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71479,
-["spellId"] = 143330,
-["name"] = "Gouge",
-["occurrence"] = 1,
-["time"] = 65.2665,
-["minTime"] = 23.805,
-["maxTime"] = 115.81,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71475,
-["spellId"] = 143955,
-["name"] = "Misery, Sorrow, and Gloom",
-["occurrence"] = 2,
-["time"] = 66.2565,
-["minTime"] = 54.816,
-["maxTime"] = 74.157,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71479,
-["spellId"] = 143812,
-["name"] = "Mark of Anguish",
-["occurrence"] = 2,
-["time"] = 69.514,
-["minTime"] = 61.312,
-["maxTime"] = 80.977,
-["sampleCount"] = 10
+["time"] = 64.331,
+["minTime"] = 53.874,
+["maxTime"] = 105.154,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 22,
-["time"] = 73.9835,
-["minTime"] = 56.806,
+["time"] = 65.637,
+["minTime"] = 54.515,
 ["maxTime"] = 107.632,
-["sampleCount"] = 10
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143330,
+["name"] = "Gouge",
+["occurrence"] = 1,
+["time"] = 65.869,
+["minTime"] = 23.805,
+["maxTime"] = 115.81,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 23,
-["time"] = 74.982,
-["minTime"] = 57.795,
+["time"] = 66.663,
+["minTime"] = 55.512,
 ["maxTime"] = 108.614,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71479,
-["spellId"] = 143210,
-["name"] = "Instant Poison",
-["occurrence"] = 2,
-["time"] = 83.328,
-["minTime"] = 42.895,
-["maxTime"] = 113.984,
-["sampleCount"] = 9
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143423,
 ["name"] = "Sha Sear",
 ["occurrence"] = 6,
-["time"] = 84.1985,
-["minTime"] = 60.614,
-["maxTime"] = 96.302,
-["sampleCount"] = 10
+["time"] = 68.808,
+["minTime"] = 55.948,
+["maxTime"] = 102.982,
+["sampleCount"] = 25
 },
 {
-["npcId"] = 71475,
-["spellId"] = 144396,
-["name"] = "Vengeful Strikes",
-["occurrence"] = 3,
-["time"] = 85.8785,
-["minTime"] = 67.047,
-["maxTime"] = 91.682,
-["sampleCount"] = 10
+["npcId"] = 71479,
+["spellId"] = 143225,
+["name"] = "Noxious Poison",
+["occurrence"] = 1,
+["time"] = 68.947,
+["minTime"] = 21.634,
+["maxTime"] = 146.523,
+["sampleCount"] = 16
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143210,
+["name"] = "Instant Poison",
+["occurrence"] = 2,
+["time"] = 71.0825,
+["minTime"] = 42.895,
+["maxTime"] = 141.755,
+["sampleCount"] = 22
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143546,
+["name"] = "Dark Meditation",
+["occurrence"] = 2,
+["time"] = 71.154,
+["minTime"] = 53.198,
+["maxTime"] = 90.955,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 24,
-["time"] = 87.2495,
-["minTime"] = 62.489,
+["time"] = 73.885,
+["minTime"] = 56.51,
 ["maxTime"] = 109.62,
-["sampleCount"] = 10
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71475,
+["spellId"] = 143955,
+["name"] = "Misery, Sorrow, and Gloom",
+["occurrence"] = 2,
+["time"] = 74.157,
+["minTime"] = 54.816,
+["maxTime"] = 92.161,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 25,
-["time"] = 89.9375,
-["minTime"] = 65.419,
-["maxTime"] = 110.688,
-["sampleCount"] = 10
+["time"] = 75.166,
+["minTime"] = 57.518,
+["maxTime"] = 110.712,
+["sampleCount"] = 25
 },
 {
-["npcId"] = 71479,
-["spellId"] = 143225,
-["name"] = "Noxious Poison",
-["occurrence"] = 1,
-["time"] = 91.226,
-["minTime"] = 50.983,
-["maxTime"] = 123.765,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 71480,
-["spellId"] = 143423,
-["name"] = "Sha Sear",
-["occurrence"] = 7,
-["time"] = 92.0495,
-["minTime"] = 67.11,
-["maxTime"] = 107.607,
-["sampleCount"] = 10
+["npcId"] = 71475,
+["spellId"] = 144396,
+["name"] = "Vengeful Strikes",
+["occurrence"] = 3,
+["time"] = 75.194,
+["minTime"] = 54.08,
+["maxTime"] = 123.923,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 26,
-["time"] = 93.5615,
-["minTime"] = 69.091,
-["maxTime"] = 111.616,
-["sampleCount"] = 10
+["time"] = 77.798,
+["minTime"] = 58.531,
+["maxTime"] = 111.699,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143812,
+["name"] = "Mark of Anguish",
+["occurrence"] = 2,
+["time"] = 80.587,
+["minTime"] = 61.312,
+["maxTime"] = 96.85,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143423,
+["name"] = "Sha Sear",
+["occurrence"] = 7,
+["time"] = 89.809,
+["minTime"] = 58.286,
+["maxTime"] = 122.229,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 27,
-["time"] = 95.66,
-["minTime"] = 90.385,
-["maxTime"] = 112.62,
-["sampleCount"] = 9
+["time"] = 90.432,
+["minTime"] = 63.1,
+["maxTime"] = 122.246,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143262,
+["name"] = "Shadowstep",
+["occurrence"] = 3,
+["time"] = 94.4415,
+["minTime"] = 68.321,
+["maxTime"] = 135.893,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 28,
-["time"] = 96.651,
-["minTime"] = 91.387,
-["maxTime"] = 113.701,
-["sampleCount"] = 9
+["time"] = 94.77,
+["minTime"] = 64.102,
+["maxTime"] = 123.234,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143267,
+["name"] = "Shadowstep",
+["occurrence"] = 3,
+["time"] = 96.5485,
+["minTime"] = 70.429,
+["maxTime"] = 138.012,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 29,
-["time"] = 97.653,
-["minTime"] = 92.382,
-["maxTime"] = 115.714,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 71480,
-["spellId"] = 143424,
-["name"] = "Sha Sear",
-["occurrence"] = 31,
-["time"] = 100.068,
-["minTime"] = 97.622,
-["maxTime"] = 108.334,
-["sampleCount"] = 8
-},
-{
-["npcId"] = 71480,
-["spellId"] = 143424,
-["name"] = "Sha Sear",
-["occurrence"] = 30,
-["time"] = 100.191,
-["minTime"] = 93.39,
-["maxTime"] = 116.722,
-["sampleCount"] = 9
+["time"] = 97.2995,
+["minTime"] = 65.522,
+["maxTime"] = 124.235,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143423,
 ["name"] = "Sha Sear",
 ["occurrence"] = 8,
-["time"] = 101.299,
-["minTime"] = 94.777,
-["maxTime"] = 113.687,
-["sampleCount"] = 10
+["time"] = 99.571,
+["minTime"] = 65.636,
+["maxTime"] = 131.923,
+["sampleCount"] = 25
 },
 {
-["npcId"] = 71479,
-["spellId"] = 143262,
-["name"] = "Shadowstep",
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 30,
+["time"] = 103.7775,
+["minTime"] = 66.807,
+["maxTime"] = 126.327,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 31,
+["time"] = 106.478,
+["minTime"] = 67.783,
+["maxTime"] = 127.315,
+["sampleCount"] = 23
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143446,
+["name"] = "Shadow Word: Bane",
 ["occurrence"] = 3,
-["time"] = 101.985,
-["minTime"] = 76.099,
-["maxTime"] = 112.981,
-["sampleCount"] = 9
+["time"] = 107.3035,
+["minTime"] = 72.153,
+["maxTime"] = 133.789,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 32,
-["time"] = 102.4865,
-["minTime"] = 98.627,
-["maxTime"] = 109.322,
-["sampleCount"] = 8
+["time"] = 107.466,
+["minTime"] = 68.79,
+["maxTime"] = 131.949,
+["sampleCount"] = 23
 },
 {
-["npcId"] = 71479,
-["spellId"] = 143267,
-["name"] = "Shadowstep",
-["occurrence"] = 3,
-["time"] = 104.086,
-["minTime"] = 78.209,
-["maxTime"] = 115.085,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 71480,
-["spellId"] = 143446,
-["name"] = "Shadow Word: Bane",
-["occurrence"] = 3,
-["time"] = 104.639,
-["minTime"] = 93.035,
-["maxTime"] = 120.691,
-["sampleCount"] = 9
+["npcId"] = 71475,
+["spellId"] = 144396,
+["name"] = "Vengeful Strikes",
+["occurrence"] = 4,
+["time"] = 108.3515,
+["minTime"] = 77.004,
+["maxTime"] = 154.612,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 33,
-["time"] = 105.9495,
-["minTime"] = 100.123,
-["maxTime"] = 114.028,
-["sampleCount"] = 8
-},
-{
-["npcId"] = 71475,
-["spellId"] = 144396,
-["name"] = "Vengeful Strikes",
-["occurrence"] = 4,
-["time"] = 106.231,
-["minTime"] = 96.173,
-["maxTime"] = 122.71,
-["sampleCount"] = 7
+["time"] = 108.479,
+["minTime"] = 70.328,
+["maxTime"] = 132.933,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143423,
 ["name"] = "Sha Sear",
 ["occurrence"] = 9,
-["time"] = 107.859,
-["minTime"] = 102.945,
-["maxTime"] = 115.712,
-["sampleCount"] = 9
+["time"] = 111.869,
+["minTime"] = 71.699,
+["maxTime"] = 138.429,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 34,
-["time"] = 107.882,
-["minTime"] = 101.823,
-["maxTime"] = 115.009,
-["sampleCount"] = 7
+["time"] = 114.0795,
+["minTime"] = 71.297,
+["maxTime"] = 133.934,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 35,
-["time"] = 108.867,
-["minTime"] = 102.827,
-["maxTime"] = 116.009,
-["sampleCount"] = 7
-},
-{
-["npcId"] = 71480,
-["spellId"] = 143424,
-["name"] = "Sha Sear",
-["occurrence"] = 37,
-["time"] = 108.9995,
-["minTime"] = 104.968,
-["maxTime"] = 118.014,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 71479,
-["spellId"] = 143210,
-["name"] = "Instant Poison",
-["occurrence"] = 3,
-["time"] = 109.5045,
-["minTime"] = 94.593,
-["maxTime"] = 124.069,
-["sampleCount"] = 4
+["time"] = 115.0865,
+["minTime"] = 72.297,
+["maxTime"] = 134.936,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 36,
-["time"] = 109.869,
-["minTime"] = 103.976,
-["maxTime"] = 119.415,
-["sampleCount"] = 7
+["time"] = 116.9345,
+["minTime"] = 73.316,
+["maxTime"] = 135.925,
+["sampleCount"] = 22
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143210,
+["name"] = "Instant Poison",
+["occurrence"] = 3,
+["time"] = 117.849,
+["minTime"] = 86.583,
+["maxTime"] = 133.452,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 37,
+["time"] = 118.0275,
+["minTime"] = 74.274,
+["maxTime"] = 138.466,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 38,
-["time"] = 109.9935,
-["minTime"] = 105.952,
-["maxTime"] = 119.021,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 71479,
-["spellId"] = 143225,
-["name"] = "Noxious Poison",
-["occurrence"] = 2,
-["time"] = 110.843,
-["minTime"] = 110.843,
-["maxTime"] = 110.843,
-["sampleCount"] = 1
+["time"] = 119.03,
+["minTime"] = 75.296,
+["maxTime"] = 141.671,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 39,
-["time"] = 110.98,
-["minTime"] = 106.943,
-["maxTime"] = 120.523,
+["time"] = 120.327,
+["minTime"] = 78.648,
+["maxTime"] = 153.011,
+["sampleCount"] = 20
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143262,
+["name"] = "Shadowstep",
+["occurrence"] = 4,
+["time"] = 120.419,
+["minTime"] = 113.318,
+["maxTime"] = 129.287,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143423,
+["name"] = "Sha Sear",
+["occurrence"] = 10,
+["time"] = 120.4965,
+["minTime"] = 74.167,
+["maxTime"] = 151.583,
+["sampleCount"] = 20
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143267,
+["name"] = "Shadowstep",
+["occurrence"] = 4,
+["time"] = 122.5225,
+["minTime"] = 115.421,
+["maxTime"] = 131.385,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 40,
+["time"] = 123.802,
+["minTime"] = 79.656,
+["maxTime"] = 154.007,
+["sampleCount"] = 19
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 41,
+["time"] = 125.341,
+["minTime"] = 107.573,
+["maxTime"] = 155.006,
+["sampleCount"] = 19
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143423,
+["name"] = "Sha Sear",
+["occurrence"] = 11,
+["time"] = 125.49,
+["minTime"] = 76.69,
+["maxTime"] = 152.996,
+["sampleCount"] = 15
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143225,
+["name"] = "Noxious Poison",
+["occurrence"] = 2,
+["time"] = 125.579,
+["minTime"] = 60.497,
+["maxTime"] = 154.7,
 ["sampleCount"] = 6
 },
 {
@@ -756,180 +816,490 @@ private.BossTimings[1598]["heroic"] = function() return {
 ["spellId"] = 143446,
 ["name"] = "Shadow Word: Bane",
 ["occurrence"] = 4,
-["time"] = 114.6455,
+["time"] = 127.314,
 ["minTime"] = 110.981,
-["maxTime"] = 127.314,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 71479,
-["spellId"] = 143262,
-["name"] = "Shadowstep",
-["occurrence"] = 4,
-["time"] = 115.5905,
-["minTime"] = 113.318,
-["maxTime"] = 117.863,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 71479,
-["spellId"] = 143330,
-["name"] = "Gouge",
-["occurrence"] = 2,
-["time"] = 116.21,
-["minTime"] = 69.193,
-["maxTime"] = 131.045,
-["sampleCount"] = 7
-},
-{
-["npcId"] = 71480,
-["spellId"] = 143424,
-["name"] = "Sha Sear",
-["occurrence"] = 40,
-["time"] = 117.034,
-["minTime"] = 107.961,
-["maxTime"] = 124.073,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 71479,
-["spellId"] = 143267,
-["name"] = "Shadowstep",
-["occurrence"] = 4,
-["time"] = 117.702,
-["minTime"] = 115.421,
-["maxTime"] = 119.983,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 71480,
-["spellId"] = 143491,
-["name"] = "Calamity",
-["occurrence"] = 1,
-["time"] = 119.8925,
-["minTime"] = 116.001,
-["maxTime"] = 124.237,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 71480,
-["spellId"] = 143423,
-["name"] = "Sha Sear",
-["occurrence"] = 10,
-["time"] = 119.9595,
-["minTime"] = 105.093,
-["maxTime"] = 125.322,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 71480,
-["spellId"] = 143424,
-["name"] = "Sha Sear",
-["occurrence"] = 44,
-["time"] = 121.7085,
-["minTime"] = 115.074,
-["maxTime"] = 128.343,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 71480,
-["spellId"] = 143424,
-["name"] = "Sha Sear",
-["occurrence"] = 41,
-["time"] = 122.109,
-["minTime"] = 108.971,
-["maxTime"] = 127.305,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 71480,
-["spellId"] = 143424,
-["name"] = "Sha Sear",
-["occurrence"] = 45,
-["time"] = 122.695,
-["minTime"] = 116.052,
-["maxTime"] = 129.338,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 71480,
-["spellId"] = 143423,
-["name"] = "Sha Sear",
-["occurrence"] = 11,
-["time"] = 123.764,
-["minTime"] = 118.439,
-["maxTime"] = 127.287,
-["sampleCount"] = 3
+["maxTime"] = 154.797,
+["sampleCount"] = 19
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 42,
-["time"] = 126.0525,
-["minTime"] = 113.059,
-["maxTime"] = 128.301,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 71479,
-["spellId"] = 143330,
-["name"] = "Gouge",
-["occurrence"] = 3,
-["time"] = 126.726,
-["minTime"] = 124.408,
-["maxTime"] = 129.044,
-["sampleCount"] = 2
+["time"] = 128.301,
+["minTime"] = 108.536,
+["maxTime"] = 156.01,
+["sampleCount"] = 17
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 43,
-["time"] = 127.0475,
-["minTime"] = 114.063,
-["maxTime"] = 129.314,
-["sampleCount"] = 4
+["time"] = 128.323,
+["minTime"] = 109.59,
+["maxTime"] = 153.982,
+["sampleCount"] = 16
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 45,
+["time"] = 129.338,
+["minTime"] = 111.566,
+["maxTime"] = 155.981,
+["sampleCount"] = 13
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 44,
+["time"] = 129.4285,
+["minTime"] = 110.563,
+["maxTime"] = 154.97,
+["sampleCount"] = 14
 },
 {
 ["npcId"] = 71475,
 ["spellId"] = 143027,
 ["name"] = "Clash",
 ["occurrence"] = 1,
-["time"] = 128.545,
-["minTime"] = 127.546,
-["maxTime"] = 129.544,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 71475,
-["spellId"] = 144396,
-["name"] = "Vengeful Strikes",
-["occurrence"] = 5,
-["time"] = 128.547,
-["minTime"] = 128.547,
-["maxTime"] = 128.547,
-["sampleCount"] = 1
+["time"] = 129.544,
+["minTime"] = 83.893,
+["maxTime"] = 147.013,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 71475,
 ["spellId"] = 143007,
 ["name"] = "Corruption Kick",
 ["occurrence"] = 1,
-["time"] = 128.9585,
-["minTime"] = 127.966,
-["maxTime"] = 129.951,
-["sampleCount"] = 2
+["time"] = 129.951,
+["minTime"] = 84.303,
+["maxTime"] = 147.42,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 71475,
+["spellId"] = 144396,
+["name"] = "Vengeful Strikes",
+["occurrence"] = 5,
+["time"] = 130.1635,
+["minTime"] = 104.817,
+["maxTime"] = 152.877,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143330,
+["name"] = "Gouge",
+["occurrence"] = 2,
+["time"] = 130.947,
+["minTime"] = 69.193,
+["maxTime"] = 150.216,
+["sampleCount"] = 21
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143491,
+["name"] = "Calamity",
+["occurrence"] = 1,
+["time"] = 131.291,
+["minTime"] = 82.342,
+["maxTime"] = 150.524,
+["sampleCount"] = 21
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143423,
+["name"] = "Sha Sear",
+["occurrence"] = 12,
+["time"] = 131.842,
+["minTime"] = 122.368,
+["maxTime"] = 140.264,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143330,
+["name"] = "Gouge",
+["occurrence"] = 3,
+["time"] = 132.367,
+["minTime"] = 124.408,
+["maxTime"] = 156.648,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 48,
+["time"] = 132.818,
+["minTime"] = 117.911,
+["maxTime"] = 153.884,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 55,
+["time"] = 133.4685,
+["minTime"] = 125.715,
+["maxTime"] = 149.442,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 56,
+["time"] = 134.463,
+["minTime"] = 130.257,
+["maxTime"] = 150.843,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 58,
+["time"] = 135.653,
+["minTime"] = 132.251,
+["maxTime"] = 143.108,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 57,
+["time"] = 135.7,
+["minTime"] = 131.26,
+["maxTime"] = 151.83,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 51,
+["time"] = 136.1655,
+["minTime"] = 121.721,
+["maxTime"] = 148.675,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 54,
+["time"] = 136.398,
+["minTime"] = 124.73,
+["maxTime"] = 151.677,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 59,
+["time"] = 136.634,
+["minTime"] = 133.29,
+["maxTime"] = 144.109,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 71480,
 ["spellId"] = 143424,
 ["name"] = "Sha Sear",
 ["occurrence"] = 46,
-["time"] = 130.34,
-["minTime"] = 130.34,
-["maxTime"] = 130.34,
+["time"] = 136.975,
+["minTime"] = 112.545,
+["maxTime"] = 152.235,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 52,
+["time"] = 137.351,
+["minTime"] = 122.717,
+["maxTime"] = 149.686,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 60,
+["time"] = 137.648,
+["minTime"] = 134.235,
+["maxTime"] = 145.1,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 47,
+["time"] = 137.972,
+["minTime"] = 116.883,
+["maxTime"] = 153.233,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 49,
+["time"] = 138.499,
+["minTime"] = 118.893,
+["maxTime"] = 154.915,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 61,
+["time"] = 138.657,
+["minTime"] = 135.247,
+["maxTime"] = 156.063,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 50,
+["time"] = 139.493,
+["minTime"] = 120.743,
+["maxTime"] = 156.104,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143262,
+["name"] = "Shadowstep",
+["occurrence"] = 5,
+["time"] = 140.81,
+["minTime"] = 140.661,
+["maxTime"] = 148.623,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 53,
+["time"] = 141.0355,
+["minTime"] = 123.706,
+["maxTime"] = 150.688,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143267,
+["name"] = "Shadowstep",
+["occurrence"] = 5,
+["time"] = 142.915,
+["minTime"] = 142.772,
+["maxTime"] = 150.737,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143423,
+["name"] = "Sha Sear",
+["occurrence"] = 13,
+["time"] = 143.095,
+["minTime"] = 125.598,
+["maxTime"] = 152.967,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143446,
+["name"] = "Shadow Word: Bane",
+["occurrence"] = 5,
+["time"] = 144.576,
+["minTime"] = 130.536,
+["maxTime"] = 151.715,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143423,
+["name"] = "Sha Sear",
+["occurrence"] = 16,
+["time"] = 147.448,
+["minTime"] = 146.666,
+["maxTime"] = 148.23,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 71479,
+["spellId"] = 143210,
+["name"] = "Instant Poison",
+["occurrence"] = 4,
+["time"] = 148.0345,
+["minTime"] = 135.132,
+["maxTime"] = 160.937,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143423,
+["name"] = "Sha Sear",
+["occurrence"] = 14,
+["time"] = 148.09,
+["minTime"] = 127.686,
+["maxTime"] = 156.103,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 62,
+["time"] = 148.3505,
+["minTime"] = 139.653,
+["maxTime"] = 157.048,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143423,
+["name"] = "Sha Sear",
+["occurrence"] = 15,
+["time"] = 150.824,
+["minTime"] = 136.948,
+["maxTime"] = 162.527,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143491,
+["name"] = "Calamity",
+["occurrence"] = 2,
+["time"] = 151.021,
+["minTime"] = 148.737,
+["maxTime"] = 158.323,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 71475,
+["spellId"] = 144396,
+["name"] = "Vengeful Strikes",
+["occurrence"] = 6,
+["time"] = 152.967,
+["minTime"] = 151.537,
+["maxTime"] = 159.281,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 63,
+["time"] = 153.902,
+["minTime"] = 149.755,
+["maxTime"] = 158.049,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 64,
+["time"] = 154.9025,
+["minTime"] = 150.754,
+["maxTime"] = 159.051,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143446,
+["name"] = "Shadow Word: Bane",
+["occurrence"] = 6,
+["time"] = 154.917,
+["minTime"] = 145.087,
+["maxTime"] = 161.332,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 71475,
+["spellId"] = 143027,
+["name"] = "Clash",
+["occurrence"] = 2,
+["time"] = 155.142,
+["minTime"] = 155.142,
+["maxTime"] = 155.142,
 ["sampleCount"] = 1
+},
+{
+["npcId"] = 71475,
+["spellId"] = 143007,
+["name"] = "Corruption Kick",
+["occurrence"] = 2,
+["time"] = 155.555,
+["minTime"] = 155.555,
+["maxTime"] = 155.555,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 65,
+["time"] = 155.8965,
+["minTime"] = 151.748,
+["maxTime"] = 160.045,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 66,
+["time"] = 156.899,
+["minTime"] = 152.753,
+["maxTime"] = 161.045,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 67,
+["time"] = 158.1525,
+["minTime"] = 153.753,
+["maxTime"] = 162.552,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 68,
+["time"] = 159.154,
+["minTime"] = 154.768,
+["maxTime"] = 163.54,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 71480,
+["spellId"] = 143424,
+["name"] = "Sha Sear",
+["occurrence"] = 69,
+["time"] = 160.2855,
+["minTime"] = 156.035,
+["maxTime"] = 164.536,
+["sampleCount"] = 2
 }
 }
 }

@@ -11,85 +11,85 @@ private.BossTimings[1604]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 5,
-["captureDigest"] = "878751a5efda4b73798b91d9e39268b28386883f8cccb73c2720beb768e1d200",
+["captureDigest"] = "5a37c430404d7bb1df8a41db8d902016d8040be2518442237c1453c345eec412",
 ["stages"] = {
 [1] = {
-["duration"] = 91.483,
+["duration"] = 110.4185,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 71734,
 ["spellId"] = 144358,
 ["name"] = "Wounded Pride",
 ["occurrence"] = 1,
-["time"] = 11.3155,
+["time"] = 11.26,
 ["minTime"] = 10.967,
-["maxTime"] = 12.748,
-["sampleCount"] = 10
+["maxTime"] = 13.125,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71734,
 ["spellId"] = 144351,
 ["name"] = "Mark of Arrogance",
 ["occurrence"] = 1,
-["time"] = 12.62,
-["minTime"] = 10.982,
+["time"] = 12.584,
+["minTime"] = 10.871,
 ["maxTime"] = 12.964,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71734,
 ["spellId"] = 144800,
 ["name"] = "Self-Reflection",
 ["occurrence"] = 1,
-["time"] = 25.7155,
-["minTime"] = 25.514,
-["maxTime"] = 26.105,
-["sampleCount"] = 10
+["time"] = 25.757,
+["minTime"] = 25.456,
+["maxTime"] = 26.14,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71734,
 ["spellId"] = 144351,
 ["name"] = "Mark of Arrogance",
 ["occurrence"] = 2,
-["time"] = 33.852,
-["minTime"] = 32.028,
+["time"] = 33.637,
+["minTime"] = 30.874,
 ["maxTime"] = 34.414,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71734,
 ["spellId"] = 144358,
 ["name"] = "Wounded Pride",
 ["occurrence"] = 2,
-["time"] = 42.4265,
+["time"] = 42.309,
 ["minTime"] = 41.682,
-["maxTime"] = 43.918,
-["sampleCount"] = 10
+["maxTime"] = 43.984,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71734,
 ["spellId"] = 144563,
 ["name"] = "Imprison",
 ["occurrence"] = 1,
-["time"] = 52.422,
-["minTime"] = 51.998,
+["time"] = 52.3855,
+["minTime"] = 51.923,
 ["maxTime"] = 53.466,
-["sampleCount"] = 9
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71734,
 ["spellId"] = 144351,
 ["name"] = "Mark of Arrogance",
 ["occurrence"] = 3,
-["time"] = 54.744,
+["time"] = 54.688,
 ["minTime"] = 53.224,
-["maxTime"] = 55.244,
-["sampleCount"] = 8
+["maxTime"] = 55.252,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 71734,
@@ -115,26 +115,6 @@ private.BossTimings[1604]["normal"] = function() return {
 ["npcId"] = 71734,
 ["spellId"] = 144774,
 ["name"] = "Reaching Attack",
-["occurrence"] = 1,
-["time"] = 59.987,
-["minTime"] = 49.722,
-["maxTime"] = 70.252,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 71734,
-["spellId"] = 144774,
-["name"] = "Reaching Attack",
-["occurrence"] = 2,
-["time"] = 63.216,
-["minTime"] = 54.554,
-["maxTime"] = 71.878,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 71734,
-["spellId"] = 144774,
-["name"] = "Reaching Attack",
 ["occurrence"] = 3,
 ["time"] = 64.8245,
 ["minTime"] = 56.172,
@@ -143,60 +123,100 @@ private.BossTimings[1604]["normal"] = function() return {
 },
 {
 ["npcId"] = 71734,
+["spellId"] = 144774,
+["name"] = "Reaching Attack",
+["occurrence"] = 1,
+["time"] = 67.458,
+["minTime"] = 49.722,
+["maxTime"] = 70.252,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 71734,
+["spellId"] = 144774,
+["name"] = "Reaching Attack",
+["occurrence"] = 2,
+["time"] = 68.672,
+["minTime"] = 54.554,
+["maxTime"] = 71.878,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 71734,
 ["spellId"] = 144358,
 ["name"] = "Wounded Pride",
 ["occurrence"] = 3,
-["time"] = 72.967,
+["time"] = 72.969,
 ["minTime"] = 72.401,
-["maxTime"] = 74.112,
-["sampleCount"] = 6
+["maxTime"] = 90.652,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 71734,
 ["spellId"] = 144351,
 ["name"] = "Mark of Arrogance",
 ["occurrence"] = 4,
-["time"] = 75.651,
-["minTime"] = 74.695,
-["maxTime"] = 88.733,
-["sampleCount"] = 5
+["time"] = 75.745,
+["minTime"] = 73.907,
+["maxTime"] = 90.895,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 71734,
 ["spellId"] = 144400,
 ["name"] = "Swelling Pride",
 ["occurrence"] = 1,
-["time"] = 78.262,
+["time"] = 78.32,
 ["minTime"] = 78.023,
-["maxTime"] = 79.34,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 71734,
-["spellId"] = 144351,
-["name"] = "Mark of Arrogance",
-["occurrence"] = 5,
-["time"] = 90.254,
-["minTime"] = 88.865,
-["maxTime"] = 90.655,
-["sampleCount"] = 4
+["maxTime"] = 79.585,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 71734,
 ["spellId"] = 144358,
 ["name"] = "Wounded Pride",
 ["occurrence"] = 4,
-["time"] = 90.467,
-["minTime"] = 89.177,
-["maxTime"] = 91.909,
-["sampleCount"] = 5
+["time"] = 90.306,
+["minTime"] = 88.933,
+["maxTime"] = 92.136,
+["sampleCount"] = 19
+},
+{
+["npcId"] = 71734,
+["spellId"] = 144351,
+["name"] = "Mark of Arrogance",
+["occurrence"] = 5,
+["time"] = 90.333,
+["minTime"] = 88.715,
+["maxTime"] = 91.926,
+["sampleCount"] = 15
+},
+{
+["npcId"] = 71734,
+["spellId"] = 144800,
+["name"] = "Self-Reflection",
+["occurrence"] = 2,
+["time"] = 103.831,
+["minTime"] = 103.503,
+["maxTime"] = 105.495,
+["sampleCount"] = 13
+},
+{
+["npcId"] = 71734,
+["spellId"] = 144351,
+["name"] = "Mark of Arrogance",
+["occurrence"] = 6,
+["time"] = 110.4185,
+["minTime"] = 109.174,
+["maxTime"] = 112.966,
+["sampleCount"] = 4
 }
 }
 },
 [2] = {
 ["duration"] = 80.338,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -204,30 +224,30 @@ private.BossTimings[1604]["normal"] = function() return {
 ["spellId"] = 144832,
 ["name"] = "Unleashed",
 ["occurrence"] = 1,
-["time"] = 9.006,
-["minTime"] = 8.997,
-["maxTime"] = 9.025,
-["sampleCount"] = 10
+["time"] = 9.004,
+["minTime"] = 8.985,
+["maxTime"] = 9.031,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71734,
 ["spellId"] = 144351,
 ["name"] = "Mark of Arrogance",
 ["occurrence"] = 1,
-["time"] = 11.3215,
+["time"] = 11.331,
 ["minTime"] = 10.125,
-["maxTime"] = 12.944,
-["sampleCount"] = 10
+["maxTime"] = 12.966,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71734,
 ["spellId"] = 144358,
 ["name"] = "Wounded Pride",
 ["occurrence"] = 1,
-["time"] = 12.9125,
-["minTime"] = 11.304,
-["maxTime"] = 12.955,
-["sampleCount"] = 10
+["time"] = 12.912,
+["minTime"] = 10.953,
+["maxTime"] = 12.994,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71734,
@@ -254,50 +274,50 @@ private.BossTimings[1604]["normal"] = function() return {
 ["spellId"] = 144800,
 ["name"] = "Self-Reflection",
 ["occurrence"] = 1,
-["time"] = 25.919,
-["minTime"] = 25.886,
+["time"] = 25.906,
+["minTime"] = 25.493,
 ["maxTime"] = 26.297,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71734,
 ["spellId"] = 144351,
 ["name"] = "Mark of Arrogance",
 ["occurrence"] = 2,
-["time"] = 32.582,
+["time"] = 32.408,
 ["minTime"] = 31.143,
 ["maxTime"] = 34.386,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71734,
 ["spellId"] = 144358,
 ["name"] = "Wounded Pride",
 ["occurrence"] = 2,
-["time"] = 43.665,
-["minTime"] = 42.101,
+["time"] = 43.655,
+["minTime"] = 42.061,
 ["maxTime"] = 44.082,
-["sampleCount"] = 10
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71734,
 ["spellId"] = 144563,
 ["name"] = "Imprison",
 ["occurrence"] = 1,
-["time"] = 52.365,
+["time"] = 52.22,
 ["minTime"] = 52.144,
-["maxTime"] = 52.563,
-["sampleCount"] = 6
+["maxTime"] = 52.866,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 71734,
 ["spellId"] = 144351,
 ["name"] = "Mark of Arrogance",
 ["occurrence"] = 3,
-["time"] = 53.457,
+["time"] = 53.451,
 ["minTime"] = 53.376,
-["maxTime"] = 53.728,
-["sampleCount"] = 3
+["maxTime"] = 55.004,
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 71734,

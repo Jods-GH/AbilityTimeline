@@ -11,79 +11,89 @@ private.BossTimings[1602]["heroic"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 5,
-["captureDigest"] = "43403ceda25608c8610a9b82cebb198587240284aa3c164414209b8eaba62a02",
+["captureDigest"] = "5f771608ceea44c0f536731631f297c801e672974e3c13207f5951314f1c0346",
 ["stages"] = {
 [1] = {
-["duration"] = 15.58,
+["duration"] = 23.918,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 71543,
 ["spellId"] = 143436,
 ["name"] = "Corrosive Blast",
 ["occurrence"] = 1,
-["time"] = 13.725,
+["time"] = 13.629,
 ["minTime"] = 12.866,
-["maxTime"] = 14.762,
-["sampleCount"] = 7
-}
-}
-},
-[2] = {
-["duration"] = 31.8375,
-["sourcePhaseID"] = 2,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
-["casts"] = {
-{
-["npcId"] = 71543,
-["spellId"] = 143436,
-["name"] = "Corrosive Blast",
-["occurrence"] = 1,
-["time"] = 0.856,
-["minTime"] = 0.856,
-["maxTime"] = 0.856,
-["sampleCount"] = 1
-}
-}
-},
-[3] = {
-["duration"] = 24.066,
-["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
-["casts"] = {
-{
-["npcId"] = 71543,
-["spellId"] = 143436,
-["name"] = "Corrosive Blast",
-["occurrence"] = 1,
-["time"] = 13.696,
-["minTime"] = 12.028,
-["maxTime"] = 15.281,
-["sampleCount"] = 9
+["maxTime"] = 15.156,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 71543,
 ["spellId"] = 143309,
 ["name"] = "Swirl",
 ["occurrence"] = 1,
-["time"] = 24.066,
-["minTime"] = 24.066,
-["maxTime"] = 24.066,
+["time"] = 23.918,
+["minTime"] = 23.918,
+["maxTime"] = 23.918,
 ["sampleCount"] = 1
 }
 }
 },
-[4] = {
-["duration"] = 31.9025,
+[2] = {
+["duration"] = 32.215,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
+["casts"] = {
+{
+["npcId"] = 71543,
+["spellId"] = 143436,
+["name"] = "Corrosive Blast",
+["occurrence"] = 1,
+["time"] = 0.49,
+["minTime"] = 0.124,
+["maxTime"] = 0.856,
+["sampleCount"] = 2
+}
+}
+},
+[3] = {
+["duration"] = 24.0495,
+["sourcePhaseID"] = 1,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
+["casts"] = {
+{
+["npcId"] = 71543,
+["spellId"] = 143436,
+["name"] = "Corrosive Blast",
+["occurrence"] = 1,
+["time"] = 13.6765,
+["minTime"] = 12.028,
+["maxTime"] = 15.281,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 71543,
+["spellId"] = 143309,
+["name"] = "Swirl",
+["occurrence"] = 1,
+["time"] = 24.0495,
+["minTime"] = 23.67,
+["maxTime"] = 24.376,
+["sampleCount"] = 6
+}
+}
+},
+[4] = {
+["duration"] = 32.497,
+["sourcePhaseID"] = 2,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 71543,
@@ -98,45 +108,54 @@ private.BossTimings[1602]["heroic"] = function() return {
 }
 },
 [5] = {
-["duration"] = 14.627,
+["duration"] = 15.075,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 71543,
 ["spellId"] = 143436,
 ["name"] = "Corrosive Blast",
 ["occurrence"] = 1,
-["time"] = 13.692,
-["minTime"] = 12.039,
-["maxTime"] = 13.746,
-["sampleCount"] = 7
+["time"] = 13.6855,
+["minTime"] = 11.962,
+["maxTime"] = 16.522,
+["sampleCount"] = 20
 }
 }
 },
 [6] = {
-["duration"] = 31.275,
+["duration"] = 32.4725,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 10,
-["completedSampleCount"] = 2,
+["sampleCount"] = 25,
+["completedSampleCount"] = 16,
 ["casts"] = {
-
+{
+["npcId"] = 71543,
+["spellId"] = 143436,
+["name"] = "Corrosive Blast",
+["occurrence"] = 1,
+["time"] = 0.273,
+["minTime"] = 0.273,
+["maxTime"] = 0.273,
+["sampleCount"] = 1
+}
 }
 },
 [7] = {
-["duration"] = 6.4245,
+["duration"] = 7.6475,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 2,
-["completedSampleCount"] = 2,
+["sampleCount"] = 16,
+["completedSampleCount"] = 16,
 ["casts"] = {
 
 }
 },
 [8] = {
-["duration"] = 29.475,
+["duration"] = 34.572,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 2,
+["sampleCount"] = 16,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 
