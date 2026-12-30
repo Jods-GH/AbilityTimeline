@@ -11,305 +11,325 @@ private.BossTimings[1576]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 4,
-["captureDigest"] = "3bef50ed5c56e4dc5b55b31850bb7b3d9450d5cb8e2f858d2d3cc2abf7bafbfc",
+["captureDigest"] = "e1abf2122f042aa3965a02d465c0498ab53833350d8fb9bc16a51f6b495d0fd7",
 ["stages"] = {
 [1] = {
-["duration"] = 91,
+["duration"] = 111.389,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
-{
-["npcId"] = 69427,
-["spellId"] = 138644,
-["name"] = "Siphon Anima",
-["occurrence"] = 1,
-["time"] = 25.282,
-["minTime"] = 14.843,
-["maxTime"] = 44.223,
-["sampleCount"] = 10
-},
 {
 ["npcId"] = 69427,
 ["spellId"] = 136954,
 ["name"] = "Anima Ring",
 ["occurrence"] = 1,
-["time"] = 26.2445,
-["minTime"] = 15.863,
-["maxTime"] = 51.611,
-["sampleCount"] = 10
+["time"] = 30.429,
+["minTime"] = 15.148,
+["maxTime"] = 77.568,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 69427,
+["spellId"] = 138644,
+["name"] = "Siphon Anima",
+["occurrence"] = 1,
+["time"] = 30.617,
+["minTime"] = 14.843,
+["maxTime"] = 63.647,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 69427,
 ["spellId"] = 138644,
 ["name"] = "Siphon Anima",
 ["occurrence"] = 2,
-["time"] = 31.538,
+["time"] = 37.089,
 ["minTime"] = 21.331,
-["maxTime"] = 50.571,
-["sampleCount"] = 10
+["maxTime"] = 70.092,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 69427,
 ["spellId"] = 138659,
 ["name"] = "Touch of the Animus",
 ["occurrence"] = 1,
-["time"] = 31.9785,
+["time"] = 37.528,
 ["minTime"] = 21.332,
-["maxTime"] = 50.572,
-["sampleCount"] = 10
+["maxTime"] = 70.093,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 69427,
 ["spellId"] = 138644,
 ["name"] = "Siphon Anima",
 ["occurrence"] = 3,
-["time"] = 37.404,
+["time"] = 43.581,
 ["minTime"] = 28.195,
-["maxTime"] = 56.663,
-["sampleCount"] = 10
+["maxTime"] = 76.557,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 69427,
 ["spellId"] = 138691,
 ["name"] = "Anima Font",
 ["occurrence"] = 1,
-["time"] = 40.185,
+["time"] = 46.417,
 ["minTime"] = 23.469,
-["maxTime"] = 83.093,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 69427,
-["spellId"] = 138644,
-["name"] = "Siphon Anima",
-["occurrence"] = 4,
-["time"] = 43.6655,
-["minTime"] = 34.668,
-["maxTime"] = 63.136,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 69427,
-["spellId"] = 138659,
-["name"] = "Touch of the Animus",
-["occurrence"] = 2,
-["time"] = 45.4115,
-["minTime"] = 35.641,
-["maxTime"] = 61.519,
-["sampleCount"] = 10
+["maxTime"] = 104.821,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 69427,
 ["spellId"] = 138763,
 ["name"] = "Interrupting Jolt",
 ["occurrence"] = 1,
-["time"] = 48.68,
-["minTime"] = 33.286,
-["maxTime"] = 54.644,
-["sampleCount"] = 5
+["time"] = 47.737,
+["minTime"] = 27.671,
+["maxTime"] = 68.205,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 69427,
+["spellId"] = 138659,
+["name"] = "Touch of the Animus",
+["occurrence"] = 2,
+["time"] = 48.855,
+["minTime"] = 35.177,
+["maxTime"] = 81.418,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 69427,
+["spellId"] = 138644,
+["name"] = "Siphon Anima",
+["occurrence"] = 4,
+["time"] = 50.065,
+["minTime"] = 34.668,
+["maxTime"] = 83.041,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 69427,
 ["spellId"] = 138644,
 ["name"] = "Siphon Anima",
 ["occurrence"] = 5,
-["time"] = 50.1395,
+["time"] = 56.551,
 ["minTime"] = 40.72,
-["maxTime"] = 69.612,
-["sampleCount"] = 10
+["maxTime"] = 89.528,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 69427,
 ["spellId"] = 136954,
 ["name"] = "Anima Ring",
 ["occurrence"] = 2,
-["time"] = 54.333,
-["minTime"] = 40.12,
-["maxTime"] = 77.128,
-["sampleCount"] = 9
+["time"] = 57.431,
+["minTime"] = 39.417,
+["maxTime"] = 101.831,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 69427,
-["spellId"] = 138691,
-["name"] = "Anima Font",
-["occurrence"] = 2,
-["time"] = 55.943,
-["minTime"] = 52.359,
-["maxTime"] = 76.479,
-["sampleCount"] = 5
+["spellId"] = 138659,
+["name"] = "Touch of the Animus",
+["occurrence"] = 3,
+["time"] = 61.6825,
+["minTime"] = 46.499,
+["maxTime"] = 92.737,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 69427,
 ["spellId"] = 138729,
 ["name"] = "FULL POWER",
 ["occurrence"] = 1,
-["time"] = 56.635,
+["time"] = 62.044,
 ["minTime"] = 51.226,
-["maxTime"] = 62.044,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 69427,
-["spellId"] = 138659,
-["name"] = "Touch of the Animus",
-["occurrence"] = 3,
-["time"] = 57.826,
-["minTime"] = 47.013,
-["maxTime"] = 72.84,
-["sampleCount"] = 9
+["maxTime"] = 63.904,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 69427,
 ["spellId"] = 138644,
 ["name"] = "Siphon Anima",
 ["occurrence"] = 6,
-["time"] = 59.452,
+["time"] = 64.7155,
 ["minTime"] = 45.971,
-["maxTime"] = 76.103,
-["sampleCount"] = 9
+["maxTime"] = 95.977,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 69427,
-["spellId"] = 138644,
-["name"] = "Siphon Anima",
-["occurrence"] = 7,
-["time"] = 65.909,
-["minTime"] = 52.438,
-["maxTime"] = 82.554,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 69427,
-["spellId"] = 136954,
-["name"] = "Anima Ring",
-["occurrence"] = 3,
-["time"] = 70.0165,
-["minTime"] = 64.382,
-["maxTime"] = 78.579,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 69427,
-["spellId"] = 138659,
-["name"] = "Touch of the Animus",
-["occurrence"] = 4,
-["time"] = 70.1215,
-["minTime"] = 58.331,
-["maxTime"] = 84.19,
-["sampleCount"] = 8
-},
-{
-["npcId"] = 69427,
-["spellId"] = 138644,
-["name"] = "Siphon Anima",
-["occurrence"] = 9,
-["time"] = 73.211,
-["minTime"] = 64.98,
-["maxTime"] = 82.438,
-["sampleCount"] = 5
+["spellId"] = 138691,
+["name"] = "Anima Font",
+["occurrence"] = 2,
+["time"] = 68.6985,
+["minTime"] = 52.359,
+["maxTime"] = 102.811,
+["sampleCount"] = 16
 },
 {
 ["npcId"] = 69427,
 ["spellId"] = 138763,
 ["name"] = "Interrupting Jolt",
 ["occurrence"] = 2,
-["time"] = 74.0005,
-["minTime"] = 55.984,
-["maxTime"] = 77.315,
-["sampleCount"] = 4
+["time"] = 70.8805,
+["minTime"] = 50.309,
+["maxTime"] = 90.859,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 69427,
+["spellId"] = 138644,
+["name"] = "Siphon Anima",
+["occurrence"] = 7,
+["time"] = 71.2015,
+["minTime"] = 52.438,
+["maxTime"] = 102.439,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 69427,
+["spellId"] = 138659,
+["name"] = "Touch of the Animus",
+["occurrence"] = 4,
+["time"] = 75.65,
+["minTime"] = 57.825,
+["maxTime"] = 104.075,
+["sampleCount"] = 22
+},
+{
+["npcId"] = 69427,
+["spellId"] = 136954,
+["name"] = "Anima Ring",
+["occurrence"] = 3,
+["time"] = 76.3165,
+["minTime"] = 64.382,
+["maxTime"] = 104.929,
+["sampleCount"] = 14
 },
 {
 ["npcId"] = 69427,
 ["spellId"] = 138644,
 ["name"] = "Siphon Anima",
 ["occurrence"] = 8,
-["time"] = 74.169,
+["time"] = 79.703,
 ["minTime"] = 58.503,
-["maxTime"] = 89.148,
-["sampleCount"] = 8
+["maxTime"] = 108.934,
+["sampleCount"] = 22
+},
+{
+["npcId"] = 69427,
+["spellId"] = 138644,
+["name"] = "Siphon Anima",
+["occurrence"] = 9,
+["time"] = 81.829,
+["minTime"] = 64.98,
+["maxTime"] = 104.309,
+["sampleCount"] = 18
 },
 {
 ["npcId"] = 69427,
 ["spellId"] = 138659,
 ["name"] = "Touch of the Animus",
 ["occurrence"] = 5,
-["time"] = 75.575,
-["minTime"] = 69.683,
-["maxTime"] = 82.438,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 69427,
-["spellId"] = 138644,
-["name"] = "Siphon Anima",
-["occurrence"] = 11,
-["time"] = 77.937,
-["minTime"] = 77.937,
-["maxTime"] = 77.937,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 69427,
-["spellId"] = 138644,
-["name"] = "Siphon Anima",
-["occurrence"] = 10,
-["time"] = 78.9265,
-["minTime"] = 71.464,
-["maxTime"] = 88.933,
-["sampleCount"] = 4
+["time"] = 82.6345,
+["minTime"] = 69.111,
+["maxTime"] = 105.912,
+["sampleCount"] = 16
 },
 {
 ["npcId"] = 69427,
 ["spellId"] = 138691,
 ["name"] = "Anima Font",
 ["occurrence"] = 3,
-["time"] = 79.9765,
+["time"] = 83.2785,
 ["minTime"] = 78.268,
-["maxTime"] = 81.685,
-["sampleCount"] = 2
+["maxTime"] = 90.416,
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 69427,
 ["spellId"] = 138644,
 ["name"] = "Siphon Anima",
-["occurrence"] = 12,
-["time"] = 84.444,
-["minTime"] = 84.444,
-["maxTime"] = 84.444,
-["sampleCount"] = 1
+["occurrence"] = 10,
+["time"] = 84.769,
+["minTime"] = 71.464,
+["maxTime"] = 107.159,
+["sampleCount"] = 14
+},
+{
+["npcId"] = 69427,
+["spellId"] = 138763,
+["name"] = "Interrupting Jolt",
+["occurrence"] = 3,
+["time"] = 88.005,
+["minTime"] = 72.942,
+["maxTime"] = 93.078,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 69427,
+["spellId"] = 138644,
+["name"] = "Siphon Anima",
+["occurrence"] = 11,
+["time"] = 88.311,
+["minTime"] = 77.937,
+["maxTime"] = 111.296,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 69427,
 ["spellId"] = 138659,
 ["name"] = "Touch of the Animus",
 ["occurrence"] = 6,
-["time"] = 85.1395,
-["minTime"] = 80.991,
-["maxTime"] = 89.288,
-["sampleCount"] = 2
+["time"] = 89.288,
+["minTime"] = 80.45,
+["maxTime"] = 109.661,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 69427,
+["spellId"] = 138644,
+["name"] = "Siphon Anima",
+["occurrence"] = 12,
+["time"] = 90.864,
+["minTime"] = 84.444,
+["maxTime"] = 94.771,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 69427,
+["spellId"] = 138659,
+["name"] = "Touch of the Animus",
+["occurrence"] = 7,
+["time"] = 92.686,
+["minTime"] = 92.18,
+["maxTime"] = 95.741,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 69427,
 ["spellId"] = 136954,
 ["name"] = "Anima Ring",
 ["occurrence"] = 4,
-["time"] = 88.669,
+["time"] = 93.231,
 ["minTime"] = 88.669,
-["maxTime"] = 88.669,
-["sampleCount"] = 1
+["maxTime"] = 98.365,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 69427,
 ["spellId"] = 138644,
 ["name"] = "Siphon Anima",
 ["occurrence"] = 13,
-["time"] = 90.92,
+["time"] = 94.768,
 ["minTime"] = 90.92,
-["maxTime"] = 90.92,
-["sampleCount"] = 1
+["maxTime"] = 97.543,
+["sampleCount"] = 4
 }
 }
 }

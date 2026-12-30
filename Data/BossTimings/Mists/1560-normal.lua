@@ -11,14 +11,14 @@ private.BossTimings[1560]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 4,
-["captureDigest"] = "0be8af75aa17e4655c92ed8803a602e7f8cc0684a8fe865af2fe24abce5e93c9",
+["captureDigest"] = "b1f11d9aad976174809e6684ef88bb11ef3aa915256b9aab49154acf44eb20e1",
 ["stages"] = {
 [1] = {
-["duration"] = 280.039,
+["duration"] = 344.88,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,140 +26,130 @@ private.BossTimings[1560]["normal"] = function() return {
 ["spellId"] = 137118,
 ["name"] = "Bloom Moon Lotus",
 ["occurrence"] = 1,
-["time"] = 6.481,
-["minTime"] = 6.11,
-["maxTime"] = 8.03,
-["sampleCount"] = 10
+["time"] = 6.467,
+["minTime"] = 6.007,
+["maxTime"] = 8.442,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68905,
 ["spellId"] = 136752,
 ["name"] = "Cosmic Barrage",
 ["occurrence"] = 1,
-["time"] = 16.939,
-["minTime"] = 15.823,
-["maxTime"] = 20.661,
-["sampleCount"] = 10
+["time"] = 17.726,
+["minTime"] = 15.707,
+["maxTime"] = 38.673,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68904,
 ["spellId"] = 137404,
 ["name"] = "Tears of the Sun",
 ["occurrence"] = 1,
-["time"] = 29.073,
+["time"] = 29.127,
 ["minTime"] = 28.686,
-["maxTime"] = 32.542,
-["sampleCount"] = 10
+["maxTime"] = 109.616,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68905,
 ["spellId"] = 137118,
 ["name"] = "Bloom Moon Lotus",
 ["occurrence"] = 2,
-["time"] = 31.9605,
+["time"] = 31.904,
 ["minTime"] = 28.733,
-["maxTime"] = 32.543,
-["sampleCount"] = 10
+["maxTime"] = 54.874,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68905,
 ["spellId"] = 136752,
 ["name"] = "Cosmic Barrage",
 ["occurrence"] = 2,
-["time"] = 41.233,
-["minTime"] = 38.667,
-["maxTime"] = 44.978,
-["sampleCount"] = 10
+["time"] = 42.02,
+["minTime"] = 36.832,
+["maxTime"] = 90.197,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68905,
 ["spellId"] = 137375,
 ["name"] = "Beast of Nightmares",
 ["occurrence"] = 1,
-["time"] = 53.089,
-["minTime"] = 50.071,
+["time"] = 53.062,
+["minTime"] = 50.031,
 ["maxTime"] = 59.458,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68905,
 ["spellId"] = 137118,
 ["name"] = "Bloom Moon Lotus",
 ["occurrence"] = 3,
-["time"] = 53.969,
-["minTime"] = 51.512,
-["maxTime"] = 61.309,
-["sampleCount"] = 10
+["time"] = 56.059,
+["minTime"] = 51.446,
+["maxTime"] = 83.725,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68905,
 ["spellId"] = 136752,
 ["name"] = "Cosmic Barrage",
 ["occurrence"] = 3,
-["time"] = 64.6,
-["minTime"] = 61.193,
-["maxTime"] = 67.759,
-["sampleCount"] = 10
+["time"] = 64.678,
+["minTime"] = 59.456,
+["maxTime"] = 112.84,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68904,
 ["spellId"] = 137404,
 ["name"] = "Tears of the Sun",
 ["occurrence"] = 2,
-["time"] = 69.519,
+["time"] = 70.799,
 ["minTime"] = 69.01,
-["maxTime"] = 72.632,
-["sampleCount"] = 10
+["maxTime"] = 150.06,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68905,
 ["spellId"] = 137118,
 ["name"] = "Bloom Moon Lotus",
 ["occurrence"] = 4,
-["time"] = 79.221,
-["minTime"] = 72.558,
-["maxTime"] = 87.167,
-["sampleCount"] = 10
+["time"] = 79.288,
+["minTime"] = 72.48,
+["maxTime"] = 145.5,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68905,
 ["spellId"] = 136752,
 ["name"] = "Cosmic Barrage",
 ["occurrence"] = 4,
-["time"] = 88.4845,
-["minTime"] = 84.144,
-["maxTime"] = 92.008,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 68905,
-["spellId"] = 137118,
-["name"] = "Bloom Moon Lotus",
-["occurrence"] = 5,
-["time"] = 103.514,
-["minTime"] = 99.886,
-["maxTime"] = 112.848,
-["sampleCount"] = 9
+["time"] = 88.838,
+["minTime"] = 82.142,
+["maxTime"] = 137.119,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68905,
 ["spellId"] = 137375,
 ["name"] = "Beast of Nightmares",
 ["occurrence"] = 2,
-["time"] = 104.859,
+["time"] = 104.826,
 ["minTime"] = 100.325,
-["maxTime"] = 124.219,
-["sampleCount"] = 10
+["maxTime"] = 153.591,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68905,
-["spellId"] = 136752,
-["name"] = "Cosmic Barrage",
+["spellId"] = 137118,
+["name"] = "Bloom Moon Lotus",
 ["occurrence"] = 5,
-["time"] = 109.849,
-["minTime"] = 108.216,
-["maxTime"] = 114.762,
-["sampleCount"] = 7
+["time"] = 105.8325,
+["minTime"] = 98.346,
+["maxTime"] = 172.997,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 68904,
@@ -168,198 +158,308 @@ private.BossTimings[1560]["normal"] = function() return {
 ["occurrence"] = 3,
 ["time"] = 111.466,
 ["minTime"] = 109.466,
-["maxTime"] = 112.848,
-["sampleCount"] = 7
+["maxTime"] = 151.971,
+["sampleCount"] = 21
+},
+{
+["npcId"] = 68905,
+["spellId"] = 136752,
+["name"] = "Cosmic Barrage",
+["occurrence"] = 5,
+["time"] = 112.8,
+["minTime"] = 106.832,
+["maxTime"] = 132.547,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 68905,
 ["spellId"] = 137118,
 ["name"] = "Bloom Moon Lotus",
 ["occurrence"] = 6,
-["time"] = 122.809,
-["minTime"] = 122.555,
-["maxTime"] = 130.548,
-["sampleCount"] = 3
+["time"] = 130.548,
+["minTime"] = 119.758,
+["maxTime"] = 154.901,
+["sampleCount"] = 17
 },
 {
 ["npcId"] = 68905,
 ["spellId"] = 136752,
 ["name"] = "Cosmic Barrage",
 ["occurrence"] = 6,
-["time"] = 130.909,
-["minTime"] = 130.909,
-["maxTime"] = 130.909,
-["sampleCount"] = 1
+["time"] = 134.9655,
+["minTime"] = 128.972,
+["maxTime"] = 156.824,
+["sampleCount"] = 14
 },
 {
 ["npcId"] = 68904,
-["spellId"] = 137408,
-["name"] = "Fan of Flames",
-["occurrence"] = 1,
-["time"] = 141.334,
-["minTime"] = 119.679,
-["maxTime"] = 163.285,
+["spellId"] = 137404,
+["name"] = "Tears of the Sun",
+["occurrence"] = 4,
+["time"] = 151.7315,
+["minTime"] = 150.285,
+["maxTime"] = 153.765,
 ["sampleCount"] = 10
 },
 {
-["npcId"] = 68904,
-["spellId"] = 137414,
-["name"] = "Flames of Passion",
-["occurrence"] = 1,
-["time"] = 152.844,
-["minTime"] = 135.057,
-["maxTime"] = 167.31,
-["sampleCount"] = 10
+["npcId"] = 68905,
+["spellId"] = 136752,
+["name"] = "Cosmic Barrage",
+["occurrence"] = 7,
+["time"] = 154.3795,
+["minTime"] = 151.663,
+["maxTime"] = 166.238,
+["sampleCount"] = 8
 },
 {
-["npcId"] = 68904,
-["spellId"] = 137408,
-["name"] = "Fan of Flames",
-["occurrence"] = 2,
-["time"] = 154.473,
-["minTime"] = 133.058,
-["maxTime"] = 174.58,
-["sampleCount"] = 10
+["npcId"] = 68905,
+["spellId"] = 137118,
+["name"] = "Bloom Moon Lotus",
+["occurrence"] = 7,
+["time"] = 155.193,
+["minTime"] = 142.386,
+["maxTime"] = 161.378,
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 68905,
 ["spellId"] = 137375,
 ["name"] = "Beast of Nightmares",
 ["occurrence"] = 3,
-["time"] = 155.0395,
-["minTime"] = 150.533,
-["maxTime"] = 174.784,
-["sampleCount"] = 10
+["time"] = 156.592,
+["minTime"] = 150.524,
+["maxTime"] = 203.765,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 68904,
+["spellId"] = 137408,
+["name"] = "Fan of Flames",
+["occurrence"] = 1,
+["time"] = 168.336,
+["minTime"] = 119.679,
+["maxTime"] = 203.429,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 68905,
+["spellId"] = 136752,
+["name"] = "Cosmic Barrage",
+["occurrence"] = 8,
+["time"] = 178.4745,
+["minTime"] = 175.946,
+["maxTime"] = 181.003,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 68904,
+["spellId"] = 137414,
+["name"] = "Flames of Passion",
+["occurrence"] = 1,
+["time"] = 180.871,
+["minTime"] = 135.057,
+["maxTime"] = 213.947,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 68904,
+["spellId"] = 137408,
+["name"] = "Fan of Flames",
+["occurrence"] = 2,
+["time"] = 182.921,
+["minTime"] = 133.058,
+["maxTime"] = 217.984,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 68905,
+["spellId"] = 137118,
+["name"] = "Bloom Moon Lotus",
+["occurrence"] = 8,
+["time"] = 185.675,
+["minTime"] = 172.872,
+["maxTime"] = 188.893,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 68904,
 ["spellId"] = 137408,
 ["name"] = "Fan of Flames",
 ["occurrence"] = 3,
-["time"] = 167.6155,
+["time"] = 195.599,
 ["minTime"] = 143.992,
-["maxTime"] = 185.931,
-["sampleCount"] = 10
+["maxTime"] = 230.939,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 68905,
+["spellId"] = 137375,
+["name"] = "Beast of Nightmares",
+["occurrence"] = 4,
+["time"] = 206.255,
+["minTime"] = 200.69,
+["maxTime"] = 253.943,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 68904,
 ["spellId"] = 137408,
 ["name"] = "Fan of Flames",
 ["occurrence"] = 4,
-["time"] = 182.0065,
+["time"] = 208.999,
 ["minTime"] = 155.701,
-["maxTime"] = 199.279,
-["sampleCount"] = 10
+["maxTime"] = 248.746,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68904,
 ["spellId"] = 137414,
 ["name"] = "Flames of Passion",
 ["occurrence"] = 2,
-["time"] = 186.049,
+["time"] = 213.272,
 ["minTime"] = 170.65,
-["maxTime"] = 198.456,
-["sampleCount"] = 10
+["maxTime"] = 256.525,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68904,
 ["spellId"] = 137408,
 ["name"] = "Fan of Flames",
 ["occurrence"] = 5,
-["time"] = 197.382,
+["time"] = 220.358,
 ["minTime"] = 166.624,
-["maxTime"] = 213.461,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 68905,
-["spellId"] = 137375,
-["name"] = "Beast of Nightmares",
-["occurrence"] = 4,
-["time"] = 205.2425,
-["minTime"] = 200.69,
-["maxTime"] = 225.001,
-["sampleCount"] = 10
+["maxTime"] = 263.328,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68904,
 ["spellId"] = 137408,
 ["name"] = "Fan of Flames",
 ["occurrence"] = 6,
-["time"] = 211.0635,
+["time"] = 233.452,
 ["minTime"] = 182.788,
-["maxTime"] = 226.429,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 68904,
-["spellId"] = 137414,
-["name"] = "Flames of Passion",
-["occurrence"] = 3,
-["time"] = 219.49,
-["minTime"] = 205.06,
-["maxTime"] = 233.725,
-["sampleCount"] = 10
+["maxTime"] = 277.869,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68904,
 ["spellId"] = 137408,
 ["name"] = "Fan of Flames",
 ["occurrence"] = 7,
-["time"] = 225.62,
+["time"] = 246.407,
 ["minTime"] = 195.739,
-["maxTime"] = 241.038,
-["sampleCount"] = 10
+["maxTime"] = 290.817,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68904,
-["spellId"] = 137408,
-["name"] = "Fan of Flames",
-["occurrence"] = 8,
-["time"] = 238.046,
-["minTime"] = 208.694,
-["maxTime"] = 255.623,
-["sampleCount"] = 8
-},
-{
-["npcId"] = 68904,
-["spellId"] = 137408,
-["name"] = "Fan of Flames",
-["occurrence"] = 9,
-["time"] = 247.828,
-["minTime"] = 220.048,
-["maxTime"] = 264.842,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 68904,
-["spellId"] = 137408,
-["name"] = "Fan of Flames",
-["occurrence"] = 10,
-["time"] = 252.475,
-["minTime"] = 233,
-["maxTime"] = 267.082,
-["sampleCount"] = 3
+["spellId"] = 137414,
+["name"] = "Flames of Passion",
+["occurrence"] = 3,
+["time"] = 249.238,
+["minTime"] = 205.06,
+["maxTime"] = 287.281,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 68905,
 ["spellId"] = 137375,
 ["name"] = "Beast of Nightmares",
 ["occurrence"] = 5,
-["time"] = 255.623,
-["minTime"] = 255.195,
-["maxTime"] = 275.117,
-["sampleCount"] = 5
+["time"] = 256.939,
+["minTime"] = 251.27,
+["maxTime"] = 304.179,
+["sampleCount"] = 17
+},
+{
+["npcId"] = 68904,
+["spellId"] = 137408,
+["name"] = "Fan of Flames",
+["occurrence"] = 8,
+["time"] = 265.31,
+["minTime"] = 208.694,
+["maxTime"] = 306.986,
+["sampleCount"] = 23
+},
+{
+["npcId"] = 68904,
+["spellId"] = 137408,
+["name"] = "Fan of Flames",
+["occurrence"] = 9,
+["time"] = 283.202,
+["minTime"] = 220.048,
+["maxTime"] = 321.989,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 68904,
 ["spellId"] = 137414,
 ["name"] = "Flames of Passion",
 ["occurrence"] = 4,
-["time"] = 259.815,
+["time"] = 287.644,
 ["minTime"] = 240.685,
-["maxTime"] = 267.271,
-["sampleCount"] = 5
+["maxTime"] = 313.042,
+["sampleCount"] = 19
+},
+{
+["npcId"] = 68904,
+["spellId"] = 137408,
+["name"] = "Fan of Flames",
+["occurrence"] = 10,
+["time"] = 297.8375,
+["minTime"] = 233,
+["maxTime"] = 315.124,
+["sampleCount"] = 16
+},
+{
+["npcId"] = 68905,
+["spellId"] = 137375,
+["name"] = "Beast of Nightmares",
+["occurrence"] = 6,
+["time"] = 308.1195,
+["minTime"] = 301.513,
+["maxTime"] = 313.931,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 68904,
+["spellId"] = 137408,
+["name"] = "Fan of Flames",
+["occurrence"] = 11,
+["time"] = 314.109,
+["minTime"] = 291.875,
+["maxTime"] = 323.782,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 68904,
+["spellId"] = 137408,
+["name"] = "Fan of Flames",
+["occurrence"] = 12,
+["time"] = 326.8945,
+["minTime"] = 312.077,
+["maxTime"] = 338.347,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 68904,
+["spellId"] = 137408,
+["name"] = "Fan of Flames",
+["occurrence"] = 13,
+["time"] = 328.5925,
+["minTime"] = 326.594,
+["maxTime"] = 330.591,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 68904,
+["spellId"] = 137414,
+["name"] = "Flames of Passion",
+["occurrence"] = 5,
+["time"] = 330.845,
+["minTime"] = 313.608,
+["maxTime"] = 340.779,
+["sampleCount"] = 6
 }
 }
 }

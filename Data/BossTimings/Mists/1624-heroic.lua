@@ -11,265 +11,275 @@ private.BossTimings[1624]["heroic"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 5,
-["captureDigest"] = "c99fb897b7a035536abdb4a1269e9b6184713e95348bce6c2ab8670d3a99a029",
+["captureDigest"] = "2eec1bb79cf7950e948f4c08059783d61b9918415111a09c8872f20b8a328ff7",
 ["stages"] = {
 [1] = {
-["duration"] = 190.343,
+["duration"] = 209.491,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
 ["npcId"] = 72276,
-["spellId"] = 146124,
-["name"] = "Self Doubt",
-["occurrence"] = 1,
-["time"] = 16.3805,
-["minTime"] = 14.506,
-["maxTime"] = 35.568,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 72276,
 ["spellId"] = 145216,
 ["name"] = "Unleashed Anger",
 ["occurrence"] = 1,
-["time"] = 22.8325,
+["time"] = 12.172,
 ["minTime"] = 7.196,
-["maxTime"] = 57.465,
-["sampleCount"] = 10
+["maxTime"] = 57.899,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 72276,
+["spellId"] = 146124,
+["name"] = "Self Doubt",
+["occurrence"] = 1,
+["time"] = 16.21,
+["minTime"] = 14.506,
+["maxTime"] = 51.886,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72276,
 ["spellId"] = 146124,
 ["name"] = "Self Doubt",
 ["occurrence"] = 2,
-["time"] = 36.4095,
+["time"] = 35.631,
 ["minTime"] = 31.126,
-["maxTime"] = 58.265,
-["sampleCount"] = 10
+["maxTime"] = 71.663,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72276,
 ["spellId"] = 145216,
 ["name"] = "Unleashed Anger",
 ["occurrence"] = 2,
-["time"] = 57.463,
+["time"] = 57.373,
 ["minTime"] = 18.527,
-["maxTime"] = 68.743,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 72276,
-["spellId"] = 146124,
-["name"] = "Self Doubt",
-["occurrence"] = 3,
-["time"] = 61.7055,
-["minTime"] = 47.301,
-["maxTime"] = 90.63,
-["sampleCount"] = 10
+["maxTime"] = 68.812,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72276,
 ["spellId"] = 145216,
 ["name"] = "Unleashed Anger",
 ["occurrence"] = 3,
-["time"] = 68.946,
+["time"] = 69.076,
 ["minTime"] = 28.723,
-["maxTime"] = 80.1,
-["sampleCount"] = 10
+["maxTime"] = 120.588,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72276,
-["spellId"] = 145216,
-["name"] = "Unleashed Anger",
-["occurrence"] = 4,
-["time"] = 85.0325,
-["minTime"] = 67.139,
-["maxTime"] = 119.017,
-["sampleCount"] = 10
+["spellId"] = 146124,
+["name"] = "Self Doubt",
+["occurrence"] = 3,
+["time"] = 69.533,
+["minTime"] = 47.301,
+["maxTime"] = 91.06,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72276,
 ["spellId"] = 146124,
 ["name"] = "Self Doubt",
 ["occurrence"] = 4,
-["time"] = 85.748,
-["minTime"] = 67.962,
-["maxTime"] = 108.404,
-["sampleCount"] = 10
+["time"] = 87.425,
+["minTime"] = 66.404,
+["maxTime"] = 110.525,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 72276,
+["spellId"] = 145216,
+["name"] = "Unleashed Anger",
+["occurrence"] = 4,
+["time"] = 89.878,
+["minTime"] = 67.139,
+["maxTime"] = 131.905,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72276,
 ["spellId"] = 146124,
 ["name"] = "Self Doubt",
 ["occurrence"] = 5,
-["time"] = 102.746,
-["minTime"] = 84.582,
-["maxTime"] = 124.598,
-["sampleCount"] = 10
+["time"] = 105.223,
+["minTime"] = 82.589,
+["maxTime"] = 131.128,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72276,
 ["spellId"] = 146179,
 ["name"] = "Frayed",
 ["occurrence"] = 1,
-["time"] = 103.593,
+["time"] = 108.517,
 ["minTime"] = 56.605,
-["maxTime"] = 111.679,
-["sampleCount"] = 9
+["maxTime"] = 127.908,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 72276,
 ["spellId"] = 145769,
 ["name"] = "Unleash Corruption",
 ["occurrence"] = 1,
-["time"] = 103.599,
+["time"] = 110.059,
 ["minTime"] = 56.606,
 ["maxTime"] = 129.448,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72276,
 ["spellId"] = 145216,
 ["name"] = "Unleashed Anger",
 ["occurrence"] = 5,
-["time"] = 121.427,
+["time"] = 122.221,
 ["minTime"] = 77.279,
-["maxTime"] = 130.324,
-["sampleCount"] = 10
+["maxTime"] = 143.271,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72276,
 ["spellId"] = 146124,
 ["name"] = "Self Doubt",
 ["occurrence"] = 6,
-["time"] = 122.2385,
-["minTime"] = 103.67,
-["maxTime"] = 144.005,
-["sampleCount"] = 10
+["time"] = 124.591,
+["minTime"] = 102.017,
+["maxTime"] = 147.304,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72276,
 ["spellId"] = 145769,
 ["name"] = "Unleash Corruption",
 ["occurrence"] = 2,
-["time"] = 124.612,
+["time"] = 131.026,
 ["minTime"] = 81.339,
-["maxTime"] = 139.186,
-["sampleCount"] = 10
+["maxTime"] = 160.356,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72276,
 ["spellId"] = 145216,
 ["name"] = "Unleashed Anger",
 ["occurrence"] = 6,
-["time"] = 132.738,
+["time"] = 133.534,
 ["minTime"] = 88.613,
-["maxTime"] = 141.696,
-["sampleCount"] = 10
+["maxTime"] = 182.149,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 72276,
+["spellId"] = 146124,
+["name"] = "Self Doubt",
+["occurrence"] = 7,
+["time"] = 142.515,
+["minTime"] = 119.835,
+["maxTime"] = 168.341,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72276,
 ["spellId"] = 145769,
 ["name"] = "Unleash Corruption",
 ["occurrence"] = 3,
-["time"] = 135.139,
+["time"] = 144.201,
 ["minTime"] = 102.398,
-["maxTime"] = 150.529,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 72276,
-["spellId"] = 146124,
-["name"] = "Self Doubt",
-["occurrence"] = 7,
-["time"] = 139.222,
-["minTime"] = 121.433,
-["maxTime"] = 160.214,
-["sampleCount"] = 10
+["maxTime"] = 181.418,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72276,
 ["spellId"] = 145216,
 ["name"] = "Unleashed Anger",
 ["occurrence"] = 7,
-["time"] = 142.417,
+["time"] = 144.88,
 ["minTime"] = 128.78,
-["maxTime"] = 180.525,
-["sampleCount"] = 8
+["maxTime"] = 193.463,
+["sampleCount"] = 23
+},
+{
+["npcId"] = 72276,
+["spellId"] = 146124,
+["name"] = "Self Doubt",
+["occurrence"] = 8,
+["time"] = 159.4815,
+["minTime"] = 139.211,
+["maxTime"] = 185.049,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 72276,
 ["spellId"] = 145769,
 ["name"] = "Unleash Corruption",
 ["occurrence"] = 4,
-["time"] = 146.5325,
+["time"] = 160.184,
 ["minTime"] = 131.641,
-["maxTime"] = 163.5,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 72276,
-["spellId"] = 146124,
-["name"] = "Self Doubt",
-["occurrence"] = 8,
-["time"] = 157.088,
-["minTime"] = 139.211,
-["maxTime"] = 169.903,
-["sampleCount"] = 9
+["maxTime"] = 194.368,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72276,
 ["spellId"] = 145769,
 ["name"] = "Unleash Corruption",
 ["occurrence"] = 5,
-["time"] = 160.323,
+["time"] = 174.749,
 ["minTime"] = 148.865,
-["maxTime"] = 174.747,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 72276,
-["spellId"] = 145216,
-["name"] = "Unleashed Anger",
-["occurrence"] = 9,
-["time"] = 165.943,
-["minTime"] = 151.413,
-["maxTime"] = 180.473,
-["sampleCount"] = 2
+["maxTime"] = 192.637,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 72276,
 ["spellId"] = 146124,
 ["name"] = "Self Doubt",
 ["occurrence"] = 9,
-["time"] = 175.882,
+["time"] = 176.476,
 ["minTime"] = 158.694,
-["maxTime"] = 187.695,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 72276,
-["spellId"] = 146124,
-["name"] = "Self Doubt",
-["occurrence"] = 10,
-["time"] = 176.5,
-["minTime"] = 176.5,
-["maxTime"] = 176.5,
-["sampleCount"] = 1
+["maxTime"] = 199.124,
+["sampleCount"] = 17
 },
 {
 ["npcId"] = 72276,
 ["spellId"] = 145216,
 ["name"] = "Unleashed Anger",
 ["occurrence"] = 8,
-["time"] = 181.281,
+["time"] = 183.795,
 ["minTime"] = 140.502,
-["maxTime"] = 183.8,
-["sampleCount"] = 6
+["maxTime"] = 204.814,
+["sampleCount"] = 21
+},
+{
+["npcId"] = 72276,
+["spellId"] = 145216,
+["name"] = "Unleashed Anger",
+["occurrence"] = 9,
+["time"] = 192.6475,
+["minTime"] = 151.413,
+["maxTime"] = 203.274,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 72276,
+["spellId"] = 146124,
+["name"] = "Self Doubt",
+["occurrence"] = 10,
+["time"] = 192.672,
+["minTime"] = 176.5,
+["maxTime"] = 205.632,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 72276,
+["spellId"] = 145216,
+["name"] = "Unleashed Anger",
+["occurrence"] = 10,
+["time"] = 193.588,
+["minTime"] = 193.588,
+["maxTime"] = 193.588,
+["sampleCount"] = 1
 }
 }
 }
