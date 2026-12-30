@@ -11,14 +11,14 @@ private.BossTimings[1606]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 5,
-["captureDigest"] = "d57dd8e979e1369806d0fe42c58a7e80f6b8416914422d1c6a874d77bd887144",
+["captureDigest"] = "bc5683b9a4506d223c13f3dbe2ea9c59029291e22e3b43e10a0870a95bbe7ef6",
 ["stages"] = {
 [1] = {
-["duration"] = 127.359,
+["duration"] = 133.293,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,560 +26,630 @@ private.BossTimings[1606]["normal"] = function() return {
 ["spellId"] = 144215,
 ["name"] = "Froststorm Strike",
 ["occurrence"] = 1,
-["time"] = 6.109,
-["minTime"] = 5.124,
-["maxTime"] = 6.478,
-["sampleCount"] = 10
+["time"] = 6.143,
+["minTime"] = 5.049,
+["maxTime"] = 6.553,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71858,
 ["spellId"] = 144214,
 ["name"] = "Froststorm Bolt",
 ["occurrence"] = 1,
-["time"] = 7.6775,
-["minTime"] = 6.644,
-["maxTime"] = 7.992,
-["sampleCount"] = 10
+["time"] = 7.721,
+["minTime"] = 6.539,
+["maxTime"] = 8.078,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71859,
+["spellId"] = 144215,
+["name"] = "Froststorm Strike",
+["occurrence"] = 2,
+["time"] = 12.914,
+["minTime"] = 11.121,
+["maxTime"] = 16.06,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144288,
 ["name"] = "Poisonmist Totem",
 ["occurrence"] = 1,
-["time"] = 12.7445,
+["time"] = 14.172,
 ["minTime"] = 11.215,
-["maxTime"] = 15.825,
-["sampleCount"] = 10
+["maxTime"] = 18.15,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71858,
 ["spellId"] = 144288,
 ["name"] = "Poisonmist Totem",
 ["occurrence"] = 1,
-["time"] = 12.7855,
+["time"] = 14.233,
 ["minTime"] = 11.217,
-["maxTime"] = 15.887,
-["sampleCount"] = 10
+["maxTime"] = 18.157,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71858,
+["spellId"] = 144214,
+["name"] = "Froststorm Bolt",
+["occurrence"] = 2,
+["time"] = 16.059,
+["minTime"] = 13.474,
+["maxTime"] = 19.167,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144089,
 ["name"] = "Toxic Mist",
 ["occurrence"] = 1,
-["time"] = 14.761,
+["time"] = 16.164,
 ["minTime"] = 13.228,
-["maxTime"] = 17.824,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71859,
-["spellId"] = 144215,
-["name"] = "Froststorm Strike",
-["occurrence"] = 2,
-["time"] = 15.111,
-["minTime"] = 11.606,
-["maxTime"] = 16.06,
-["sampleCount"] = 10
+["maxTime"] = 20.145,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71858,
 ["spellId"] = 144005,
 ["name"] = "Toxic Storm",
 ["occurrence"] = 1,
-["time"] = 16.3695,
+["time"] = 17.777,
 ["minTime"] = 14.841,
-["maxTime"] = 19.443,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71858,
-["spellId"] = 144214,
-["name"] = "Froststorm Bolt",
-["occurrence"] = 2,
-["time"] = 18.8875,
-["minTime"] = 14.724,
-["maxTime"] = 19.167,
-["sampleCount"] = 10
+["maxTime"] = 21.36,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144215,
 ["name"] = "Froststorm Strike",
 ["occurrence"] = 3,
-["time"] = 21.607,
-["minTime"] = 17.397,
+["time"] = 19.382,
+["minTime"] = 16.381,
 ["maxTime"] = 22.541,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71858,
 ["spellId"] = 144214,
 ["name"] = "Froststorm Bolt",
 ["occurrence"] = 3,
-["time"] = 26.4015,
-["minTime"] = 22.589,
+["time"] = 24.159,
+["minTime"] = 21.134,
 ["maxTime"] = 41.585,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71859,
-["spellId"] = 144289,
-["name"] = "Foulstream Totem",
-["occurrence"] = 1,
-["time"] = 26.808,
-["minTime"] = 23.874,
-["maxTime"] = 30.769,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71858,
-["spellId"] = 144289,
-["name"] = "Foulstream Totem",
-["occurrence"] = 1,
-["time"] = 26.8115,
-["minTime"] = 23.883,
-["maxTime"] = 30.799,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144215,
 ["name"] = "Froststorm Strike",
 ["occurrence"] = 4,
-["time"] = 28.088,
-["minTime"] = 23.885,
+["time"] = 25.881,
+["minTime"] = 22.461,
 ["maxTime"] = 32.198,
-["sampleCount"] = 10
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71859,
+["spellId"] = 144289,
+["name"] = "Foulstream Totem",
+["occurrence"] = 1,
+["time"] = 29.019,
+["minTime"] = 23.874,
+["maxTime"] = 35.539,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71858,
+["spellId"] = 144289,
+["name"] = "Foulstream Totem",
+["occurrence"] = 1,
+["time"] = 29.024,
+["minTime"] = 23.883,
+["maxTime"] = 35.544,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144090,
 ["name"] = "Foul Stream",
 ["occurrence"] = 1,
-["time"] = 29.7735,
+["time"] = 31.986,
 ["minTime"] = 26.884,
-["maxTime"] = 33.768,
-["sampleCount"] = 10
+["maxTime"] = 38.544,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71858,
 ["spellId"] = 143990,
 ["name"] = "Foul Geyser",
 ["occurrence"] = 1,
-["time"] = 31.3895,
+["time"] = 33.563,
 ["minTime"] = 28.511,
-["maxTime"] = 35.391,
-["sampleCount"] = 10
+["maxTime"] = 40.16,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144215,
 ["name"] = "Froststorm Strike",
 ["occurrence"] = 5,
-["time"] = 34.634,
-["minTime"] = 31.016,
+["time"] = 33.603,
+["minTime"] = 30.73,
 ["maxTime"] = 38.69,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144215,
 ["name"] = "Froststorm Strike",
 ["occurrence"] = 6,
-["time"] = 41.127,
-["minTime"] = 37.515,
+["time"] = 39.682,
+["minTime"] = 36.789,
 ["maxTime"] = 48.422,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71858,
 ["spellId"] = 144214,
 ["name"] = "Froststorm Bolt",
 ["occurrence"] = 4,
-["time"] = 41.213,
-["minTime"] = 30.659,
+["time"] = 40.114,
+["minTime"] = 28.821,
 ["maxTime"] = 51.318,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144290,
 ["name"] = "Ashflare Totem",
 ["occurrence"] = 1,
-["time"] = 43.636,
+["time"] = 46.909,
 ["minTime"] = 35.217,
-["maxTime"] = 51.663,
-["sampleCount"] = 10
+["maxTime"] = 56.585,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71858,
 ["spellId"] = 144290,
 ["name"] = "Ashflare Totem",
 ["occurrence"] = 1,
-["time"] = 43.6405,
+["time"] = 46.912,
 ["minTime"] = 35.243,
-["maxTime"] = 51.723,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71859,
-["spellId"] = 144070,
-["name"] = "Ashen Wall",
-["occurrence"] = 1,
-["time"] = 45.842,
-["minTime"] = 37.228,
-["maxTime"] = 53.67,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71859,
-["spellId"] = 144089,
-["name"] = "Toxic Mist",
-["occurrence"] = 2,
-["time"] = 47.1555,
-["minTime"] = 45.627,
-["maxTime"] = 50.564,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71858,
-["spellId"] = 143973,
-["name"] = "Falling Ash",
-["occurrence"] = 1,
-["time"] = 47.4665,
-["minTime"] = 38.84,
-["maxTime"] = 55.283,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71858,
-["spellId"] = 144005,
-["name"] = "Toxic Storm",
-["occurrence"] = 2,
-["time"] = 48.7545,
-["minTime"] = 47.245,
-["maxTime"] = 52.183,
-["sampleCount"] = 10
+["maxTime"] = 56.614,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144215,
 ["name"] = "Froststorm Strike",
 ["occurrence"] = 7,
-["time"] = 50.069,
-["minTime"] = 45.177,
-["maxTime"] = 54.917,
-["sampleCount"] = 10
+["time"] = 48.178,
+["minTime"] = 43.661,
+["maxTime"] = 55.105,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71859,
+["spellId"] = 144089,
+["name"] = "Toxic Mist",
+["occurrence"] = 2,
+["time"] = 48.658,
+["minTime"] = 45.39,
+["maxTime"] = 53.736,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71858,
+["spellId"] = 144005,
+["name"] = "Toxic Storm",
+["occurrence"] = 2,
+["time"] = 50.281,
+["minTime"] = 47.011,
+["maxTime"] = 53.737,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71859,
+["spellId"] = 144070,
+["name"] = "Ashen Wall",
+["occurrence"] = 1,
+["time"] = 50.821,
+["minTime"] = 37.228,
+["maxTime"] = 58.59,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71858,
 ["spellId"] = 144214,
 ["name"] = "Froststorm Bolt",
 ["occurrence"] = 5,
-["time"] = 52.3545,
-["minTime"] = 45.224,
+["time"] = 51.549,
+["minTime"] = 42.217,
 ["maxTime"] = 59.411,
-["sampleCount"] = 10
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71858,
+["spellId"] = 143973,
+["name"] = "Falling Ash",
+["occurrence"] = 1,
+["time"] = 52.449,
+["minTime"] = 38.84,
+["maxTime"] = 60.215,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144215,
 ["name"] = "Froststorm Strike",
 ["occurrence"] = 8,
-["time"] = 56.5345,
-["minTime"] = 51.642,
-["maxTime"] = 61.379,
-["sampleCount"] = 10
+["time"] = 54.807,
+["minTime"] = 50.168,
+["maxTime"] = 61.584,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71858,
 ["spellId"] = 144214,
 ["name"] = "Froststorm Bolt",
 ["occurrence"] = 6,
-["time"] = 60.4485,
-["minTime"] = 54.935,
+["time"] = 59.642,
+["minTime"] = 54.778,
 ["maxTime"] = 75.589,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144215,
 ["name"] = "Froststorm Strike",
 ["occurrence"] = 9,
-["time"] = 63.0015,
-["minTime"] = 58.146,
+["time"] = 61.444,
+["minTime"] = 56.221,
 ["maxTime"] = 70.88,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144090,
 ["name"] = "Foul Stream",
 ["occurrence"] = 2,
-["time"] = 63.2985,
+["time"] = 65.934,
 ["minTime"] = 60.922,
-["maxTime"] = 67.762,
-["sampleCount"] = 10
+["maxTime"] = 72.557,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71858,
 ["spellId"] = 143990,
 ["name"] = "Foul Geyser",
 ["occurrence"] = 2,
-["time"] = 65.1685,
+["time"] = 67.569,
 ["minTime"] = 62.526,
-["maxTime"] = 69.385,
-["sampleCount"] = 10
+["maxTime"] = 74.191,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144215,
 ["name"] = "Froststorm Strike",
 ["occurrence"] = 10,
-["time"] = 69.4455,
-["minTime"] = 64.585,
+["time"] = 69.17,
+["minTime"] = 62.7,
 ["maxTime"] = 78.983,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71858,
 ["spellId"] = 144214,
 ["name"] = "Froststorm Bolt",
 ["occurrence"] = 7,
-["time"] = 77.538,
-["minTime"] = 63.022,
+["time"] = 75.425,
+["minTime"] = 62.864,
 ["maxTime"] = 86.642,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71859,
-["spellId"] = 144089,
-["name"] = "Toxic Mist",
-["occurrence"] = 3,
-["time"] = 79.3555,
-["minTime"] = 77.703,
-["maxTime"] = 84.189,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71859,
-["spellId"] = 144070,
-["name"] = "Ashen Wall",
-["occurrence"] = 2,
-["time"] = 79.4355,
-["minTime"] = 69.631,
-["maxTime"] = 86.077,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144215,
 ["name"] = "Froststorm Strike",
 ["occurrence"] = 11,
-["time"] = 80.7175,
-["minTime"] = 71.067,
-["maxTime"] = 87.057,
-["sampleCount"] = 10
+["time"] = 75.853,
+["minTime"] = 69.168,
+["maxTime"] = 87.505,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71859,
+["spellId"] = 144089,
+["name"] = "Toxic Mist",
+["occurrence"] = 3,
+["time"] = 81.09,
+["minTime"] = 77.703,
+["maxTime"] = 86.133,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71858,
 ["spellId"] = 144005,
 ["name"] = "Toxic Storm",
 ["occurrence"] = 3,
-["time"] = 80.9645,
-["minTime"] = 79.578,
+["time"] = 82.788,
+["minTime"] = 79.376,
 ["maxTime"] = 93.536,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71858,
-["spellId"] = 143973,
-["name"] = "Falling Ash",
-["occurrence"] = 2,
-["time"] = 81.047,
-["minTime"] = 72.866,
-["maxTime"] = 87.685,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
-["spellId"] = 144302,
-["name"] = "Bloodlust",
-["occurrence"] = 1,
-["time"] = 82.323,
-["minTime"] = 69.374,
-["maxTime"] = 92.219,
-["sampleCount"] = 10
+["spellId"] = 144070,
+["name"] = "Ashen Wall",
+["occurrence"] = 2,
+["time"] = 84.183,
+["minTime"] = 69.631,
+["maxTime"] = 90.983,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71858,
 ["spellId"] = 144214,
 ["name"] = "Froststorm Bolt",
 ["occurrence"] = 8,
-["time"] = 86.276,
-["minTime"] = 80.441,
+["time"] = 85.384,
+["minTime"] = 75.809,
 ["maxTime"] = 93.121,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144215,
 ["name"] = "Froststorm Strike",
 ["occurrence"] = 12,
-["time"] = 87.179,
-["minTime"] = 80.763,
+["time"] = 85.734,
+["minTime"] = 75.642,
 ["maxTime"] = 95.151,
-["sampleCount"] = 10
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71858,
+["spellId"] = 143973,
+["name"] = "Falling Ash",
+["occurrence"] = 2,
+["time"] = 85.796,
+["minTime"] = 72.866,
+["maxTime"] = 92.586,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71859,
+["spellId"] = 144302,
+["name"] = "Bloodlust",
+["occurrence"] = 1,
+["time"] = 88.572,
+["minTime"] = 69.374,
+["maxTime"] = 95.562,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144215,
 ["name"] = "Froststorm Strike",
 ["occurrence"] = 13,
-["time"] = 93.6785,
-["minTime"] = 87.248,
+["time"] = 92.21,
+["minTime"] = 83.733,
 ["maxTime"] = 101.633,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71858,
 ["spellId"] = 144214,
 ["name"] = "Froststorm Bolt",
 ["occurrence"] = 9,
-["time"] = 94.218,
+["time"] = 93.523,
 ["minTime"] = 88.397,
 ["maxTime"] = 107.69,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144090,
 ["name"] = "Foul Stream",
 ["occurrence"] = 3,
-["time"] = 96.9675,
+["time"] = 99.29,
 ["minTime"] = 94.302,
-["maxTime"] = 100.797,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71858,
-["spellId"] = 143990,
-["name"] = "Foul Geyser",
-["occurrence"] = 3,
-["time"] = 98.594,
-["minTime"] = 95.923,
-["maxTime"] = 102.391,
-["sampleCount"] = 10
+["maxTime"] = 105.961,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144215,
 ["name"] = "Froststorm Strike",
 ["occurrence"] = 14,
-["time"] = 100.173,
-["minTime"] = 93.727,
+["time"] = 100.052,
+["minTime"] = 90.196,
 ["maxTime"] = 108.122,
-["sampleCount"] = 10
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71858,
+["spellId"] = 143990,
+["name"] = "Foul Geyser",
+["occurrence"] = 3,
+["time"] = 100.98,
+["minTime"] = 95.923,
+["maxTime"] = 107.612,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144215,
 ["name"] = "Froststorm Strike",
 ["occurrence"] = 15,
-["time"] = 107.456,
-["minTime"] = 100.233,
+["time"] = 106.514,
+["minTime"] = 96.67,
 ["maxTime"] = 116.183,
-["sampleCount"] = 8
-},
-{
-["npcId"] = 71859,
-["spellId"] = 144089,
-["name"] = "Toxic Mist",
-["occurrence"] = 4,
-["time"] = 111.574,
-["minTime"] = 109.974,
-["maxTime"] = 116.161,
-["sampleCount"] = 9
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 71858,
 ["spellId"] = 144214,
 ["name"] = "Froststorm Bolt",
 ["occurrence"] = 10,
-["time"] = 112.515,
+["time"] = 109.495,
 ["minTime"] = 94.876,
 ["maxTime"] = 114.595,
-["sampleCount"] = 9
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71859,
-["spellId"] = 144070,
-["name"] = "Ashen Wall",
-["occurrence"] = 3,
-["time"] = 112.904,
-["minTime"] = 101.616,
-["maxTime"] = 118.091,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 71858,
-["spellId"] = 144005,
-["name"] = "Toxic Storm",
+["spellId"] = 144089,
+["name"] = "Toxic Mist",
 ["occurrence"] = 4,
-["time"] = 113.178,
-["minTime"] = 111.568,
-["maxTime"] = 116.412,
-["sampleCount"] = 7
+["time"] = 113.1055,
+["minTime"] = 109.759,
+["maxTime"] = 118.151,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144215,
 ["name"] = "Froststorm Strike",
 ["occurrence"] = 16,
-["time"] = 113.32,
-["minTime"] = 106.697,
+["time"] = 113.244,
+["minTime"] = 103.136,
 ["maxTime"] = 122.663,
-["sampleCount"] = 8
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 71858,
-["spellId"] = 143973,
-["name"] = "Falling Ash",
-["occurrence"] = 3,
-["time"] = 114.551,
-["minTime"] = 106.484,
-["maxTime"] = 119.677,
-["sampleCount"] = 9
+["spellId"] = 144005,
+["name"] = "Toxic Storm",
+["occurrence"] = 4,
+["time"] = 114.898,
+["minTime"] = 111.378,
+["maxTime"] = 121.149,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 71859,
-["spellId"] = 144215,
-["name"] = "Froststorm Strike",
-["occurrence"] = 17,
-["time"] = 118.1385,
-["minTime"] = 113.19,
-["maxTime"] = 119.874,
-["sampleCount"] = 4
+["spellId"] = 144070,
+["name"] = "Ashen Wall",
+["occurrence"] = 3,
+["time"] = 116.3675,
+["minTime"] = 101.616,
+["maxTime"] = 123.008,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71858,
 ["spellId"] = 144214,
 ["name"] = "Froststorm Bolt",
 ["occurrence"] = 11,
-["time"] = 119.3325,
-["minTime"] = 117.633,
-["maxTime"] = 120.915,
-["sampleCount"] = 6
+["time"] = 117.633,
+["minTime"] = 107.662,
+["maxTime"] = 120.998,
+["sampleCount"] = 21
+},
+{
+["npcId"] = 71858,
+["spellId"] = 143973,
+["name"] = "Falling Ash",
+["occurrence"] = 3,
+["time"] = 117.9825,
+["minTime"] = 106.484,
+["maxTime"] = 124.644,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 71859,
+["spellId"] = 144215,
+["name"] = "Froststorm Strike",
+["occurrence"] = 17,
+["time"] = 119.591,
+["minTime"] = 109.659,
+["maxTime"] = 126.01,
+["sampleCount"] = 19
 },
 {
 ["npcId"] = 71859,
 ["spellId"] = 144215,
 ["name"] = "Froststorm Strike",
 ["occurrence"] = 18,
-["time"] = 123.054,
-["minTime"] = 119.667,
-["maxTime"] = 126.163,
-["sampleCount"] = 3
+["time"] = 123.6615,
+["minTime"] = 116.642,
+["maxTime"] = 131.267,
+["sampleCount"] = 16
+},
+{
+["npcId"] = 71858,
+["spellId"] = 144214,
+["name"] = "Froststorm Bolt",
+["occurrence"] = 12,
+["time"] = 123.901,
+["minTime"] = 115.781,
+["maxTime"] = 127.467,
+["sampleCount"] = 15
+},
+{
+["npcId"] = 71859,
+["spellId"] = 144215,
+["name"] = "Froststorm Strike",
+["occurrence"] = 19,
+["time"] = 126.156,
+["minTime"] = 123.129,
+["maxTime"] = 130.738,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 71858,
+["spellId"] = 144214,
+["name"] = "Froststorm Bolt",
+["occurrence"] = 13,
+["time"] = 128.8135,
+["minTime"] = 122.245,
+["maxTime"] = 130.808,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 71858,
+["spellId"] = 144214,
+["name"] = "Froststorm Bolt",
+["occurrence"] = 14,
+["time"] = 128.846,
+["minTime"] = 128.715,
+["maxTime"] = 128.977,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 71859,
+["spellId"] = 144090,
+["name"] = "Foul Stream",
+["occurrence"] = 4,
+["time"] = 129.2835,
+["minTime"] = 128.378,
+["maxTime"] = 130.189,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 71859,
+["spellId"] = 144215,
+["name"] = "Froststorm Strike",
+["occurrence"] = 20,
+["time"] = 130.3645,
+["minTime"] = 129.61,
+["maxTime"] = 131.119,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 71858,
+["spellId"] = 143990,
+["name"] = "Foul Geyser",
+["occurrence"] = 4,
+["time"] = 131.622,
+["minTime"] = 131.622,
+["maxTime"] = 131.622,
+["sampleCount"] = 1
 }
 }
 }

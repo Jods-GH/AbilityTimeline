@@ -11,125 +11,95 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "all-enemies",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 5,
-["captureDigest"] = "48c7df56066180b040bd67cc19035c2f2e40f8f13fa1c8a3bca68a20a5f28e7b",
+["captureDigest"] = "99099dba1328e3237438b40edf10eabb3ba6ebf51250f8cae48666b16c91503e",
 ["stages"] = {
 [1] = {
 ["duration"] = 308.716,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 73530,
 ["spellId"] = 148243,
 ["name"] = "Fixate",
 ["occurrence"] = 1,
-["time"] = 8.214,
+["time"] = 8.056,
 ["minTime"] = 6.643,
 ["maxTime"] = 13.319,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 73530,
 ["spellId"] = 148025,
 ["name"] = "Dragon's Cleave",
 ["occurrence"] = 1,
-["time"] = 14.488,
+["time"] = 14.8675,
 ["minTime"] = 12.409,
 ["maxTime"] = 76.44,
-["sampleCount"] = 9
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 72945,
 ["spellId"] = 147204,
 ["name"] = "Shattering Roar",
 ["occurrence"] = 1,
-["time"] = 19.8235,
+["time"] = 20.954,
 ["minTime"] = 16.332,
 ["maxTime"] = 27.627,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72945,
 ["spellId"] = 147204,
 ["name"] = "Shattering Roar",
 ["occurrence"] = 2,
-["time"] = 20.185,
+["time"] = 21.711,
 ["minTime"] = 17.751,
-["maxTime"] = 28.675,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 72945,
-["spellId"] = 147204,
-["name"] = "Shattering Roar",
-["occurrence"] = 3,
-["time"] = 29.3435,
-["minTime"] = 25.358,
-["maxTime"] = 291.358,
-["sampleCount"] = 10
+["maxTime"] = 30.511,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72945,
 ["spellId"] = 146899,
 ["name"] = "Fracture",
 ["occurrence"] = 1,
-["time"] = 32.675,
+["time"] = 31.396,
 ["minTime"] = 24.189,
-["maxTime"] = 302.469,
-["sampleCount"] = 5
+["maxTime"] = 303.644,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 72945,
+["spellId"] = 147204,
+["name"] = "Shattering Roar",
+["occurrence"] = 3,
+["time"] = 31.86,
+["minTime"] = 25.358,
+["maxTime"] = 291.358,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 72945,
 ["spellId"] = 147204,
 ["name"] = "Shattering Roar",
 ["occurrence"] = 4,
-["time"] = 35.948,
+["time"] = 35.539,
 ["minTime"] = 27.759,
 ["maxTime"] = 301.08,
-["sampleCount"] = 10
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 72945,
 ["spellId"] = 147204,
 ["name"] = "Shattering Roar",
 ["occurrence"] = 5,
-["time"] = 38.789,
+["time"] = 42.393,
 ["minTime"] = 35.673,
 ["maxTime"] = 307.483,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 72945,
-["spellId"] = 147204,
-["name"] = "Shattering Roar",
-["occurrence"] = 6,
-["time"] = 45.269,
-["minTime"] = 37.586,
-["maxTime"] = 292.768,
-["sampleCount"] = 5
-},
-{
-["npcId"] = 72941,
-["spellId"] = 146747,
-["name"] = "Dragonmaw Strike",
-["occurrence"] = 1,
-["time"] = 45.5785,
-["minTime"] = 15.584,
-["maxTime"] = 122.431,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 72941,
-["spellId"] = 147669,
-["name"] = "Throw Axe",
-["occurrence"] = 10,
-["time"] = 61.041,
-["minTime"] = 61.041,
-["maxTime"] = 61.041,
-["sampleCount"] = 1
+["sampleCount"] = 19
 },
 {
 ["npcId"] = 72941,
@@ -142,24 +112,14 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72941,
-["spellId"] = 146747,
-["name"] = "Dragonmaw Strike",
-["occurrence"] = 11,
-["time"] = 66.282,
-["minTime"] = 66.282,
-["maxTime"] = 66.282,
-["sampleCount"] = 1
-},
-{
 ["npcId"] = 73530,
 ["spellId"] = 148243,
 ["name"] = "Fixate",
 ["occurrence"] = 2,
-["time"] = 66.901,
-["minTime"] = 19.351,
+["time"] = 67.673,
+["minTime"] = 18.121,
 ["maxTime"] = 79.251,
-["sampleCount"] = 10
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 72941,
@@ -193,16 +153,6 @@ private.BossTimings[1622]["heroic"] = function() return {
 },
 {
 ["npcId"] = 72941,
-["spellId"] = 146747,
-["name"] = "Dragonmaw Strike",
-["occurrence"] = 12,
-["time"] = 72.262,
-["minTime"] = 72.262,
-["maxTime"] = 72.262,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72941,
 ["spellId"] = 147669,
 ["name"] = "Throw Axe",
 ["occurrence"] = 15,
@@ -215,31 +165,11 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["npcId"] = 72941,
 ["spellId"] = 146747,
 ["name"] = "Dragonmaw Strike",
-["occurrence"] = 13,
-["time"] = 72.463,
-["minTime"] = 72.463,
-["maxTime"] = 72.463,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72941,
-["spellId"] = 146747,
-["name"] = "Dragonmaw Strike",
-["occurrence"] = 14,
-["time"] = 73.65,
-["minTime"] = 73.65,
-["maxTime"] = 73.65,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 73530,
-["spellId"] = 148243,
-["name"] = "Fixate",
-["occurrence"] = 3,
-["time"] = 73.7495,
-["minTime"] = 66.273,
-["maxTime"] = 157.955,
-["sampleCount"] = 8
+["occurrence"] = 1,
+["time"] = 72.513,
+["minTime"] = 14.521,
+["maxTime"] = 142.939,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72941,
@@ -262,24 +192,24 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72941,
-["spellId"] = 147669,
-["name"] = "Throw Axe",
-["occurrence"] = 1,
-["time"] = 74.2205,
-["minTime"] = 15.13,
-["maxTime"] = 119.846,
-["sampleCount"] = 10
-},
-{
 ["npcId"] = 73530,
 ["spellId"] = 148025,
 ["name"] = "Dragon's Cleave",
 ["occurrence"] = 2,
 ["time"] = 74.342,
-["minTime"] = 22.956,
+["minTime"] = 20.741,
 ["maxTime"] = 162.872,
-["sampleCount"] = 7
+["sampleCount"] = 21
+},
+{
+["npcId"] = 72941,
+["spellId"] = 147669,
+["name"] = "Throw Axe",
+["occurrence"] = 1,
+["time"] = 75.014,
+["minTime"] = 15.13,
+["maxTime"] = 237.18,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 72941,
@@ -296,10 +226,10 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["spellId"] = 146747,
 ["name"] = "Dragonmaw Strike",
 ["occurrence"] = 2,
-["time"] = 75.6725,
-["minTime"] = 16.64,
-["maxTime"] = 130.448,
-["sampleCount"] = 10
+["time"] = 75.4215,
+["minTime"] = 14.522,
+["maxTime"] = 235.588,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 72941,
@@ -308,8 +238,8 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["occurrence"] = 2,
 ["time"] = 76.48,
 ["minTime"] = 15.319,
-["maxTime"] = 238.055,
-["sampleCount"] = 10
+["maxTime"] = 293.85,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 72941,
@@ -320,6 +250,16 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["minTime"] = 78.128,
 ["maxTime"] = 78.128,
 ["sampleCount"] = 1
+},
+{
+["npcId"] = 72941,
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 3,
+["time"] = 78.14,
+["minTime"] = 26.565,
+["maxTime"] = 283.343,
+["sampleCount"] = 19
 },
 {
 ["npcId"] = 72941,
@@ -340,6 +280,16 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["minTime"] = 80.087,
 ["maxTime"] = 80.087,
 ["sampleCount"] = 1
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148243,
+["name"] = "Fixate",
+["occurrence"] = 3,
+["time"] = 80.094,
+["minTime"] = 66.273,
+["maxTime"] = 272.732,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 72941,
@@ -416,10 +366,10 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["spellId"] = 146753,
 ["name"] = "Healing Tide Totem",
 ["occurrence"] = 1,
-["time"] = 85.33,
-["minTime"] = 83.336,
-["maxTime"] = 89.326,
-["sampleCount"] = 9
+["time"] = 85.722,
+["minTime"] = 79.214,
+["maxTime"] = 92.196,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 72941,
@@ -460,26 +410,6 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["minTime"] = 88.55,
 ["maxTime"] = 88.55,
 ["sampleCount"] = 1
-},
-{
-["npcId"] = 72958,
-["spellId"] = 147820,
-["name"] = "Tidal Wave",
-["occurrence"] = 2,
-["time"] = 89.55,
-["minTime"] = 70.797,
-["maxTime"] = 269.277,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 72958,
-["spellId"] = 148522,
-["name"] = "Tidal Wave",
-["occurrence"] = 2,
-["time"] = 89.551,
-["minTime"] = 70.798,
-["maxTime"] = 269.277,
-["sampleCount"] = 3
 },
 {
 ["npcId"] = 72941,
@@ -638,18 +568,8 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["occurrence"] = 3,
 ["time"] = 103.5505,
 ["minTime"] = 25.045,
-["maxTime"] = 270.72,
-["sampleCount"] = 8
-},
-{
-["npcId"] = 72941,
-["spellId"] = 146747,
-["name"] = "Dragonmaw Strike",
-["occurrence"] = 3,
-["time"] = 104.3955,
-["minTime"] = 26.565,
-["maxTime"] = 239.56,
-["sampleCount"] = 8
+["maxTime"] = 301.438,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 72941,
@@ -727,9 +647,9 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["name"] = "Tidal Wave",
 ["occurrence"] = 3,
 ["time"] = 109.924,
-["minTime"] = 109.924,
-["maxTime"] = 109.924,
-["sampleCount"] = 1
+["minTime"] = 105.149,
+["maxTime"] = 248.883,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 72958,
@@ -737,9 +657,9 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["name"] = "Tidal Wave",
 ["occurrence"] = 3,
 ["time"] = 109.925,
-["minTime"] = 109.925,
-["maxTime"] = 109.925,
-["sampleCount"] = 1
+["minTime"] = 105.15,
+["maxTime"] = 248.884,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 72941,
@@ -782,16 +702,6 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 1,
-["time"] = 115.423,
-["minTime"] = 65.283,
-["maxTime"] = 118.76,
-["sampleCount"] = 10
-},
-{
 ["npcId"] = 72941,
 ["spellId"] = 147669,
 ["name"] = "Throw Axe",
@@ -800,26 +710,6 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["minTime"] = 116.066,
 ["maxTime"] = 116.066,
 ["sampleCount"] = 1
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 1,
-["time"] = 116.433,
-["minTime"] = 65.49,
-["maxTime"] = 120.661,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 2,
-["time"] = 116.8105,
-["minTime"] = 66.039,
-["maxTime"] = 120.755,
-["sampleCount"] = 10
 },
 {
 ["npcId"] = 72941,
@@ -845,11 +735,21 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["npcId"] = 72353,
 ["spellId"] = 146763,
 ["name"] = "Flame Arrows",
+["occurrence"] = 1,
+["time"] = 118.3425,
+["minTime"] = 65.283,
+["maxTime"] = 122.778,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
 ["occurrence"] = 2,
-["time"] = 117.6335,
+["time"] = 118.7855,
 ["minTime"] = 65.298,
-["maxTime"] = 121.516,
-["sampleCount"] = 10
+["maxTime"] = 125.155,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 72941,
@@ -865,21 +765,21 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 3,
-["time"] = 119.49,
-["minTime"] = 70.017,
-["maxTime"] = 122.078,
-["sampleCount"] = 10
+["occurrence"] = 1,
+["time"] = 119.5355,
+["minTime"] = 65.49,
+["maxTime"] = 141.863,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 72353,
-["spellId"] = 146763,
+["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 3,
-["time"] = 120.8645,
-["minTime"] = 69.122,
-["maxTime"] = 132.414,
-["sampleCount"] = 10
+["occurrence"] = 2,
+["time"] = 120.626,
+["minTime"] = 66.039,
+["maxTime"] = 268.505,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 72941,
@@ -893,33 +793,33 @@ private.BossTimings[1622]["heroic"] = function() return {
 },
 {
 ["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 3,
+["time"] = 120.92,
+["minTime"] = 69.52,
+["maxTime"] = 268.556,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 72353,
 ["spellId"] = 146763,
 ["name"] = "Flame Arrows",
-["occurrence"] = 4,
-["time"] = 121.6625,
-["minTime"] = 70.735,
-["maxTime"] = 268.874,
-["sampleCount"] = 10
+["occurrence"] = 3,
+["time"] = 121.959,
+["minTime"] = 69.122,
+["maxTime"] = 267.487,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
 ["occurrence"] = 4,
-["time"] = 122.3205,
+["time"] = 123.7605,
 ["minTime"] = 71.569,
-["maxTime"] = 133.543,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 5,
-["time"] = 123.4915,
-["minTime"] = 73.321,
-["maxTime"] = 134.382,
-["sampleCount"] = 10
+["maxTime"] = 268.78,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 72941,
@@ -933,13 +833,13 @@ private.BossTimings[1622]["heroic"] = function() return {
 },
 {
 ["npcId"] = 72353,
-["spellId"] = 146764,
+["spellId"] = 146763,
 ["name"] = "Flame Arrows",
-["occurrence"] = 6,
-["time"] = 124.0595,
-["minTime"] = 76.242,
-["maxTime"] = 135.081,
-["sampleCount"] = 10
+["occurrence"] = 4,
+["time"] = 123.916,
+["minTime"] = 70.735,
+["maxTime"] = 268.874,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 72941,
@@ -953,23 +853,23 @@ private.BossTimings[1622]["heroic"] = function() return {
 },
 {
 ["npcId"] = 72353,
-["spellId"] = 146763,
+["spellId"] = 146764,
 ["name"] = "Flame Arrows",
 ["occurrence"] = 5,
-["time"] = 125.109,
-["minTime"] = 72.346,
-["maxTime"] = 268.93,
-["sampleCount"] = 9
+["time"] = 124.4435,
+["minTime"] = 73.321,
+["maxTime"] = 271.704,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 72353,
-["spellId"] = 146763,
+["spellId"] = 146764,
 ["name"] = "Flame Arrows",
 ["occurrence"] = 6,
-["time"] = 125.141,
-["minTime"] = 75.601,
-["maxTime"] = 275.375,
-["sampleCount"] = 9
+["time"] = 125.622,
+["minTime"] = 76.242,
+["maxTime"] = 272.225,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 72941,
@@ -982,6 +882,16 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 5,
+["time"] = 126.115,
+["minTime"] = 72.346,
+["maxTime"] = 268.93,
+["sampleCount"] = 23
+},
+{
 ["npcId"] = 72941,
 ["spellId"] = 146747,
 ["name"] = "Dragonmaw Strike",
@@ -992,24 +902,24 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 7,
-["time"] = 126.537,
-["minTime"] = 76.443,
-["maxTime"] = 269.884,
-["sampleCount"] = 10
+["npcId"] = 72456,
+["spellId"] = 146902,
+["name"] = "Poison-Tipped Blades",
+["occurrence"] = 1,
+["time"] = 126.546,
+["minTime"] = 122.477,
+["maxTime"] = 135.237,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 72353,
-["spellId"] = 146764,
+["spellId"] = 146763,
 ["name"] = "Flame Arrows",
-["occurrence"] = 8,
-["time"] = 126.982,
-["minTime"] = 78.964,
-["maxTime"] = 269.945,
-["sampleCount"] = 10
+["occurrence"] = 6,
+["time"] = 126.8345,
+["minTime"] = 75.601,
+["maxTime"] = 275.375,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 72941,
@@ -1035,21 +945,21 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 9,
-["time"] = 127.415,
-["minTime"] = 82.728,
-["maxTime"] = 269.966,
-["sampleCount"] = 9
+["occurrence"] = 7,
+["time"] = 127.8215,
+["minTime"] = 76.443,
+["maxTime"] = 272.602,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 72353,
-["spellId"] = 146763,
+["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 7,
-["time"] = 128.374,
-["minTime"] = 75.602,
-["maxTime"] = 280.223,
-["sampleCount"] = 9
+["occurrence"] = 8,
+["time"] = 128.482,
+["minTime"] = 78.964,
+["maxTime"] = 275.633,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 72941,
@@ -1072,64 +982,44 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72456,
-["spellId"] = 146902,
-["name"] = "Poison-Tipped Blades",
-["occurrence"] = 1,
-["time"] = 129.8,
-["minTime"] = 122.623,
-["maxTime"] = 134.187,
-["sampleCount"] = 9
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 7,
+["time"] = 129.1875,
+["minTime"] = 75.602,
+["maxTime"] = 280.223,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 11,
-["time"] = 129.8055,
-["minTime"] = 86.502,
-["maxTime"] = 277.251,
-["sampleCount"] = 8
+["occurrence"] = 9,
+["time"] = 130.225,
+["minTime"] = 82.728,
+["maxTime"] = 275.644,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146763,
 ["name"] = "Flame Arrows",
 ["occurrence"] = 8,
-["time"] = 129.905,
+["time"] = 130.851,
 ["minTime"] = 78.841,
 ["maxTime"] = 289.93,
-["sampleCount"] = 8
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
 ["occurrence"] = 10,
-["time"] = 129.923,
+["time"] = 131.652,
 ["minTime"] = 86.202,
 ["maxTime"] = 276.973,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 12,
-["time"] = 130.333,
-["minTime"] = 88.623,
-["maxTime"] = 281.637,
-["sampleCount"] = 7
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 9,
-["time"] = 131.629,
-["minTime"] = 82.075,
-["maxTime"] = 269.805,
-["sampleCount"] = 6
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 72941,
@@ -1153,53 +1043,43 @@ private.BossTimings[1622]["heroic"] = function() return {
 },
 {
 ["npcId"] = 72353,
-["spellId"] = 147552,
+["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 1,
-["time"] = 133.017,
-["minTime"] = 119.293,
-["maxTime"] = 267.217,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 72941,
-["spellId"] = 146747,
-["name"] = "Dragonmaw Strike",
-["occurrence"] = 4,
-["time"] = 133.153,
-["minTime"] = 26.566,
-["maxTime"] = 276.962,
-["sampleCount"] = 7
+["occurrence"] = 11,
+["time"] = 132.519,
+["minTime"] = 86.502,
+["maxTime"] = 277.251,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 72353,
-["spellId"] = 146763,
+["spellId"] = 147552,
 ["name"] = "Flame Arrows",
-["occurrence"] = 10,
-["time"] = 133.247,
-["minTime"] = 85.297,
-["maxTime"] = 270.574,
-["sampleCount"] = 6
+["occurrence"] = 1,
+["time"] = 133.451,
+["minTime"] = 119.293,
+["maxTime"] = 267.217,
+["sampleCount"] = 22
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148025,
+["name"] = "Dragon's Cleave",
+["occurrence"] = 3,
+["time"] = 133.541,
+["minTime"] = 73.184,
+["maxTime"] = 279.649,
+["sampleCount"] = 15
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 13,
-["time"] = 133.339,
-["minTime"] = 88.66,
-["maxTime"] = 281.815,
-["sampleCount"] = 7
-},
-{
-["npcId"] = 72357,
-["spellId"] = 147688,
-["name"] = "Arcing Smash",
-["occurrence"] = 1,
-["time"] = 133.452,
-["minTime"] = 133.452,
-["maxTime"] = 133.452,
-["sampleCount"] = 1
+["occurrence"] = 12,
+["time"] = 133.671,
+["minTime"] = 88.623,
+["maxTime"] = 281.637,
+["sampleCount"] = 19
 },
 {
 ["npcId"] = 72941,
@@ -1212,14 +1092,34 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 9,
+["time"] = 133.8525,
+["minTime"] = 82.075,
+["maxTime"] = 276.269,
+["sampleCount"] = 18
+},
+{
 ["npcId"] = 72352,
 ["spellId"] = 146864,
 ["name"] = "Shadow Stalk",
 ["occurrence"] = 1,
-["time"] = 133.9715,
+["time"] = 133.9705,
 ["minTime"] = 133.464,
 ["maxTime"] = 136.265,
-["sampleCount"] = 10
+["sampleCount"] = 24
+},
+{
+["npcId"] = 72941,
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 4,
+["time"] = 134.073,
+["minTime"] = 26.566,
+["maxTime"] = 293.756,
+["sampleCount"] = 18
 },
 {
 ["npcId"] = 72352,
@@ -1229,27 +1129,37 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["time"] = 134.276,
 ["minTime"] = 133.465,
 ["maxTime"] = 147.618,
-["sampleCount"] = 9
+["sampleCount"] = 21
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 10,
+["time"] = 134.8755,
+["minTime"] = 85.297,
+["maxTime"] = 279.519,
+["sampleCount"] = 18
 },
 {
 ["npcId"] = 72352,
 ["spellId"] = 146868,
 ["name"] = "Shadow Assault",
 ["occurrence"] = 1,
-["time"] = 134.907,
+["time"] = 134.983,
 ["minTime"] = 134.465,
 ["maxTime"] = 137.278,
-["sampleCount"] = 9
+["sampleCount"] = 21
 },
 {
-["npcId"] = 72357,
-["spellId"] = 147683,
-["name"] = "Thunder Clap",
-["occurrence"] = 1,
-["time"] = 135.081,
-["minTime"] = 134.307,
-["maxTime"] = 136.469,
-["sampleCount"] = 3
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 13,
+["time"] = 135.195,
+["minTime"] = 88.66,
+["maxTime"] = 281.815,
+["sampleCount"] = 18
 },
 {
 ["npcId"] = 72941,
@@ -1276,20 +1186,10 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["spellId"] = 146868,
 ["name"] = "Shadow Assault",
 ["occurrence"] = 2,
-["time"] = 135.369,
+["time"] = 135.354,
 ["minTime"] = 134.466,
-["maxTime"] = 147.025,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 14,
-["time"] = 135.684,
-["minTime"] = 91.807,
-["maxTime"] = 287.139,
-["sampleCount"] = 7
+["maxTime"] = 147.689,
+["sampleCount"] = 19
 },
 {
 ["npcId"] = 72941,
@@ -1302,24 +1202,14 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72357,
-["spellId"] = 147688,
-["name"] = "Arcing Smash",
+["npcId"] = 72456,
+["spellId"] = 146902,
+["name"] = "Poison-Tipped Blades",
 ["occurrence"] = 2,
-["time"] = 136.677,
-["minTime"] = 136.677,
-["maxTime"] = 136.677,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 11,
-["time"] = 137.026,
-["minTime"] = 85.298,
-["maxTime"] = 273.301,
-["sampleCount"] = 6
+["time"] = 136.054,
+["minTime"] = 125.903,
+["maxTime"] = 150.857,
+["sampleCount"] = 18
 },
 {
 ["npcId"] = 72941,
@@ -1335,61 +1225,51 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
+["occurrence"] = 14,
+["time"] = 137.53,
+["minTime"] = 91.807,
+["maxTime"] = 287.139,
+["sampleCount"] = 18
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 11,
+["time"] = 138.4305,
+["minTime"] = 85.298,
+["maxTime"] = 282.747,
+["sampleCount"] = 18
+},
+{
+["npcId"] = 72357,
+["spellId"] = 147688,
+["name"] = "Arcing Smash",
+["occurrence"] = 1,
+["time"] = 138.834,
+["minTime"] = 133.452,
+["maxTime"] = 150.07,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 72941,
+["spellId"] = 147669,
+["name"] = "Throw Axe",
+["occurrence"] = 4,
+["time"] = 139.1175,
+["minTime"] = 25.046,
+["maxTime"] = 309.514,
+["sampleCount"] = 18
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
 ["occurrence"] = 15,
-["time"] = 137.813,
+["time"] = 139.734,
 ["minTime"] = 91.93,
 ["maxTime"] = 287.183,
-["sampleCount"] = 7
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 14,
-["time"] = 138.9165,
-["minTime"] = 91.768,
-["maxTime"] = 272.71,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 17,
-["time"] = 138.9485,
-["minTime"] = 120.659,
-["maxTime"] = 276.556,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 12,
-["time"] = 139.7265,
-["minTime"] = 88.522,
-["maxTime"] = 274.914,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 16,
-["time"] = 139.902,
-["minTime"] = 95.444,
-["maxTime"] = 291.753,
-["sampleCount"] = 7
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 18,
-["time"] = 140.1805,
-["minTime"] = 120.727,
-["maxTime"] = 282.986,
-["sampleCount"] = 6
+["sampleCount"] = 18
 },
 {
 ["npcId"] = 72353,
@@ -1397,39 +1277,49 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["name"] = "Flame Arrows",
 ["occurrence"] = 2,
 ["time"] = 140.472,
-["minTime"] = 133.025,
+["minTime"] = 126.297,
 ["maxTime"] = 286.468,
-["sampleCount"] = 7
+["sampleCount"] = 19
 },
 {
-["npcId"] = 72456,
-["spellId"] = 146902,
-["name"] = "Poison-Tipped Blades",
-["occurrence"] = 2,
-["time"] = 140.77,
-["minTime"] = 129.1,
-["maxTime"] = 150.857,
-["sampleCount"] = 5
+["npcId"] = 72941,
+["spellId"] = 147669,
+["name"] = "Throw Axe",
+["occurrence"] = 5,
+["time"] = 140.532,
+["minTime"] = 35.148,
+["maxTime"] = 300.232,
+["sampleCount"] = 17
+},
+{
+["npcId"] = 72357,
+["spellId"] = 147683,
+["name"] = "Thunder Clap",
+["occurrence"] = 1,
+["time"] = 140.815,
+["minTime"] = 134.307,
+["maxTime"] = 157.794,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146763,
 ["name"] = "Flame Arrows",
-["occurrence"] = 13,
-["time"] = 141.336,
-["minTime"] = 88.523,
-["maxTime"] = 281.399,
-["sampleCount"] = 5
+["occurrence"] = 12,
+["time"] = 141.365,
+["minTime"] = 88.522,
+["maxTime"] = 285.591,
+["sampleCount"] = 17
 },
 {
 ["npcId"] = 72353,
-["spellId"] = 146763,
+["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 18,
-["time"] = 141.366,
-["minTime"] = 118.957,
-["maxTime"] = 269.172,
-["sampleCount"] = 3
+["occurrence"] = 16,
+["time"] = 141.908,
+["minTime"] = 95.444,
+["maxTime"] = 291.753,
+["sampleCount"] = 18
 },
 {
 ["npcId"] = 72941,
@@ -1462,14 +1352,24 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
+["npcId"] = 72357,
+["spellId"] = 147688,
+["name"] = "Arcing Smash",
+["occurrence"] = 2,
+["time"] = 142.069,
+["minTime"] = 136.677,
+["maxTime"] = 153.338,
+["sampleCount"] = 3
+},
+{
 ["npcId"] = 72941,
 ["spellId"] = 146747,
 ["name"] = "Dragonmaw Strike",
 ["occurrence"] = 5,
-["time"] = 142.189,
+["time"] = 142.8715,
 ["minTime"] = 39.657,
-["maxTime"] = 287.564,
-["sampleCount"] = 7
+["maxTime"] = 296.369,
+["sampleCount"] = 18
 },
 {
 ["npcId"] = 72941,
@@ -1492,6 +1392,46 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 17,
+["time"] = 143.355,
+["minTime"] = 120.659,
+["maxTime"] = 285.223,
+["sampleCount"] = 17
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 13,
+["time"] = 144.04,
+["minTime"] = 88.523,
+["maxTime"] = 288.829,
+["sampleCount"] = 16
+},
+{
+["npcId"] = 72353,
+["spellId"] = 147552,
+["name"] = "Flame Arrows",
+["occurrence"] = 3,
+["time"] = 144.4425,
+["minTime"] = 137.047,
+["maxTime"] = 288.87,
+["sampleCount"] = 14
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 14,
+["time"] = 144.565,
+["minTime"] = 91.768,
+["maxTime"] = 292.064,
+["sampleCount"] = 15
+},
+{
 ["npcId"] = 72941,
 ["spellId"] = 146747,
 ["name"] = "Dragonmaw Strike",
@@ -1502,6 +1442,16 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
+["npcId"] = 72456,
+["spellId"] = 146902,
+["name"] = "Poison-Tipped Blades",
+["occurrence"] = 3,
+["time"] = 144.918,
+["minTime"] = 133.996,
+["maxTime"] = 158.941,
+["sampleCount"] = 13
+},
+{
 ["npcId"] = 72941,
 ["spellId"] = 146747,
 ["name"] = "Dragonmaw Strike",
@@ -1510,6 +1460,26 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["minTime"] = 144.949,
 ["maxTime"] = 144.949,
 ["sampleCount"] = 1
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 18,
+["time"] = 145.266,
+["minTime"] = 120.727,
+["maxTime"] = 285.397,
+["sampleCount"] = 17
+},
+{
+["npcId"] = 72352,
+["spellId"] = 146864,
+["name"] = "Shadow Stalk",
+["occurrence"] = 3,
+["time"] = 145.293,
+["minTime"] = 144.347,
+["maxTime"] = 147.619,
+["sampleCount"] = 15
 },
 {
 ["npcId"] = 72941,
@@ -1525,51 +1495,41 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["npcId"] = 72352,
 ["spellId"] = 146864,
 ["name"] = "Shadow Stalk",
-["occurrence"] = 3,
-["time"] = 145.4565,
-["minTime"] = 145.202,
-["maxTime"] = 147.619,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 72947,
-["spellId"] = 148301,
-["name"] = "Bombard",
-["occurrence"] = 1,
-["time"] = 146.4575,
-["minTime"] = 141.019,
-["maxTime"] = 151.896,
-["sampleCount"] = 2
+["occurrence"] = 4,
+["time"] = 145.979,
+["minTime"] = 144.918,
+["maxTime"] = 158.977,
+["sampleCount"] = 11
 },
 {
 ["npcId"] = 72352,
 ["spellId"] = 146868,
 ["name"] = "Shadow Assault",
 ["occurrence"] = 3,
-["time"] = 146.6445,
-["minTime"] = 146.07,
+["time"] = 146.269,
+["minTime"] = 145.343,
 ["maxTime"] = 160.489,
-["sampleCount"] = 6
+["sampleCount"] = 14
 },
 {
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 26,
-["time"] = 147.294,
-["minTime"] = 130.637,
-["maxTime"] = 270.185,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 72941,
-["spellId"] = 147669,
-["name"] = "Throw Axe",
+["npcId"] = 72352,
+["spellId"] = 146868,
+["name"] = "Shadow Assault",
 ["occurrence"] = 4,
-["time"] = 147.439,
-["minTime"] = 25.046,
-["maxTime"] = 293.179,
-["sampleCount"] = 7
+["time"] = 147.894,
+["minTime"] = 145.995,
+["maxTime"] = 160.49,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148025,
+["name"] = "Dragon's Cleave",
+["occurrence"] = 9,
+["time"] = 148.084,
+["minTime"] = 148.084,
+["maxTime"] = 148.084,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 72941,
@@ -1602,6 +1562,26 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
+["npcId"] = 72456,
+["spellId"] = 147711,
+["name"] = "Curse of Venom",
+["occurrence"] = 1,
+["time"] = 149.7705,
+["minTime"] = 131.864,
+["maxTime"] = 178.059,
+["sampleCount"] = 18
+},
+{
+["npcId"] = 72357,
+["spellId"] = 147688,
+["name"] = "Arcing Smash",
+["occurrence"] = 3,
+["time"] = 150.9345,
+["minTime"] = 145.295,
+["maxTime"] = 156.574,
+["sampleCount"] = 2
+},
+{
 ["npcId"] = 72941,
 ["spellId"] = 147669,
 ["name"] = "Throw Axe",
@@ -1622,14 +1602,34 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 16,
+["time"] = 151.53,
+["minTime"] = 94.995,
+["maxTime"] = 297.209,
+["sampleCount"] = 13
+},
+{
 ["npcId"] = 72456,
 ["spellId"] = 146902,
 ["name"] = "Poison-Tipped Blades",
-["occurrence"] = 3,
-["time"] = 152.441,
-["minTime"] = 137.532,
-["maxTime"] = 158.941,
-["sampleCount"] = 4
+["occurrence"] = 4,
+["time"] = 151.752,
+["minTime"] = 147.591,
+["maxTime"] = 165.09,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 72947,
+["spellId"] = 148301,
+["name"] = "Bombard",
+["occurrence"] = 1,
+["time"] = 151.896,
+["minTime"] = 141.019,
+["maxTime"] = 170.899,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 72941,
@@ -1642,6 +1642,36 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 18,
+["time"] = 152.655,
+["minTime"] = 118.957,
+["maxTime"] = 294.351,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 72456,
+["spellId"] = 147713,
+["name"] = "Venom Bolt Volley",
+["occurrence"] = 1,
+["time"] = 153.011,
+["minTime"] = 135.104,
+["maxTime"] = 181.313,
+["sampleCount"] = 17
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148243,
+["name"] = "Fixate",
+["occurrence"] = 4,
+["time"] = 153.475,
+["minTime"] = 77.606,
+["maxTime"] = 284.083,
+["sampleCount"] = 17
+},
+{
 ["npcId"] = 72941,
 ["spellId"] = 146747,
 ["name"] = "Dragonmaw Strike",
@@ -1650,16 +1680,6 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["minTime"] = 154.725,
 ["maxTime"] = 154.725,
 ["sampleCount"] = 1
-},
-{
-["npcId"] = 72456,
-["spellId"] = 147711,
-["name"] = "Curse of Venom",
-["occurrence"] = 1,
-["time"] = 154.899,
-["minTime"] = 131.864,
-["maxTime"] = 165.396,
-["sampleCount"] = 7
 },
 {
 ["npcId"] = 72941,
@@ -1680,6 +1700,26 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["minTime"] = 155.653,
 ["maxTime"] = 155.653,
 ["sampleCount"] = 1
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148025,
+["name"] = "Dragon's Cleave",
+["occurrence"] = 10,
+["time"] = 156.174,
+["minTime"] = 156.174,
+["maxTime"] = 156.174,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 72456,
+["spellId"] = 147713,
+["name"] = "Venom Bolt Volley",
+["occurrence"] = 2,
+["time"] = 156.28,
+["minTime"] = 138.751,
+["maxTime"] = 184.522,
+["sampleCount"] = 17
 },
 {
 ["npcId"] = 72941,
@@ -1705,51 +1745,21 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["npcId"] = 72352,
 ["spellId"] = 146864,
 ["name"] = "Shadow Stalk",
-["occurrence"] = 4,
-["time"] = 156.9295,
-["minTime"] = 145.388,
-["maxTime"] = 158.977,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 72352,
-["spellId"] = 146864,
-["name"] = "Shadow Stalk",
 ["occurrence"] = 5,
-["time"] = 157.34,
-["minTime"] = 156.743,
+["time"] = 157.1795,
+["minTime"] = 156.329,
 ["maxTime"] = 158.978,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 73530,
-["spellId"] = 148025,
-["name"] = "Dragon's Cleave",
-["occurrence"] = 3,
-["time"] = 157.405,
-["minTime"] = 75.15,
-["maxTime"] = 279.649,
-["sampleCount"] = 4
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 72352,
 ["spellId"] = 146868,
 ["name"] = "Shadow Assault",
-["occurrence"] = 4,
-["time"] = 157.737,
-["minTime"] = 146.264,
-["maxTime"] = 160.49,
-["sampleCount"] = 5
-},
-{
-["npcId"] = 72456,
-["spellId"] = 147713,
-["name"] = "Venom Bolt Volley",
-["occurrence"] = 1,
-["time"] = 158.156,
-["minTime"] = 135.104,
-["maxTime"] = 168.625,
-["sampleCount"] = 7
+["occurrence"] = 6,
+["time"] = 158.004,
+["minTime"] = 158.004,
+["maxTime"] = 158.004,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 72941,
@@ -1762,14 +1772,34 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
+["npcId"] = 72352,
+["spellId"] = 146868,
+["name"] = "Shadow Assault",
+["occurrence"] = 5,
+["time"] = 159.328,
+["minTime"] = 157.327,
+["maxTime"] = 169.64,
+["sampleCount"] = 5
+},
+{
 ["npcId"] = 72456,
 ["spellId"] = 147713,
 ["name"] = "Venom Bolt Volley",
-["occurrence"] = 4,
-["time"] = 159.88,
-["minTime"] = 146.026,
-["maxTime"] = 178.343,
-["sampleCount"] = 6
+["occurrence"] = 3,
+["time"] = 159.419,
+["minTime"] = 141.994,
+["maxTime"] = 187.777,
+["sampleCount"] = 17
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 26,
+["time"] = 159.781,
+["minTime"] = 130.637,
+["maxTime"] = 289.849,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 72947,
@@ -1792,26 +1822,6 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72456,
-["spellId"] = 147713,
-["name"] = "Venom Bolt Volley",
-["occurrence"] = 2,
-["time"] = 161.406,
-["minTime"] = 139.571,
-["maxTime"] = 171.887,
-["sampleCount"] = 7
-},
-{
-["npcId"] = 72456,
-["spellId"] = 147713,
-["name"] = "Venom Bolt Volley",
-["occurrence"] = 5,
-["time"] = 161.421,
-["minTime"] = 151.74,
-["maxTime"] = 171.102,
-["sampleCount"] = 2
-},
-{
 ["npcId"] = 72941,
 ["spellId"] = 146747,
 ["name"] = "Dragonmaw Strike",
@@ -1826,20 +1836,10 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["spellId"] = 146864,
 ["name"] = "Shadow Stalk",
 ["occurrence"] = 6,
-["time"] = 162.6835,
+["time"] = 163.04,
 ["minTime"] = 156.744,
 ["maxTime"] = 168.623,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72456,
-["spellId"] = 147713,
-["name"] = "Venom Bolt Volley",
-["occurrence"] = 3,
-["time"] = 164.622,
-["minTime"] = 142.787,
-["maxTime"] = 175.127,
-["sampleCount"] = 7
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 72941,
@@ -1852,6 +1852,16 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
+["npcId"] = 72456,
+["spellId"] = 147713,
+["name"] = "Venom Bolt Volley",
+["occurrence"] = 4,
+["time"] = 164.7045,
+["minTime"] = 146.026,
+["maxTime"] = 191.021,
+["sampleCount"] = 12
+},
+{
 ["npcId"] = 72941,
 ["spellId"] = 146747,
 ["name"] = "Dragonmaw Strike",
@@ -1859,6 +1869,16 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["time"] = 165.271,
 ["minTime"] = 165.271,
 ["maxTime"] = 165.271,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148025,
+["name"] = "Dragon's Cleave",
+["occurrence"] = 11,
+["time"] = 165.884,
+["minTime"] = 165.884,
+["maxTime"] = 165.884,
 ["sampleCount"] = 1
 },
 {
@@ -1872,44 +1892,74 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72352,
-["spellId"] = 146864,
-["name"] = "Shadow Stalk",
-["occurrence"] = 8,
-["time"] = 168.098,
-["minTime"] = 168.098,
-["maxTime"] = 168.098,
-["sampleCount"] = 1
+["npcId"] = 72456,
+["spellId"] = 146902,
+["name"] = "Poison-Tipped Blades",
+["occurrence"] = 5,
+["time"] = 167.1885,
+["minTime"] = 162.789,
+["maxTime"] = 171.588,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 72352,
 ["spellId"] = 146864,
 ["name"] = "Shadow Stalk",
 ["occurrence"] = 7,
-["time"] = 168.3605,
+["time"] = 168.334,
 ["minTime"] = 168.097,
 ["maxTime"] = 168.624,
-["sampleCount"] = 2
+["sampleCount"] = 3
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148243,
+["name"] = "Fixate",
+["occurrence"] = 5,
+["time"] = 169.227,
+["minTime"] = 94.229,
+["maxTime"] = 295.384,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 72352,
 ["spellId"] = 146868,
 ["name"] = "Shadow Assault",
-["occurrence"] = 5,
-["time"] = 169.369,
-["minTime"] = 169.098,
-["maxTime"] = 169.64,
-["sampleCount"] = 2
+["occurrence"] = 7,
+["time"] = 169.334,
+["minTime"] = 169.334,
+["maxTime"] = 169.334,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 72352,
+["spellId"] = 146868,
+["name"] = "Shadow Assault",
+["occurrence"] = 8,
+["time"] = 169.335,
+["minTime"] = 169.335,
+["maxTime"] = 169.335,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 72945,
 ["spellId"] = 147204,
 ["name"] = "Shattering Roar",
-["occurrence"] = 7,
-["time"] = 170.2,
-["minTime"] = 45.689,
-["maxTime"] = 291.773,
-["sampleCount"] = 4
+["occurrence"] = 6,
+["time"] = 169.432,
+["minTime"] = 37.562,
+["maxTime"] = 306.602,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 72456,
+["spellId"] = 147713,
+["name"] = "Venom Bolt Volley",
+["occurrence"] = 5,
+["time"] = 169.461,
+["minTime"] = 151.74,
+["maxTime"] = 194.273,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 72941,
@@ -1942,6 +1992,16 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
+["npcId"] = 72352,
+["spellId"] = 146864,
+["name"] = "Shadow Stalk",
+["occurrence"] = 8,
+["time"] = 173.8945,
+["minTime"] = 168.098,
+["maxTime"] = 179.691,
+["sampleCount"] = 2
+},
+{
 ["npcId"] = 72941,
 ["spellId"] = 146747,
 ["name"] = "Dragonmaw Strike",
@@ -1972,6 +2032,16 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
+["npcId"] = 72456,
+["spellId"] = 146902,
+["name"] = "Poison-Tipped Blades",
+["occurrence"] = 6,
+["time"] = 176.443,
+["minTime"] = 176.443,
+["maxTime"] = 176.443,
+["sampleCount"] = 1
+},
+{
 ["npcId"] = 72941,
 ["spellId"] = 146747,
 ["name"] = "Dragonmaw Strike",
@@ -1979,6 +2049,16 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["time"] = 177.156,
 ["minTime"] = 177.156,
 ["maxTime"] = 177.156,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 72352,
+["spellId"] = 146864,
+["name"] = "Shadow Stalk",
+["occurrence"] = 9,
+["time"] = 179.692,
+["minTime"] = 179.692,
+["maxTime"] = 179.692,
 ["sampleCount"] = 1
 },
 {
@@ -1992,14 +2072,44 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
+["npcId"] = 72941,
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 11,
+["time"] = 180.591,
+["minTime"] = 66.282,
+["maxTime"] = 294.9,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72352,
+["spellId"] = 146868,
+["name"] = "Shadow Assault",
+["occurrence"] = 9,
+["time"] = 180.676,
+["minTime"] = 180.676,
+["maxTime"] = 180.676,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 72352,
+["spellId"] = 146868,
+["name"] = "Shadow Assault",
+["occurrence"] = 10,
+["time"] = 180.677,
+["minTime"] = 180.677,
+["maxTime"] = 180.677,
+["sampleCount"] = 1
+},
+{
 ["npcId"] = 72943,
 ["spellId"] = 146776,
 ["name"] = "Flame Breath",
 ["occurrence"] = 1,
-["time"] = 182.397,
-["minTime"] = 181.497,
+["time"] = 182.045,
+["minTime"] = 180.952,
 ["maxTime"] = 188.066,
-["sampleCount"] = 6
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 72941,
@@ -2016,20 +2126,50 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["spellId"] = 146776,
 ["name"] = "Flame Breath",
 ["occurrence"] = 2,
-["time"] = 183.4885,
-["minTime"] = 182.832,
-["maxTime"] = 183.57,
-["sampleCount"] = 4
+["time"] = 183.272,
+["minTime"] = 181.384,
+["maxTime"] = 184.962,
+["sampleCount"] = 10
 },
 {
-["npcId"] = 73530,
-["spellId"] = 148243,
-["name"] = "Fixate",
-["occurrence"] = 4,
-["time"] = 185.6635,
-["minTime"] = 148.351,
-["maxTime"] = 271.97,
-["sampleCount"] = 6
+["npcId"] = 72456,
+["spellId"] = 147713,
+["name"] = "Venom Bolt Volley",
+["occurrence"] = 6,
+["time"] = 185.0945,
+["minTime"] = 172.694,
+["maxTime"] = 197.495,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72941,
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 12,
+["time"] = 185.2755,
+["minTime"] = 72.262,
+["maxTime"] = 298.289,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72941,
+["spellId"] = 147669,
+["name"] = "Throw Axe",
+["occurrence"] = 10,
+["time"] = 186.99,
+["minTime"] = 61.041,
+["maxTime"] = 312.939,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72941,
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 13,
+["time"] = 187.793,
+["minTime"] = 72.463,
+["maxTime"] = 303.123,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 72941,
@@ -2042,164 +2182,124 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 15,
-["time"] = 198.6165,
-["minTime"] = 91.769,
-["maxTime"] = 279.176,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 16,
-["time"] = 198.6655,
-["minTime"] = 94.995,
-["maxTime"] = 282.405,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 24,
-["time"] = 201.11,
-["minTime"] = 128.967,
-["maxTime"] = 273.253,
+["npcId"] = 73530,
+["spellId"] = 148243,
+["name"] = "Fixate",
+["occurrence"] = 9,
+["time"] = 190.34,
+["minTime"] = 159.403,
+["maxTime"] = 221.277,
 ["sampleCount"] = 2
 },
 {
+["npcId"] = 73530,
+["spellId"] = 148025,
+["name"] = "Dragon's Cleave",
+["occurrence"] = 4,
+["time"] = 190.877,
+["minTime"] = 79.63,
+["maxTime"] = 286.125,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 72352,
+["spellId"] = 146864,
+["name"] = "Shadow Stalk",
+["occurrence"] = 10,
+["time"] = 191.019,
+["minTime"] = 191.019,
+["maxTime"] = 191.019,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 72352,
+["spellId"] = 146864,
+["name"] = "Shadow Stalk",
+["occurrence"] = 11,
+["time"] = 191.02,
+["minTime"] = 191.02,
+["maxTime"] = 191.02,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 72352,
+["spellId"] = 146868,
+["name"] = "Shadow Assault",
+["occurrence"] = 11,
+["time"] = 192.042,
+["minTime"] = 192.042,
+["maxTime"] = 192.042,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 72352,
+["spellId"] = 146868,
+["name"] = "Shadow Assault",
+["occurrence"] = 12,
+["time"] = 192.044,
+["minTime"] = 192.044,
+["maxTime"] = 192.044,
+["sampleCount"] = 1
+},
+{
 ["npcId"] = 72941,
-["spellId"] = 147669,
-["name"] = "Throw Axe",
-["occurrence"] = 6,
-["time"] = 201.2365,
-["minTime"] = 38.363,
-["maxTime"] = 282.277,
-["sampleCount"] = 4
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 14,
+["time"] = 192.398,
+["minTime"] = 73.65,
+["maxTime"] = 311.146,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
 ["occurrence"] = 19,
-["time"] = 201.7035,
+["time"] = 204.857,
 ["minTime"] = 120.964,
 ["maxTime"] = 286.687,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 21,
-["time"] = 201.794,
-["minTime"] = 124.486,
-["maxTime"] = 278.708,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 25,
-["time"] = 201.9215,
-["minTime"] = 128.968,
-["maxTime"] = 274.875,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 17,
-["time"] = 202.0215,
-["minTime"] = 118.956,
-["maxTime"] = 288.874,
-["sampleCount"] = 4
+["sampleCount"] = 16
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
 ["occurrence"] = 20,
-["time"] = 202.2745,
+["time"] = 205.0475,
 ["minTime"] = 124.166,
-["maxTime"] = 286.711,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 22,
-["time"] = 203.3735,
-["minTime"] = 124.534,
-["maxTime"] = 278.85,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 23,
-["time"] = 203.487,
-["minTime"] = 127.5,
-["maxTime"] = 280.752,
-["sampleCount"] = 4
+["maxTime"] = 289.765,
+["sampleCount"] = 16
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146763,
 ["name"] = "Flame Arrows",
-["occurrence"] = 26,
-["time"] = 203.53,
-["minTime"] = 130.569,
-["maxTime"] = 276.491,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 27,
-["time"] = 205.152,
-["minTime"] = 132.2,
-["maxTime"] = 278.104,
-["sampleCount"] = 2
+["occurrence"] = 15,
+["time"] = 205.326,
+["minTime"] = 91.769,
+["maxTime"] = 300.252,
+["sampleCount"] = 14
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 24,
-["time"] = 205.402,
-["minTime"] = 127.654,
-["maxTime"] = 284.247,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 25,
-["time"] = 206.6085,
-["minTime"] = 127.682,
-["maxTime"] = 290.483,
-["sampleCount"] = 4
+["occurrence"] = 21,
+["time"] = 207.2125,
+["minTime"] = 124.486,
+["maxTime"] = 291.314,
+["sampleCount"] = 14
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146763,
 ["name"] = "Flame Arrows",
-["occurrence"] = 28,
-["time"] = 207.574,
-["minTime"] = 135.425,
-["maxTime"] = 279.723,
-["sampleCount"] = 2
+["occurrence"] = 17,
+["time"] = 208.5445,
+["minTime"] = 118.956,
+["maxTime"] = 300.447,
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 72943,
@@ -2213,83 +2313,93 @@ private.BossTimings[1622]["heroic"] = function() return {
 },
 {
 ["npcId"] = 72353,
-["spellId"] = 146763,
+["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 29,
-["time"] = 209.1895,
-["minTime"] = 138.655,
-["maxTime"] = 279.724,
-["sampleCount"] = 2
+["occurrence"] = 23,
+["time"] = 209.1875,
+["minTime"] = 127.5,
+["maxTime"] = 299.091,
+["sampleCount"] = 12
 },
 {
-["npcId"] = 72941,
-["spellId"] = 146747,
-["name"] = "Dragonmaw Strike",
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 24,
+["time"] = 210.6825,
+["minTime"] = 127.654,
+["maxTime"] = 284.46,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 25,
+["time"] = 213.4075,
+["minTime"] = 127.682,
+["maxTime"] = 290.483,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148243,
+["name"] = "Fixate",
 ["occurrence"] = 6,
-["time"] = 221.1745,
-["minTime"] = 41.375,
-["maxTime"] = 294.439,
-["sampleCount"] = 6
+["time"] = 219.811,
+["minTime"] = 127.024,
+["maxTime"] = 299.479,
+["sampleCount"] = 9
 },
 {
-["npcId"] = 72958,
-["spellId"] = 147820,
-["name"] = "Tidal Wave",
-["occurrence"] = 4,
-["time"] = 229.586,
-["minTime"] = 229.586,
-["maxTime"] = 229.586,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72958,
-["spellId"] = 148522,
-["name"] = "Tidal Wave",
-["occurrence"] = 4,
-["time"] = 229.587,
-["minTime"] = 229.587,
-["maxTime"] = 229.587,
-["sampleCount"] = 1
+["npcId"] = 73530,
+["spellId"] = 148243,
+["name"] = "Fixate",
+["occurrence"] = 8,
+["time"] = 229.6625,
+["minTime"] = 149.699,
+["maxTime"] = 295.029,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 72958,
 ["spellId"] = 147820,
 ["name"] = "Tidal Wave",
 ["occurrence"] = 1,
-["time"] = 231.829,
+["time"] = 230.381,
 ["minTime"] = 68.293,
 ["maxTime"] = 252.253,
-["sampleCount"] = 5
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 72958,
 ["spellId"] = 148522,
 ["name"] = "Tidal Wave",
 ["occurrence"] = 1,
-["time"] = 231.83,
+["time"] = 230.382,
 ["minTime"] = 68.294,
 ["maxTime"] = 252.253,
-["sampleCount"] = 5
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 72958,
 ["spellId"] = 147820,
 ["name"] = "Tidal Wave",
-["occurrence"] = 5,
-["time"] = 232.017,
-["minTime"] = 232.017,
-["maxTime"] = 232.017,
-["sampleCount"] = 1
+["occurrence"] = 2,
+["time"] = 232.735,
+["minTime"] = 70.797,
+["maxTime"] = 269.277,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 72958,
 ["spellId"] = 148522,
 ["name"] = "Tidal Wave",
-["occurrence"] = 5,
-["time"] = 232.018,
-["minTime"] = 232.018,
-["maxTime"] = 232.018,
-["sampleCount"] = 1
+["occurrence"] = 2,
+["time"] = 232.736,
+["minTime"] = 70.798,
+["maxTime"] = 269.277,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 72941,
@@ -2306,10 +2416,10 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["spellId"] = 146849,
 ["name"] = "Shattering Cleave",
 ["occurrence"] = 1,
-["time"] = 235.592,
+["time"] = 235.678,
 ["minTime"] = 232.667,
 ["maxTime"] = 236.662,
-["sampleCount"] = 6
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 72958,
@@ -2345,11 +2455,51 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["npcId"] = 72941,
 ["spellId"] = 147669,
 ["name"] = "Throw Axe",
-["occurrence"] = 5,
-["time"] = 238.124,
-["minTime"] = 35.148,
-["maxTime"] = 296.014,
-["sampleCount"] = 7
+["occurrence"] = 6,
+["time"] = 238.991,
+["minTime"] = 38.363,
+["maxTime"] = 300.864,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 72958,
+["spellId"] = 147820,
+["name"] = "Tidal Wave",
+["occurrence"] = 4,
+["time"] = 240.0505,
+["minTime"] = 229.586,
+["maxTime"] = 250.515,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72958,
+["spellId"] = 148522,
+["name"] = "Tidal Wave",
+["occurrence"] = 4,
+["time"] = 240.0515,
+["minTime"] = 229.587,
+["maxTime"] = 250.516,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72941,
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 6,
+["time"] = 240.487,
+["minTime"] = 41.375,
+["maxTime"] = 301.749,
+["sampleCount"] = 15
+},
+{
+["npcId"] = 72941,
+["spellId"] = 147669,
+["name"] = "Throw Axe",
+["occurrence"] = 7,
+["time"] = 240.994,
+["minTime"] = 44.845,
+["maxTime"] = 307.416,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 72941,
@@ -2366,10 +2516,10 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["spellId"] = 146849,
 ["name"] = "Shattering Cleave",
 ["occurrence"] = 2,
-["time"] = 243.683,
+["time"] = 243.76,
 ["minTime"] = 240.788,
 ["maxTime"] = 244.762,
-["sampleCount"] = 6
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 72958,
@@ -2406,30 +2556,50 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["spellId"] = 146769,
 ["name"] = "Crusher's Call",
 ["occurrence"] = 1,
-["time"] = 245.2525,
+["time"] = 245.381,
 ["minTime"] = 242.418,
 ["maxTime"] = 246.37,
-["sampleCount"] = 6
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 72958,
 ["spellId"] = 146753,
 ["name"] = "Healing Tide Totem",
 ["occurrence"] = 2,
-["time"] = 248.0315,
+["time"] = 247.551,
 ["minTime"] = 244.598,
-["maxTime"] = 249.254,
-["sampleCount"] = 6
+["maxTime"] = 250.857,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 72355,
 ["spellId"] = 146848,
 ["name"] = "Skull Cracker",
 ["occurrence"] = 1,
-["time"] = 249.7295,
+["time"] = 248.817,
 ["minTime"] = 245.415,
 ["maxTime"] = 250.881,
-["sampleCount"] = 6
+["sampleCount"] = 13
+},
+{
+["npcId"] = 72958,
+["spellId"] = 147820,
+["name"] = "Tidal Wave",
+["occurrence"] = 5,
+["time"] = 249.381,
+["minTime"] = 232.017,
+["maxTime"] = 266.745,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72958,
+["spellId"] = 148522,
+["name"] = "Tidal Wave",
+["occurrence"] = 5,
+["time"] = 249.382,
+["minTime"] = 232.018,
+["maxTime"] = 266.746,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 72958,
@@ -2440,16 +2610,6 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["minTime"] = 250.827,
 ["maxTime"] = 250.827,
 ["sampleCount"] = 1
-},
-{
-["npcId"] = 73530,
-["spellId"] = 148025,
-["name"] = "Dragon's Cleave",
-["occurrence"] = 4,
-["time"] = 251.642,
-["minTime"] = 217.159,
-["maxTime"] = 286.125,
-["sampleCount"] = 2
 },
 {
 ["npcId"] = 72941,
@@ -2476,10 +2636,20 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["spellId"] = 146849,
 ["name"] = "Shattering Cleave",
 ["occurrence"] = 3,
-["time"] = 255.018,
+["time"] = 255.098,
 ["minTime"] = 251.599,
 ["maxTime"] = 257.347,
-["sampleCount"] = 6
+["sampleCount"] = 13
+},
+{
+["npcId"] = 72941,
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 7,
+["time"] = 260.7405,
+["minTime"] = 49.375,
+["maxTime"] = 300.447,
+["sampleCount"] = 14
 },
 {
 ["npcId"] = 72958,
@@ -2526,30 +2696,10 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["spellId"] = 146849,
 ["name"] = "Shattering Cleave",
 ["occurrence"] = 4,
-["time"] = 263.768,
+["time"] = 263.0005,
 ["minTime"] = 258.612,
 ["maxTime"] = 265.615,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 72941,
-["spellId"] = 146747,
-["name"] = "Dragonmaw Strike",
-["occurrence"] = 7,
-["time"] = 265.805,
-["minTime"] = 49.375,
-["maxTime"] = 298.994,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 72941,
-["spellId"] = 147669,
-["name"] = "Throw Axe",
-["occurrence"] = 7,
-["time"] = 266.682,
-["minTime"] = 44.845,
-["maxTime"] = 297.141,
-["sampleCount"] = 4
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 72353,
@@ -2558,28 +2708,18 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["occurrence"] = 19,
 ["time"] = 266.843,
 ["minTime"] = 122.497,
-["maxTime"] = 269.173,
-["sampleCount"] = 3
+["maxTime"] = 290.372,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 72353,
-["spellId"] = 146763,
+["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 20,
-["time"] = 266.844,
-["minTime"] = 122.498,
-["maxTime"] = 273.612,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 21,
-["time"] = 267.331,
-["minTime"] = 125.72,
-["maxTime"] = 276.862,
-["sampleCount"] = 3
+["occurrence"] = 22,
+["time"] = 266.957,
+["minTime"] = 124.534,
+["maxTime"] = 293.358,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 72941,
@@ -2612,36 +2752,6 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 27,
-["time"] = 268.223,
-["minTime"] = 130.945,
-["maxTime"] = 270.186,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 28,
-["time"] = 268.264,
-["minTime"] = 132.387,
-["maxTime"] = 271.546,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 29,
-["time"] = 268.556,
-["minTime"] = 133.844,
-["maxTime"] = 275.556,
-["sampleCount"] = 3
-},
-{
 ["npcId"] = 72958,
 ["spellId"] = 147820,
 ["name"] = "Tidal Wave",
@@ -2662,16 +2772,6 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 22,
-["time"] = 270.02,
-["minTime"] = 125.721,
-["maxTime"] = 284.982,
-["sampleCount"] = 3
-},
-{
 ["npcId"] = 72941,
 ["spellId"] = 146747,
 ["name"] = "Dragonmaw Strike",
@@ -2682,13 +2782,13 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72941,
-["spellId"] = 146747,
-["name"] = "Dragonmaw Strike",
-["occurrence"] = 9,
-["time"] = 270.874,
-["minTime"] = 58.185,
-["maxTime"] = 305.198,
+["npcId"] = 72355,
+["spellId"] = 146849,
+["name"] = "Shattering Cleave",
+["occurrence"] = 5,
+["time"] = 271.174,
+["minTime"] = 270.315,
+["maxTime"] = 273.342,
 ["sampleCount"] = 4
 },
 {
@@ -2713,53 +2813,43 @@ private.BossTimings[1622]["heroic"] = function() return {
 },
 {
 ["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 27,
+["time"] = 271.7625,
+["minTime"] = 130.945,
+["maxTime"] = 290.593,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 72353,
 ["spellId"] = 146763,
 ["name"] = "Flame Arrows",
-["occurrence"] = 23,
-["time"] = 271.633,
-["minTime"] = 125.722,
-["maxTime"] = 288.603,
-["sampleCount"] = 3
+["occurrence"] = 20,
+["time"] = 271.855,
+["minTime"] = 122.498,
+["maxTime"] = 293.613,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 21,
+["time"] = 271.856,
+["minTime"] = 125.72,
+["maxTime"] = 296.859,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 30,
-["time"] = 271.712,
-["minTime"] = 136.954,
-["maxTime"] = 278.847,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 72355,
-["spellId"] = 146849,
-["name"] = "Shattering Cleave",
-["occurrence"] = 5,
-["time"] = 271.836,
-["minTime"] = 270.512,
-["maxTime"] = 273.342,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 31,
-["time"] = 271.876,
-["minTime"] = 140.355,
-["maxTime"] = 278.984,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 72941,
-["spellId"] = 147669,
-["name"] = "Throw Axe",
-["occurrence"] = 8,
-["time"] = 271.8925,
-["minTime"] = 51.34,
-["maxTime"] = 302.015,
-["sampleCount"] = 4
+["occurrence"] = 28,
+["time"] = 272.6135,
+["minTime"] = 132.387,
+["maxTime"] = 293.846,
+["sampleCount"] = 8
 },
 {
 ["npcId"] = 72958,
@@ -2783,36 +2873,6 @@ private.BossTimings[1622]["heroic"] = function() return {
 },
 {
 ["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 34,
-["time"] = 273.225,
-["minTime"] = 271.31,
-["maxTime"] = 275.14,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 32,
-["time"] = 273.306,
-["minTime"] = 140.548,
-["maxTime"] = 280.449,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 72353,
-["spellId"] = 147552,
-["name"] = "Flame Arrows",
-["occurrence"] = 5,
-["time"] = 273.433,
-["minTime"] = 270.982,
-["maxTime"] = 275.884,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72353,
 ["spellId"] = 146763,
 ["name"] = "Flame Arrows",
 ["occurrence"] = 34,
@@ -2820,36 +2880,6 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["minTime"] = 273.5,
 ["maxTime"] = 273.5,
 ["sampleCount"] = 1
-},
-{
-["npcId"] = 73530,
-["spellId"] = 148243,
-["name"] = "Fixate",
-["occurrence"] = 5,
-["time"] = 273.532,
-["minTime"] = 158.46,
-["maxTime"] = 282.88,
-["sampleCount"] = 5
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 35,
-["time"] = 274.0205,
-["minTime"] = 271.922,
-["maxTime"] = 276.119,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 36,
-["time"] = 274.2755,
-["minTime"] = 272.047,
-["maxTime"] = 276.504,
-["sampleCount"] = 2
 },
 {
 ["npcId"] = 72958,
@@ -2875,11 +2905,31 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 33,
-["time"] = 274.716,
-["minTime"] = 140.613,
-["maxTime"] = 287.126,
-["sampleCount"] = 3
+["occurrence"] = 29,
+["time"] = 274.779,
+["minTime"] = 133.844,
+["maxTime"] = 295.683,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 22,
+["time"] = 275.098,
+["minTime"] = 125.721,
+["maxTime"] = 288.182,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 23,
+["time"] = 275.099,
+["minTime"] = 125.722,
+["maxTime"] = 288.603,
+["sampleCount"] = 5
 },
 {
 ["npcId"] = 72355,
@@ -2893,23 +2943,23 @@ private.BossTimings[1622]["heroic"] = function() return {
 },
 {
 ["npcId"] = 72353,
-["spellId"] = 146764,
+["spellId"] = 147552,
 ["name"] = "Flame Arrows",
-["occurrence"] = 37,
-["time"] = 275.6745,
-["minTime"] = 274.844,
-["maxTime"] = 276.505,
-["sampleCount"] = 2
+["occurrence"] = 4,
+["time"] = 275.636,
+["minTime"] = 140.271,
+["maxTime"] = 295.573,
+["sampleCount"] = 11
 },
 {
-["npcId"] = 72356,
-["spellId"] = 146773,
-["name"] = "Shoot",
-["occurrence"] = 1,
-["time"] = 275.88,
-["minTime"] = 265.145,
-["maxTime"] = 278.396,
-["sampleCount"] = 6
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 24,
+["time"] = 275.7985,
+["minTime"] = 128.967,
+["maxTime"] = 292.268,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 72958,
@@ -2935,21 +2985,11 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["npcId"] = 72353,
 ["spellId"] = 146763,
 ["name"] = "Flame Arrows",
-["occurrence"] = 30,
-["time"] = 276.6345,
-["minTime"] = 270.305,
-["maxTime"] = 282.964,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 38,
-["time"] = 276.735,
-["minTime"] = 275.51,
-["maxTime"] = 277.96,
-["sampleCount"] = 2
+["occurrence"] = 25,
+["time"] = 276.61,
+["minTime"] = 128.968,
+["maxTime"] = 295.512,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 72353,
@@ -2985,31 +3025,11 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 39,
-["time"] = 276.8785,
-["minTime"] = 275.595,
-["maxTime"] = 278.162,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72353,
-["spellId"] = 147552,
-["name"] = "Flame Arrows",
-["occurrence"] = 3,
-["time"] = 277.179,
-["minTime"] = 139.093,
-["maxTime"] = 287.464,
-["sampleCount"] = 5
-},
-{
-["npcId"] = 72356,
-["spellId"] = 146773,
-["name"] = "Shoot",
-["occurrence"] = 2,
-["time"] = 277.1965,
-["minTime"] = 268.279,
-["maxTime"] = 280.005,
-["sampleCount"] = 6
+["occurrence"] = 34,
+["time"] = 277.083,
+["minTime"] = 271.31,
+["maxTime"] = 294.12,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 72941,
@@ -3022,14 +3042,34 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
+["npcId"] = 72356,
+["spellId"] = 146773,
+["name"] = "Shoot",
+["occurrence"] = 1,
+["time"] = 277.416,
+["minTime"] = 265.145,
+["maxTime"] = 287.481,
+["sampleCount"] = 13
+},
+{
 ["npcId"] = 72353,
-["spellId"] = 147552,
+["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 6,
-["time"] = 277.2865,
-["minTime"] = 275.885,
-["maxTime"] = 278.688,
-["sampleCount"] = 2
+["occurrence"] = 30,
+["time"] = 277.5245,
+["minTime"] = 136.954,
+["maxTime"] = 290.371,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 35,
+["time"] = 277.8475,
+["minTime"] = 271.922,
+["maxTime"] = 297.396,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 72958,
@@ -3053,12 +3093,42 @@ private.BossTimings[1622]["heroic"] = function() return {
 },
 {
 ["npcId"] = 72353,
-["spellId"] = 147552,
+["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 4,
-["time"] = 278.135,
-["minTime"] = 147.202,
-["maxTime"] = 295.573,
+["occurrence"] = 31,
+["time"] = 277.938,
+["minTime"] = 140.355,
+["maxTime"] = 291.953,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 39,
+["time"] = 278.162,
+["minTime"] = 275.595,
+["maxTime"] = 287.064,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 36,
+["time"] = 278.175,
+["minTime"] = 272.047,
+["maxTime"] = 300.283,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 37,
+["time"] = 278.1855,
+["minTime"] = 274.844,
+["maxTime"] = 303.776,
 ["sampleCount"] = 4
 },
 {
@@ -3072,24 +3142,44 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 2
 },
 {
-["npcId"] = 72356,
-["spellId"] = 146773,
-["name"] = "Shoot",
-["occurrence"] = 3,
-["time"] = 279.0165,
-["minTime"] = 269.9,
-["maxTime"] = 282.567,
-["sampleCount"] = 6
-},
-{
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 40,
-["time"] = 279.06,
-["minTime"] = 278.463,
-["maxTime"] = 279.657,
-["sampleCount"] = 2
+["occurrence"] = 32,
+["time"] = 278.7625,
+["minTime"] = 140.548,
+["maxTime"] = 295.07,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 72356,
+["spellId"] = 146773,
+["name"] = "Shoot",
+["occurrence"] = 2,
+["time"] = 278.934,
+["minTime"] = 268.279,
+["maxTime"] = 288.781,
+["sampleCount"] = 13
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 26,
+["time"] = 279.0345,
+["minTime"] = 130.569,
+["maxTime"] = 298.765,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 72353,
+["spellId"] = 147552,
+["name"] = "Flame Arrows",
+["occurrence"] = 5,
+["time"] = 279.523,
+["minTime"] = 270.982,
+["maxTime"] = 294.619,
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 72958,
@@ -3112,6 +3202,16 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 40,
+["time"] = 279.657,
+["minTime"] = 278.463,
+["maxTime"] = 289.639,
+["sampleCount"] = 3
+},
+{
 ["npcId"] = 72355,
 ["spellId"] = 146848,
 ["name"] = "Skull Cracker",
@@ -3125,20 +3225,40 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["npcId"] = 72353,
 ["spellId"] = 146763,
 ["name"] = "Flame Arrows",
+["occurrence"] = 28,
+["time"] = 279.723,
+["minTime"] = 135.425,
+["maxTime"] = 288.053,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 29,
+["time"] = 279.724,
+["minTime"] = 138.655,
+["maxTime"] = 300.338,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148243,
+["name"] = "Fixate",
+["occurrence"] = 7,
+["time"] = 279.8505,
+["minTime"] = 138.357,
+["maxTime"] = 304.31,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
 ["occurrence"] = 32,
 ["time"] = 279.875,
 ["minTime"] = 270.308,
 ["maxTime"] = 289.442,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 41,
-["time"] = 279.919,
-["minTime"] = 278.625,
-["maxTime"] = 281.213,
 ["sampleCount"] = 2
 },
 {
@@ -3175,21 +3295,21 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 42,
-["time"] = 280.136,
-["minTime"] = 278.71,
-["maxTime"] = 281.562,
-["sampleCount"] = 2
+["occurrence"] = 38,
+["time"] = 280.6235,
+["minTime"] = 275.51,
+["maxTime"] = 307.095,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 72356,
 ["spellId"] = 146773,
 ["name"] = "Shoot",
-["occurrence"] = 4,
-["time"] = 280.4445,
-["minTime"] = 271.519,
-["maxTime"] = 284.185,
-["sampleCount"] = 6
+["occurrence"] = 3,
+["time"] = 281.023,
+["minTime"] = 269.9,
+["maxTime"] = 290.409,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 72958,
@@ -3212,14 +3332,54 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72356,
-["spellId"] = 146773,
-["name"] = "Shoot",
+["npcId"] = 73530,
+["spellId"] = 148243,
+["name"] = "Fixate",
+["occurrence"] = 10,
+["time"] = 281.18,
+["minTime"] = 281.18,
+["maxTime"] = 281.18,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 41,
+["time"] = 281.213,
+["minTime"] = 278.625,
+["maxTime"] = 289.652,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 27,
+["time"] = 281.4635,
+["minTime"] = 132.2,
+["maxTime"] = 302.003,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 42,
+["time"] = 281.562,
+["minTime"] = 278.71,
+["maxTime"] = 290.517,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148025,
+["name"] = "Dragon's Cleave",
 ["occurrence"] = 5,
-["time"] = 282.2625,
-["minTime"] = 273.139,
-["maxTime"] = 285.408,
-["sampleCount"] = 6
+["time"] = 281.827,
+["minTime"] = 86.136,
+["maxTime"] = 294.181,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 72941,
@@ -3232,14 +3392,24 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72941,
-["spellId"] = 146747,
-["name"] = "Dragonmaw Strike",
-["occurrence"] = 10,
-["time"] = 282.378,
-["minTime"] = 66.054,
-["maxTime"] = 305.442,
-["sampleCount"] = 3
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 33,
+["time"] = 282.3295,
+["minTime"] = 140.613,
+["maxTime"] = 295.524,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 72356,
+["spellId"] = 146773,
+["name"] = "Shoot",
+["occurrence"] = 4,
+["time"] = 282.636,
+["minTime"] = 271.519,
+["maxTime"] = 292.023,
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 72958,
@@ -3265,6 +3435,16 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["npcId"] = 72353,
 ["spellId"] = 146763,
 ["name"] = "Flame Arrows",
+["occurrence"] = 30,
+["time"] = 282.964,
+["minTime"] = 270.305,
+["maxTime"] = 304.233,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
 ["occurrence"] = 41,
 ["time"] = 283.228,
 ["minTime"] = 283.228,
@@ -3283,36 +3463,6 @@ private.BossTimings[1622]["heroic"] = function() return {
 },
 {
 ["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 43,
-["time"] = 283.2365,
-["minTime"] = 281.894,
-["maxTime"] = 284.579,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72353,
-["spellId"] = 147552,
-["name"] = "Flame Arrows",
-["occurrence"] = 7,
-["time"] = 283.752,
-["minTime"] = 280.313,
-["maxTime"] = 287.191,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72356,
-["spellId"] = 146773,
-["name"] = "Shoot",
-["occurrence"] = 6,
-["time"] = 283.8915,
-["minTime"] = 274.757,
-["maxTime"] = 287.019,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 72353,
 ["spellId"] = 146763,
 ["name"] = "Flame Arrows",
 ["occurrence"] = 33,
@@ -3320,6 +3470,26 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["minTime"] = 273.499,
 ["maxTime"] = 294.286,
 ["sampleCount"] = 2
+},
+{
+["npcId"] = 72356,
+["spellId"] = 146773,
+["name"] = "Shoot",
+["occurrence"] = 5,
+["time"] = 284.26,
+["minTime"] = 273.139,
+["maxTime"] = 293.641,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 43,
+["time"] = 284.579,
+["minTime"] = 281.894,
+["maxTime"] = 302.262,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 72353,
@@ -3353,23 +3523,23 @@ private.BossTimings[1622]["heroic"] = function() return {
 },
 {
 ["npcId"] = 72356,
-["spellId"] = 147824,
-["name"] = "Muzzle Spray",
-["occurrence"] = 1,
-["time"] = 285.383,
-["minTime"] = 281.611,
-["maxTime"] = 297.106,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 72356,
 ["spellId"] = 146773,
 ["name"] = "Shoot",
-["occurrence"] = 7,
-["time"] = 285.709,
-["minTime"] = 276.901,
-["maxTime"] = 288.663,
-["sampleCount"] = 4
+["occurrence"] = 6,
+["time"] = 285.8875,
+["minTime"] = 274.757,
+["maxTime"] = 295.249,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148025,
+["name"] = "Dragon's Cleave",
+["occurrence"] = 8,
+["time"] = 286.019,
+["minTime"] = 139.957,
+["maxTime"] = 297.087,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 72356,
@@ -3378,8 +3548,8 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["occurrence"] = 8,
 ["time"] = 286.307,
 ["minTime"] = 278.52,
-["maxTime"] = 290.264,
-["sampleCount"] = 3
+["maxTime"] = 298.373,
+["sampleCount"] = 5
 },
 {
 ["npcId"] = 72353,
@@ -3402,14 +3572,14 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 2
 },
 {
-["npcId"] = 73530,
-["spellId"] = 148025,
-["name"] = "Dragon's Cleave",
-["occurrence"] = 5,
-["time"] = 288.004,
-["minTime"] = 281.827,
-["maxTime"] = 294.181,
-["sampleCount"] = 2
+["npcId"] = 72356,
+["spellId"] = 146773,
+["name"] = "Shoot",
+["occurrence"] = 7,
+["time"] = 287.504,
+["minTime"] = 276.901,
+["maxTime"] = 296.866,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 72353,
@@ -3422,6 +3592,16 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 2
 },
 {
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 1,
+["time"] = 288.543,
+["minTime"] = 281.611,
+["maxTime"] = 297.106,
+["sampleCount"] = 4
+},
+{
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
@@ -3432,24 +3612,14 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 73530,
-["spellId"] = 148243,
-["name"] = "Fixate",
+["npcId"] = 72353,
+["spellId"] = 147552,
+["name"] = "Flame Arrows",
 ["occurrence"] = 6,
-["time"] = 289.6255,
-["minTime"] = 206.172,
-["maxTime"] = 299.479,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 72356,
-["spellId"] = 147824,
-["name"] = "Muzzle Spray",
-["occurrence"] = 2,
-["time"] = 289.6585,
-["minTime"] = 281.909,
-["maxTime"] = 297.408,
-["sampleCount"] = 2
+["time"] = 289.463,
+["minTime"] = 275.885,
+["maxTime"] = 294.076,
+["sampleCount"] = 5
 },
 {
 ["npcId"] = 72353,
@@ -3462,14 +3632,14 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72356,
-["spellId"] = 147824,
-["name"] = "Muzzle Spray",
-["occurrence"] = 3,
-["time"] = 289.971,
-["minTime"] = 282.217,
-["maxTime"] = 297.725,
-["sampleCount"] = 2
+["npcId"] = 73530,
+["spellId"] = 148025,
+["name"] = "Dragon's Cleave",
+["occurrence"] = 6,
+["time"] = 289.937,
+["minTime"] = 92.479,
+["maxTime"] = 301.081,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 72941,
@@ -3482,16 +3652,6 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72356,
-["spellId"] = 147824,
-["name"] = "Muzzle Spray",
-["occurrence"] = 4,
-["time"] = 290.2675,
-["minTime"] = 282.523,
-["maxTime"] = 298.012,
-["sampleCount"] = 2
-},
-{
 ["npcId"] = 72941,
 ["spellId"] = 147669,
 ["name"] = "Throw Axe",
@@ -3502,14 +3662,24 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72356,
-["spellId"] = 147824,
-["name"] = "Muzzle Spray",
-["occurrence"] = 5,
-["time"] = 290.368,
-["minTime"] = 282.618,
-["maxTime"] = 298.118,
-["sampleCount"] = 2
+["npcId"] = 72941,
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 10,
+["time"] = 290.304,
+["minTime"] = 66.054,
+["maxTime"] = 305.442,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 72353,
+["spellId"] = 147552,
+["name"] = "Flame Arrows",
+["occurrence"] = 7,
+["time"] = 291.1485,
+["minTime"] = 280.313,
+["maxTime"] = 297.321,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 72941,
@@ -3532,6 +3702,16 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
+["npcId"] = 72945,
+["spellId"] = 147204,
+["name"] = "Shattering Roar",
+["occurrence"] = 7,
+["time"] = 291.773,
+["minTime"] = 45.689,
+["maxTime"] = 314.998,
+["sampleCount"] = 7
+},
+{
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
@@ -3542,13 +3722,63 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 2
 },
 {
-["npcId"] = 72945,
-["spellId"] = 147204,
-["name"] = "Shattering Roar",
-["occurrence"] = 8,
-["time"] = 292.766,
-["minTime"] = 47.298,
-["maxTime"] = 301.499,
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 2,
+["time"] = 292.008,
+["minTime"] = 281.909,
+["maxTime"] = 297.408,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 3,
+["time"] = 292.304,
+["minTime"] = 282.217,
+["maxTime"] = 297.725,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148243,
+["name"] = "Fixate",
+["occurrence"] = 11,
+["time"] = 292.5,
+["minTime"] = 292.5,
+["maxTime"] = 292.5,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 4,
+["time"] = 292.602,
+["minTime"] = 282.523,
+["maxTime"] = 298.012,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148025,
+["name"] = "Dragon's Cleave",
+["occurrence"] = 7,
+["time"] = 292.6965,
+["minTime"] = 133.492,
+["maxTime"] = 303.48,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 5,
+["time"] = 292.705,
+["minTime"] = 282.618,
+["maxTime"] = 298.118,
 ["sampleCount"] = 3
 },
 {
@@ -3566,10 +3796,30 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["spellId"] = 146747,
 ["name"] = "Dragonmaw Strike",
 ["occurrence"] = 8,
-["time"] = 293.872,
+["time"] = 293.261,
 ["minTime"] = 52.347,
-["maxTime"] = 303.518,
-["sampleCount"] = 5
+["maxTime"] = 309.169,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 72941,
+["spellId"] = 147669,
+["name"] = "Throw Axe",
+["occurrence"] = 8,
+["time"] = 293.384,
+["minTime"] = 51.34,
+["maxTime"] = 304.554,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 72941,
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 9,
+["time"] = 294.3065,
+["minTime"] = 58.185,
+["maxTime"] = 305.198,
+["sampleCount"] = 8
 },
 {
 ["npcId"] = 72355,
@@ -3602,16 +3852,6 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 73530,
-["spellId"] = 148025,
-["name"] = "Dragon's Cleave",
-["occurrence"] = 6,
-["time"] = 295.509,
-["minTime"] = 289.937,
-["maxTime"] = 301.081,
-["sampleCount"] = 2
-},
-{
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
@@ -3622,13 +3862,13 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 73530,
-["spellId"] = 148025,
-["name"] = "Dragon's Cleave",
-["occurrence"] = 7,
-["time"] = 296.389,
-["minTime"] = 296.389,
-["maxTime"] = 296.389,
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 6,
+["time"] = 296.2,
+["minTime"] = 296.2,
+["maxTime"] = 296.2,
 ["sampleCount"] = 1
 },
 {
@@ -3640,6 +3880,26 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["minTime"] = 296.391,
 ["maxTime"] = 296.391,
 ["sampleCount"] = 1
+},
+{
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 7,
+["time"] = 296.509,
+["minTime"] = 296.509,
+["maxTime"] = 296.509,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 72945,
+["spellId"] = 147204,
+["name"] = "Shattering Roar",
+["occurrence"] = 8,
+["time"] = 297.1325,
+["minTime"] = 47.298,
+["maxTime"] = 312.423,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 72941,
@@ -3659,7 +3919,7 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["time"] = 298.29,
 ["minTime"] = 54.237,
 ["maxTime"] = 307.374,
-["sampleCount"] = 4
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 72941,
@@ -3670,16 +3930,6 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["minTime"] = 299.894,
 ["maxTime"] = 299.894,
 ["sampleCount"] = 1
-},
-{
-["npcId"] = 73530,
-["spellId"] = 148243,
-["name"] = "Fixate",
-["occurrence"] = 7,
-["time"] = 300.3495,
-["minTime"] = 296.389,
-["maxTime"] = 304.31,
-["sampleCount"] = 2
 },
 {
 ["npcId"] = 72958,
@@ -3700,6 +3950,16 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["minTime"] = 300.553,
 ["maxTime"] = 300.553,
 ["sampleCount"] = 1
+},
+{
+["npcId"] = 72945,
+["spellId"] = 146899,
+["name"] = "Fracture",
+["occurrence"] = 2,
+["time"] = 301.157,
+["minTime"] = 299.182,
+["maxTime"] = 303.132,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 72941,
@@ -3812,6 +4072,16 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
+["npcId"] = 72353,
+["spellId"] = 147552,
+["name"] = "Flame Arrows",
+["occurrence"] = 8,
+["time"] = 307.06,
+["minTime"] = 307.06,
+["maxTime"] = 307.06,
+["sampleCount"] = 1
+},
+{
 ["npcId"] = 72941,
 ["spellId"] = 147669,
 ["name"] = "Throw Axe",
@@ -3834,9 +4104,9 @@ private.BossTimings[1622]["heroic"] = function() return {
 }
 },
 [2] = {
-["duration"] = 218.003,
+["duration"] = 326.717,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -3844,70 +4114,50 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["spellId"] = 146902,
 ["name"] = "Poison-Tipped Blades",
 ["occurrence"] = 1,
-["time"] = 1.627,
+["time"] = 3.831,
 ["minTime"] = 0.205,
-["maxTime"] = 1.821,
-["sampleCount"] = 3
+["maxTime"] = 71.094,
+["sampleCount"] = 7
 },
 {
-["npcId"] = 72958,
-["spellId"] = 147820,
-["name"] = "Tidal Wave",
+["npcId"] = 73530,
+["spellId"] = 148243,
+["name"] = "Fixate",
 ["occurrence"] = 1,
-["time"] = 3.105,
-["minTime"] = 3.105,
-["maxTime"] = 3.105,
-["sampleCount"] = 1
+["time"] = 6.856,
+["minTime"] = 0.32,
+["maxTime"] = 46.248,
+["sampleCount"] = 15
 },
 {
-["npcId"] = 72958,
-["spellId"] = 148522,
-["name"] = "Tidal Wave",
+["npcId"] = 72352,
+["spellId"] = 146868,
+["name"] = "Shadow Assault",
 ["occurrence"] = 1,
-["time"] = 3.106,
-["minTime"] = 3.106,
-["maxTime"] = 3.106,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72941,
-["spellId"] = 147669,
-["name"] = "Throw Axe",
-["occurrence"] = 1,
-["time"] = 4.648,
-["minTime"] = 0.155,
-["maxTime"] = 156.622,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 72456,
-["spellId"] = 146902,
-["name"] = "Poison-Tipped Blades",
-["occurrence"] = 2,
-["time"] = 6.699,
-["minTime"] = 6.678,
-["maxTime"] = 7.707,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 72945,
-["spellId"] = 147204,
-["name"] = "Shattering Roar",
-["occurrence"] = 1,
-["time"] = 8.5755,
-["minTime"] = 3.955,
-["maxTime"] = 157.236,
-["sampleCount"] = 10
+["time"] = 7.0665,
+["minTime"] = 0.896,
+["maxTime"] = 83.434,
+["sampleCount"] = 8
 },
 {
 ["npcId"] = 72352,
 ["spellId"] = 146864,
 ["name"] = "Shadow Stalk",
 ["occurrence"] = 1,
-["time"] = 9.324,
-["minTime"] = 8.317,
-["maxTime"] = 9.912,
-["sampleCount"] = 3
+["time"] = 8.8205,
+["minTime"] = 3.337,
+["maxTime"] = 82.439,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 72945,
+["spellId"] = 147204,
+["name"] = "Shattering Roar",
+["occurrence"] = 1,
+["time"] = 9.207,
+["minTime"] = 1.989,
+["maxTime"] = 241.522,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72352,
@@ -3915,88 +4165,58 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["name"] = "Shadow Stalk",
 ["occurrence"] = 2,
 ["time"] = 9.325,
-["minTime"] = 8.318,
-["maxTime"] = 9.913,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 72941,
-["spellId"] = 146747,
-["name"] = "Dragonmaw Strike",
-["occurrence"] = 1,
-["time"] = 9.42,
-["minTime"] = 4.123,
-["maxTime"] = 153.37,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 73530,
-["spellId"] = 148243,
-["name"] = "Fixate",
-["occurrence"] = 1,
-["time"] = 10.086,
-["minTime"] = 0.327,
-["maxTime"] = 26.076,
-["sampleCount"] = 5
+["minTime"] = 4.969,
+["maxTime"] = 82.44,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 72352,
 ["spellId"] = 146868,
 ["name"] = "Shadow Assault",
-["occurrence"] = 1,
-["time"] = 10.326,
-["minTime"] = 9.312,
-["maxTime"] = 10.915,
-["sampleCount"] = 3
+["occurrence"] = 2,
+["time"] = 9.82,
+["minTime"] = 1.396,
+["maxTime"] = 94.41,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 72456,
+["spellId"] = 146902,
+["name"] = "Poison-Tipped Blades",
+["occurrence"] = 2,
+["time"] = 9.825,
+["minTime"] = 6.678,
+["maxTime"] = 77.551,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 73530,
 ["spellId"] = 148025,
 ["name"] = "Dragon's Cleave",
 ["occurrence"] = 1,
-["time"] = 13.339,
+["time"] = 12.526,
 ["minTime"] = 1.976,
-["maxTime"] = 26.076,
-["sampleCount"] = 6
+["maxTime"] = 112.319,
+["sampleCount"] = 15
 },
 {
 ["npcId"] = 72456,
 ["spellId"] = 146902,
 ["name"] = "Poison-Tipped Blades",
 ["occurrence"] = 3,
-["time"] = 17.917,
-["minTime"] = 14.772,
-["maxTime"] = 21.062,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72958,
-["spellId"] = 147820,
-["name"] = "Tidal Wave",
-["occurrence"] = 2,
-["time"] = 19.856,
-["minTime"] = 19.856,
-["maxTime"] = 19.856,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72958,
-["spellId"] = 148522,
-["name"] = "Tidal Wave",
-["occurrence"] = 2,
-["time"] = 19.857,
-["minTime"] = 19.857,
-["maxTime"] = 19.857,
-["sampleCount"] = 1
+["time"] = 15.148,
+["minTime"] = 14.691,
+["maxTime"] = 87.3,
+["sampleCount"] = 5
 },
 {
 ["npcId"] = 72352,
-["spellId"] = 146864,
-["name"] = "Shadow Stalk",
-["occurrence"] = 3,
-["time"] = 20.657,
-["minTime"] = 19.454,
-["maxTime"] = 21.229,
+["spellId"] = 146868,
+["name"] = "Shadow Assault",
+["occurrence"] = 4,
+["time"] = 17.37,
+["minTime"] = 12.206,
+["maxTime"] = 21.163,
 ["sampleCount"] = 3
 },
 {
@@ -4005,118 +4225,58 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["name"] = "Shadow Stalk",
 ["occurrence"] = 4,
 ["time"] = 20.658,
-["minTime"] = 19.651,
-["maxTime"] = 21.23,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 72352,
-["spellId"] = 146868,
-["name"] = "Shadow Assault",
-["occurrence"] = 4,
-["time"] = 21.163,
-["minTime"] = 21.163,
-["maxTime"] = 21.163,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72958,
-["spellId"] = 147820,
-["name"] = "Tidal Wave",
-["occurrence"] = 3,
-["time"] = 21.487,
-["minTime"] = 21.487,
-["maxTime"] = 21.487,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72958,
-["spellId"] = 148522,
-["name"] = "Tidal Wave",
-["occurrence"] = 3,
-["time"] = 21.488,
-["minTime"] = 21.488,
-["maxTime"] = 21.488,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72352,
-["spellId"] = 146868,
-["name"] = "Shadow Assault",
-["occurrence"] = 2,
-["time"] = 21.664,
-["minTime"] = 9.82,
-["maxTime"] = 22.221,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 72352,
-["spellId"] = 146868,
-["name"] = "Shadow Assault",
-["occurrence"] = 3,
-["time"] = 21.85,
-["minTime"] = 20.982,
-["maxTime"] = 22.718,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72945,
-["spellId"] = 147204,
-["name"] = "Shattering Roar",
-["occurrence"] = 2,
-["time"] = 22.9725,
-["minTime"] = 13.679,
-["maxTime"] = 173.301,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 72958,
-["spellId"] = 147820,
-["name"] = "Tidal Wave",
-["occurrence"] = 4,
-["time"] = 23.131,
-["minTime"] = 23.131,
-["maxTime"] = 23.131,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72958,
-["spellId"] = 148522,
-["name"] = "Tidal Wave",
-["occurrence"] = 4,
-["time"] = 23.132,
-["minTime"] = 23.132,
-["maxTime"] = 23.132,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72456,
-["spellId"] = 146902,
-["name"] = "Poison-Tipped Blades",
-["occurrence"] = 4,
-["time"] = 24.462,
-["minTime"] = 24.462,
-["maxTime"] = 24.462,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 73530,
-["spellId"] = 148243,
-["name"] = "Fixate",
-["occurrence"] = 2,
-["time"] = 24.717,
-["minTime"] = 20.058,
-["maxTime"] = 139.422,
+["minTime"] = 16.371,
+["maxTime"] = 93.792,
 ["sampleCount"] = 5
 },
 {
-["npcId"] = 72958,
-["spellId"] = 148522,
-["name"] = "Tidal Wave",
+["npcId"] = 72352,
+["spellId"] = 146864,
+["name"] = "Shadow Stalk",
+["occurrence"] = 3,
+["time"] = 20.943,
+["minTime"] = 14.75,
+["maxTime"] = 93.398,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 72352,
+["spellId"] = 146868,
+["name"] = "Shadow Assault",
+["occurrence"] = 3,
+["time"] = 20.982,
+["minTime"] = 12.205,
+["maxTime"] = 94.796,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 72456,
+["spellId"] = 147713,
+["name"] = "Venom Bolt Volley",
+["occurrence"] = 1,
+["time"] = 22.89,
+["minTime"] = 0.111,
+["maxTime"] = 106.745,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 72352,
+["spellId"] = 146868,
+["name"] = "Shadow Assault",
 ["occurrence"] = 5,
-["time"] = 24.739,
-["minTime"] = 24.739,
-["maxTime"] = 24.739,
+["time"] = 24.03,
+["minTime"] = 24.03,
+["maxTime"] = 24.03,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 72352,
+["spellId"] = 146868,
+["name"] = "Shadow Assault",
+["occurrence"] = 6,
+["time"] = 24.031,
+["minTime"] = 24.031,
+["maxTime"] = 24.031,
 ["sampleCount"] = 1
 },
 {
@@ -4125,59 +4285,59 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["name"] = "Curse of Venom",
 ["occurrence"] = 1,
 ["time"] = 25.526,
-["minTime"] = 19.651,
-["maxTime"] = 27.692,
-["sampleCount"] = 3
+["minTime"] = 16.313,
+["maxTime"] = 103.503,
+["sampleCount"] = 7
 },
 {
-["npcId"] = 72456,
-["spellId"] = 147713,
-["name"] = "Venom Bolt Volley",
-["occurrence"] = 1,
-["time"] = 25.829,
-["minTime"] = 1.55,
-["maxTime"] = 30.944,
-["sampleCount"] = 4
+["npcId"] = 73530,
+["spellId"] = 148243,
+["name"] = "Fixate",
+["occurrence"] = 2,
+["time"] = 27.062,
+["minTime"] = 11.448,
+["maxTime"] = 139.422,
+["sampleCount"] = 14
 },
 {
 ["npcId"] = 72945,
-["spellId"] = 146899,
-["name"] = "Fracture",
-["occurrence"] = 1,
-["time"] = 25.991,
-["minTime"] = 0.826,
-["maxTime"] = 176.298,
-["sampleCount"] = 9
+["spellId"] = 147204,
+["name"] = "Shattering Roar",
+["occurrence"] = 2,
+["time"] = 27.734,
+["minTime"] = 11.464,
+["maxTime"] = 250.95,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 72456,
 ["spellId"] = 147713,
 ["name"] = "Venom Bolt Volley",
 ["occurrence"] = 2,
-["time"] = 29.0725,
-["minTime"] = 4.787,
-["maxTime"] = 34.17,
-["sampleCount"] = 4
+["time"] = 28.5205,
+["minTime"] = 3.338,
+["maxTime"] = 109.993,
+["sampleCount"] = 10
 },
 {
-["npcId"] = 72945,
-["spellId"] = 147204,
-["name"] = "Shattering Roar",
-["occurrence"] = 3,
-["time"] = 31.771,
-["minTime"] = 26.732,
-["maxTime"] = 183.808,
+["npcId"] = 72943,
+["spellId"] = 146776,
+["name"] = "Flame Breath",
+["occurrence"] = 1,
+["time"] = 30.4445,
+["minTime"] = 9.438,
+["maxTime"] = 133.054,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 72943,
+["spellId"] = 146776,
+["name"] = "Flame Breath",
+["occurrence"] = 2,
+["time"] = 31.042,
+["minTime"] = 28.276,
+["maxTime"] = 47.507,
 ["sampleCount"] = 9
-},
-{
-["npcId"] = 72352,
-["spellId"] = 146864,
-["name"] = "Shadow Stalk",
-["occurrence"] = 5,
-["time"] = 32.565,
-["minTime"] = 32.565,
-["maxTime"] = 32.565,
-["sampleCount"] = 1
 },
 {
 ["npcId"] = 72352,
@@ -4194,10 +4354,10 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["spellId"] = 147713,
 ["name"] = "Venom Bolt Volley",
 ["occurrence"] = 3,
-["time"] = 35.25,
-["minTime"] = 29.367,
-["maxTime"] = 37.412,
-["sampleCount"] = 3
+["time"] = 34.145,
+["minTime"] = 6.58,
+["maxTime"] = 113.21,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 72456,
@@ -4205,9 +4365,9 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["name"] = "Venom Bolt Volley",
 ["occurrence"] = 4,
 ["time"] = 40.644,
-["minTime"] = 40.644,
-["maxTime"] = 40.644,
-["sampleCount"] = 1
+["minTime"] = 30.903,
+["maxTime"] = 116.446,
+["sampleCount"] = 5
 },
 {
 ["npcId"] = 72947,
@@ -4220,44 +4380,34 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 2
 },
 {
-["npcId"] = 72945,
-["spellId"] = 147204,
-["name"] = "Shattering Roar",
-["occurrence"] = 4,
-["time"] = 42.613,
-["minTime"] = 36.48,
-["maxTime"] = 198.375,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 72943,
-["spellId"] = 146776,
-["name"] = "Flame Breath",
-["occurrence"] = 1,
-["time"] = 45.4455,
-["minTime"] = 29.48,
-["maxTime"] = 45.889,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 72943,
-["spellId"] = 146776,
-["name"] = "Flame Breath",
-["occurrence"] = 2,
-["time"] = 47.0635,
-["minTime"] = 29.481,
-["maxTime"] = 47.507,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 72945,
-["spellId"] = 147204,
-["name"] = "Shattering Roar",
-["occurrence"] = 5,
-["time"] = 50.719,
-["minTime"] = 46.196,
-["maxTime"] = 208.077,
+["npcId"] = 73530,
+["spellId"] = 148025,
+["name"] = "Dragon's Cleave",
+["occurrence"] = 3,
+["time"] = 43.573,
+["minTime"] = 16.575,
+["maxTime"] = 151.497,
 ["sampleCount"] = 7
+},
+{
+["npcId"] = 72456,
+["spellId"] = 147713,
+["name"] = "Venom Bolt Volley",
+["occurrence"] = 5,
+["time"] = 47.16,
+["minTime"] = 34.125,
+["maxTime"] = 119.675,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 72941,
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 1,
+["time"] = 47.366,
+["minTime"] = 0.616,
+["maxTime"] = 153.37,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 72947,
@@ -4270,24 +4420,134 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72945,
-["spellId"] = 146899,
-["name"] = "Fracture",
-["occurrence"] = 3,
-["time"] = 63.324,
-["minTime"] = 63.324,
-["maxTime"] = 63.324,
-["sampleCount"] = 1
+["npcId"] = 72958,
+["spellId"] = 148522,
+["name"] = "Tidal Wave",
+["occurrence"] = 5,
+["time"] = 53.3115,
+["minTime"] = 24.739,
+["maxTime"] = 81.884,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72456,
+["spellId"] = 146902,
+["name"] = "Poison-Tipped Blades",
+["occurrence"] = 4,
+["time"] = 60.751,
+["minTime"] = 24.462,
+["maxTime"] = 97.04,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 73530,
-["spellId"] = 148025,
-["name"] = "Dragon's Cleave",
+["spellId"] = 148243,
+["name"] = "Fixate",
+["occurrence"] = 3,
+["time"] = 62.377,
+["minTime"] = 28.487,
+["maxTime"] = 150.751,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 72941,
+["spellId"] = 147669,
+["name"] = "Throw Axe",
+["occurrence"] = 1,
+["time"] = 66.287,
+["minTime"] = 0.155,
+["maxTime"] = 159.512,
+["sampleCount"] = 21
+},
+{
+["npcId"] = 72352,
+["spellId"] = 146864,
+["name"] = "Shadow Stalk",
+["occurrence"] = 5,
+["time"] = 68.507,
+["minTime"] = 32.565,
+["maxTime"] = 104.449,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72958,
+["spellId"] = 147820,
+["name"] = "Tidal Wave",
+["occurrence"] = 1,
+["time"] = 72.321,
+["minTime"] = 3.105,
+["maxTime"] = 98.823,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 72958,
+["spellId"] = 148522,
+["name"] = "Tidal Wave",
+["occurrence"] = 1,
+["time"] = 72.3215,
+["minTime"] = 3.106,
+["maxTime"] = 98.824,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 72958,
+["spellId"] = 147820,
+["name"] = "Tidal Wave",
+["occurrence"] = 3,
+["time"] = 75.139,
+["minTime"] = 21.487,
+["maxTime"] = 94.339,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 72958,
+["spellId"] = 148522,
+["name"] = "Tidal Wave",
+["occurrence"] = 3,
+["time"] = 75.139,
+["minTime"] = 21.488,
+["maxTime"] = 94.34,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 72958,
+["spellId"] = 147820,
+["name"] = "Tidal Wave",
 ["occurrence"] = 2,
-["time"] = 76.6335,
-["minTime"] = 9.606,
-["maxTime"] = 145.905,
+["time"] = 77.392,
+["minTime"] = 19.856,
+["maxTime"] = 218.807,
 ["sampleCount"] = 4
+},
+{
+["npcId"] = 72958,
+["spellId"] = 148522,
+["name"] = "Tidal Wave",
+["occurrence"] = 2,
+["time"] = 77.3925,
+["minTime"] = 19.857,
+["maxTime"] = 218.807,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 72958,
+["spellId"] = 147820,
+["name"] = "Tidal Wave",
+["occurrence"] = 4,
+["time"] = 78.613,
+["minTime"] = 23.131,
+["maxTime"] = 98.234,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 72958,
+["spellId"] = 148522,
+["name"] = "Tidal Wave",
+["occurrence"] = 4,
+["time"] = 78.613,
+["minTime"] = 23.132,
+["maxTime"] = 98.235,
+["sampleCount"] = 3
 },
 {
 ["npcId"] = 72947,
@@ -4300,153 +4560,273 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 2
 },
 {
-["npcId"] = 73530,
-["spellId"] = 148025,
-["name"] = "Dragon's Cleave",
-["occurrence"] = 3,
-["time"] = 84.036,
-["minTime"] = 16.575,
-["maxTime"] = 151.497,
+["npcId"] = 72958,
+["spellId"] = 146757,
+["name"] = "Chain Heal",
+["occurrence"] = 1,
+["time"] = 80.951,
+["minTime"] = 72.159,
+["maxTime"] = 89.743,
 ["sampleCount"] = 2
+},
+{
+["npcId"] = 72958,
+["spellId"] = 147820,
+["name"] = "Tidal Wave",
+["occurrence"] = 5,
+["time"] = 81.883,
+["minTime"] = 81.883,
+["maxTime"] = 81.883,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 72355,
 ["spellId"] = 146849,
 ["name"] = "Shattering Cleave",
 ["occurrence"] = 1,
-["time"] = 88.9275,
+["time"] = 82.9515,
 ["minTime"] = 4.626,
-["maxTime"] = 100.566,
-["sampleCount"] = 6
+["maxTime"] = 184.47,
+["sampleCount"] = 14
+},
+{
+["npcId"] = 72958,
+["spellId"] = 147820,
+["name"] = "Tidal Wave",
+["occurrence"] = 6,
+["time"] = 83.905,
+["minTime"] = 83.905,
+["maxTime"] = 83.905,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 72958,
+["spellId"] = 148522,
+["name"] = "Tidal Wave",
+["occurrence"] = 6,
+["time"] = 83.906,
+["minTime"] = 83.906,
+["maxTime"] = 83.906,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 72945,
+["spellId"] = 147204,
+["name"] = "Shattering Roar",
+["occurrence"] = 3,
+["time"] = 87.8995,
+["minTime"] = 21.172,
+["maxTime"] = 260.944,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 72355,
+["spellId"] = 146849,
+["name"] = "Shattering Cleave",
+["occurrence"] = 2,
+["time"] = 91.129,
+["minTime"] = 13.68,
+["maxTime"] = 192.515,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 72355,
 ["spellId"] = 146769,
 ["name"] = "Crusher's Call",
 ["occurrence"] = 1,
-["time"] = 98.643,
+["time"] = 92.6705,
 ["minTime"] = 6.252,
-["maxTime"] = 110.289,
-["sampleCount"] = 6
+["maxTime"] = 194.126,
+["sampleCount"] = 14
 },
 {
 ["npcId"] = 72958,
 ["spellId"] = 146753,
 ["name"] = "Healing Tide Totem",
 ["occurrence"] = 1,
-["time"] = 102.856,
-["minTime"] = 93.806,
-["maxTime"] = 111.906,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72355,
-["spellId"] = 146849,
-["name"] = "Shattering Cleave",
-["occurrence"] = 2,
-["time"] = 105.088,
-["minTime"] = 13.68,
-["maxTime"] = 108.675,
-["sampleCount"] = 5
-},
-{
-["npcId"] = 72941,
-["spellId"] = 146747,
-["name"] = "Dragonmaw Strike",
-["occurrence"] = 2,
-["time"] = 105.816,
-["minTime"] = 4.178,
-["maxTime"] = 155.474,
-["sampleCount"] = 5
+["time"] = 93.295,
+["minTime"] = 32.23,
+["maxTime"] = 114.815,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 72355,
 ["spellId"] = 146848,
 ["name"] = "Skull Cracker",
 ["occurrence"] = 1,
-["time"] = 109.725,
+["time"] = 95.751,
 ["minTime"] = 29.662,
-["maxTime"] = 114.785,
-["sampleCount"] = 5
+["maxTime"] = 197.137,
+["sampleCount"] = 13
+},
+{
+["npcId"] = 72945,
+["spellId"] = 147204,
+["name"] = "Shattering Roar",
+["occurrence"] = 4,
+["time"] = 97.814,
+["minTime"] = 29.315,
+["maxTime"] = 270.668,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 72958,
+["spellId"] = 147820,
+["name"] = "Tidal Wave",
+["occurrence"] = 7,
+["time"] = 98.113,
+["minTime"] = 98.113,
+["maxTime"] = 98.113,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 72958,
+["spellId"] = 148522,
+["name"] = "Tidal Wave",
+["occurrence"] = 7,
+["time"] = 98.114,
+["minTime"] = 98.114,
+["maxTime"] = 98.114,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 72941,
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 2,
+["time"] = 100.3935,
+["minTime"] = 4.178,
+["maxTime"] = 156.234,
+["sampleCount"] = 14
 },
 {
 ["npcId"] = 72355,
 ["spellId"] = 146849,
 ["name"] = "Shattering Cleave",
 ["occurrence"] = 3,
-["time"] = 116.421,
+["time"] = 103.7,
 ["minTime"] = 21.778,
-["maxTime"] = 119.982,
-["sampleCount"] = 5
+["maxTime"] = 203.824,
+["sampleCount"] = 13
 },
 {
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 1,
-["time"] = 119.5305,
-["minTime"] = 4.524,
-["maxTime"] = 123.868,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 1,
-["time"] = 121.358,
-["minTime"] = 117.145,
-["maxTime"] = 134.972,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 2,
-["time"] = 121.359,
-["minTime"] = 117.146,
-["maxTime"] = 134.994,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 2,
-["time"] = 122.412,
-["minTime"] = 118.676,
-["maxTime"] = 136.031,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 3,
-["time"] = 122.749,
-["minTime"] = 118.859,
-["maxTime"] = 136.723,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 3,
-["time"] = 125.4205,
-["minTime"] = 117.238,
-["maxTime"] = 136.106,
-["sampleCount"] = 4
+["npcId"] = 72945,
+["spellId"] = 147204,
+["name"] = "Shattering Roar",
+["occurrence"] = 5,
+["time"] = 110.8745,
+["minTime"] = 39.005,
+["maxTime"] = 288.486,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 72355,
 ["spellId"] = 146849,
 ["name"] = "Shattering Cleave",
 ["occurrence"] = 4,
-["time"] = 125.4585,
+["time"] = 111.0875,
 ["minTime"] = 36.383,
-["maxTime"] = 128.076,
+["maxTime"] = 211.938,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 1,
+["time"] = 118.274,
+["minTime"] = 0.091,
+["maxTime"] = 123.868,
+["sampleCount"] = 13
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 1,
+["time"] = 118.298,
+["minTime"] = 0.463,
+["maxTime"] = 134.972,
+["sampleCount"] = 13
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148243,
+["name"] = "Fixate",
+["occurrence"] = 4,
+["time"] = 119.683,
+["minTime"] = 54.91,
+["maxTime"] = 128.514,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 2,
+["time"] = 120.892,
+["minTime"] = 67.629,
+["maxTime"] = 140.472,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 2,
+["time"] = 120.899,
+["minTime"] = 3.167,
+["maxTime"] = 141.637,
+["sampleCount"] = 13
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148243,
+["name"] = "Fixate",
+["occurrence"] = 5,
+["time"] = 121.6025,
+["minTime"] = 83.651,
+["maxTime"] = 132.464,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148025,
+["name"] = "Dragon's Cleave",
+["occurrence"] = 2,
+["time"] = 121.7985,
+["minTime"] = 9.606,
+["maxTime"] = 145.905,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 3,
+["time"] = 121.9915,
+["minTime"] = 68.752,
+["maxTime"] = 141.697,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 3,
+["time"] = 123.6555,
+["minTime"] = 70.862,
+["maxTime"] = 144.986,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148025,
+["name"] = "Dragon's Cleave",
+["occurrence"] = 5,
+["time"] = 124.837,
+["minTime"] = 56.541,
+["maxTime"] = 151.181,
 ["sampleCount"] = 4
 },
 {
@@ -4454,79 +4834,89 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
 ["occurrence"] = 4,
-["time"] = 127.2915,
-["minTime"] = 122.425,
-["maxTime"] = 137.164,
-["sampleCount"] = 4
+["time"] = 125.3015,
+["minTime"] = 71.851,
+["maxTime"] = 146.922,
+["sampleCount"] = 12
 },
 {
-["npcId"] = 72356,
-["spellId"] = 146773,
-["name"] = "Shoot",
-["occurrence"] = 1,
-["time"] = 128.006,
-["minTime"] = 124.352,
-["maxTime"] = 140.834,
-["sampleCount"] = 4
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 4,
+["time"] = 126.771,
+["minTime"] = 74.097,
+["maxTime"] = 150.424,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148025,
+["name"] = "Dragon's Cleave",
+["occurrence"] = 4,
+["time"] = 127.543,
+["minTime"] = 50.053,
+["maxTime"] = 158.858,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 5,
+["time"] = 128.429,
+["minTime"] = 77.325,
+["maxTime"] = 155.298,
+["sampleCount"] = 11
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146763,
 ["name"] = "Flame Arrows",
 ["occurrence"] = 8,
-["time"] = 129.54,
-["minTime"] = 129.54,
-["maxTime"] = 129.54,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 4,
-["time"] = 129.685,
-["minTime"] = 120.677,
-["maxTime"] = 139.285,
-["sampleCount"] = 4
+["time"] = 128.7685,
+["minTime"] = 83.818,
+["maxTime"] = 143.924,
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
 ["occurrence"] = 5,
-["time"] = 129.694,
-["minTime"] = 125.376,
-["maxTime"] = 140.951,
-["sampleCount"] = 4
+["time"] = 129.0245,
+["minTime"] = 72.242,
+["maxTime"] = 149.03,
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 72356,
 ["spellId"] = 146773,
 ["name"] = "Shoot",
-["occurrence"] = 2,
-["time"] = 129.7005,
-["minTime"] = 126.323,
-["maxTime"] = 142.47,
-["sampleCount"] = 4
+["occurrence"] = 1,
+["time"] = 129.115,
+["minTime"] = 0.109,
+["maxTime"] = 223.475,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 147552,
 ["name"] = "Flame Arrows",
 ["occurrence"] = 1,
-["time"] = 129.818,
+["time"] = 129.195,
 ["minTime"] = 4.202,
-["maxTime"] = 139.84,
-["sampleCount"] = 3
+["maxTime"] = 141.148,
+["sampleCount"] = 11
 },
 {
-["npcId"] = 72356,
-["spellId"] = 146773,
-["name"] = "Shoot",
-["occurrence"] = 3,
-["time"] = 131.319,
-["minTime"] = 127.968,
-["maxTime"] = 144.086,
+["npcId"] = 72355,
+["spellId"] = 146769,
+["name"] = "Crusher's Call",
+["occurrence"] = 2,
+["time"] = 129.574,
+["minTime"] = 104.604,
+["maxTime"] = 139.376,
 ["sampleCount"] = 4
 },
 {
@@ -4534,30 +4924,80 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["spellId"] = 146763,
 ["name"] = "Flame Arrows",
 ["occurrence"] = 9,
-["time"] = 132.774,
-["minTime"] = 132.774,
-["maxTime"] = 132.774,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 5,
-["time"] = 133.1145,
-["minTime"] = 123.48,
-["maxTime"] = 143.244,
-["sampleCount"] = 4
+["time"] = 129.612,
+["minTime"] = 83.819,
+["maxTime"] = 134.842,
+["sampleCount"] = 5
 },
 {
 ["npcId"] = 72356,
 ["spellId"] = 146773,
 ["name"] = "Shoot",
-["occurrence"] = 4,
-["time"] = 133.1405,
-["minTime"] = 129.565,
-["maxTime"] = 145.687,
+["occurrence"] = 2,
+["time"] = 131.0505,
+["minTime"] = 111.292,
+["maxTime"] = 224.693,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 7,
+["time"] = 131.621,
+["minTime"] = 80.557,
+["maxTime"] = 152.937,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 17,
+["time"] = 132.143,
+["minTime"] = 88.794,
+["maxTime"] = 141.484,
 ["sampleCount"] = 4
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 6,
+["time"] = 132.6305,
+["minTime"] = 72.609,
+["maxTime"] = 152.352,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 72356,
+["spellId"] = 146773,
+["name"] = "Shoot",
+["occurrence"] = 3,
+["time"] = 132.67,
+["minTime"] = 112.914,
+["maxTime"] = 227.128,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 72941,
+["spellId"] = 147669,
+["name"] = "Throw Axe",
+["occurrence"] = 2,
+["time"] = 132.678,
+["minTime"] = 9.509,
+["maxTime"] = 159.951,
+["sampleCount"] = 15
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 12,
+["time"] = 133.175,
+["minTime"] = 82.216,
+["maxTime"] = 151.569,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 72353,
@@ -4565,29 +5005,49 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["name"] = "Flame Arrows",
 ["occurrence"] = 10,
 ["time"] = 133.189,
-["minTime"] = 133.189,
-["maxTime"] = 133.189,
-["sampleCount"] = 1
+["minTime"] = 124.639,
+["maxTime"] = 217.449,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 11,
+["time"] = 133.716,
+["minTime"] = 82.158,
+["maxTime"] = 150.848,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 14,
+["time"] = 133.866,
+["minTime"] = 85.421,
+["maxTime"] = 154.825,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 13,
+["time"] = 134.288,
+["minTime"] = 82.255,
+["maxTime"] = 154.489,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 72356,
 ["spellId"] = 146773,
 ["name"] = "Shoot",
-["occurrence"] = 5,
-["time"] = 134.557,
-["minTime"] = 131.177,
-["maxTime"] = 147.312,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 73530,
-["spellId"] = 148243,
-["name"] = "Fixate",
-["occurrence"] = 3,
-["time"] = 134.607,
-["minTime"] = 118.463,
-["maxTime"] = 150.751,
-["sampleCount"] = 2
+["occurrence"] = 4,
+["time"] = 134.4905,
+["minTime"] = 114.533,
+["maxTime"] = 228.748,
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 72355,
@@ -4595,9 +5055,59 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["name"] = "Shattering Cleave",
 ["occurrence"] = 5,
 ["time"] = 135.1695,
-["minTime"] = 134.497,
-["maxTime"] = 135.842,
-["sampleCount"] = 2
+["minTime"] = 116.849,
+["maxTime"] = 220.051,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 72353,
+["spellId"] = 147552,
+["name"] = "Flame Arrows",
+["occurrence"] = 2,
+["time"] = 135.656,
+["minTime"] = 88.45,
+["maxTime"] = 151.108,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 7,
+["time"] = 135.68,
+["minTime"] = 75.148,
+["maxTime"] = 157.244,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 15,
+["time"] = 135.737,
+["minTime"] = 85.624,
+["maxTime"] = 141.65,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 72941,
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 3,
+["time"] = 135.8715,
+["minTime"] = 10.508,
+["maxTime"] = 162.957,
+["sampleCount"] = 14
+},
+{
+["npcId"] = 72356,
+["spellId"] = 146773,
+["name"] = "Shoot",
+["occurrence"] = 5,
+["time"] = 135.9175,
+["minTime"] = 116.165,
+["maxTime"] = 229.963,
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 72353,
@@ -4605,88 +5115,198 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["name"] = "Flame Arrows",
 ["occurrence"] = 11,
 ["time"] = 136.011,
-["minTime"] = 136.011,
-["maxTime"] = 136.011,
-["sampleCount"] = 1
+["minTime"] = 127.865,
+["maxTime"] = 218.275,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 10,
+["time"] = 137.169,
+["minTime"] = 78.72,
+["maxTime"] = 161.863,
+["sampleCount"] = 10
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 6,
+["time"] = 137.431,
+["minTime"] = 80.556,
+["maxTime"] = 159.876,
+["sampleCount"] = 11
 },
 {
 ["npcId"] = 72356,
 ["spellId"] = 146773,
 ["name"] = "Shoot",
 ["occurrence"] = 6,
-["time"] = 136.1705,
-["minTime"] = 132.79,
-["maxTime"] = 148.921,
-["sampleCount"] = 4
+["time"] = 137.533,
+["minTime"] = 117.785,
+["maxTime"] = 231.996,
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146763,
 ["name"] = "Flame Arrows",
 ["occurrence"] = 12,
-["time"] = 136.409,
-["minTime"] = 136.409,
-["maxTime"] = 136.409,
-["sampleCount"] = 1
+["time"] = 137.648,
+["minTime"] = 132.724,
+["maxTime"] = 221.017,
+["sampleCount"] = 5
 },
 {
-["npcId"] = 72941,
-["spellId"] = 147669,
-["name"] = "Throw Axe",
-["occurrence"] = 2,
-["time"] = 137.785,
-["minTime"] = 9.509,
-["maxTime"] = 159.951,
-["sampleCount"] = 6
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 16,
+["time"] = 137.733,
+["minTime"] = 88.578,
+["maxTime"] = 144.804,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 8,
+["time"] = 138.5035,
+["minTime"] = 75.721,
+["maxTime"] = 158.265,
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 72356,
 ["spellId"] = 146773,
 ["name"] = "Shoot",
 ["occurrence"] = 7,
-["time"] = 137.81,
-["minTime"] = 134.414,
-["maxTime"] = 150.54,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 72355,
-["spellId"] = 146769,
-["name"] = "Crusher's Call",
-["occurrence"] = 2,
-["time"] = 138.4105,
-["minTime"] = 137.445,
-["maxTime"] = 139.376,
-["sampleCount"] = 2
+["time"] = 139.16,
+["minTime"] = 119.417,
+["maxTime"] = 233.204,
+["sampleCount"] = 11
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 6,
-["time"] = 138.99,
-["minTime"] = 125.542,
-["maxTime"] = 141.166,
-["sampleCount"] = 4
+["occurrence"] = 9,
+["time"] = 139.41,
+["minTime"] = 78.699,
+["maxTime"] = 158.499,
+["sampleCount"] = 11
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146763,
 ["name"] = "Flame Arrows",
 ["occurrence"] = 13,
-["time"] = 139.645,
-["minTime"] = 139.645,
-["maxTime"] = 139.645,
-["sampleCount"] = 1
+["time"] = 140.961,
+["minTime"] = 135.969,
+["maxTime"] = 222.649,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 72941,
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 4,
+["time"] = 141.386,
+["minTime"] = 12.586,
+["maxTime"] = 172.95,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
+["occurrence"] = 18,
+["time"] = 141.716,
+["minTime"] = 126.49,
+["maxTime"] = 218.462,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 72356,
+["spellId"] = 146773,
+["name"] = "Shoot",
+["occurrence"] = 8,
+["time"] = 141.806,
+["minTime"] = 137.52,
+["maxTime"] = 234.833,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 72355,
+["spellId"] = 146848,
+["name"] = "Skull Cracker",
+["occurrence"] = 2,
+["time"] = 141.94,
+["minTime"] = 126.225,
+["maxTime"] = 142.36,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 6,
+["time"] = 141.949,
+["minTime"] = 130.77,
+["maxTime"] = 153.128,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72353,
+["spellId"] = 147552,
+["name"] = "Flame Arrows",
+["occurrence"] = 3,
+["time"] = 142.138,
+["minTime"] = 126.035,
+["maxTime"] = 237.021,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
 ["occurrence"] = 7,
-["time"] = 140.689,
-["minTime"] = 127.992,
-["maxTime"] = 141.217,
+["time"] = 142.2425,
+["minTime"] = 131.078,
+["maxTime"] = 153.407,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72353,
+["spellId"] = 147552,
+["name"] = "Flame Arrows",
+["occurrence"] = 4,
+["time"] = 142.323,
+["minTime"] = 142.163,
+["maxTime"] = 144.5,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 8,
+["time"] = 142.5645,
+["minTime"] = 131.382,
+["maxTime"] = 153.747,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148243,
+["name"] = "Fixate",
+["occurrence"] = 6,
+["time"] = 142.637,
+["minTime"] = 142.12,
+["maxTime"] = 161.739,
 ["sampleCount"] = 4
 },
 {
@@ -4694,180 +5314,170 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["spellId"] = 147824,
 ["name"] = "Muzzle Spray",
 ["occurrence"] = 1,
-["time"] = 140.886,
-["minTime"] = 140.886,
-["maxTime"] = 140.886,
-["sampleCount"] = 1
+["time"] = 142.641,
+["minTime"] = 126.266,
+["maxTime"] = 148.596,
+["sampleCount"] = 4
 },
 {
-["npcId"] = 72941,
-["spellId"] = 146747,
-["name"] = "Dragonmaw Strike",
-["occurrence"] = 3,
-["time"] = 141.168,
-["minTime"] = 10.508,
-["maxTime"] = 162.957,
-["sampleCount"] = 5
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 19,
+["time"] = 142.8065,
+["minTime"] = 129.792,
+["maxTime"] = 219.305,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 9,
+["time"] = 142.841,
+["minTime"] = 131.669,
+["maxTime"] = 154.013,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 72356,
 ["spellId"] = 147824,
 ["name"] = "Muzzle Spray",
 ["occurrence"] = 2,
-["time"] = 141.184,
-["minTime"] = 141.184,
-["maxTime"] = 141.184,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 11,
-["time"] = 141.4675,
-["minTime"] = 134.465,
-["maxTime"] = 148.47,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 15,
-["time"] = 141.65,
-["minTime"] = 141.65,
-["maxTime"] = 141.65,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72355,
-["spellId"] = 146848,
-["name"] = "Skull Cracker",
-["occurrence"] = 2,
-["time"] = 142.15,
-["minTime"] = 141.94,
-["maxTime"] = 142.36,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 6,
-["time"] = 142.63,
-["minTime"] = 126.31,
-["maxTime"] = 146.476,
+["time"] = 142.9405,
+["minTime"] = 126.571,
+["maxTime"] = 148.909,
 ["sampleCount"] = 4
 },
 {
-["npcId"] = 72353,
-["spellId"] = 146763,
-["name"] = "Flame Arrows",
-["occurrence"] = 14,
-["time"] = 142.879,
-["minTime"] = 142.879,
-["maxTime"] = 142.879,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 12,
-["time"] = 143.425,
-["minTime"] = 135.281,
-["maxTime"] = 151.569,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72353,
-["spellId"] = 147552,
-["name"] = "Flame Arrows",
-["occurrence"] = 2,
-["time"] = 143.76,
-["minTime"] = 139.841,
-["maxTime"] = 151.108,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 8,
-["time"] = 144.219,
-["minTime"] = 128.634,
-["maxTime"] = 144.89,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
 ["occurrence"] = 10,
-["time"] = 144.466,
-["minTime"] = 131.509,
-["maxTime"] = 145.179,
+["time"] = 142.949,
+["minTime"] = 131.768,
+["maxTime"] = 154.13,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72941,
+["spellId"] = 147669,
+["name"] = "Throw Axe",
+["occurrence"] = 3,
+["time"] = 143.3675,
+["minTime"] = 17.584,
+["maxTime"] = 169.19,
+["sampleCount"] = 14
+},
+{
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 3,
+["time"] = 145.001,
+["minTime"] = 126.867,
+["maxTime"] = 149.208,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 72945,
+["spellId"] = 146899,
+["name"] = "Fracture",
+["occurrence"] = 1,
+["time"] = 145.232,
+["minTime"] = 0.826,
+["maxTime"] = 277.152,
+["sampleCount"] = 21
+},
+{
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 4,
+["time"] = 145.291,
+["minTime"] = 127.165,
+["maxTime"] = 149.529,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 5,
+["time"] = 145.388,
+["minTime"] = 127.264,
+["maxTime"] = 149.61,
 ["sampleCount"] = 3
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 9,
-["time"] = 144.625,
-["minTime"] = 129.04,
-["maxTime"] = 149.624,
+["occurrence"] = 20,
+["time"] = 145.5545,
+["minTime"] = 134.668,
+["maxTime"] = 219.412,
 ["sampleCount"] = 4
 },
 {
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 16,
-["time"] = 144.804,
-["minTime"] = 144.804,
-["maxTime"] = 144.804,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 13,
-["time"] = 146.0875,
-["minTime"] = 137.686,
-["maxTime"] = 154.489,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72353,
-["spellId"] = 146764,
-["name"] = "Flame Arrows",
-["occurrence"] = 14,
-["time"] = 146.5795,
-["minTime"] = 138.334,
-["maxTime"] = 154.825,
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 11,
+["time"] = 146.4365,
+["minTime"] = 135.258,
+["maxTime"] = 157.615,
 ["sampleCount"] = 2
 },
 {
 ["npcId"] = 72356,
-["spellId"] = 146773,
-["name"] = "Shoot",
-["occurrence"] = 8,
-["time"] = 146.664,
-["minTime"] = 141.164,
-["maxTime"] = 152.164,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 12,
+["time"] = 146.7505,
+["minTime"] = 135.552,
+["maxTime"] = 157.949,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 13,
+["time"] = 147.049,
+["minTime"] = 135.861,
+["maxTime"] = 158.237,
 ["sampleCount"] = 2
 },
 {
 ["npcId"] = 72353,
 ["spellId"] = 146763,
 ["name"] = "Flame Arrows",
-["occurrence"] = 7,
-["time"] = 147.759,
-["minTime"] = 126.702,
-["maxTime"] = 152.937,
-["sampleCount"] = 3
+["occurrence"] = 14,
+["time"] = 147.266,
+["minTime"] = 139.216,
+["maxTime"] = 222.65,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 14,
+["time"] = 147.3485,
+["minTime"] = 136.157,
+["maxTime"] = 158.54,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72356,
+["spellId"] = 147824,
+["name"] = "Muzzle Spray",
+["occurrence"] = 15,
+["time"] = 147.449,
+["minTime"] = 136.263,
+["maxTime"] = 158.635,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 72355,
@@ -4881,53 +5491,103 @@ private.BossTimings[1622]["heroic"] = function() return {
 },
 {
 ["npcId"] = 72353,
-["spellId"] = 147552,
+["spellId"] = 146764,
 ["name"] = "Flame Arrows",
-["occurrence"] = 3,
-["time"] = 149.055,
-["minTime"] = 143.761,
-["maxTime"] = 154.349,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 72941,
-["spellId"] = 147669,
-["name"] = "Throw Axe",
-["occurrence"] = 3,
-["time"] = 151.432,
-["minTime"] = 17.584,
-["maxTime"] = 164.406,
-["sampleCount"] = 5
-},
-{
-["npcId"] = 72941,
-["spellId"] = 146747,
-["name"] = "Dragonmaw Strike",
-["occurrence"] = 7,
-["time"] = 154.42,
-["minTime"] = 154.42,
-["maxTime"] = 154.42,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 72941,
-["spellId"] = 146747,
-["name"] = "Dragonmaw Strike",
-["occurrence"] = 5,
-["time"] = 156.04,
-["minTime"] = 17.794,
-["maxTime"] = 177.974,
+["occurrence"] = 21,
+["time"] = 148.2725,
+["minTime"] = 137.928,
+["maxTime"] = 222.041,
 ["sampleCount"] = 4
 },
 {
 ["npcId"] = 72941,
 ["spellId"] = 146747,
 ["name"] = "Dragonmaw Strike",
-["occurrence"] = 4,
-["time"] = 156.891,
-["minTime"] = 12.586,
-["maxTime"] = 171.687,
+["occurrence"] = 5,
+["time"] = 148.587,
+["minTime"] = 17.794,
+["maxTime"] = 186.925,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 72353,
+["spellId"] = 147552,
+["name"] = "Flame Arrows",
+["occurrence"] = 5,
+["time"] = 148.814,
+["minTime"] = 148.814,
+["maxTime"] = 148.814,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 22,
+["time"] = 149.078,
+["minTime"] = 140.916,
+["maxTime"] = 224.282,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148025,
+["name"] = "Dragon's Cleave",
+["occurrence"] = 6,
+["time"] = 150.796,
+["minTime"] = 142.12,
+["maxTime"] = 229.722,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 72941,
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 7,
+["time"] = 153.104,
+["minTime"] = 128.654,
+["maxTime"] = 239.346,
 ["sampleCount"] = 5
+},
+{
+["npcId"] = 72941,
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 8,
+["time"] = 153.165,
+["minTime"] = 136.907,
+["maxTime"] = 241.053,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148243,
+["name"] = "Fixate",
+["occurrence"] = 7,
+["time"] = 153.978,
+["minTime"] = 153.464,
+["maxTime"] = 220.452,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 15,
+["time"] = 154.297,
+["minTime"] = 150.697,
+["maxTime"] = 224.263,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 72941,
+["spellId"] = 147669,
+["name"] = "Throw Axe",
+["occurrence"] = 5,
+["time"] = 156.726,
+["minTime"] = 113.309,
+["maxTime"] = 224.282,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 72355,
@@ -4943,11 +5603,21 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["npcId"] = 73530,
 ["spellId"] = 148025,
 ["name"] = "Dragon's Cleave",
+["occurrence"] = 7,
+["time"] = 157.277,
+["minTime"] = 148.605,
+["maxTime"] = 238.278,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 72941,
+["spellId"] = 147669,
+["name"] = "Throw Axe",
 ["occurrence"] = 4,
-["time"] = 158.858,
-["minTime"] = 158.858,
-["maxTime"] = 158.858,
-["sampleCount"] = 1
+["time"] = 158.381,
+["minTime"] = 90.635,
+["maxTime"] = 185.43,
+["sampleCount"] = 11
 },
 {
 ["npcId"] = 72947,
@@ -4960,23 +5630,23 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["sampleCount"] = 1
 },
 {
-["npcId"] = 72941,
-["spellId"] = 147669,
-["name"] = "Throw Axe",
-["occurrence"] = 4,
-["time"] = 159.511,
-["minTime"] = 158.606,
-["maxTime"] = 180.962,
-["sampleCount"] = 3
+["npcId"] = 73530,
+["spellId"] = 148025,
+["name"] = "Dragon's Cleave",
+["occurrence"] = 8,
+["time"] = 160.096,
+["minTime"] = 155.081,
+["maxTime"] = 165.111,
+["sampleCount"] = 2
 },
 {
-["npcId"] = 72941,
-["spellId"] = 147669,
-["name"] = "Throw Axe",
-["occurrence"] = 5,
-["time"] = 166.166,
-["minTime"] = 166.166,
-["maxTime"] = 166.166,
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 27,
+["time"] = 162.448,
+["minTime"] = 162.448,
+["maxTime"] = 162.448,
 ["sampleCount"] = 1
 },
 {
@@ -4984,49 +5654,209 @@ private.BossTimings[1622]["heroic"] = function() return {
 ["spellId"] = 146747,
 ["name"] = "Dragonmaw Strike",
 ["occurrence"] = 6,
-["time"] = 167.427,
-["minTime"] = 147.698,
-["maxTime"] = 187.156,
-["sampleCount"] = 2
+["time"] = 163.293,
+["minTime"] = 127.382,
+["maxTime"] = 225.779,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 72941,
 ["spellId"] = 147669,
 ["name"] = "Throw Axe",
 ["occurrence"] = 6,
-["time"] = 175.475,
-["minTime"] = 175.475,
-["maxTime"] = 175.475,
+["time"] = 165.027,
+["minTime"] = 121.092,
+["maxTime"] = 242.539,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148243,
+["name"] = "Fixate",
+["occurrence"] = 8,
+["time"] = 165.359,
+["minTime"] = 164.796,
+["maxTime"] = 231.802,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148025,
+["name"] = "Dragon's Cleave",
+["occurrence"] = 9,
+["time"] = 167.5015,
+["minTime"] = 161.55,
+["maxTime"] = 173.453,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72941,
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 10,
+["time"] = 168.357,
+["minTime"] = 168.357,
+["maxTime"] = 168.357,
 ["sampleCount"] = 1
+},
+{
+["npcId"] = 72941,
+["spellId"] = 147669,
+["name"] = "Throw Axe",
+["occurrence"] = 7,
+["time"] = 171.711,
+["minTime"] = 131.132,
+["maxTime"] = 253.856,
+["sampleCount"] = 5
 },
 {
 ["npcId"] = 72945,
 ["spellId"] = 146899,
 ["name"] = "Fracture",
 ["occurrence"] = 2,
-["time"] = 191.308,
+["time"] = 178.224,
 ["minTime"] = 31.6,
-["maxTime"] = 196.68,
-["sampleCount"] = 5
+["maxTime"] = 214.039,
+["sampleCount"] = 12
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 23,
+["time"] = 187.0355,
+["minTime"] = 149.751,
+["maxTime"] = 224.32,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 24,
+["time"] = 190.1465,
+["minTime"] = 152.87,
+["maxTime"] = 227.423,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 16,
+["time"] = 191.701,
+["minTime"] = 157.531,
+["maxTime"] = 225.871,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 25,
+["time"] = 191.784,
+["minTime"] = 156.032,
+["maxTime"] = 227.536,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146763,
+["name"] = "Flame Arrows",
+["occurrence"] = 17,
+["time"] = 193.3125,
+["minTime"] = 160.753,
+["maxTime"] = 225.872,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72958,
+["spellId"] = 146753,
+["name"] = "Healing Tide Totem",
+["occurrence"] = 2,
+["time"] = 194.125,
+["minTime"] = 194.125,
+["maxTime"] = 194.125,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 72945,
 ["spellId"] = 147204,
 ["name"] = "Shattering Roar",
 ["occurrence"] = 6,
-["time"] = 202.238,
+["time"] = 195.7135,
 ["minTime"] = 55.934,
-["maxTime"] = 217.785,
-["sampleCount"] = 5
+["maxTime"] = 298.232,
+["sampleCount"] = 14
+},
+{
+["npcId"] = 72353,
+["spellId"] = 146764,
+["name"] = "Flame Arrows",
+["occurrence"] = 26,
+["time"] = 198.25,
+["minTime"] = 159.246,
+["maxTime"] = 237.254,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 72945,
 ["spellId"] = 147204,
 ["name"] = "Shattering Roar",
 ["occurrence"] = 7,
-["time"] = 210.817,
-["minTime"] = 210.817,
-["maxTime"] = 210.817,
+["time"] = 205.306,
+["minTime"] = 181.563,
+["maxTime"] = 236.646,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 72945,
+["spellId"] = 146899,
+["name"] = "Fracture",
+["occurrence"] = 3,
+["time"] = 205.767,
+["minTime"] = 63.324,
+["maxTime"] = 229.637,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 72941,
+["spellId"] = 146747,
+["name"] = "Dragonmaw Strike",
+["occurrence"] = 9,
+["time"] = 208.6745,
+["minTime"] = 159.755,
+["maxTime"] = 257.594,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 73530,
+["spellId"] = 148243,
+["name"] = "Fixate",
+["occurrence"] = 9,
+["time"] = 209.931,
+["minTime"] = 176.705,
+["maxTime"] = 243.157,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 72945,
+["spellId"] = 147204,
+["name"] = "Shattering Roar",
+["occurrence"] = 8,
+["time"] = 215.059,
+["minTime"] = 215.059,
+["maxTime"] = 215.059,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 72945,
+["spellId"] = 147204,
+["name"] = "Shattering Roar",
+["occurrence"] = 9,
+["time"] = 226.396,
+["minTime"] = 226.396,
+["maxTime"] = 226.396,
 ["sampleCount"] = 1
 }
 }
