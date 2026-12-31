@@ -11,125 +11,125 @@ private.BossTimings[1603]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 5,
-["captureDigest"] = "cf0a0e2b201c729f4ef31e3c0106714ee8026fdbfec79b10a4ea72517db9a712",
+["captureDigest"] = "57570560ab90cd2f8d3acaea1dc35eb426e982d52f83e6389595ce1ebf51320a",
 ["stages"] = {
 [1] = {
-["duration"] = 60.651,
+["duration"] = 61.136,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 71515,
 ["spellId"] = 143589,
 ["name"] = "Battle Stance",
 ["occurrence"] = 1,
-["time"] = 1.642,
+["time"] = 1.688,
 ["minTime"] = 1.184,
-["maxTime"] = 1.939,
-["sampleCount"] = 10
+["maxTime"] = 1.966,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143494,
 ["name"] = "Sundering Blow",
 ["occurrence"] = 1,
-["time"] = 7.6775,
+["time"] = 7.712,
 ["minTime"] = 6.31,
 ["maxTime"] = 10.799,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143494,
 ["name"] = "Sundering Blow",
 ["occurrence"] = 2,
-["time"] = 15.0305,
+["time"] = 15.241,
 ["minTime"] = 13.838,
 ["maxTime"] = 18.928,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143638,
 ["name"] = "Bonecracker",
 ["occurrence"] = 1,
-["time"] = 17.4775,
+["time"] = 17.514,
 ["minTime"] = 17.228,
 ["maxTime"] = 17.981,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143716,
 ["name"] = "Heroic Shockwave",
 ["occurrence"] = 1,
-["time"] = 18.6425,
-["minTime"] = 18.136,
+["time"] = 18.494,
+["minTime"] = 17.836,
 ["maxTime"] = 23.224,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143494,
 ["name"] = "Sundering Blow",
 ["occurrence"] = 3,
-["time"] = 23.1185,
-["minTime"] = 21.545,
+["time"] = 23.561,
+["minTime"] = 20.968,
 ["maxTime"] = 27.967,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143494,
 ["name"] = "Sundering Blow",
 ["occurrence"] = 4,
-["time"] = 30.863,
-["minTime"] = 29.061,
+["time"] = 31.082,
+["minTime"] = 27.491,
 ["maxTime"] = 40.017,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143716,
 ["name"] = "Heroic Shockwave",
 ["occurrence"] = 2,
-["time"] = 34.746,
-["minTime"] = 34.4,
+["time"] = 34.742,
+["minTime"] = 33.592,
 ["maxTime"] = 55.611,
-["sampleCount"] = 9
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143494,
 ["name"] = "Sundering Blow",
 ["occurrence"] = 5,
-["time"] = 39.483,
+["time"] = 39.049,
 ["minTime"] = 36.914,
 ["maxTime"] = 47.53,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143494,
 ["name"] = "Sundering Blow",
 ["occurrence"] = 6,
-["time"] = 47.05,
+["time"] = 46.884,
 ["minTime"] = 44.437,
-["maxTime"] = 55.19,
-["sampleCount"] = 10
+["maxTime"] = 55.393,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143638,
 ["name"] = "Bonecracker",
 ["occurrence"] = 2,
-["time"] = 49.906,
+["time"] = 49.98,
 ["minTime"] = 49.609,
-["maxTime"] = 50.386,
-["sampleCount"] = 10
+["maxTime"] = 51.891,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71515,
@@ -137,37 +137,47 @@ private.BossTimings[1603]["normal"] = function() return {
 ["name"] = "Heroic Shockwave",
 ["occurrence"] = 3,
 ["time"] = 51.051,
-["minTime"] = 50.54,
-["maxTime"] = 51.975,
-["sampleCount"] = 3
+["minTime"] = 49.341,
+["maxTime"] = 52.335,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143503,
 ["name"] = "War Song",
 ["occurrence"] = 1,
-["time"] = 52.996,
+["time"] = 54.031,
 ["minTime"] = 52.996,
-["maxTime"] = 52.996,
-["sampleCount"] = 1
+["maxTime"] = 55.066,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143494,
 ["name"] = "Sundering Blow",
 ["occurrence"] = 7,
-["time"] = 54.9,
-["minTime"] = 54.034,
-["maxTime"] = 57.49,
-["sampleCount"] = 9
+["time"] = 54.676,
+["minTime"] = 52.29,
+["maxTime"] = 58.647,
+["sampleCount"] = 23
+},
+{
+["npcId"] = 71515,
+["spellId"] = 143494,
+["name"] = "Sundering Blow",
+["occurrence"] = 8,
+["time"] = 60.404,
+["minTime"] = 60.008,
+["maxTime"] = 61.325,
+["sampleCount"] = 4
 }
 }
 },
 [2] = {
-["duration"] = 61.454,
+["duration"] = 61.53,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 10,
-["completedSampleCount"] = 7,
+["sampleCount"] = 25,
+["completedSampleCount"] = 22,
 ["casts"] = {
 {
 ["npcId"] = 71515,
@@ -176,108 +186,98 @@ private.BossTimings[1603]["normal"] = function() return {
 ["occurrence"] = 1,
 ["time"] = 0.001,
 ["minTime"] = 0,
-["maxTime"] = 0.001,
-["sampleCount"] = 10
+["maxTime"] = 0.022,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143494,
 ["name"] = "Sundering Blow",
 ["occurrence"] = 1,
-["time"] = 3.125,
+["time"] = 3.135,
 ["minTime"] = 2.813,
-["maxTime"] = 4.634,
-["sampleCount"] = 10
+["maxTime"] = 9.326,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71515,
-["spellId"] = 143716,
-["name"] = "Heroic Shockwave",
+["spellId"] = 143494,
+["name"] = "Sundering Blow",
+["occurrence"] = 2,
+["time"] = 10.726,
+["minTime"] = 10.157,
+["maxTime"] = 16.846,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71515,
+["spellId"] = 143872,
+["name"] = "Ravager",
 ["occurrence"] = 1,
-["time"] = 6.888,
-["minTime"] = 6.069,
-["maxTime"] = 47.774,
+["time"] = 13.356,
+["minTime"] = 8.484,
+["maxTime"] = 61.419,
 ["sampleCount"] = 5
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143494,
 ["name"] = "Sundering Blow",
-["occurrence"] = 2,
-["time"] = 10.651,
-["minTime"] = 10.171,
-["maxTime"] = 13.353,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71515,
-["spellId"] = 143494,
-["name"] = "Sundering Blow",
 ["occurrence"] = 3,
-["time"] = 18.159,
+["time"] = 18.669,
 ["minTime"] = 16.211,
-["maxTime"] = 23.867,
-["sampleCount"] = 10
+["maxTime"] = 28.225,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143638,
 ["name"] = "Bonecracker",
 ["occurrence"] = 1,
-["time"] = 21.9275,
-["minTime"] = 20.911,
-["maxTime"] = 22.582,
-["sampleCount"] = 10
+["time"] = 21.347,
+["minTime"] = 20.891,
+["maxTime"] = 24.16,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71515,
-["spellId"] = 143494,
-["name"] = "Sundering Blow",
-["occurrence"] = 4,
-["time"] = 26.937,
-["minTime"] = 23.752,
-["maxTime"] = 31.392,
-["sampleCount"] = 10
+["spellId"] = 143716,
+["name"] = "Heroic Shockwave",
+["occurrence"] = 1,
+["time"] = 23.4975,
+["minTime"] = 5.278,
+["maxTime"] = 47.774,
+["sampleCount"] = 14
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143503,
 ["name"] = "War Song",
 ["occurrence"] = 1,
-["time"] = 27.244,
-["minTime"] = 9.479,
-["maxTime"] = 41.847,
-["sampleCount"] = 7
+["time"] = 25.864,
+["minTime"] = 6.25,
+["maxTime"] = 58.063,
+["sampleCount"] = 20
+},
+{
+["npcId"] = 71515,
+["spellId"] = 143494,
+["name"] = "Sundering Blow",
+["occurrence"] = 4,
+["time"] = 27.256,
+["minTime"] = 23.752,
+["maxTime"] = 35.776,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143494,
 ["name"] = "Sundering Blow",
 ["occurrence"] = 5,
-["time"] = 34.4695,
+["time"] = 34.778,
 ["minTime"] = 31.284,
-["maxTime"] = 38.908,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71515,
-["spellId"] = 143503,
-["name"] = "War Song",
-["occurrence"] = 2,
-["time"] = 36.361,
-["minTime"] = 27.58,
-["maxTime"] = 45.142,
-["sampleCount"] = 2
-},
-{
-["npcId"] = 71515,
-["spellId"] = 143494,
-["name"] = "Sundering Blow",
-["occurrence"] = 6,
-["time"] = 42.233,
-["minTime"] = 40.736,
-["maxTime"] = 46.747,
-["sampleCount"] = 9
+["maxTime"] = 43.762,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71515,
@@ -285,66 +285,96 @@ private.BossTimings[1603]["normal"] = function() return {
 ["name"] = "Ravager",
 ["occurrence"] = 2,
 ["time"] = 44.012,
-["minTime"] = 44.012,
-["maxTime"] = 44.012,
-["sampleCount"] = 1
+["minTime"] = 26.299,
+["maxTime"] = 50.227,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 71515,
+["spellId"] = 143503,
+["name"] = "War Song",
+["occurrence"] = 2,
+["time"] = 44.2895,
+["minTime"] = 27.58,
+["maxTime"] = 61.307,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 71515,
+["spellId"] = 143494,
+["name"] = "Sundering Blow",
+["occurrence"] = 6,
+["time"] = 45.0405,
+["minTime"] = 40.703,
+["maxTime"] = 51.296,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143494,
 ["name"] = "Sundering Blow",
 ["occurrence"] = 7,
-["time"] = 50.026,
-["minTime"] = 49.264,
-["maxTime"] = 55.465,
-["sampleCount"] = 8
-},
-{
-["npcId"] = 71515,
-["spellId"] = 143638,
-["name"] = "Bonecracker",
-["occurrence"] = 2,
-["time"] = 54.451,
-["minTime"] = 53.276,
-["maxTime"] = 54.929,
-["sampleCount"] = 7
-},
-{
-["npcId"] = 71515,
-["spellId"] = 143872,
-["name"] = "Ravager",
-["occurrence"] = 1,
-["time"] = 55.428,
-["minTime"] = 10.057,
-["maxTime"] = 61.419,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 71515,
-["spellId"] = 143494,
-["name"] = "Sundering Blow",
-["occurrence"] = 8,
-["time"] = 57.2935,
-["minTime"] = 56.812,
-["maxTime"] = 58.766,
-["sampleCount"] = 4
+["time"] = 52.325,
+["minTime"] = 48.231,
+["maxTime"] = 58.801,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143872,
 ["name"] = "Ravager",
 ["occurrence"] = 3,
-["time"] = 61.454,
-["minTime"] = 61.454,
+["time"] = 52.5925,
+["minTime"] = 43.731,
 ["maxTime"] = 61.454,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 71515,
+["spellId"] = 143638,
+["name"] = "Bonecracker",
+["occurrence"] = 2,
+["time"] = 54.114,
+["minTime"] = 53.25,
+["maxTime"] = 56.564,
+["sampleCount"] = 22
+},
+{
+["npcId"] = 71515,
+["spellId"] = 143494,
+["name"] = "Sundering Blow",
+["occurrence"] = 8,
+["time"] = 57.295,
+["minTime"] = 56.81,
+["maxTime"] = 60.319,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 71515,
+["spellId"] = 143503,
+["name"] = "War Song",
+["occurrence"] = 3,
+["time"] = 61.234,
+["minTime"] = 61.234,
+["maxTime"] = 61.234,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 71515,
+["spellId"] = 143872,
+["name"] = "Ravager",
+["occurrence"] = 4,
+["time"] = 61.53,
+["minTime"] = 61.53,
+["maxTime"] = 61.53,
 ["sampleCount"] = 1
 }
 }
 },
 [3] = {
-["duration"] = 15.528,
+["duration"] = 22.255,
 ["sourcePhaseID"] = 3,
-["sampleCount"] = 7,
+["sampleCount"] = 22,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -352,40 +382,50 @@ private.BossTimings[1603]["normal"] = function() return {
 ["spellId"] = 143593,
 ["name"] = "Defensive Stance",
 ["occurrence"] = 1,
-["time"] = 0.001,
+["time"] = 0.0015,
 ["minTime"] = 0,
-["maxTime"] = 0.009,
-["sampleCount"] = 7
-},
-{
-["npcId"] = 71515,
-["spellId"] = 143872,
-["name"] = "Ravager",
-["occurrence"] = 1,
-["time"] = 3.66,
-["minTime"] = 3.642,
-["maxTime"] = 14.952,
-["sampleCount"] = 3
+["maxTime"] = 0.017,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143494,
 ["name"] = "Sundering Blow",
 ["occurrence"] = 1,
-["time"] = 4.643,
+["time"] = 4.625,
 ["minTime"] = 3.107,
-["maxTime"] = 6.883,
-["sampleCount"] = 5
+["maxTime"] = 10.762,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 71515,
 ["spellId"] = 143494,
 ["name"] = "Sundering Blow",
 ["occurrence"] = 2,
-["time"] = 11.4035,
-["minTime"] = 10.664,
-["maxTime"] = 12.143,
-["sampleCount"] = 2
+["time"] = 12.143,
+["minTime"] = 10.15,
+["maxTime"] = 18.288,
+["sampleCount"] = 17
+},
+{
+["npcId"] = 71515,
+["spellId"] = 143872,
+["name"] = "Ravager",
+["occurrence"] = 1,
+["time"] = 14.9505,
+["minTime"] = 3.639,
+["maxTime"] = 19.436,
+["sampleCount"] = 14
+},
+{
+["npcId"] = 71515,
+["spellId"] = 143494,
+["name"] = "Sundering Blow",
+["occurrence"] = 3,
+["time"] = 19.686,
+["minTime"] = 19.646,
+["maxTime"] = 21.187,
+["sampleCount"] = 5
 }
 }
 }

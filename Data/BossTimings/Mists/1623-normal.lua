@@ -11,153 +11,153 @@ private.BossTimings[1623]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 5,
-["captureDigest"] = "9c8b5b18496f2e38b8a4f0a1978c7cff611fe1ba40c973d7622109701be4673e",
+["captureDigest"] = "2c30587d4703b51de48f4afd2ded0009dfe1952544331453f68bab4ee69a9e92",
 ["stages"] = {
 [1] = {
-["duration"] = 59.5315,
+["duration"] = 59.734,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 71865,
 ["spellId"] = 144748,
 ["name"] = "Desecrate",
 ["occurrence"] = 1,
-["time"] = 10.9705,
+["time"] = 11.066,
 ["minTime"] = 10.055,
 ["maxTime"] = 11.305,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 144821,
 ["name"] = "Hellscream's Warsong",
 ["occurrence"] = 1,
-["time"] = 22.2975,
+["time"] = 22.321,
 ["minTime"] = 22.08,
-["maxTime"] = 22.457,
-["sampleCount"] = 10
+["maxTime"] = 22.529,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145331,
 ["name"] = "Weak Minded",
 ["occurrence"] = 1,
-["time"] = 57.9435,
-["minTime"] = 51.69,
-["maxTime"] = 64.585,
-["sampleCount"] = 10
+["time"] = 58.158,
+["minTime"] = 51.371,
+["maxTime"] = 64.598,
+["sampleCount"] = 25
 }
 }
 },
 [2] = {
 ["duration"] = 60.875,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 71865,
 ["spellId"] = 144969,
 ["name"] = "Annihilate",
 ["occurrence"] = 1,
-["time"] = 22.785,
+["time"] = 23.604,
 ["minTime"] = 18.735,
-["maxTime"] = 30.042,
-["sampleCount"] = 10
+["maxTime"] = 39.759,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 144969,
 ["name"] = "Annihilate",
 ["occurrence"] = 2,
-["time"] = 26.009,
+["time"] = 26.814,
 ["minTime"] = 21.985,
-["maxTime"] = 33.293,
-["sampleCount"] = 10
+["maxTime"] = 42.998,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 144969,
 ["name"] = "Annihilate",
 ["occurrence"] = 3,
-["time"] = 29.2765,
+["time"] = 30.062,
 ["minTime"] = 25.194,
-["maxTime"] = 36.541,
-["sampleCount"] = 10
+["maxTime"] = 46.238,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 144969,
 ["name"] = "Annihilate",
 ["occurrence"] = 4,
-["time"] = 32.5205,
+["time"] = 33.33,
 ["minTime"] = 28.442,
-["maxTime"] = 39.773,
-["sampleCount"] = 10
+["maxTime"] = 49.489,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 144969,
 ["name"] = "Annihilate",
 ["occurrence"] = 5,
-["time"] = 35.7515,
+["time"] = 36.578,
 ["minTime"] = 31.694,
-["maxTime"] = 43.014,
-["sampleCount"] = 10
+["maxTime"] = 52.714,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 144969,
 ["name"] = "Annihilate",
 ["occurrence"] = 6,
-["time"] = 38.994,
+["time"] = 39.819,
 ["minTime"] = 34.944,
-["maxTime"] = 46.235,
-["sampleCount"] = 10
+["maxTime"] = 55.96,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 144969,
 ["name"] = "Annihilate",
 ["occurrence"] = 7,
-["time"] = 42.238,
+["time"] = 43.048,
 ["minTime"] = 38.176,
-["maxTime"] = 49.482,
-["sampleCount"] = 10
+["maxTime"] = 59.199,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 144969,
 ["name"] = "Annihilate",
 ["occurrence"] = 8,
-["time"] = 45.484,
+["time"] = 46.2695,
 ["minTime"] = 41.405,
-["maxTime"] = 52.708,
-["sampleCount"] = 10
+["maxTime"] = 57.596,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 144969,
 ["name"] = "Annihilate",
 ["occurrence"] = 9,
-["time"] = 48.721,
+["time"] = 49.503,
 ["minTime"] = 44.662,
-["maxTime"] = 55.949,
-["sampleCount"] = 10
+["maxTime"] = 60.845,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 144969,
 ["name"] = "Annihilate",
 ["occurrence"] = 10,
-["time"] = 51.965,
+["time"] = 52.727,
 ["minTime"] = 47.884,
-["maxTime"] = 59.175,
-["sampleCount"] = 10
+["maxTime"] = 60.887,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 71865,
@@ -166,28 +166,28 @@ private.BossTimings[1623]["normal"] = function() return {
 ["occurrence"] = 11,
 ["time"] = 54.364,
 ["minTime"] = 51.161,
-["maxTime"] = 60.848,
-["sampleCount"] = 9
+["maxTime"] = 60.915,
+["sampleCount"] = 19
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 144969,
 ["name"] = "Annihilate",
 ["occurrence"] = 12,
-["time"] = 57.5465,
+["time"] = 57.554,
 ["minTime"] = 54.406,
 ["maxTime"] = 59.254,
-["sampleCount"] = 6
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 144969,
 ["name"] = "Annihilate",
 ["occurrence"] = 13,
-["time"] = 60.794,
+["time"] = 60.0535,
 ["minTime"] = 57.644,
 ["maxTime"] = 60.83,
-["sampleCount"] = 5
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 71865,
@@ -202,388 +202,418 @@ private.BossTimings[1623]["normal"] = function() return {
 }
 },
 [3] = {
-["duration"] = 87.417,
+["duration"] = 91.193,
 ["sourcePhaseID"] = 3,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
+{
+["npcId"] = 71865,
+["spellId"] = 144969,
+["name"] = "Annihilate",
+["occurrence"] = 1,
+["time"] = 0,
+["minTime"] = 0,
+["maxTime"] = 0,
+["sampleCount"] = 2
+},
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 1,
-["time"] = 7.1905,
-["minTime"] = 7.13,
-["maxTime"] = 8.073,
-["sampleCount"] = 10
+["time"] = 7.211,
+["minTime"] = 6.464,
+["maxTime"] = 11.324,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 2,
-["time"] = 10.432,
-["minTime"] = 10.372,
-["maxTime"] = 11.323,
-["sampleCount"] = 10
+["time"] = 10.438,
+["minTime"] = 9.704,
+["maxTime"] = 14.568,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 144748,
 ["name"] = "Desecrate",
 ["occurrence"] = 1,
-["time"] = 12.058,
+["time"] = 12.069,
 ["minTime"] = 11.992,
-["maxTime"] = 12.939,
-["sampleCount"] = 10
+["maxTime"] = 14.577,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 3,
-["time"] = 13.6625,
-["minTime"] = 13.616,
-["maxTime"] = 14.552,
-["sampleCount"] = 10
+["time"] = 13.674,
+["minTime"] = 12.944,
+["maxTime"] = 17.809,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145065,
 ["name"] = "Touch of Y'Shaarj",
 ["occurrence"] = 1,
-["time"] = 17.35,
+["time"] = 17.779,
 ["minTime"] = 16.869,
-["maxTime"] = 18.494,
-["sampleCount"] = 10
+["maxTime"] = 19.444,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 4,
-["time"] = 18.5365,
-["minTime"] = 16.859,
-["maxTime"] = 19.44,
-["sampleCount"] = 10
+["time"] = 18.528,
+["minTime"] = 16.189,
+["maxTime"] = 21.053,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 5,
-["time"] = 21.7815,
-["minTime"] = 20.106,
-["maxTime"] = 22.662,
-["sampleCount"] = 10
+["time"] = 21.766,
+["minTime"] = 19.462,
+["maxTime"] = 24.302,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 6,
-["time"] = 24.993,
-["minTime"] = 23.347,
-["maxTime"] = 25.915,
-["sampleCount"] = 10
+["time"] = 24.982,
+["minTime"] = 22.701,
+["maxTime"] = 27.522,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 7,
-["time"] = 28.242,
-["minTime"] = 26.604,
-["maxTime"] = 29.143,
-["sampleCount"] = 10
+["time"] = 28.226,
+["minTime"] = 25.911,
+["maxTime"] = 30.726,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 8,
-["time"] = 31.945,
-["minTime"] = 29.816,
-["maxTime"] = 42.053,
-["sampleCount"] = 10
+["time"] = 31.517,
+["minTime"] = 29.174,
+["maxTime"] = 42.079,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 144985,
 ["name"] = "Whirling Corruption",
 ["occurrence"] = 1,
-["time"] = 35.109,
+["time"] = 34.816,
 ["minTime"] = 33.929,
 ["maxTime"] = 36.509,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 9,
-["time"] = 42.838,
-["minTime"] = 41.143,
-["maxTime"] = 45.296,
-["sampleCount"] = 10
+["time"] = 42.819,
+["minTime"] = 32.396,
+["maxTime"] = 45.324,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 10,
-["time"] = 46.081,
-["minTime"] = 44.38,
+["time"] = 46.065,
+["minTime"] = 43.715,
 ["maxTime"] = 50.154,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 144748,
 ["name"] = "Desecrate",
 ["occurrence"] = 2,
-["time"] = 48.5635,
+["time"] = 48.627,
 ["minTime"] = 47.6,
-["maxTime"] = 50.191,
-["sampleCount"] = 10
+["maxTime"] = 51.818,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 11,
-["time"] = 49.3075,
-["minTime"] = 47.622,
-["maxTime"] = 53.392,
-["sampleCount"] = 10
+["time"] = 49.326,
+["minTime"] = 46.952,
+["maxTime"] = 56.6,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 12,
-["time"] = 52.5595,
-["minTime"] = 50.868,
-["maxTime"] = 56.654,
-["sampleCount"] = 10
+["time"] = 52.584,
+["minTime"] = 50.206,
+["maxTime"] = 59.852,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 13,
-["time"] = 55.8065,
-["minTime"] = 54.123,
-["maxTime"] = 59.872,
-["sampleCount"] = 10
+["time"] = 55.821,
+["minTime"] = 53.443,
+["maxTime"] = 63.108,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 14,
-["time"] = 59.019,
-["minTime"] = 57.35,
-["maxTime"] = 63.094,
-["sampleCount"] = 10
+["time"] = 59.051,
+["minTime"] = 56.679,
+["maxTime"] = 66.331,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145065,
 ["name"] = "Touch of Y'Shaarj",
 ["occurrence"] = 2,
-["time"] = 63.142,
-["minTime"] = 62.235,
-["maxTime"] = 64.718,
-["sampleCount"] = 10
+["time"] = 63.809,
+["minTime"] = 62.229,
+["maxTime"] = 66.328,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 15,
-["time"] = 63.8595,
-["minTime"] = 60.62,
-["maxTime"] = 66.361,
-["sampleCount"] = 10
+["time"] = 63.858,
+["minTime"] = 59.912,
+["maxTime"] = 69.58,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 16,
-["time"] = 67.1025,
-["minTime"] = 64.764,
-["maxTime"] = 69.579,
-["sampleCount"] = 10
+["time"] = 67.089,
+["minTime"] = 63.195,
+["maxTime"] = 72.82,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 17,
-["time"] = 70.321,
-["minTime"] = 68.001,
-["maxTime"] = 72.825,
-["sampleCount"] = 10
+["time"] = 69.9725,
+["minTime"] = 66.396,
+["maxTime"] = 73.007,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 18,
-["time"] = 73.5695,
-["minTime"] = 71.226,
+["time"] = 73.2175,
+["minTime"] = 69.61,
 ["maxTime"] = 76.085,
-["sampleCount"] = 10
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 19,
-["time"] = 76.8195,
-["minTime"] = 74.452,
+["time"] = 76.119,
+["minTime"] = 72.839,
 ["maxTime"] = 79.182,
-["sampleCount"] = 10
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 20,
-["time"] = 78.46,
-["minTime"] = 77.7,
-["maxTime"] = 80.119,
-["sampleCount"] = 7
+["time"] = 78.9115,
+["minTime"] = 76.064,
+["maxTime"] = 80.961,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145183,
 ["name"] = "Gripping Despair",
 ["occurrence"] = 21,
-["time"] = 82.4765,
-["minTime"] = 80.935,
-["maxTime"] = 83.307,
-["sampleCount"] = 4
+["time"] = 81.703,
+["minTime"] = 79.313,
+["maxTime"] = 84.919,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 71865,
+["spellId"] = 144748,
+["name"] = "Desecrate",
+["occurrence"] = 3,
+["time"] = 83.304,
+["minTime"] = 83.304,
+["maxTime"] = 83.304,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 144985,
 ["name"] = "Whirling Corruption",
 ["occurrence"] = 2,
-["time"] = 87.417,
-["minTime"] = 84.25,
-["maxTime"] = 87.448,
-["sampleCount"] = 3
+["time"] = 85.038,
+["minTime"] = 84.111,
+["maxTime"] = 89.069,
+["sampleCount"] = 14
+},
+{
+["npcId"] = 71865,
+["spellId"] = 145183,
+["name"] = "Gripping Despair",
+["occurrence"] = 22,
+["time"] = 88.2245,
+["minTime"] = 82.541,
+["maxTime"] = 93.908,
+["sampleCount"] = 2
 }
 }
 },
 [4] = {
 ["duration"] = 49.067,
 ["sourcePhaseID"] = 4,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
-{
-["npcId"] = 71865,
-["spellId"] = 145195,
-["name"] = "Empowered Gripping Despair",
-["occurrence"] = 1,
-["time"] = 19.6705,
-["minTime"] = 19.534,
-["maxTime"] = 19.816,
-["sampleCount"] = 10
-},
 {
 ["npcId"] = 71865,
 ["spellId"] = 144749,
 ["name"] = "Empowered Desecrate",
 ["occurrence"] = 1,
-["time"] = 19.671,
-["minTime"] = 19.534,
-["maxTime"] = 19.816,
-["sampleCount"] = 10
+["time"] = 19.636,
+["minTime"] = 17.602,
+["maxTime"] = 21.215,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71865,
+["spellId"] = 145195,
+["name"] = "Empowered Gripping Despair",
+["occurrence"] = 1,
+["time"] = 19.637,
+["minTime"] = 17.603,
+["maxTime"] = 21.214,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145195,
 ["name"] = "Empowered Gripping Despair",
 ["occurrence"] = 2,
-["time"] = 22.9095,
-["minTime"] = 22.796,
-["maxTime"] = 23.041,
-["sampleCount"] = 10
+["time"] = 22.878,
+["minTime"] = 20.843,
+["maxTime"] = 24.438,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145195,
 ["name"] = "Empowered Gripping Despair",
 ["occurrence"] = 3,
-["time"] = 26.158,
-["minTime"] = 26.011,
-["maxTime"] = 26.28,
-["sampleCount"] = 10
+["time"] = 26.135,
+["minTime"] = 24.088,
+["maxTime"] = 29.419,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145195,
 ["name"] = "Empowered Gripping Despair",
 ["occurrence"] = 4,
-["time"] = 29.419,
-["minTime"] = 29.26,
-["maxTime"] = 29.53,
-["sampleCount"] = 10
+["time"] = 29.342,
+["minTime"] = 27.332,
+["maxTime"] = 32.667,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145171,
 ["name"] = "Empowered Touch of Y'Shaarj",
 ["occurrence"] = 1,
-["time"] = 30.9755,
-["minTime"] = 29.952,
-["maxTime"] = 31.153,
-["sampleCount"] = 10
+["time"] = 30.955,
+["minTime"] = 28.947,
+["maxTime"] = 32.551,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145195,
 ["name"] = "Empowered Gripping Despair",
 ["occurrence"] = 5,
-["time"] = 32.67,
-["minTime"] = 32.49,
-["maxTime"] = 32.765,
-["sampleCount"] = 10
+["time"] = 32.625,
+["minTime"] = 30.563,
+["maxTime"] = 35.908,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145195,
 ["name"] = "Empowered Gripping Despair",
 ["occurrence"] = 6,
-["time"] = 35.8815,
-["minTime"] = 35.715,
-["maxTime"] = 35.968,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 71865,
-["spellId"] = 147296,
-["name"] = "Summon Fading Breath",
-["occurrence"] = 1,
-["time"] = 38.706,
-["minTime"] = 33.766,
-["maxTime"] = 48.858,
-["sampleCount"] = 10
+["time"] = 35.8275,
+["minTime"] = 33.813,
+["maxTime"] = 37.401,
+["sampleCount"] = 18
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145195,
 ["name"] = "Empowered Gripping Despair",
 ["occurrence"] = 7,
-["time"] = 39.128,
-["minTime"] = 38.95,
-["maxTime"] = 39.204,
-["sampleCount"] = 5
+["time"] = 39.106,
+["minTime"] = 37.051,
+["maxTime"] = 40.655,
+["sampleCount"] = 15
+},
+{
+["npcId"] = 71865,
+["spellId"] = 147296,
+["name"] = "Summon Fading Breath",
+["occurrence"] = 1,
+["time"] = 40.281,
+["minTime"] = 33.766,
+["maxTime"] = 48.858,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71865,
@@ -591,19 +621,19 @@ private.BossTimings[1623]["normal"] = function() return {
 ["name"] = "Empowered Gripping Despair",
 ["occurrence"] = 8,
 ["time"] = 42.361,
-["minTime"] = 42.2,
-["maxTime"] = 42.449,
-["sampleCount"] = 4
+["minTime"] = 40.288,
+["maxTime"] = 43.888,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 71865,
 ["spellId"] = 145037,
 ["name"] = "Empowered Whirling Corruption",
 ["occurrence"] = 1,
-["time"] = 48.1,
-["minTime"] = 48.1,
+["time"] = 47.07,
+["minTime"] = 46.04,
 ["maxTime"] = 48.1,
-["sampleCount"] = 1
+["sampleCount"] = 2
 }
 }
 }
