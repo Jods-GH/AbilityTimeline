@@ -67,11 +67,11 @@ end
 ---@param name string
 ---@param run function
 T.test = function(name, run)
-    local start = os.time()
+    local start = time()
     local success, message = xpcall(run, function(message) return tostring(message) .. "\n" .. debugstack(2) end)
     if success then
         passed = passed + 1
-        print(("AT-PASSED %s in %d s"):format(name, os.time() - start))
+        print(("AT-PASSED %s in %d s"):format(name, time() - start))
     else
         failed = failed + 1
         print("AT-FAILED " .. name .. ": " .. message)

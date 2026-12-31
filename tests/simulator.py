@@ -56,9 +56,10 @@ def docker_or_fail(*args: str, timeout: float) -> subprocess.CompletedProcess:
         raise CannotRun(f"Docker took longer than {timeout:.0f} s: {' '.join(args)[:200]}") from None
 
 
-def docker(*args: str, timeout: float | None = None, text: str | None = None) -> subprocess.CompletedProcess:
+def docker(*args: str, timeout: float | None = None, text: str | None = None,
+           stderr: int = subprocess.STDOUT) -> subprocess.CompletedProcess:
     try:
-        return subprocess.run(["docker", *args], input=text, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout,
+        return subprocess.run(["docker", *args], input=text, stdout=subprocess.PIPE, stderr=stderr, timeout=timeout,
                               encoding="utf-8", errors="replace")
     except FileNotFoundError:
         raise CannotRun("Docker isn't installed.") from None
@@ -156,6 +157,11 @@ def lua_errors(output: str) -> list[str]:
         m[len("Lua Error: "):].startswith(other) for other in messages if other != m))]
 
 
+def joined(*streams: str | bytes | None) -> str:
+    """The simulator writes to both streams at once, read as one a line can end up inside another."""
+    return "\n".join(stream.decode("utf-8", "replace") if isinstance(stream, bytes) else stream or "" for stream in streams)
+
+
 def run(name: str, lua: str, command: list[str], *, addon: Path | None, addons: list[Path] = [],
         game: Path | None = None, client: Client | None = None, timeout: float = 300) -> Result:
     folder = WORK / "sim"
@@ -178,12 +184,12 @@ def run(name: str, lua: str, command: list[str], *, addon: Path | None, addons: 
     started = time.monotonic()
     try:
         image = [CLIENT_IMAGE, *client.options] if client else [IMAGE]
-        done = docker(*args, *image, "--exec-lua", f"@/out/{file}.lua", *command, timeout=timeout)
-        output, code = done.stdout, done.returncode
+        done = docker(*args, *image, "--exec-lua", f"@/out/{file}.lua", *command, timeout=timeout,
+                      stderr=subprocess.PIPE)
+        output, code = joined(done.stderr, done.stdout), done.returncode
     except subprocess.TimeoutExpired as expired:
         docker("stop", "--time", "1", container)
-        output = expired.stdout or ""
-        output = output if isinstance(output, str) else output.decode("utf-8", "replace")
+        output = joined(expired.stderr, expired.stdout)
         code = None
     (folder / f"{file}.log").write_text(output, encoding="utf-8", newline="\n")
     result = Result(code == 0, "" if code == 0 else f"exit code {code}" if code is not None
