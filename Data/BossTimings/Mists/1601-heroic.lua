@@ -11,14 +11,14 @@ private.BossTimings[1601]["heroic"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 5,
-["captureDigest"] = "9929544be7caa712da2fa6b793d3f84324167d238d4efe723660f7f8b5d86668",
+["captureDigest"] = "ec98e176838368c363c8afd9befbf76f191206399242f15a1794e9b6fc1625ff",
 ["stages"] = {
 [1] = {
-["duration"] = 183.975,
+["duration"] = 211.43,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,330 +26,380 @@ private.BossTimings[1601]["heroic"] = function() return {
 ["spellId"] = 143385,
 ["name"] = "Electrostatic Charge",
 ["occurrence"] = 1,
-["time"] = 0.966,
-["minTime"] = 0.918,
-["maxTime"] = 0.992,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71504,
-["spellId"] = 143385,
-["name"] = "Electrostatic Charge",
-["occurrence"] = 2,
-["time"] = 17.0975,
-["minTime"] = 16.99,
-["maxTime"] = 18.598,
-["sampleCount"] = 10
+["time"] = 0.967,
+["minTime"] = 0.734,
+["maxTime"] = 1.009,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 143265,
 ["name"] = "Launch Sawblade",
 ["occurrence"] = 1,
-["time"] = 19.2855,
+["time"] = 12.48,
 ["minTime"] = 10.988,
 ["maxTime"] = 61.137,
-["sampleCount"] = 10
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71504,
+["spellId"] = 143385,
+["name"] = "Electrostatic Charge",
+["occurrence"] = 2,
+["time"] = 18.426,
+["minTime"] = 16.974,
+["maxTime"] = 18.598,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 145365,
 ["name"] = "Protective Frenzy",
 ["occurrence"] = 1,
-["time"] = 27.295,
+["time"] = 24.875,
 ["minTime"] = 19.635,
 ["maxTime"] = 37.589,
-["sampleCount"] = 10
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71504,
+["spellId"] = 143265,
+["name"] = "Launch Sawblade",
+["occurrence"] = 2,
+["time"] = 29.057,
+["minTime"] = 27.163,
+["maxTime"] = 142.021,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 143385,
 ["name"] = "Electrostatic Charge",
 ["occurrence"] = 3,
-["time"] = 33.6595,
+["time"] = 34.644,
 ["minTime"] = 33.163,
-["maxTime"] = 34.764,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71504,
-["spellId"] = 143265,
-["name"] = "Launch Sawblade",
-["occurrence"] = 2,
-["time"] = 36.92,
-["minTime"] = 27.163,
-["maxTime"] = 77.276,
-["sampleCount"] = 10
+["maxTime"] = 35.166,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 145774,
 ["name"] = "Overcharge",
 ["occurrence"] = 1,
-["time"] = 45.9655,
-["minTime"] = 45.919,
-["maxTime"] = 45.99,
-["sampleCount"] = 10
+["time"] = 45.974,
+["minTime"] = 45.727,
+["maxTime"] = 46.013,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 143385,
 ["name"] = "Electrostatic Charge",
 ["occurrence"] = 4,
-["time"] = 50.889,
+["time"] = 50.904,
 ["minTime"] = 49.346,
-["maxTime"] = 51.206,
-["sampleCount"] = 10
+["maxTime"] = 52.597,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 145365,
 ["name"] = "Protective Frenzy",
 ["occurrence"] = 2,
-["time"] = 65.99,
-["minTime"] = 54.937,
+["time"] = 66.07,
+["minTime"] = 53.106,
 ["maxTime"] = 81.015,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 143385,
 ["name"] = "Electrostatic Charge",
 ["occurrence"] = 5,
-["time"] = 67.0995,
+["time"] = 67.102,
 ["minTime"] = 65.518,
-["maxTime"] = 68.638,
-["sampleCount"] = 10
+["maxTime"] = 68.792,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 143265,
 ["name"] = "Launch Sawblade",
 ["occurrence"] = 3,
-["time"] = 77.255,
-["minTime"] = 44.804,
-["maxTime"] = 93.452,
-["sampleCount"] = 10
+["time"] = 75.761,
+["minTime"] = 43.235,
+["maxTime"] = 174.803,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 145365,
 ["name"] = "Protective Frenzy",
 ["occurrence"] = 3,
-["time"] = 77.31,
-["minTime"] = 73.107,
+["time"] = 76.741,
+["minTime"] = 66.262,
 ["maxTime"] = 116.602,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 143385,
 ["name"] = "Electrostatic Charge",
 ["occurrence"] = 6,
-["time"] = 83.2715,
+["time"] = 83.291,
 ["minTime"] = 81.715,
-["maxTime"] = 85.219,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71504,
-["spellId"] = 145774,
-["name"] = "Overcharge",
-["occurrence"] = 2,
-["time"] = 85.9715,
-["minTime"] = 85.905,
-["maxTime"] = 85.983,
-["sampleCount"] = 10
+["maxTime"] = 85.382,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 143265,
 ["name"] = "Launch Sawblade",
 ["occurrence"] = 4,
-["time"] = 93.441,
-["minTime"] = 60.954,
-["maxTime"] = 142.438,
-["sampleCount"] = 10
+["time"] = 84.787,
+["minTime"] = 59.46,
+["maxTime"] = 190.514,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 71504,
+["spellId"] = 145774,
+["name"] = "Overcharge",
+["occurrence"] = 2,
+["time"] = 85.973,
+["minTime"] = 85.743,
+["maxTime"] = 86.011,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 143385,
 ["name"] = "Electrostatic Charge",
 ["occurrence"] = 7,
-["time"] = 99.471,
+["time"] = 99.51,
 ["minTime"] = 97.914,
-["maxTime"] = 101.363,
-["sampleCount"] = 10
+["maxTime"] = 102.819,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71504,
+["spellId"] = 143265,
+["name"] = "Launch Sawblade",
+["occurrence"] = 5,
+["time"] = 109.552,
+["minTime"] = 77.177,
+["maxTime"] = 142.155,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 145365,
 ["name"] = "Protective Frenzy",
 ["occurrence"] = 4,
-["time"] = 113.3295,
-["minTime"] = 110.666,
+["time"] = 113.025,
+["minTime"] = 108.534,
 ["maxTime"] = 119.456,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 143385,
 ["name"] = "Electrostatic Charge",
 ["occurrence"] = 8,
-["time"] = 115.6805,
+["time"] = 115.702,
 ["minTime"] = 114.112,
-["maxTime"] = 117.568,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 71504,
-["spellId"] = 143265,
-["name"] = "Launch Sawblade",
-["occurrence"] = 5,
-["time"] = 116.932,
-["minTime"] = 77.177,
-["maxTime"] = 142.155,
-["sampleCount"] = 8
+["maxTime"] = 119.018,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 145365,
 ["name"] = "Protective Frenzy",
 ["occurrence"] = 5,
-["time"] = 117.928,
-["minTime"] = 116.122,
-["maxTime"] = 120.045,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 71504,
-["spellId"] = 143265,
-["name"] = "Launch Sawblade",
-["occurrence"] = 6,
-["time"] = 124.318,
-["minTime"] = 93.359,
-["maxTime"] = 158.345,
-["sampleCount"] = 7
+["time"] = 118.044,
+["minTime"] = 111.502,
+["maxTime"] = 148.972,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 145774,
 ["name"] = "Overcharge",
 ["occurrence"] = 3,
-["time"] = 125.972,
-["minTime"] = 125.897,
-["maxTime"] = 125.998,
-["sampleCount"] = 10
+["time"] = 125.976,
+["minTime"] = 125.754,
+["maxTime"] = 126.02,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71504,
+["spellId"] = 143265,
+["name"] = "Launch Sawblade",
+["occurrence"] = 6,
+["time"] = 125.9765,
+["minTime"] = 93.359,
+["maxTime"] = 174.506,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 143385,
 ["name"] = "Electrostatic Charge",
 ["occurrence"] = 9,
-["time"] = 131.864,
+["time"] = 131.888,
 ["minTime"] = 130.334,
-["maxTime"] = 134.989,
-["sampleCount"] = 10
+["maxTime"] = 135.2,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 71504,
+["spellId"] = 143265,
+["name"] = "Launch Sawblade",
+["occurrence"] = 7,
+["time"] = 142.359,
+["minTime"] = 109.546,
+["maxTime"] = 190.392,
+["sampleCount"] = 17
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 143385,
 ["name"] = "Electrostatic Charge",
 ["occurrence"] = 10,
-["time"] = 148.027,
+["time"] = 148.072,
 ["minTime"] = 146.509,
-["maxTime"] = 150.162,
-["sampleCount"] = 9
+["maxTime"] = 151.411,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 145365,
 ["name"] = "Protective Frenzy",
 ["occurrence"] = 6,
-["time"] = 149.8325,
-["minTime"] = 145.952,
-["maxTime"] = 155.569,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 71504,
-["spellId"] = 143265,
-["name"] = "Launch Sawblade",
-["occurrence"] = 7,
-["time"] = 156.691,
-["minTime"] = 109.546,
-["maxTime"] = 174.391,
-["sampleCount"] = 5
-},
-{
-["npcId"] = 71504,
-["spellId"] = 143265,
-["name"] = "Launch Sawblade",
-["occurrence"] = 9,
-["time"] = 156.929,
-["minTime"] = 156.929,
-["maxTime"] = 156.929,
-["sampleCount"] = 1
+["time"] = 149.245,
+["minTime"] = 145.45,
+["maxTime"] = 183.777,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 143265,
 ["name"] = "Launch Sawblade",
 ["occurrence"] = 8,
-["time"] = 158.622,
+["time"] = 158.401,
 ["minTime"] = 124.543,
-["maxTime"] = 172.938,
-["sampleCount"] = 3
+["maxTime"] = 206.857,
+["sampleCount"] = 13
+},
+{
+["npcId"] = 71504,
+["spellId"] = 143265,
+["name"] = "Launch Sawblade",
+["occurrence"] = 9,
+["time"] = 158.77,
+["minTime"] = 142.062,
+["maxTime"] = 190.875,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 143385,
 ["name"] = "Electrostatic Charge",
 ["occurrence"] = 11,
-["time"] = 163.5475,
+["time"] = 164.247,
 ["minTime"] = 162.671,
-["maxTime"] = 166.315,
-["sampleCount"] = 6
+["maxTime"] = 169.693,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 145774,
 ["name"] = "Overcharge",
 ["occurrence"] = 4,
-["time"] = 165.967,
-["minTime"] = 165.924,
-["maxTime"] = 165.998,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 71504,
-["spellId"] = 143265,
-["name"] = "Launch Sawblade",
-["occurrence"] = 10,
-["time"] = 173.101,
-["minTime"] = 173.101,
-["maxTime"] = 173.101,
-["sampleCount"] = 1
+["time"] = 165.98,
+["minTime"] = 165.736,
+["maxTime"] = 166.009,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 145365,
 ["name"] = "Protective Frenzy",
 ["occurrence"] = 7,
-["time"] = 175.71,
-["minTime"] = 170.79,
-["maxTime"] = 177.613,
-["sampleCount"] = 3
+["time"] = 176.626,
+["minTime"] = 168.401,
+["maxTime"] = 187.01,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 71504,
 ["spellId"] = 143385,
 ["name"] = "Electrostatic Charge",
 ["occurrence"] = 12,
-["time"] = 180.474,
-["minTime"] = 178.995,
-["maxTime"] = 180.826,
+["time"] = 180.521,
+["minTime"] = 178.979,
+["maxTime"] = 187.109,
+["sampleCount"] = 18
+},
+{
+["npcId"] = 71504,
+["spellId"] = 143265,
+["name"] = "Launch Sawblade",
+["occurrence"] = 10,
+["time"] = 181.7695,
+["minTime"] = 158.732,
+["maxTime"] = 190.803,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 71504,
+["spellId"] = 143265,
+["name"] = "Launch Sawblade",
+["occurrence"] = 11,
+["time"] = 182.598,
+["minTime"] = 174.531,
+["maxTime"] = 190.665,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 71504,
+["spellId"] = 145365,
+["name"] = "Protective Frenzy",
+["occurrence"] = 8,
+["time"] = 187.687,
+["minTime"] = 182.955,
+["maxTime"] = 189.662,
 ["sampleCount"] = 3
+},
+{
+["npcId"] = 71504,
+["spellId"] = 143265,
+["name"] = "Launch Sawblade",
+["occurrence"] = 12,
+["time"] = 190.771,
+["minTime"] = 190.771,
+["maxTime"] = 190.771,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 71504,
+["spellId"] = 143385,
+["name"] = "Electrostatic Charge",
+["occurrence"] = 13,
+["time"] = 196.6125,
+["minTime"] = 195.311,
+["maxTime"] = 198.471,
+["sampleCount"] = 8
+},
+{
+["npcId"] = 71504,
+["spellId"] = 145774,
+["name"] = "Overcharge",
+["occurrence"] = 5,
+["time"] = 205.8615,
+["minTime"] = 205.758,
+["maxTime"] = 205.965,
+["sampleCount"] = 2
 }
 }
 }

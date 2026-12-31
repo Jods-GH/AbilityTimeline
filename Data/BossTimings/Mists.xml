@@ -1,6 +1,8 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
   <Script file="Mists\1407-heroic.lua"/>
   <Script file="Mists\1407-normal.lua"/>
+  <Script file="Mists\1409-heroic.lua"/>
+  <Script file="Mists\1409-normal.lua"/>
   <Script file="Mists\1463-heroic.lua"/>
   <Script file="Mists\1463-normal.lua"/>
   <Script file="Mists\1498-heroic.lua"/>
@@ -12,6 +14,10 @@
   <Script file="Mists\1501-normal.lua"/>
   <Script file="Mists\1504-heroic.lua"/>
   <Script file="Mists\1504-normal.lua"/>
+  <Script file="Mists\1505-heroic.lua"/>
+  <Script file="Mists\1505-normal.lua"/>
+  <Script file="Mists\1506-heroic.lua"/>
+  <Script file="Mists\1506-normal.lua"/>
   <Script file="Mists\1507-heroic.lua"/>
   <Script file="Mists\1507-normal.lua"/>
   <Script file="Mists\1559-heroic.lua"/>

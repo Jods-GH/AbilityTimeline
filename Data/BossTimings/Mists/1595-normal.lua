@@ -11,14 +11,14 @@ private.BossTimings[1595]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 5,
-["captureDigest"] = "0731aed5bcbe3f983bbdd2909dcc93590b4a0a646092eb3898cc1e489d5c39c5",
+["captureDigest"] = "dcd034be6e297af46447eae1f6630c40b517820213692f7f66ec91072121836b",
 ["stages"] = {
 [1] = {
-["duration"] = 125.416,
+["duration"] = 130.117,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,90 +26,90 @@ private.BossTimings[1595]["normal"] = function() return {
 ["spellId"] = 142851,
 ["name"] = "Seismic Slam",
 ["occurrence"] = 1,
-["time"] = 5.002,
+["time"] = 5.004,
 ["minTime"] = 4.91,
-["maxTime"] = 5.026,
-["sampleCount"] = 10
+["maxTime"] = 5.05,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71454,
 ["spellId"] = 142826,
 ["name"] = "Arcing Smash",
 ["occurrence"] = 1,
-["time"] = 11.957,
-["minTime"] = 11.605,
-["maxTime"] = 12.651,
-["sampleCount"] = 10
+["time"] = 12.045,
+["minTime"] = 11.507,
+["maxTime"] = 12.992,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71454,
 ["spellId"] = 143805,
 ["name"] = "Arcing Smash",
 ["occurrence"] = 1,
-["time"] = 11.96,
-["minTime"] = 11.605,
-["maxTime"] = 12.652,
-["sampleCount"] = 10
+["time"] = 12.045,
+["minTime"] = 11.508,
+["maxTime"] = 12.993,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71454,
 ["spellId"] = 142851,
 ["name"] = "Seismic Slam",
 ["occurrence"] = 2,
-["time"] = 24.996,
+["time"] = 24.995,
 ["minTime"] = 24.9,
-["maxTime"] = 25.02,
-["sampleCount"] = 10
+["maxTime"] = 25.024,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71454,
 ["spellId"] = 142826,
 ["name"] = "Arcing Smash",
 ["occurrence"] = 2,
-["time"] = 31.7295,
+["time"] = 31.791,
 ["minTime"] = 31.044,
-["maxTime"] = 32.618,
-["sampleCount"] = 10
+["maxTime"] = 32.768,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71454,
 ["spellId"] = 143805,
 ["name"] = "Arcing Smash",
 ["occurrence"] = 2,
-["time"] = 31.7305,
+["time"] = 31.792,
 ["minTime"] = 31.045,
-["maxTime"] = 32.619,
-["sampleCount"] = 10
+["maxTime"] = 32.769,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71454,
 ["spellId"] = 142851,
 ["name"] = "Seismic Slam",
 ["occurrence"] = 3,
-["time"] = 44.9855,
+["time"] = 44.99,
 ["minTime"] = 44.877,
-["maxTime"] = 45.017,
-["sampleCount"] = 10
+["maxTime"] = 45.02,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71454,
 ["spellId"] = 142826,
 ["name"] = "Arcing Smash",
 ["occurrence"] = 3,
-["time"] = 52.137,
+["time"] = 52.109,
 ["minTime"] = 51.01,
 ["maxTime"] = 53.012,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71454,
 ["spellId"] = 143805,
 ["name"] = "Arcing Smash",
 ["occurrence"] = 3,
-["time"] = 52.138,
+["time"] = 52.11,
 ["minTime"] = 51.011,
 ["maxTime"] = 53.013,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71454,
@@ -119,97 +119,97 @@ private.BossTimings[1595]["normal"] = function() return {
 ["time"] = 69.502,
 ["minTime"] = 69.412,
 ["maxTime"] = 69.553,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71454,
 ["spellId"] = 142851,
 ["name"] = "Seismic Slam",
 ["occurrence"] = 4,
-["time"] = 74.98,
+["time"] = 74.985,
 ["minTime"] = 74.909,
-["maxTime"] = 75.02,
-["sampleCount"] = 10
+["maxTime"] = 75.022,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71454,
 ["spellId"] = 142826,
 ["name"] = "Arcing Smash",
 ["occurrence"] = 4,
-["time"] = 82.0615,
-["minTime"] = 81.358,
+["time"] = 81.984,
+["minTime"] = 81.175,
 ["maxTime"] = 82.87,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71454,
 ["spellId"] = 143805,
 ["name"] = "Arcing Smash",
 ["occurrence"] = 4,
-["time"] = 82.062,
-["minTime"] = 81.359,
+["time"] = 81.985,
+["minTime"] = 81.175,
 ["maxTime"] = 82.871,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71454,
 ["spellId"] = 142851,
 ["name"] = "Seismic Slam",
 ["occurrence"] = 5,
-["time"] = 94.991,
+["time"] = 94.99,
 ["minTime"] = 94.915,
-["maxTime"] = 95.018,
-["sampleCount"] = 10
+["maxTime"] = 95.021,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71454,
 ["spellId"] = 142826,
 ["name"] = "Arcing Smash",
 ["occurrence"] = 5,
-["time"] = 101.9875,
-["minTime"] = 101.045,
+["time"] = 102.014,
+["minTime"] = 101.014,
 ["maxTime"] = 102.81,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71454,
 ["spellId"] = 143805,
 ["name"] = "Arcing Smash",
 ["occurrence"] = 5,
-["time"] = 101.9885,
-["minTime"] = 101.047,
+["time"] = 102.014,
+["minTime"] = 101.015,
 ["maxTime"] = 102.811,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 71454,
 ["spellId"] = 142851,
 ["name"] = "Seismic Slam",
 ["occurrence"] = 6,
-["time"] = 114.984,
+["time"] = 114.992,
 ["minTime"] = 114.933,
-["maxTime"] = 115.013,
-["sampleCount"] = 9
+["maxTime"] = 115.039,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 71454,
 ["spellId"] = 142826,
 ["name"] = "Arcing Smash",
 ["occurrence"] = 6,
-["time"] = 122.012,
-["minTime"] = 121.537,
-["maxTime"] = 122.736,
-["sampleCount"] = 6
+["time"] = 121.869,
+["minTime"] = 121.032,
+["maxTime"] = 122.777,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 71454,
 ["spellId"] = 143805,
 ["name"] = "Arcing Smash",
 ["occurrence"] = 6,
-["time"] = 122.013,
-["minTime"] = 121.539,
-["maxTime"] = 122.737,
-["sampleCount"] = 6
+["time"] = 121.87,
+["minTime"] = 121.032,
+["maxTime"] = 122.777,
+["sampleCount"] = 21
 }
 }
 }
