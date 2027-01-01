@@ -11,14 +11,14 @@ private.BossTimings[1118]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 5,
-["captureDigest"] = "bcc472c889db50e71a08903a1e228e0ed78d249b68a905f63cd4fb6020c98d84",
+["captureDigest"] = "afba4e8e2c599aef54be17a295f375cd8406a83b148dffa79f81b9be0feebf2c",
 ["stages"] = {
 [1] = {
-["duration"] = 143.769,
+["duration"] = 147.994,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,40 +26,40 @@ private.BossTimings[1118]["normal"] = function() return {
 ["spellId"] = 28280,
 ["name"] = "Bombard Slime",
 ["occurrence"] = 1,
-["time"] = 100.534,
-["minTime"] = 30.394,
+["time"] = 77.1255,
+["minTime"] = 20.633,
 ["maxTime"] = 128.535,
-["sampleCount"] = 5
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 15931,
 ["spellId"] = 28280,
 ["name"] = "Bombard Slime",
 ["occurrence"] = 2,
-["time"] = 101.719,
-["minTime"] = 31.627,
+["time"] = 78.3165,
+["minTime"] = 21.881,
 ["maxTime"] = 129.753,
-["sampleCount"] = 5
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 15931,
 ["spellId"] = 28280,
 ["name"] = "Bombard Slime",
 ["occurrence"] = 3,
-["time"] = 102.95,
-["minTime"] = 32.824,
+["time"] = 79.5915,
+["minTime"] = 23.064,
 ["maxTime"] = 130.975,
-["sampleCount"] = 5
+["sampleCount"] = 12
 },
 {
 ["npcId"] = 16028,
 ["spellId"] = 28131,
 ["name"] = "Frenzy",
 ["occurrence"] = 1,
-["time"] = 134.6385,
+["time"] = 137.419,
 ["minTime"] = 126.651,
-["maxTime"] = 137.17,
-["sampleCount"] = 10
+["maxTime"] = 140.312,
+["sampleCount"] = 25
 }
 }
 }

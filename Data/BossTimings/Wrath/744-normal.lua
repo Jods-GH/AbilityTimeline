@@ -11,14 +11,14 @@ private.BossTimings[744]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 9,
-["captureDigest"] = "4b06651e90199c57d89b35863f894bb474fe22acc0776d6388f48168cb4ed428",
+["captureDigest"] = "d9980c30bfe8f5fc867f8b1735ca56a9a99f64debd68f9f8b09a51a7cca35946",
 ["stages"] = {
 [1] = {
-["duration"] = 61.273,
+["duration"] = 63.4,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,350 +26,280 @@ private.BossTimings[744]["normal"] = function() return {
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
 ["occurrence"] = 1,
-["time"] = 0.1465,
-["minTime"] = 0.003,
+["time"] = 0.006,
+["minTime"] = 0.001,
 ["maxTime"] = 2.044,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62374,
 ["name"] = "Pursued",
 ["occurrence"] = 1,
-["time"] = 0.595,
+["time"] = 3.187,
 ["minTime"] = 0.025,
-["maxTime"] = 22.814,
-["sampleCount"] = 10
+["maxTime"] = 26.199,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
 ["occurrence"] = 2,
-["time"] = 0.7125,
+["time"] = 4.776,
 ["minTime"] = 0.091,
-["maxTime"] = 3.661,
-["sampleCount"] = 10
+["maxTime"] = 4.97,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
 ["occurrence"] = 3,
-["time"] = 0.822,
+["time"] = 6.18,
 ["minTime"] = 0.11,
-["maxTime"] = 5.286,
-["sampleCount"] = 10
+["maxTime"] = 6.479,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
 ["occurrence"] = 4,
-["time"] = 0.8855,
+["time"] = 7.804,
 ["minTime"] = 0.136,
-["maxTime"] = 6.897,
-["sampleCount"] = 10
+["maxTime"] = 8.107,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
 ["occurrence"] = 5,
-["time"] = 1.0225,
+["time"] = 9.433,
 ["minTime"] = 0.163,
-["maxTime"] = 8.52,
-["sampleCount"] = 10
+["maxTime"] = 9.742,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
 ["occurrence"] = 6,
-["time"] = 1.5425,
+["time"] = 11.052,
 ["minTime"] = 0.222,
-["maxTime"] = 10.132,
-["sampleCount"] = 10
+["maxTime"] = 11.364,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
 ["occurrence"] = 7,
-["time"] = 1.6835,
+["time"] = 12.933,
 ["minTime"] = 0.303,
 ["maxTime"] = 13.374,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
 ["occurrence"] = 8,
-["time"] = 2.702,
+["time"] = 15.952,
 ["minTime"] = 0.932,
-["maxTime"] = 14.99,
-["sampleCount"] = 10
+["maxTime"] = 16.241,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
 ["occurrence"] = 9,
-["time"] = 3.802,
+["time"] = 17.567,
 ["minTime"] = 0.963,
-["maxTime"] = 16.605,
-["sampleCount"] = 10
+["maxTime"] = 17.868,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
 ["occurrence"] = 10,
-["time"] = 5.3965,
+["time"] = 19.386,
 ["minTime"] = 0.978,
 ["maxTime"] = 19.825,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
 ["occurrence"] = 11,
-["time"] = 7.033,
+["time"] = 21.02,
 ["minTime"] = 1.046,
 ["maxTime"] = 42.29,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
 ["occurrence"] = 12,
-["time"] = 8.6505,
+["time"] = 22.664,
 ["minTime"] = 1.087,
 ["maxTime"] = 43.906,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62400,
-["name"] = "Missile Barrage",
-["occurrence"] = 13,
-["time"] = 10.799,
-["minTime"] = 1.125,
-["maxTime"] = 45.523,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62400,
-["name"] = "Missile Barrage",
-["occurrence"] = 14,
-["time"] = 13.5195,
-["minTime"] = 1.203,
-["maxTime"] = 47.142,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62400,
-["name"] = "Missile Barrage",
-["occurrence"] = 15,
-["time"] = 15.1505,
-["minTime"] = 1.247,
-["maxTime"] = 52.399,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62396,
-["name"] = "Flame Vents",
-["occurrence"] = 1,
-["time"] = 16.418,
-["minTime"] = 1.283,
-["maxTime"] = 22.464,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62400,
-["name"] = "Missile Barrage",
-["occurrence"] = 16,
-["time"] = 18.5765,
-["minTime"] = 1.283,
-["maxTime"] = 54.017,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62475,
 ["name"] = "Systems Shutdown",
 ["occurrence"] = 1,
-["time"] = 19.961,
+["time"] = 22.9445,
 ["minTime"] = 19.961,
-["maxTime"] = 19.961,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62374,
-["name"] = "Pursued",
-["occurrence"] = 2,
-["time"] = 20.0165,
-["minTime"] = 2.091,
-["maxTime"] = 53.55,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62400,
-["name"] = "Missile Barrage",
-["occurrence"] = 17,
-["time"] = 21.292,
-["minTime"] = 2.092,
-["maxTime"] = 32.753,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62376,
-["name"] = "Battering Ram",
-["occurrence"] = 1,
-["time"] = 21.665,
-["minTime"] = 12.361,
-["maxTime"] = 55.556,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62376,
-["name"] = "Battering Ram",
-["occurrence"] = 2,
-["time"] = 22.815,
-["minTime"] = 14.856,
-["maxTime"] = 33.173,
-["sampleCount"] = 5
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62400,
-["name"] = "Missile Barrage",
-["occurrence"] = 18,
-["time"] = 23.938,
-["minTime"] = 2.445,
-["maxTime"] = 36.011,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62400,
-["name"] = "Missile Barrage",
-["occurrence"] = 19,
-["time"] = 25.553,
-["minTime"] = 5.497,
-["maxTime"] = 37.61,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62400,
-["name"] = "Missile Barrage",
-["occurrence"] = 20,
-["time"] = 27.169,
-["minTime"] = 7.111,
-["maxTime"] = 41.833,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62400,
-["name"] = "Missile Barrage",
-["occurrence"] = 21,
-["time"] = 29.366,
-["minTime"] = 8.721,
-["maxTime"] = 43.447,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62400,
-["name"] = "Missile Barrage",
-["occurrence"] = 22,
-["time"] = 30.974,
-["minTime"] = 10.352,
-["maxTime"] = 45.063,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62376,
-["name"] = "Battering Ram",
-["occurrence"] = 3,
-["time"] = 31.531,
-["minTime"] = 26.941,
-["maxTime"] = 35.29,
-["sampleCount"] = 4
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62396,
-["name"] = "Flame Vents",
-["occurrence"] = 2,
-["time"] = 32.945,
-["minTime"] = 13.571,
-["maxTime"] = 42.29,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62400,
-["name"] = "Missile Barrage",
-["occurrence"] = 23,
-["time"] = 33.638,
-["minTime"] = 16.794,
-["maxTime"] = 46.695,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62376,
-["name"] = "Battering Ram",
-["occurrence"] = 4,
-["time"] = 35.709,
-["minTime"] = 31.355,
-["maxTime"] = 37.212,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62400,
-["name"] = "Missile Barrage",
-["occurrence"] = 24,
-["time"] = 35.819,
-["minTime"] = 20.042,
-["maxTime"] = 50.934,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62376,
-["name"] = "Battering Ram",
-["occurrence"] = 5,
-["time"] = 36.5325,
-["minTime"] = 33.345,
-["maxTime"] = 39.72,
+["maxTime"] = 25.928,
 ["sampleCount"] = 2
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
-["occurrence"] = 25,
-["time"] = 38.167,
-["minTime"] = 21.652,
-["maxTime"] = 52.54,
-["sampleCount"] = 9
+["occurrence"] = 13,
+["time"] = 24.286,
+["minTime"] = 1.125,
+["maxTime"] = 45.523,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62400,
+["name"] = "Missile Barrage",
+["occurrence"] = 14,
+["time"] = 27.567,
+["minTime"] = 1.203,
+["maxTime"] = 50.252,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62400,
+["name"] = "Missile Barrage",
+["occurrence"] = 15,
+["time"] = 29.191,
+["minTime"] = 1.247,
+["maxTime"] = 52.399,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62396,
+["name"] = "Flame Vents",
+["occurrence"] = 1,
+["time"] = 30.555,
+["minTime"] = 1.283,
+["maxTime"] = 50.251,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62400,
+["name"] = "Missile Barrage",
+["occurrence"] = 16,
+["time"] = 30.821,
+["minTime"] = 1.283,
+["maxTime"] = 54.017,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62376,
+["name"] = "Battering Ram",
+["occurrence"] = 2,
+["time"] = 33.173,
+["minTime"] = 14.856,
+["maxTime"] = 61.823,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62400,
+["name"] = "Missile Barrage",
+["occurrence"] = 17,
+["time"] = 33.9645,
+["minTime"] = 2.092,
+["maxTime"] = 55.104,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62374,
+["name"] = "Pursued",
+["occurrence"] = 2,
+["time"] = 34.083,
+["minTime"] = 2.091,
+["maxTime"] = 57.404,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62376,
+["name"] = "Battering Ram",
+["occurrence"] = 3,
+["time"] = 35.29,
+["minTime"] = 26.941,
+["maxTime"] = 58.13,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62400,
+["name"] = "Missile Barrage",
+["occurrence"] = 18,
+["time"] = 35.706,
+["minTime"] = 2.445,
+["maxTime"] = 56.722,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62376,
+["name"] = "Battering Ram",
+["occurrence"] = 1,
+["time"] = 36.067,
+["minTime"] = 12.361,
+["maxTime"] = 62.578,
+["sampleCount"] = 22
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62376,
+["name"] = "Battering Ram",
+["occurrence"] = 4,
+["time"] = 37.212,
+["minTime"] = 31.355,
+["maxTime"] = 60.14,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62400,
+["name"] = "Missile Barrage",
+["occurrence"] = 19,
+["time"] = 38.809,
+["minTime"] = 5.497,
+["maxTime"] = 59.992,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62400,
+["name"] = "Missile Barrage",
+["occurrence"] = 20,
+["time"] = 40.538,
+["minTime"] = 7.111,
+["maxTime"] = 61.594,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 33113,
@@ -385,51 +315,51 @@ private.BossTimings[744]["normal"] = function() return {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
-["occurrence"] = 26,
-["time"] = 41.4,
-["minTime"] = 23.256,
-["maxTime"] = 54.153,
-["sampleCount"] = 9
+["occurrence"] = 21,
+["time"] = 42.1765,
+["minTime"] = 8.721,
+["maxTime"] = 63.214,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
-["occurrence"] = 27,
-["time"] = 44.642,
-["minTime"] = 24.869,
-["maxTime"] = 57.388,
-["sampleCount"] = 9
+["occurrence"] = 22,
+["time"] = 43.795,
+["minTime"] = 10.352,
+["maxTime"] = 47.056,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
-["occurrence"] = 28,
-["time"] = 46.217,
-["minTime"] = 28.117,
-["maxTime"] = 59.01,
-["sampleCount"] = 9
+["occurrence"] = 23,
+["time"] = 45.406,
+["minTime"] = 16.794,
+["maxTime"] = 50.299,
+["sampleCount"] = 23
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62396,
+["name"] = "Flame Vents",
+["occurrence"] = 2,
+["time"] = 46.6855,
+["minTime"] = 13.571,
+["maxTime"] = 51.899,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
-["occurrence"] = 29,
-["time"] = 47.85,
-["minTime"] = 31.741,
-["maxTime"] = 60.626,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 33113,
-["spellId"] = 62400,
-["name"] = "Missile Barrage",
-["occurrence"] = 30,
-["time"] = 47.853,
-["minTime"] = 33.358,
-["maxTime"] = 52.741,
-["sampleCount"] = 6
+["occurrence"] = 24,
+["time"] = 47.069,
+["minTime"] = 20.042,
+["maxTime"] = 51.913,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 33113,
@@ -445,21 +375,41 @@ private.BossTimings[744]["normal"] = function() return {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
-["occurrence"] = 31,
-["time"] = 49.206,
-["minTime"] = 34.969,
-["maxTime"] = 53.672,
-["sampleCount"] = 6
+["occurrence"] = 25,
+["time"] = 50.253,
+["minTime"] = 21.652,
+["maxTime"] = 53.529,
+["sampleCount"] = 23
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62376,
+["name"] = "Battering Ram",
+["occurrence"] = 5,
+["time"] = 50.4985,
+["minTime"] = 33.345,
+["maxTime"] = 62.14,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 33113,
 ["spellId"] = 62396,
 ["name"] = "Flame Vents",
 ["occurrence"] = 3,
-["time"] = 49.656,
+["time"] = 50.726,
 ["minTime"] = 34.968,
 ["maxTime"] = 57.996,
-["sampleCount"] = 8
+["sampleCount"] = 9
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62400,
+["name"] = "Missile Barrage",
+["occurrence"] = 26,
+["time"] = 51.9,
+["minTime"] = 23.256,
+["maxTime"] = 55.143,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 33113,
@@ -470,6 +420,16 @@ private.BossTimings[744]["normal"] = function() return {
 ["minTime"] = 52.34,
 ["maxTime"] = 52.653,
 ["sampleCount"] = 2
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62400,
+["name"] = "Missile Barrage",
+["occurrence"] = 31,
+["time"] = 52.711,
+["minTime"] = 34.969,
+["maxTime"] = 61.608,
+["sampleCount"] = 9
 },
 {
 ["npcId"] = 33113,
@@ -495,6 +455,16 @@ private.BossTimings[744]["normal"] = function() return {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
+["occurrence"] = 27,
+["time"] = 53.551,
+["minTime"] = 24.869,
+["maxTime"] = 57.388,
+["sampleCount"] = 23
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62400,
+["name"] = "Missile Barrage",
 ["occurrence"] = 34,
 ["time"] = 54.107,
 ["minTime"] = 53.957,
@@ -515,11 +485,31 @@ private.BossTimings[744]["normal"] = function() return {
 ["npcId"] = 33113,
 ["spellId"] = 62400,
 ["name"] = "Missile Barrage",
+["occurrence"] = 28,
+["time"] = 55.18,
+["minTime"] = 28.117,
+["maxTime"] = 61.663,
+["sampleCount"] = 23
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62400,
+["name"] = "Missile Barrage",
 ["occurrence"] = 35,
 ["time"] = 56.5385,
 ["minTime"] = 55.884,
 ["maxTime"] = 57.193,
 ["sampleCount"] = 2
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62400,
+["name"] = "Missile Barrage",
+["occurrence"] = 29,
+["time"] = 56.792,
+["minTime"] = 31.741,
+["maxTime"] = 62.146,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 33113,
@@ -530,6 +520,16 @@ private.BossTimings[744]["normal"] = function() return {
 ["minTime"] = 57.097,
 ["maxTime"] = 57.097,
 ["sampleCount"] = 1
+},
+{
+["npcId"] = 33113,
+["spellId"] = 62400,
+["name"] = "Missile Barrage",
+["occurrence"] = 30,
+["time"] = 58.111,
+["minTime"] = 33.358,
+["maxTime"] = 62.058,
+["sampleCount"] = 14
 }
 }
 }
