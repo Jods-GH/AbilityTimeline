@@ -11,14 +11,14 @@ private.BossTimings[751]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 9,
-["captureDigest"] = "1fbac79270602a1b3f5518f017710b4e80984f259f5b5062f1f9f9ce4805eda2",
+["captureDigest"] = "2b5cd4f2a0fd7069f2a66ec4df7737e8fd05caabacf761c17ab60313ce975254",
 ["stages"] = {
 [1] = {
-["duration"] = 47.89,
+["duration"] = 51.833,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,10 +26,10 @@ private.BossTimings[751]["normal"] = function() return {
 ["spellId"] = 62038,
 ["name"] = "Biting Cold",
 ["occurrence"] = 1,
-["time"] = 0.026,
+["time"] = 0.027,
 ["minTime"] = 0.002,
-["maxTime"] = 0.037,
-["sampleCount"] = 8
+["maxTime"] = 0.079,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 32845,
@@ -43,33 +43,43 @@ private.BossTimings[751]["normal"] = function() return {
 },
 {
 ["npcId"] = 32845,
-["spellId"] = 63512,
-["name"] = "Frozen Blows",
-["occurrence"] = 1,
-["time"] = 20.738,
-["minTime"] = 20.738,
-["maxTime"] = 20.738,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 32845,
 ["spellId"] = 62469,
 ["name"] = "Freeze",
 ["occurrence"] = 1,
-["time"] = 22.565,
-["minTime"] = 12.7,
-["maxTime"] = 28.816,
-["sampleCount"] = 10
+["time"] = 21.356,
+["minTime"] = 11.531,
+["maxTime"] = 37.61,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32845,
 ["spellId"] = 62469,
 ["name"] = "Freeze",
 ["occurrence"] = 2,
-["time"] = 34.7675,
+["time"] = 37.324,
 ["minTime"] = 19.078,
-["maxTime"] = 43.36,
-["sampleCount"] = 6
+["maxTime"] = 47.235,
+["sampleCount"] = 19
+},
+{
+["npcId"] = 32845,
+["spellId"] = 63512,
+["name"] = "Frozen Blows",
+["occurrence"] = 1,
+["time"] = 43.459,
+["minTime"] = 20.738,
+["maxTime"] = 45.637,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 32845,
+["spellId"] = 62469,
+["name"] = "Freeze",
+["occurrence"] = 3,
+["time"] = 43.861,
+["minTime"] = 43.861,
+["maxTime"] = 43.861,
+["sampleCount"] = 1
 }
 }
 }
