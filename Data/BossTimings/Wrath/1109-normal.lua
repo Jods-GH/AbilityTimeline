@@ -11,14 +11,14 @@ private.BossTimings[1109]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 5,
-["captureDigest"] = "c507947408fb9381f72e86168a8b6f84f7a63f8a3fc832a89ebbe5ea7c77122d",
+["captureDigest"] = "6ae439b655bca411171e7a1201a232b18cc9456f4c4257dadc20b6dad1261281",
 ["stages"] = {
 [1] = {
-["duration"] = 292.571,
+["duration"] = 294.193,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,110 +26,120 @@ private.BossTimings[1109]["normal"] = function() return {
 ["spellId"] = 28679,
 ["name"] = "Harvest Soul",
 ["occurrence"] = 1,
-["time"] = 271.834,
-["minTime"] = 271.295,
+["time"] = 271.714,
+["minTime"] = 271.219,
 ["maxTime"] = 272.286,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 16060,
 ["spellId"] = 56405,
 ["name"] = "Shadow Bolt",
 ["occurrence"] = 1,
-["time"] = 273.2085,
-["minTime"] = 272.359,
+["time"] = 272.847,
+["minTime"] = 272.236,
 ["maxTime"] = 275.008,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 16060,
 ["spellId"] = 56405,
 ["name"] = "Shadow Bolt",
 ["occurrence"] = 2,
-["time"] = 275.2485,
+["time"] = 274.971,
 ["minTime"] = 274.123,
 ["maxTime"] = 277.439,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 16060,
 ["spellId"] = 56405,
 ["name"] = "Shadow Bolt",
 ["occurrence"] = 3,
-["time"] = 277.6655,
+["time"] = 277.411,
 ["minTime"] = 276.153,
 ["maxTime"] = 279.856,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 16060,
 ["spellId"] = 56405,
 ["name"] = "Shadow Bolt",
 ["occurrence"] = 4,
-["time"] = 280.077,
-["minTime"] = 278.568,
+["time"] = 279.848,
+["minTime"] = 278.332,
 ["maxTime"] = 281.477,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 16060,
 ["spellId"] = 56405,
 ["name"] = "Shadow Bolt",
 ["occurrence"] = 5,
-["time"] = 282.189,
-["minTime"] = 281.02,
+["time"] = 282.181,
+["minTime"] = 280.759,
 ["maxTime"] = 283.501,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 16060,
 ["spellId"] = 56405,
 ["name"] = "Shadow Bolt",
 ["occurrence"] = 6,
-["time"] = 284.606,
-["minTime"] = 283.437,
+["time"] = 284.571,
+["minTime"] = 283.191,
 ["maxTime"] = 285.945,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 16060,
 ["spellId"] = 56405,
 ["name"] = "Shadow Bolt",
 ["occurrence"] = 7,
-["time"] = 287.0345,
-["minTime"] = 285.874,
+["time"] = 286.993,
+["minTime"] = 285.625,
 ["maxTime"] = 288.349,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 16060,
 ["spellId"] = 56405,
 ["name"] = "Shadow Bolt",
 ["occurrence"] = 8,
-["time"] = 289.439,
-["minTime"] = 288.319,
+["time"] = 289.387,
+["minTime"] = 288.045,
 ["maxTime"] = 290.797,
-["sampleCount"] = 9
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 16060,
 ["spellId"] = 56405,
 ["name"] = "Shadow Bolt",
 ["occurrence"] = 9,
-["time"] = 291.2695,
-["minTime"] = 290.735,
-["maxTime"] = 291.943,
-["sampleCount"] = 4
+["time"] = 291.656,
+["minTime"] = 290.48,
+["maxTime"] = 292.625,
+["sampleCount"] = 19
 },
 {
 ["npcId"] = 16060,
 ["spellId"] = 28679,
 ["name"] = "Harvest Soul",
 ["occurrence"] = 2,
-["time"] = 292.155,
-["minTime"] = 291.883,
-["maxTime"] = 292.238,
-["sampleCount"] = 3
+["time"] = 292.191,
+["minTime"] = 291.601,
+["maxTime"] = 292.821,
+["sampleCount"] = 17
+},
+{
+["npcId"] = 16060,
+["spellId"] = 56405,
+["name"] = "Shadow Bolt",
+["occurrence"] = 10,
+["time"] = 294.064,
+["minTime"] = 294.064,
+["maxTime"] = 294.064,
+["sampleCount"] = 1
 }
 }
 }

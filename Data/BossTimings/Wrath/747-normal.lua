@@ -11,14 +11,14 @@ private.BossTimings[747]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 9,
-["captureDigest"] = "7b83e72ddcc554290a0e5d0f48f91130ff86d14786c5fcc70c529d69ffa308de",
+["captureDigest"] = "1be810efd7eb9feaf34c3caf3ceda14f05df8e50689ac1ca7298de97c8543133",
 ["stages"] = {
 [1] = {
-["duration"] = 122.233,
+["duration"] = 128.074,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,30 +26,30 @@ private.BossTimings[747]["normal"] = function() return {
 ["spellId"] = 64193,
 ["name"] = "Heartbreak",
 ["occurrence"] = 1,
-["time"] = 30.0215,
+["time"] = 31.083,
 ["minTime"] = 27.321,
-["maxTime"] = 32.063,
-["sampleCount"] = 10
+["maxTime"] = 33.205,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33293,
 ["spellId"] = 62776,
 ["name"] = "Tympanic Tantrum",
 ["occurrence"] = 1,
-["time"] = 38.9645,
-["minTime"] = 34.076,
+["time"] = 38.912,
+["minTime"] = 34.151,
 ["maxTime"] = 45.325,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33293,
 ["spellId"] = 62776,
 ["name"] = "Tympanic Tantrum",
 ["occurrence"] = 2,
-["time"] = 109.299,
-["minTime"] = 100.42,
-["maxTime"] = 116.542,
-["sampleCount"] = 8
+["time"] = 107.8105,
+["minTime"] = 101.983,
+["maxTime"] = 126.477,
+["sampleCount"] = 22
 }
 }
 }

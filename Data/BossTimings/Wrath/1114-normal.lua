@@ -11,14 +11,14 @@ private.BossTimings[1114]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 5,
-["captureDigest"] = "6745eec6eeedccd61b445adced9c0ebc20ff8f7907708eee8150b8a14e5b092d",
+["captureDigest"] = "c9b45279dcb1329f1772256d0ad38dfed5177f0c258ecf406280850ab7b5df07",
 ["stages"] = {
 [1] = {
-["duration"] = 175.522,
+["duration"] = 183.709,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,189 +26,229 @@ private.BossTimings[1114]["normal"] = function() return {
 ["spellId"] = 27810,
 ["name"] = "Shadow Fissure",
 ["occurrence"] = 1,
-["time"] = 10.9495,
-["minTime"] = 10.344,
-["maxTime"] = 24.702,
-["sampleCount"] = 10
+["time"] = 10.978,
+["minTime"] = 10.337,
+["maxTime"] = 28.297,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 55802,
 ["name"] = "Frostbolt",
-["occurrence"] = 3,
-["time"] = 17.784,
-["minTime"] = 17.784,
-["maxTime"] = 17.784,
-["sampleCount"] = 1
+["occurrence"] = 1,
+["time"] = 21.856,
+["minTime"] = 7.449,
+["maxTime"] = 141.487,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 27819,
 ["name"] = "Detonate Mana",
 ["occurrence"] = 1,
-["time"] = 22.4065,
+["time"] = 22.591,
 ["minTime"] = 19.466,
-["maxTime"] = 38.004,
-["sampleCount"] = 10
+["maxTime"] = 62.687,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 27810,
 ["name"] = "Shadow Fissure",
 ["occurrence"] = 2,
-["time"] = 24.857,
-["minTime"] = 21.31,
-["maxTime"] = 44.513,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 15990,
-["spellId"] = 55802,
-["name"] = "Frostbolt",
-["occurrence"] = 1,
-["time"] = 27.497,
-["minTime"] = 8.082,
-["maxTime"] = 141.487,
-["sampleCount"] = 9
+["time"] = 25.085,
+["minTime"] = 20.409,
+["maxTime"] = 55.394,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 55807,
 ["name"] = "Frostbolt",
 ["occurrence"] = 1,
-["time"] = 31.1465,
+["time"] = 31.571,
 ["minTime"] = 14.599,
 ["maxTime"] = 80.506,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15990,
-["spellId"] = 27808,
-["name"] = "Frost Blast",
-["occurrence"] = 1,
-["time"] = 45.72,
-["minTime"] = 30.767,
-["maxTime"] = 62.24,
-["sampleCount"] = 10
+["spellId"] = 55802,
+["name"] = "Frostbolt",
+["occurrence"] = 2,
+["time"] = 34.789,
+["minTime"] = 14.163,
+["maxTime"] = 174.629,
+["sampleCount"] = 17
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 27810,
 ["name"] = "Shadow Fissure",
 ["occurrence"] = 3,
-["time"] = 49.531,
-["minTime"] = 40.085,
-["maxTime"] = 70.744,
-["sampleCount"] = 10
+["time"] = 42.227,
+["minTime"] = 36.397,
+["maxTime"] = 102.736,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15990,
-["spellId"] = 27819,
-["name"] = "Detonate Mana",
-["occurrence"] = 2,
-["time"] = 54.5685,
-["minTime"] = 44.514,
-["maxTime"] = 63.458,
-["sampleCount"] = 10
+["spellId"] = 27808,
+["name"] = "Frost Blast",
+["occurrence"] = 1,
+["time"] = 46.458,
+["minTime"] = 30.328,
+["maxTime"] = 151.281,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 55807,
 ["name"] = "Frostbolt",
 ["occurrence"] = 2,
-["time"] = 54.947,
+["time"] = 48.696,
 ["minTime"] = 29.99,
 ["maxTime"] = 125.73,
-["sampleCount"] = 10
+["sampleCount"] = 25
+},
+{
+["npcId"] = 15990,
+["spellId"] = 27819,
+["name"] = "Detonate Mana",
+["occurrence"] = 2,
+["time"] = 54.22,
+["minTime"] = 40.433,
+["maxTime"] = 105.089,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 15990,
+["spellId"] = 55802,
+["name"] = "Frostbolt",
+["occurrence"] = 3,
+["time"] = 60.669,
+["minTime"] = 17.784,
+["maxTime"] = 177.557,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 15990,
+["spellId"] = 27810,
+["name"] = "Shadow Fissure",
+["occurrence"] = 4,
+["time"] = 63.544,
+["minTime"] = 54.638,
+["maxTime"] = 118.098,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 55802,
 ["name"] = "Frostbolt",
 ["occurrence"] = 4,
-["time"] = 57.037,
-["minTime"] = 57.037,
-["maxTime"] = 57.037,
-["sampleCount"] = 1
-},
-{
-["npcId"] = 15990,
-["spellId"] = 27810,
-["name"] = "Shadow Fissure",
-["occurrence"] = 4,
-["time"] = 68.2785,
-["minTime"] = 54.638,
-["maxTime"] = 87.736,
-["sampleCount"] = 10
+["time"] = 76.606,
+["minTime"] = 48.954,
+["maxTime"] = 135.53,
+["sampleCount"] = 8
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 55807,
 ["name"] = "Frostbolt",
 ["occurrence"] = 3,
-["time"] = 78.025,
-["minTime"] = 62.719,
+["time"] = 78.019,
+["minTime"] = 61.849,
 ["maxTime"] = 128.657,
-["sampleCount"] = 9
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 27819,
 ["name"] = "Detonate Mana",
 ["occurrence"] = 3,
-["time"] = 86.3135,
-["minTime"] = 66.352,
-["maxTime"] = 106.735,
-["sampleCount"] = 10
+["time"] = 84.132,
+["minTime"] = 64.655,
+["maxTime"] = 136.241,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 27810,
 ["name"] = "Shadow Fissure",
 ["occurrence"] = 5,
-["time"] = 89.485,
+["time"] = 87.792,
 ["minTime"] = 70.8,
-["maxTime"] = 102.313,
-["sampleCount"] = 10
+["maxTime"] = 149.631,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 15990,
+["spellId"] = 55802,
+["name"] = "Frostbolt",
+["occurrence"] = 9,
+["time"] = 91.367,
+["minTime"] = 91.367,
+["maxTime"] = 91.367,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 28408,
 ["name"] = "Chains of Kel'Thuzad",
 ["occurrence"] = 1,
-["time"] = 89.597,
-["minTime"] = 60.989,
-["maxTime"] = 121.568,
-["sampleCount"] = 8
-},
-{
-["npcId"] = 15990,
-["spellId"] = 27808,
-["name"] = "Frost Blast",
-["occurrence"] = 2,
-["time"] = 93.9475,
-["minTime"] = 73.251,
-["maxTime"] = 118.505,
-["sampleCount"] = 10
+["time"] = 94.789,
+["minTime"] = 44.297,
+["maxTime"] = 178.339,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 55807,
 ["name"] = "Frostbolt",
 ["occurrence"] = 4,
-["time"] = 95.746,
-["minTime"] = 78.45,
+["time"] = 95.0715,
+["minTime"] = 77.223,
 ["maxTime"] = 161.419,
-["sampleCount"] = 9
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 55802,
 ["name"] = "Frostbolt",
-["occurrence"] = 5,
-["time"] = 103.503,
-["minTime"] = 103.503,
-["maxTime"] = 103.503,
+["occurrence"] = 10,
+["time"] = 97.415,
+["minTime"] = 97.415,
+["maxTime"] = 97.415,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 15990,
+["spellId"] = 27808,
+["name"] = "Frost Blast",
+["occurrence"] = 2,
+["time"] = 97.9895,
+["minTime"] = 69.945,
+["maxTime"] = 167.49,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 15990,
+["spellId"] = 55802,
+["name"] = "Frostbolt",
+["occurrence"] = 11,
+["time"] = 101.05,
+["minTime"] = 101.05,
+["maxTime"] = 101.05,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 15990,
+["spellId"] = 55802,
+["name"] = "Frostbolt",
+["occurrence"] = 12,
+["time"] = 103.47,
+["minTime"] = 103.47,
+["maxTime"] = 103.47,
 ["sampleCount"] = 1
 },
 {
@@ -216,140 +256,190 @@ private.BossTimings[1114]["normal"] = function() return {
 ["spellId"] = 27810,
 ["name"] = "Shadow Fissure",
 ["occurrence"] = 6,
-["time"] = 108.1825,
+["time"] = 107.293,
 ["minTime"] = 86.205,
-["maxTime"] = 134.298,
-["sampleCount"] = 10
+["maxTime"] = 136.225,
+["sampleCount"] = 24
+},
+{
+["npcId"] = 15990,
+["spellId"] = 55802,
+["name"] = "Frostbolt",
+["occurrence"] = 13,
+["time"] = 108.305,
+["minTime"] = 108.305,
+["maxTime"] = 108.305,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 15990,
+["spellId"] = 55802,
+["name"] = "Frostbolt",
+["occurrence"] = 14,
+["time"] = 110.735,
+["minTime"] = 110.735,
+["maxTime"] = 110.735,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 15990,
+["spellId"] = 55802,
+["name"] = "Frostbolt",
+["occurrence"] = 15,
+["time"] = 114.368,
+["minTime"] = 114.368,
+["maxTime"] = 114.368,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 27819,
 ["name"] = "Detonate Mana",
 ["occurrence"] = 4,
-["time"] = 116.0215,
+["time"] = 114.864,
 ["minTime"] = 89.437,
-["maxTime"] = 145.641,
-["sampleCount"] = 10
+["maxTime"] = 159.24,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 15990,
+["spellId"] = 55802,
+["name"] = "Frostbolt",
+["occurrence"] = 8,
+["time"] = 123.502,
+["minTime"] = 88.932,
+["maxTime"] = 158.072,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 55807,
 ["name"] = "Frostbolt",
 ["occurrence"] = 5,
-["time"] = 125.51,
-["minTime"] = 109.995,
-["maxTime"] = 157.633,
-["sampleCount"] = 8
-},
-{
-["npcId"] = 15990,
-["spellId"] = 55802,
-["name"] = "Frostbolt",
-["occurrence"] = 2,
-["time"] = 125.806,
-["minTime"] = 14.163,
-["maxTime"] = 138.74,
-["sampleCount"] = 3
+["time"] = 125.796,
+["minTime"] = 93.015,
+["maxTime"] = 173.792,
+["sampleCount"] = 23
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 27810,
 ["name"] = "Shadow Fissure",
 ["occurrence"] = 7,
-["time"] = 135.05,
+["time"] = 128.553,
 ["minTime"] = 104.381,
-["maxTime"] = 150.053,
-["sampleCount"] = 10
+["maxTime"] = 154.414,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 15990,
-["spellId"] = 28408,
-["name"] = "Chains of Kel'Thuzad",
-["occurrence"] = 2,
-["time"] = 140.793,
-["minTime"] = 140.793,
-["maxTime"] = 140.793,
+["spellId"] = 55802,
+["name"] = "Frostbolt",
+["occurrence"] = 5,
+["time"] = 132.392,
+["minTime"] = 68.334,
+["maxTime"] = 169.408,
+["sampleCount"] = 7
+},
+{
+["npcId"] = 15990,
+["spellId"] = 55802,
+["name"] = "Frostbolt",
+["occurrence"] = 16,
+["time"] = 133.385,
+["minTime"] = 133.385,
+["maxTime"] = 133.385,
 ["sampleCount"] = 1
 },
 {
 ["npcId"] = 15990,
-["spellId"] = 55807,
+["spellId"] = 55802,
 ["name"] = "Frostbolt",
 ["occurrence"] = 6,
-["time"] = 140.972,
-["minTime"] = 125.776,
-["maxTime"] = 157.67,
-["sampleCount"] = 7
-},
-{
-["npcId"] = 15990,
-["spellId"] = 27819,
-["name"] = "Detonate Mana",
-["occurrence"] = 5,
-["time"] = 141.74,
-["minTime"] = 112.477,
-["maxTime"] = 166.275,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 15990,
-["spellId"] = 27808,
-["name"] = "Frost Blast",
-["occurrence"] = 4,
-["time"] = 148.056,
-["minTime"] = 143.943,
-["maxTime"] = 166.088,
-["sampleCount"] = 3
-},
-{
-["npcId"] = 15990,
-["spellId"] = 55807,
-["name"] = "Frostbolt",
-["occurrence"] = 7,
-["time"] = 149.6775,
-["minTime"] = 141.583,
-["maxTime"] = 173.529,
-["sampleCount"] = 6
-},
-{
-["npcId"] = 15990,
-["spellId"] = 27808,
-["name"] = "Frost Blast",
-["occurrence"] = 3,
-["time"] = 151.113,
-["minTime"] = 107.574,
-["maxTime"] = 171.285,
-["sampleCount"] = 7
-},
-{
-["npcId"] = 15990,
-["spellId"] = 27819,
-["name"] = "Detonate Mana",
-["occurrence"] = 6,
-["time"] = 151.215,
-["minTime"] = 133.514,
-["maxTime"] = 159.144,
+["time"] = 137.3395,
+["minTime"] = 71.984,
+["maxTime"] = 159.252,
 ["sampleCount"] = 4
 },
 {
 ["npcId"] = 15990,
-["spellId"] = 27810,
-["name"] = "Shadow Fissure",
-["occurrence"] = 9,
-["time"] = 151.575,
-["minTime"] = 135.499,
-["maxTime"] = 172.35,
-["sampleCount"] = 5
+["spellId"] = 27819,
+["name"] = "Detonate Mana",
+["occurrence"] = 5,
+["time"] = 139.575,
+["minTime"] = 112.477,
+["maxTime"] = 180.367,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 15990,
+["spellId"] = 55807,
+["name"] = "Frostbolt",
+["occurrence"] = 6,
+["time"] = 141.566,
+["minTime"] = 108.796,
+["maxTime"] = 175.695,
+["sampleCount"] = 19
+},
+{
+["npcId"] = 15990,
+["spellId"] = 27808,
+["name"] = "Frost Blast",
+["occurrence"] = 3,
+["time"] = 144.4435,
+["minTime"] = 107.574,
+["maxTime"] = 171.285,
+["sampleCount"] = 18
+},
+{
+["npcId"] = 15990,
+["spellId"] = 55802,
+["name"] = "Frostbolt",
+["occurrence"] = 7,
+["time"] = 148.369,
+["minTime"] = 74.403,
+["maxTime"] = 166.336,
+["sampleCount"] = 3
+},
+{
+["npcId"] = 15990,
+["spellId"] = 55807,
+["name"] = "Frostbolt",
+["occurrence"] = 7,
+["time"] = 149.773,
+["minTime"] = 124.138,
+["maxTime"] = 175.488,
+["sampleCount"] = 14
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 27810,
 ["name"] = "Shadow Fissure",
 ["occurrence"] = 8,
-["time"] = 152.4575,
+["time"] = 149.9505,
 ["minTime"] = 119.727,
 ["maxTime"] = 171.858,
-["sampleCount"] = 10
+["sampleCount"] = 24
+},
+{
+["npcId"] = 15990,
+["spellId"] = 28408,
+["name"] = "Chains of Kel'Thuzad",
+["occurrence"] = 2,
+["time"] = 154.8635,
+["minTime"] = 140.793,
+["maxTime"] = 168.934,
+["sampleCount"] = 2
+},
+{
+["npcId"] = 15990,
+["spellId"] = 27808,
+["name"] = "Frost Blast",
+["occurrence"] = 4,
+["time"] = 156.463,
+["minTime"] = 143.136,
+["maxTime"] = 179.898,
+["sampleCount"] = 8
 },
 {
 ["npcId"] = 15990,
@@ -357,38 +447,78 @@ private.BossTimings[1114]["normal"] = function() return {
 ["name"] = "Frostbolt",
 ["occurrence"] = 8,
 ["time"] = 157.685,
-["minTime"] = 157.317,
-["maxTime"] = 158.053,
-["sampleCount"] = 2
+["minTime"] = 139.943,
+["maxTime"] = 176.479,
+["sampleCount"] = 6
 },
 {
 ["npcId"] = 15990,
-["spellId"] = 55802,
-["name"] = "Frostbolt",
+["spellId"] = 27819,
+["name"] = "Detonate Mana",
 ["occurrence"] = 6,
-["time"] = 159.252,
-["minTime"] = 159.252,
-["maxTime"] = 159.252,
-["sampleCount"] = 1
+["time"] = 159.144,
+["minTime"] = 133.514,
+["maxTime"] = 180.395,
+["sampleCount"] = 17
+},
+{
+["npcId"] = 15990,
+["spellId"] = 27810,
+["name"] = "Shadow Fissure",
+["occurrence"] = 9,
+["time"] = 159.497,
+["minTime"] = 135.499,
+["maxTime"] = 173.468,
+["sampleCount"] = 18
+},
+{
+["npcId"] = 15990,
+["spellId"] = 55807,
+["name"] = "Frostbolt",
+["occurrence"] = 9,
+["time"] = 165.228,
+["minTime"] = 155.708,
+["maxTime"] = 174.748,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 27810,
 ["name"] = "Shadow Fissure",
 ["occurrence"] = 10,
-["time"] = 159.2835,
+["time"] = 168.27,
 ["minTime"] = 150.026,
-["maxTime"] = 168.541,
-["sampleCount"] = 2
+["maxTime"] = 170.674,
+["sampleCount"] = 7
 },
 {
 ["npcId"] = 15990,
 ["spellId"] = 27819,
 ["name"] = "Detonate Mana",
 ["occurrence"] = 7,
-["time"] = 165.047,
-["minTime"] = 165.047,
-["maxTime"] = 165.047,
+["time"] = 169.829,
+["minTime"] = 157.727,
+["maxTime"] = 177.477,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 15990,
+["spellId"] = 55807,
+["name"] = "Frostbolt",
+["occurrence"] = 10,
+["time"] = 171.438,
+["minTime"] = 171.438,
+["maxTime"] = 171.438,
+["sampleCount"] = 1
+},
+{
+["npcId"] = 15990,
+["spellId"] = 27819,
+["name"] = "Detonate Mana",
+["occurrence"] = 8,
+["time"] = 179.559,
+["minTime"] = 179.559,
+["maxTime"] = 179.559,
 ["sampleCount"] = 1
 }
 }

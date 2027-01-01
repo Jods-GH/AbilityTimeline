@@ -11,14 +11,14 @@ private.BossTimings[1119]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 5,
-["captureDigest"] = "521a3ac32168265d0de295447ac984b818f30a0d349c9b3609c033ad3ec133d6",
+["captureDigest"] = "191b81c5df8c23e1d5843d4180d9118fb0adab0599197d2347e531a4ad60d3a8",
 ["stages"] = {
 [1] = {
-["duration"] = 149.593,
+["duration"] = 152.553,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,390 +26,390 @@ private.BossTimings[1119]["normal"] = function() return {
 ["spellId"] = 19983,
 ["name"] = "Cleave",
 ["occurrence"] = 1,
-["time"] = 7.434,
+["time"] = 7.843,
 ["minTime"] = 6.693,
-["maxTime"] = 9.316,
-["sampleCount"] = 10
+["maxTime"] = 9.674,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 55696,
 ["name"] = "Tail Sweep",
 ["occurrence"] = 1,
-["time"] = 7.7105,
-["minTime"] = 6.29,
+["time"] = 8.496,
+["minTime"] = 6.095,
 ["maxTime"] = 12.059,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 28560,
 ["name"] = "Summon Blizzard",
 ["occurrence"] = 1,
-["time"] = 10.9075,
+["time"] = 10.913,
 ["minTime"] = 10.007,
-["maxTime"] = 11.141,
-["sampleCount"] = 10
+["maxTime"] = 11.155,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 55665,
 ["name"] = "Life Drain",
 ["occurrence"] = 1,
-["time"] = 11.732,
+["time"] = 11.759,
 ["minTime"] = 10.069,
-["maxTime"] = 11.988,
-["sampleCount"] = 10
+["maxTime"] = 13.111,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 19983,
 ["name"] = "Cleave",
 ["occurrence"] = 2,
-["time"] = 15.159,
+["time"] = 15.119,
 ["minTime"] = 13.323,
 ["maxTime"] = 18.391,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 55696,
 ["name"] = "Tail Sweep",
 ["occurrence"] = 2,
-["time"] = 17.791,
+["time"] = 17.818,
 ["minTime"] = 15.376,
-["maxTime"] = 21.716,
-["sampleCount"] = 10
+["maxTime"] = 22.967,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 19983,
 ["name"] = "Cleave",
 ["occurrence"] = 3,
-["time"] = 22.5355,
+["time"] = 22.996,
 ["minTime"] = 20.816,
-["maxTime"] = 26.717,
-["sampleCount"] = 10
+["maxTime"] = 29.528,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 28560,
 ["name"] = "Summon Blizzard",
 ["occurrence"] = 2,
-["time"] = 26.292,
+["time"] = 26.307,
 ["minTime"] = 25.098,
-["maxTime"] = 26.521,
-["sampleCount"] = 10
+["maxTime"] = 26.527,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 55696,
 ["name"] = "Tail Sweep",
 ["occurrence"] = 3,
-["time"] = 27.518,
+["time"] = 27.521,
 ["minTime"] = 23.74,
 ["maxTime"] = 31.477,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 19983,
 ["name"] = "Cleave",
 ["occurrence"] = 4,
-["time"] = 30.618,
+["time"] = 30.59,
 ["minTime"] = 29.129,
-["maxTime"] = 35.387,
-["sampleCount"] = 10
+["maxTime"] = 38.205,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 55665,
 ["name"] = "Life Drain",
 ["occurrence"] = 2,
-["time"] = 34.644,
+["time"] = 34.784,
 ["minTime"] = 30.386,
 ["maxTime"] = 38.427,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 55696,
 ["name"] = "Tail Sweep",
 ["occurrence"] = 4,
-["time"] = 37.2135,
+["time"] = 37.245,
 ["minTime"] = 32.596,
-["maxTime"] = 43.564,
-["sampleCount"] = 10
+["maxTime"] = 43.617,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 19983,
 ["name"] = "Cleave",
 ["occurrence"] = 5,
-["time"] = 39.2085,
-["minTime"] = 36.986,
-["maxTime"] = 43.169,
-["sampleCount"] = 10
+["time"] = 39.168,
+["minTime"] = 36.528,
+["maxTime"] = 45.99,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 28560,
 ["name"] = "Summon Blizzard",
 ["occurrence"] = 3,
-["time"] = 42.0635,
+["time"] = 42.066,
 ["minTime"] = 40.836,
-["maxTime"] = 42.284,
-["sampleCount"] = 10
+["maxTime"] = 42.308,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 19983,
 ["name"] = "Cleave",
 ["occurrence"] = 6,
-["time"] = 46.1945,
-["minTime"] = 44.614,
+["time"] = 47.02,
+["minTime"] = 42.648,
 ["maxTime"] = 86.815,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 55696,
 ["name"] = "Tail Sweep",
 ["occurrence"] = 5,
-["time"] = 46.7225,
-["minTime"] = 43.499,
+["time"] = 47.251,
+["minTime"] = 43.253,
 ["maxTime"] = 85.213,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 28524,
 ["name"] = "Frost Breath",
 ["occurrence"] = 1,
-["time"] = 75.4415,
-["minTime"] = 72.443,
-["maxTime"] = 77.126,
-["sampleCount"] = 10
+["time"] = 75.243,
+["minTime"] = 71.175,
+["maxTime"] = 77.225,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 29318,
 ["name"] = "Frost Breath",
 ["occurrence"] = 1,
-["time"] = 75.443,
-["minTime"] = 72.445,
-["maxTime"] = 77.128,
-["sampleCount"] = 10
+["time"] = 75.245,
+["minTime"] = 71.176,
+["maxTime"] = 77.226,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 28560,
 ["name"] = "Summon Blizzard",
 ["occurrence"] = 4,
-["time"] = 82.8015,
-["minTime"] = 80.149,
-["maxTime"] = 84.408,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 15989,
-["spellId"] = 55696,
-["name"] = "Tail Sweep",
-["occurrence"] = 6,
-["time"] = 84.072,
-["minTime"] = 80.149,
-["maxTime"] = 94.904,
-["sampleCount"] = 10
+["time"] = 82.694,
+["minTime"] = 78.863,
+["maxTime"] = 84.499,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 55665,
 ["name"] = "Life Drain",
 ["occurrence"] = 3,
-["time"] = 84.4985,
-["minTime"] = 80.948,
-["maxTime"] = 85.305,
-["sampleCount"] = 10
+["time"] = 83.556,
+["minTime"] = 79.526,
+["maxTime"] = 86.914,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 15989,
+["spellId"] = 55696,
+["name"] = "Tail Sweep",
+["occurrence"] = 6,
+["time"] = 84.175,
+["minTime"] = 78.863,
+["maxTime"] = 94.904,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 19983,
 ["name"] = "Cleave",
 ["occurrence"] = 7,
-["time"] = 84.643,
+["time"] = 85.174,
 ["minTime"] = 82.457,
 ["maxTime"] = 95.477,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 19983,
 ["name"] = "Cleave",
 ["occurrence"] = 8,
-["time"] = 92.456,
+["time"] = 92.986,
 ["minTime"] = 89.288,
 ["maxTime"] = 102.397,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 55696,
 ["name"] = "Tail Sweep",
 ["occurrence"] = 7,
-["time"] = 93.948,
-["minTime"] = 89.422,
+["time"] = 94.273,
+["minTime"] = 89.293,
 ["maxTime"] = 105.835,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 28560,
 ["name"] = "Summon Blizzard",
 ["occurrence"] = 5,
-["time"] = 98.082,
-["minTime"] = 95.481,
-["maxTime"] = 99.742,
-["sampleCount"] = 10
+["time"] = 97.884,
+["minTime"] = 94.275,
+["maxTime"] = 100.25,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 19983,
 ["name"] = "Cleave",
 ["occurrence"] = 9,
-["time"] = 100.876,
+["time"] = 101.142,
 ["minTime"] = 97.066,
 ["maxTime"] = 111.058,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 55696,
 ["name"] = "Tail Sweep",
 ["occurrence"] = 8,
-["time"] = 103.5375,
+["time"] = 103.568,
 ["minTime"] = 97.916,
 ["maxTime"] = 117.974,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 55665,
 ["name"] = "Life Drain",
 ["occurrence"] = 4,
-["time"] = 107.67,
-["minTime"] = 102.759,
-["maxTime"] = 109.612,
-["sampleCount"] = 10
+["time"] = 107.049,
+["minTime"] = 100.371,
+["maxTime"] = 110.349,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 19983,
 ["name"] = "Cleave",
 ["occurrence"] = 10,
-["time"] = 109.0715,
+["time"] = 109.275,
 ["minTime"] = 104.018,
 ["maxTime"] = 117.539,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 15989,
-["spellId"] = 55696,
-["name"] = "Tail Sweep",
-["occurrence"] = 9,
-["time"] = 113.223,
-["minTime"] = 107.624,
-["maxTime"] = 126.48,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 28560,
 ["name"] = "Summon Blizzard",
 ["occurrence"] = 6,
-["time"] = 113.8685,
-["minTime"] = 111.273,
-["maxTime"] = 115.527,
-["sampleCount"] = 10
+["time"] = 113.682,
+["minTime"] = 110.054,
+["maxTime"] = 116.05,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 15989,
+["spellId"] = 55696,
+["name"] = "Tail Sweep",
+["occurrence"] = 9,
+["time"] = 113.97,
+["minTime"] = 107.624,
+["maxTime"] = 126.48,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 19983,
 ["name"] = "Cleave",
 ["occurrence"] = 11,
-["time"] = 117.0645,
+["time"] = 117.123,
 ["minTime"] = 110.498,
 ["maxTime"] = 126.188,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 55696,
 ["name"] = "Tail Sweep",
 ["occurrence"] = 10,
-["time"] = 122.9305,
+["time"] = 122.964,
 ["minTime"] = 117.332,
 ["maxTime"] = 134.985,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 19983,
 ["name"] = "Cleave",
 ["occurrence"] = 12,
-["time"] = 124.188,
+["time"] = 125.482,
 ["minTime"] = 120.076,
-["maxTime"] = 132.684,
-["sampleCount"] = 10
+["maxTime"] = 133.017,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 28560,
 ["name"] = "Summon Blizzard",
 ["occurrence"] = 7,
-["time"] = 129.614,
-["minTime"] = 127.03,
-["maxTime"] = 131.334,
-["sampleCount"] = 10
+["time"] = 129.423,
+["minTime"] = 125.843,
+["maxTime"] = 131.852,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 55665,
 ["name"] = "Life Drain",
 ["occurrence"] = 5,
-["time"] = 130.8225,
-["minTime"] = 125.831,
-["maxTime"] = 134.665,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 15989,
-["spellId"] = 19983,
-["name"] = "Cleave",
-["occurrence"] = 13,
-["time"] = 132.464,
-["minTime"] = 130.039,
-["maxTime"] = 141.36,
-["sampleCount"] = 10
+["time"] = 130.529,
+["minTime"] = 123.418,
+["maxTime"] = 136.267,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 55696,
 ["name"] = "Tail Sweep",
 ["occurrence"] = 11,
-["time"] = 133.599,
-["minTime"] = 128.408,
-["maxTime"] = 144.714,
-["sampleCount"] = 10
+["time"] = 133.435,
+["minTime"] = 128.131,
+["maxTime"] = 145.861,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 15989,
+["spellId"] = 19983,
+["name"] = "Cleave",
+["occurrence"] = 13,
+["time"] = 133.74,
+["minTime"] = 129.49,
+["maxTime"] = 141.36,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 19983,
 ["name"] = "Cleave",
 ["occurrence"] = 14,
-["time"] = 140.469,
-["minTime"] = 138.753,
-["maxTime"] = 145.369,
-["sampleCount"] = 7
+["time"] = 141.1185,
+["minTime"] = 136.658,
+["maxTime"] = 148.109,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 15989,
@@ -417,29 +417,49 @@ private.BossTimings[1119]["normal"] = function() return {
 ["name"] = "Tail Sweep",
 ["occurrence"] = 12,
 ["time"] = 142.355,
-["minTime"] = 138.127,
-["maxTime"] = 143.953,
-["sampleCount"] = 5
+["minTime"] = 136.764,
+["maxTime"] = 150.044,
+["sampleCount"] = 17
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 28560,
 ["name"] = "Summon Blizzard",
 ["occurrence"] = 8,
-["time"] = 145.61,
-["minTime"] = 145.11,
-["maxTime"] = 146.848,
-["sampleCount"] = 5
+["time"] = 145.294,
+["minTime"] = 141.612,
+["maxTime"] = 147.629,
+["sampleCount"] = 20
 },
 {
 ["npcId"] = 15989,
 ["spellId"] = 19983,
 ["name"] = "Cleave",
 ["occurrence"] = 15,
-["time"] = 148.47,
-["minTime"] = 148.47,
-["maxTime"] = 148.47,
-["sampleCount"] = 1
+["time"] = 147.1,
+["minTime"] = 145.329,
+["maxTime"] = 150.115,
+["sampleCount"] = 9
+},
+{
+["npcId"] = 15989,
+["spellId"] = 55696,
+["name"] = "Tail Sweep",
+["occurrence"] = 13,
+["time"] = 148.3905,
+["minTime"] = 147.546,
+["maxTime"] = 150.852,
+["sampleCount"] = 6
+},
+{
+["npcId"] = 15989,
+["spellId"] = 55665,
+["name"] = "Life Drain",
+["occurrence"] = 6,
+["time"] = 148.508,
+["minTime"] = 146.471,
+["maxTime"] = 151.626,
+["sampleCount"] = 4
 }
 }
 }
