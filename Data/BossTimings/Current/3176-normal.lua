@@ -11,14 +11,14 @@ private.BossTimings[3176]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 25,
+["sampleCount"] = 27,
 ["partition"] = 3,
-["captureDigest"] = "15285363e855192f61e81bfe50a05e79979a4247e8b6e36a6fa08683e67840ea",
+["captureDigest"] = "93e50b266b760bc02975dbfc9afdafca910aa64fea62979b149b7b29eb66eb52",
 ["stages"] = {
 [1] = {
-["duration"] = 67.502,
+["duration"] = 67.715,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 25,
+["sampleCount"] = 27,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -29,67 +29,67 @@ private.BossTimings[3176]["normal"] = function() return {
 ["time"] = 6.502,
 ["minTime"] = 6.447,
 ["maxTime"] = 6.557,
-["sampleCount"] = 25
+["sampleCount"] = 27
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1262776,
 ["name"] = "Shadow's Advance",
 ["occurrence"] = 1,
-["time"] = 15.007,
+["time"] = 15.008,
 ["minTime"] = 14.924,
 ["maxTime"] = 15.075,
-["sampleCount"] = 25
+["sampleCount"] = 27
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249265,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 1,
-["time"] = 20.005,
+["time"] = 20.007,
 ["minTime"] = 19.897,
 ["maxTime"] = 20.028,
-["sampleCount"] = 25
+["sampleCount"] = 27
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249266,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 1,
-["time"] = 25.513,
+["time"] = 25.515,
 ["minTime"] = 25.445,
-["maxTime"] = 25.537,
-["sampleCount"] = 25
+["maxTime"] = 25.546,
+["sampleCount"] = 27
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1260206,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 1,
-["time"] = 33.0165,
+["time"] = 33.0185,
 ["minTime"] = 32.949,
 ["maxTime"] = 33.053,
-["sampleCount"] = 24
+["sampleCount"] = 26
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249251,
 ["name"] = "Dark Upheaval",
 ["occurrence"] = 2,
-["time"] = 42.503,
+["time"] = 42.505,
 ["minTime"] = 42.439,
 ["maxTime"] = 42.557,
-["sampleCount"] = 23
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1260712,
 ["name"] = "Oblivion's Wrath",
 ["occurrence"] = 1,
-["time"] = 51.0025,
+["time"] = 51.005,
 ["minTime"] = 50.962,
 ["maxTime"] = 51.041,
-["sampleCount"] = 20
+["sampleCount"] = 22
 }
 }
 }

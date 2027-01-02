@@ -11,14 +11,14 @@ private.BossTimings[753]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 9,
-["captureDigest"] = "33c9e5c2e1163c954cdf7077237211c1b049835a87551004b8f9689a308c9852",
+["captureDigest"] = "a6224ffe1ba3425d0978e7edec361721fd64852eb24e9c08bcff796cc10dbfc1",
 ["stages"] = {
 [1] = {
-["duration"] = 18.036,
+["duration"] = 20.765,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,30 +26,30 @@ private.BossTimings[753]["normal"] = function() return {
 ["spellId"] = 62892,
 ["name"] = "Touch of Eonar",
 ["occurrence"] = 1,
-["time"] = 0.003,
+["time"] = 0.0025,
 ["minTime"] = 0.001,
-["maxTime"] = 0.046,
-["sampleCount"] = 9
+["maxTime"] = 0.057,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 32906,
 ["spellId"] = 62519,
 ["name"] = "Attuned to Nature",
 ["occurrence"] = 1,
-["time"] = 0.004,
+["time"] = 0.003,
 ["minTime"] = 0.001,
-["maxTime"] = 0.046,
-["sampleCount"] = 9
+["maxTime"] = 0.058,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 32906,
 ["spellId"] = 62678,
 ["name"] = "Summon Allies of Nature",
 ["occurrence"] = 1,
-["time"] = 11.207,
-["minTime"] = 11.14,
-["maxTime"] = 11.588,
-["sampleCount"] = 6
+["time"] = 11.392,
+["minTime"] = 10.057,
+["maxTime"] = 11.607,
+["sampleCount"] = 20
 }
 }
 }

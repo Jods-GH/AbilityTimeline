@@ -11,83 +11,93 @@ private.BossTimings[756]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 9,
-["captureDigest"] = "2d888a890dfd297ae5a99975746c02cdff118d83aedcf4997eb8f9a279187e53",
+["captureDigest"] = "06acd66365b47904539cf0416c0c9ffa2671c8b7f67bea79f6f8e819d2197a02",
 ["stages"] = {
 [1] = {
-["duration"] = 172.151,
+["duration"] = 179.871,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 9,
+["sampleCount"] = 25,
+["completedSampleCount"] = 21,
 ["casts"] = {
 {
 ["npcId"] = 33890,
 ["spellId"] = 64173,
 ["name"] = "Shattered Illusion",
 ["occurrence"] = 1,
-["time"] = 84.327,
-["minTime"] = 84.327,
+["time"] = 80.61,
+["minTime"] = 75.807,
 ["maxTime"] = 84.327,
-["sampleCount"] = 1
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 33288,
 ["spellId"] = 64163,
 ["name"] = "Lunatic Gaze",
 ["occurrence"] = 1,
-["time"] = 136.501,
-["minTime"] = 136.501,
-["maxTime"] = 136.501,
-["sampleCount"] = 1
+["time"] = 138.0705,
+["minTime"] = 133.154,
+["maxTime"] = 144.144,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 33288,
 ["spellId"] = 64189,
 ["name"] = "Deafening Roar",
 ["occurrence"] = 1,
-["time"] = 156.603,
-["minTime"] = 156.603,
+["time"] = 155.5705,
+["minTime"] = 154.705,
 ["maxTime"] = 156.603,
-["sampleCount"] = 1
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 33288,
 ["spellId"] = 64163,
 ["name"] = "Lunatic Gaze",
 ["occurrence"] = 2,
-["time"] = 157.554,
-["minTime"] = 157.554,
-["maxTime"] = 157.554,
-["sampleCount"] = 1
+["time"] = 156.6885,
+["minTime"] = 145.881,
+["maxTime"] = 163.564,
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 33288,
 ["spellId"] = 64465,
 ["name"] = "Shadow Beacon",
 ["occurrence"] = 1,
-["time"] = 168.914,
-["minTime"] = 168.914,
+["time"] = 167.781,
+["minTime"] = 166.916,
 ["maxTime"] = 168.914,
-["sampleCount"] = 1
+["sampleCount"] = 4
 },
 {
 ["npcId"] = 33288,
 ["spellId"] = 64163,
 ["name"] = "Lunatic Gaze",
 ["occurrence"] = 3,
-["time"] = 172.151,
-["minTime"] = 172.151,
-["maxTime"] = 172.151,
+["time"] = 174.517,
+["minTime"] = 160.443,
+["maxTime"] = 179.732,
+["sampleCount"] = 4
+},
+{
+["npcId"] = 33288,
+["spellId"] = 64163,
+["name"] = "Lunatic Gaze",
+["occurrence"] = 4,
+["time"] = 179.871,
+["minTime"] = 179.871,
+["maxTime"] = 179.871,
 ["sampleCount"] = 1
 }
 }
 },
 [2] = {
-["duration"] = 105.584,
+["duration"] = 108.852,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 9,
-["completedSampleCount"] = 9,
+["sampleCount"] = 21,
+["completedSampleCount"] = 21,
 ["casts"] = {
 {
 ["npcId"] = 33288,
@@ -96,25 +106,25 @@ private.BossTimings[756]["normal"] = function() return {
 ["occurrence"] = 1,
 ["time"] = 0.001,
 ["minTime"] = 0,
-["maxTime"] = 0.001,
-["sampleCount"] = 9
+["maxTime"] = 0.002,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 33890,
 ["spellId"] = 64173,
 ["name"] = "Shattered Illusion",
 ["occurrence"] = 1,
-["time"] = 73.797,
+["time"] = 75.374,
 ["minTime"] = 69.789,
-["maxTime"] = 76.647,
-["sampleCount"] = 9
+["maxTime"] = 79.367,
+["sampleCount"] = 21
 }
 }
 },
 [3] = {
-["duration"] = 35.714,
+["duration"] = 40.134,
 ["sourcePhaseID"] = 3,
-["sampleCount"] = 9,
+["sampleCount"] = 21,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -122,30 +132,30 @@ private.BossTimings[756]["normal"] = function() return {
 ["spellId"] = 64163,
 ["name"] = "Lunatic Gaze",
 ["occurrence"] = 1,
-["time"] = 18.623,
-["minTime"] = 14.163,
-["maxTime"] = 21.075,
-["sampleCount"] = 9
-},
-{
-["npcId"] = 33288,
-["spellId"] = 64163,
-["name"] = "Lunatic Gaze",
-["occurrence"] = 2,
-["time"] = 29.15,
-["minTime"] = 29.142,
-["maxTime"] = 29.158,
-["sampleCount"] = 2
+["time"] = 16.164,
+["minTime"] = 12.923,
+["maxTime"] = 21.843,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 33288,
 ["spellId"] = 64189,
 ["name"] = "Deafening Roar",
 ["occurrence"] = 1,
-["time"] = 33.047,
-["minTime"] = 33.017,
+["time"] = 33.036,
+["minTime"] = 32.655,
 ["maxTime"] = 33.879,
-["sampleCount"] = 7
+["sampleCount"] = 19
+},
+{
+["npcId"] = 33288,
+["spellId"] = 64163,
+["name"] = "Lunatic Gaze",
+["occurrence"] = 2,
+["time"] = 33.571,
+["minTime"] = 24.27,
+["maxTime"] = 33.978,
+["sampleCount"] = 9
 }
 }
 }

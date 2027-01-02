@@ -11,142 +11,152 @@ private.BossTimings[3306]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 25,
+["sampleCount"] = 50,
 ["partition"] = 3,
-["captureDigest"] = "79160b6a8e120059e54eedbf09026a763b6cd07e091d60461bcf4ea455458ed7",
+["captureDigest"] = "56a0879fdc85d6b9a002d4d26aff96d24cd7bedc17cc6031248ab0e5867a073b",
 ["stages"] = {
 [1] = {
-["duration"] = 123.528,
+["duration"] = 134.528,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 25,
-["completedSampleCount"] = 25,
+["sampleCount"] = 50,
+["completedSampleCount"] = 50,
 ["casts"] = {
 {
 ["npcId"] = 245569,
 ["spellId"] = 1258610,
 ["name"] = "Rift Emergence",
 ["occurrence"] = 1,
-["time"] = 10.036,
-["minTime"] = 9.978,
+["time"] = 10.032,
+["minTime"] = 9.949,
 ["maxTime"] = 10.151,
-["sampleCount"] = 25
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1262289,
 ["name"] = "Alndust Upheaval",
 ["occurrence"] = 1,
-["time"] = 21.03,
-["minTime"] = 20.947,
-["maxTime"] = 21.065,
-["sampleCount"] = 25
+["time"] = 21.0265,
+["minTime"] = 20.942,
+["maxTime"] = 21.078,
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1246621,
 ["name"] = "Caustic Phlegm",
 ["occurrence"] = 1,
-["time"] = 28.534,
+["time"] = 28.526,
 ["minTime"] = 28.442,
 ["maxTime"] = 28.644,
-["sampleCount"] = 25
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1272689,
 ["name"] = "Rending Tear",
 ["occurrence"] = 1,
-["time"] = 40.024,
+["time"] = 40.025,
 ["minTime"] = 39.948,
 ["maxTime"] = 40.059,
-["sampleCount"] = 25
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1272726,
 ["name"] = "Rending Tear",
 ["occurrence"] = 1,
-["time"] = 43.5305,
+["time"] = 43.529,
 ["minTime"] = 43.457,
 ["maxTime"] = 43.7,
-["sampleCount"] = 24
+["sampleCount"] = 49
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1246621,
 ["name"] = "Caustic Phlegm",
 ["occurrence"] = 2,
-["time"] = 57.5255,
-["minTime"] = 57.451,
+["time"] = 57.523,
+["minTime"] = 57.427,
 ["maxTime"] = 57.566,
-["sampleCount"] = 24
+["sampleCount"] = 49
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1245396,
 ["name"] = "Consume",
 ["occurrence"] = 1,
-["time"] = 74.5205,
+["time"] = 74.524,
 ["minTime"] = 74.393,
-["maxTime"] = 74.556,
-["sampleCount"] = 22
+["maxTime"] = 74.59,
+["sampleCount"] = 47
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1258610,
 ["name"] = "Rift Emergence",
 ["occurrence"] = 2,
-["time"] = 92.0295,
+["time"] = 92.026,
 ["minTime"] = 91.916,
-["maxTime"] = 92.06,
-["sampleCount"] = 20
+["maxTime"] = 92.069,
+["sampleCount"] = 45
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1262289,
 ["name"] = "Alndust Upheaval",
 ["occurrence"] = 2,
-["time"] = 102.0415,
-["minTime"] = 101.964,
+["time"] = 102.024,
+["minTime"] = 101.941,
 ["maxTime"] = 102.306,
-["sampleCount"] = 14
+["sampleCount"] = 39
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1246621,
 ["name"] = "Caustic Phlegm",
 ["occurrence"] = 3,
-["time"] = 110.524,
+["time"] = 110.526,
 ["minTime"] = 110.42,
-["maxTime"] = 110.544,
-["sampleCount"] = 8
+["maxTime"] = 110.586,
+["sampleCount"] = 33
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1272689,
 ["name"] = "Rending Tear",
 ["occurrence"] = 2,
-["time"] = 120,
-["minTime"] = 119.983,
-["maxTime"] = 120.017,
-["sampleCount"] = 2
+["time"] = 120.019,
+["minTime"] = 119.937,
+["maxTime"] = 120.076,
+["sampleCount"] = 27
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1272726,
 ["name"] = "Rending Tear",
 ["occurrence"] = 2,
-["time"] = 123.528,
-["minTime"] = 123.528,
-["maxTime"] = 123.528,
-["sampleCount"] = 1
+["time"] = 123.5225,
+["minTime"] = 123.437,
+["maxTime"] = 123.574,
+["sampleCount"] = 26
+},
+{
+["npcId"] = 245569,
+["spellId"] = 1246621,
+["name"] = "Caustic Phlegm",
+["occurrence"] = 4,
+["time"] = 134.528,
+["minTime"] = 134.421,
+["maxTime"] = 134.568,
+["sampleCount"] = 21
 }
 }
 },
 [2] = {
 ["duration"] = 0.042,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 25,
+["sampleCount"] = 50,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 

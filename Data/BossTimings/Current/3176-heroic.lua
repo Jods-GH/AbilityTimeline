@@ -11,14 +11,14 @@ private.BossTimings[3176]["heroic"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 25,
+["sampleCount"] = 50,
 ["partition"] = 3,
-["captureDigest"] = "0a9449d1e8ba548cdbfbc1d8166bb410e1dffcc2367fcbee9947351b240b4bc4",
+["captureDigest"] = "32381c7dc1064cf46e3ee30205da57e54edbfdf4725f0758f6f9575c97fa8996",
 ["stages"] = {
 [1] = {
-["duration"] = 106.636,
+["duration"] = 110.77,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 25,
+["sampleCount"] = 50,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -27,39 +27,39 @@ private.BossTimings[3176]["heroic"] = function() return {
 ["name"] = "Dark Upheaval",
 ["occurrence"] = 1,
 ["time"] = 6.504,
-["minTime"] = 6.451,
+["minTime"] = 6.413,
 ["maxTime"] = 6.542,
-["sampleCount"] = 25
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1262776,
 ["name"] = "Shadow's Advance",
 ["occurrence"] = 1,
-["time"] = 15.015,
-["minTime"] = 14.963,
+["time"] = 15.0085,
+["minTime"] = 14.913,
 ["maxTime"] = 15.046,
-["sampleCount"] = 25
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249265,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 1,
-["time"] = 20,
-["minTime"] = 19.97,
-["maxTime"] = 20.034,
-["sampleCount"] = 25
+["time"] = 19.998,
+["minTime"] = 19.929,
+["maxTime"] = 20.078,
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249266,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 1,
-["time"] = 25.506,
-["minTime"] = 25.486,
+["time"] = 25.5065,
+["minTime"] = 25.444,
 ["maxTime"] = 25.584,
-["sampleCount"] = 25
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 240435,
@@ -67,19 +67,19 @@ private.BossTimings[3176]["heroic"] = function() return {
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 1,
 ["time"] = 33.021,
-["minTime"] = 33.002,
-["maxTime"] = 33.056,
-["sampleCount"] = 25
+["minTime"] = 32.957,
+["maxTime"] = 33.097,
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249251,
 ["name"] = "Dark Upheaval",
 ["occurrence"] = 2,
-["time"] = 42.501,
-["minTime"] = 42.456,
-["maxTime"] = 42.542,
-["sampleCount"] = 25
+["time"] = 42.5005,
+["minTime"] = 42.417,
+["maxTime"] = 42.558,
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 240435,
@@ -87,39 +87,39 @@ private.BossTimings[3176]["heroic"] = function() return {
 ["name"] = "Oblivion's Wrath",
 ["occurrence"] = 1,
 ["time"] = 51.001,
-["minTime"] = 50.975,
+["minTime"] = 50.943,
 ["maxTime"] = 51.836,
-["sampleCount"] = 24
+["sampleCount"] = 49
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1260712,
 ["name"] = "Oblivion's Wrath",
 ["occurrence"] = 2,
-["time"] = 68.9995,
+["time"] = 68.999,
 ["minTime"] = 68.928,
 ["maxTime"] = 69.038,
-["sampleCount"] = 24
+["sampleCount"] = 49
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249251,
 ["name"] = "Dark Upheaval",
 ["occurrence"] = 3,
-["time"] = 78.505,
-["minTime"] = 78.451,
-["maxTime"] = 78.541,
-["sampleCount"] = 24
+["time"] = 78.503,
+["minTime"] = 78.413,
+["maxTime"] = 78.549,
+["sampleCount"] = 49
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1251361,
 ["name"] = "Shadow's Advance",
 ["occurrence"] = 1,
-["time"] = 87.006,
-["minTime"] = 86.932,
+["time"] = 87.004,
+["minTime"] = 86.918,
 ["maxTime"] = 87.03,
-["sampleCount"] = 22
+["sampleCount"] = 47
 },
 {
 ["npcId"] = 240435,
@@ -127,29 +127,29 @@ private.BossTimings[3176]["heroic"] = function() return {
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 2,
 ["time"] = 91.992,
-["minTime"] = 91.943,
+["minTime"] = 91.916,
 ["maxTime"] = 92.029,
-["sampleCount"] = 21
+["sampleCount"] = 46
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1249266,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 2,
-["time"] = 97.495,
-["minTime"] = 97.462,
+["time"] = 97.4975,
+["minTime"] = 97.418,
 ["maxTime"] = 97.545,
-["sampleCount"] = 19
+["sampleCount"] = 44
 },
 {
 ["npcId"] = 240435,
 ["spellId"] = 1260206,
 ["name"] = "Umbral Collapse",
 ["occurrence"] = 2,
-["time"] = 105.015,
-["minTime"] = 104.98,
-["maxTime"] = 105.028,
-["sampleCount"] = 5
+["time"] = 105.0135,
+["minTime"] = 104.925,
+["maxTime"] = 105.059,
+["sampleCount"] = 30
 }
 }
 }

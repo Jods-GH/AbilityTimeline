@@ -10,66 +10,66 @@ private.BossTimings[3306]["mythic"] = function() return {
 ["source"] = "Warcraft Logs",
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
-["stageMode"] = "occurrence",
-["sampleCount"] = 25,
+["stageMode"] = "single-stage-fallback",
+["sampleCount"] = 50,
 ["partition"] = 3,
-["captureDigest"] = "d8714b7857c298fbbe39e68c3638d98c99a5adb60c1c0a436ddda3b5dadfcc27",
+["captureDigest"] = "f1bbcf2228a4c628bc9a15c64de938dda68f4c592678721edf34fa0576b88a7f",
 ["stages"] = {
 [1] = {
-["duration"] = 125.664,
+["duration"] = 130.166,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 25,
-["completedSampleCount"] = 25,
+["sampleCount"] = 50,
+["completedSampleCount"] = 0,
 ["casts"] = {
 {
 ["npcId"] = 245569,
 ["spellId"] = 1258610,
 ["name"] = "Rift Emergence",
 ["occurrence"] = 1,
-["time"] = 9.39,
+["time"] = 9.389,
 ["minTime"] = 9.349,
-["maxTime"] = 9.412,
-["sampleCount"] = 25
+["maxTime"] = 9.45,
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1262289,
 ["name"] = "Alndust Upheaval",
 ["occurrence"] = 1,
-["time"] = 18.661,
+["time"] = 18.663,
 ["minTime"] = 18.613,
-["maxTime"] = 18.694,
-["sampleCount"] = 25
+["maxTime"] = 18.719,
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1246621,
 ["name"] = "Caustic Phlegm",
 ["occurrence"] = 1,
-["time"] = 26.161,
+["time"] = 26.164,
 ["minTime"] = 26.115,
 ["maxTime"] = 26.221,
-["sampleCount"] = 25
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1258192,
 ["name"] = "Lingering Miasma",
 ["occurrence"] = 1,
-["time"] = 35.686,
-["minTime"] = 33.571,
+["time"] = 35.54,
+["minTime"] = 32.972,
 ["maxTime"] = 92.316,
-["sampleCount"] = 25
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1272689,
 ["name"] = "Rending Tear",
 ["occurrence"] = 1,
-["time"] = 36.382,
-["minTime"] = 36.355,
-["maxTime"] = 36.411,
-["sampleCount"] = 25
+["time"] = 36.3815,
+["minTime"] = 36.324,
+["maxTime"] = 36.425,
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 245569,
@@ -77,179 +77,180 @@ private.BossTimings[3306]["mythic"] = function() return {
 ["name"] = "Rending Tear",
 ["occurrence"] = 1,
 ["time"] = 38.885,
-["minTime"] = 38.866,
-["maxTime"] = 38.911,
-["sampleCount"] = 25
+["minTime"] = 38.844,
+["maxTime"] = 38.941,
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1264756,
 ["name"] = "Rift Madness",
 ["occurrence"] = 1,
-["time"] = 39.114,
-["minTime"] = 39.067,
-["maxTime"] = 39.153,
-["sampleCount"] = 25
+["time"] = 39.112,
+["minTime"] = 39.044,
+["maxTime"] = 39.168,
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1258192,
 ["name"] = "Lingering Miasma",
 ["occurrence"] = 2,
-["time"] = 44.395,
+["time"] = 44.3105,
 ["minTime"] = 34.451,
 ["maxTime"] = 92.5,
-["sampleCount"] = 25
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1246621,
 ["name"] = "Caustic Phlegm",
 ["occurrence"] = 2,
-["time"] = 52.519,
+["time"] = 52.517,
 ["minTime"] = 52.472,
-["maxTime"] = 52.551,
-["sampleCount"] = 25
+["maxTime"] = 52.561,
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1245396,
 ["name"] = "Consume",
 ["occurrence"] = 1,
-["time"] = 67.98,
+["time"] = 67.9795,
 ["minTime"] = 67.927,
-["maxTime"] = 68.017,
-["sampleCount"] = 25
+["maxTime"] = 68.023,
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1258610,
 ["name"] = "Rift Emergence",
 ["occurrence"] = 2,
-["time"] = 83.931,
-["minTime"] = 83.901,
+["time"] = 83.9325,
+["minTime"] = 83.884,
 ["maxTime"] = 83.982,
-["sampleCount"] = 25
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1258192,
 ["name"] = "Lingering Miasma",
 ["occurrence"] = 3,
-["time"] = 86.072,
+["time"] = 86.13,
 ["minTime"] = 57.772,
-["maxTime"] = 89.017,
-["sampleCount"] = 24
+["maxTime"] = 121.477,
+["sampleCount"] = 49
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1258192,
 ["name"] = "Lingering Miasma",
 ["occurrence"] = 4,
-["time"] = 89.352,
-["minTime"] = 86.552,
-["maxTime"] = 102.504,
-["sampleCount"] = 23
+["time"] = 87.78,
+["minTime"] = 84.933,
+["maxTime"] = 125.805,
+["sampleCount"] = 47
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1262289,
 ["name"] = "Alndust Upheaval",
 ["occurrence"] = 2,
-["time"] = 91.388,
+["time"] = 91.3825,
 ["minTime"] = 91.334,
-["maxTime"] = 91.418,
-["sampleCount"] = 25
+["maxTime"] = 91.433,
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1246621,
 ["name"] = "Caustic Phlegm",
 ["occurrence"] = 3,
-["time"] = 100.713,
+["time"] = 100.709,
 ["minTime"] = 100.654,
-["maxTime"] = 100.741,
-["sampleCount"] = 25
+["maxTime"] = 100.746,
+["sampleCount"] = 50
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1272689,
 ["name"] = "Rending Tear",
 ["occurrence"] = 2,
-["time"] = 109.107,
-["minTime"] = 109.071,
-["maxTime"] = 109.139,
-["sampleCount"] = 21
+["time"] = 109.105,
+["minTime"] = 109.069,
+["maxTime"] = 109.146,
+["sampleCount"] = 46
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1272726,
 ["name"] = "Rending Tear",
 ["occurrence"] = 2,
-["time"] = 111.616,
-["minTime"] = 111.575,
-["maxTime"] = 111.636,
-["sampleCount"] = 20
-},
-{
-["npcId"] = 245569,
-["spellId"] = 1264756,
-["name"] = "Rift Madness",
-["occurrence"] = 2,
-["time"] = 111.8385,
-["minTime"] = 39.111,
-["maxTime"] = 111.858,
-["sampleCount"] = 10
+["time"] = 111.613,
+["minTime"] = 111.568,
+["maxTime"] = 111.663,
+["sampleCount"] = 45
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1264756,
 ["name"] = "Rift Madness",
 ["occurrence"] = 3,
-["time"] = 111.846,
-["minTime"] = 111.846,
+["time"] = 111.83,
+["minTime"] = 111.797,
 ["maxTime"] = 111.846,
-["sampleCount"] = 1
+["sampleCount"] = 3
+},
+{
+["npcId"] = 245569,
+["spellId"] = 1264756,
+["name"] = "Rift Madness",
+["occurrence"] = 2,
+["time"] = 111.839,
+["minTime"] = 39.09,
+["maxTime"] = 111.884,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1258192,
 ["name"] = "Lingering Miasma",
 ["occurrence"] = 5,
-["time"] = 124.162,
-["minTime"] = 122.911,
-["maxTime"] = 124.652,
-["sampleCount"] = 3
+["time"] = 123.218,
+["minTime"] = 87.249,
+["maxTime"] = 125.582,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 245569,
+["spellId"] = 1258192,
+["name"] = "Lingering Miasma",
+["occurrence"] = 7,
+["time"] = 123.3805,
+["minTime"] = 123.091,
+["maxTime"] = 123.67,
+["sampleCount"] = 2
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1246621,
 ["name"] = "Caustic Phlegm",
 ["occurrence"] = 4,
-["time"] = 124.3385,
-["minTime"] = 124.301,
+["time"] = 124.341,
+["minTime"] = 124.281,
 ["maxTime"] = 124.379,
-["sampleCount"] = 6
+["sampleCount"] = 31
 },
 {
 ["npcId"] = 245569,
 ["spellId"] = 1258192,
 ["name"] = "Lingering Miasma",
 ["occurrence"] = 6,
-["time"] = 125.664,
-["minTime"] = 125.664,
-["maxTime"] = 125.664,
-["sampleCount"] = 1
+["time"] = 124.419,
+["minTime"] = 122.388,
+["maxTime"] = 128.597,
+["sampleCount"] = 19
 }
-}
-},
-[2] = {
-["duration"] = 0.029,
-["sourcePhaseID"] = 2,
-["sampleCount"] = 25,
-["completedSampleCount"] = 0,
-["casts"] = {
-
 }
 }
 },

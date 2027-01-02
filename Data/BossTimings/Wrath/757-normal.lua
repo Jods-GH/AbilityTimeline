@@ -11,282 +11,292 @@ private.BossTimings[757]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "occurrence",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 9,
-["captureDigest"] = "e69d23b3c2c13abf2e28639881734987197919385923d082d6a9a89be50e9f15",
+["captureDigest"] = "77487eb4d21a22bf6323dc1554e0fbdaefaeab34da8e86b7305dabdca7d5a1c5",
 ["stages"] = {
 [1] = {
-["duration"] = 67.1185,
+["duration"] = 69.4705,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
-["completedSampleCount"] = 10,
+["sampleCount"] = 25,
+["completedSampleCount"] = 25,
 ["casts"] = {
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 1,
-["time"] = 3.268,
+["time"] = 3.166,
 ["minTime"] = 2.764,
-["maxTime"] = 4.688,
-["sampleCount"] = 10
+["maxTime"] = 6.505,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 2,
-["time"] = 6.525,
+["time"] = 6.475,
 ["minTime"] = 6.013,
-["maxTime"] = 7.911,
-["sampleCount"] = 10
+["maxTime"] = 9.726,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 3,
-["time"] = 9.7905,
+["time"] = 9.74,
 ["minTime"] = 9.242,
-["maxTime"] = 11.159,
-["sampleCount"] = 10
+["maxTime"] = 13.007,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 4,
-["time"] = 13.035,
+["time"] = 12.989,
 ["minTime"] = 12.515,
-["maxTime"] = 14.402,
-["sampleCount"] = 10
+["maxTime"] = 17.789,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64412,
 ["name"] = "Phase Punch",
 ["occurrence"] = 1,
-["time"] = 16.0325,
+["time"] = 16.059,
 ["minTime"] = 15.398,
 ["maxTime"] = 16.532,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 5,
-["time"] = 17.629,
+["time"] = 17.685,
 ["minTime"] = 17.354,
-["maxTime"] = 18.059,
-["sampleCount"] = 10
+["maxTime"] = 21.025,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 6,
-["time"] = 20.8705,
+["time"] = 20.933,
 ["minTime"] = 20.618,
-["maxTime"] = 21.327,
-["sampleCount"] = 10
+["maxTime"] = 24.283,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 7,
-["time"] = 24.1745,
+["time"] = 24.215,
 ["minTime"] = 23.832,
-["maxTime"] = 24.631,
-["sampleCount"] = 10
+["maxTime"] = 28.609,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64598,
 ["name"] = "Cosmic Smash",
 ["occurrence"] = 1,
-["time"] = 25.8225,
+["time"] = 25.758,
 ["minTime"] = 25.478,
 ["maxTime"] = 26.237,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 8,
-["time"] = 27.749,
+["time"] = 27.508,
 ["minTime"] = 27.056,
-["maxTime"] = 29.062,
-["sampleCount"] = 10
+["maxTime"] = 33.856,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 9,
-["time"] = 30.988,
+["time"] = 30.77,
 ["minTime"] = 30.31,
-["maxTime"] = 33.924,
-["sampleCount"] = 10
+["maxTime"] = 38.693,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64412,
 ["name"] = "Phase Punch",
 ["occurrence"] = 2,
-["time"] = 32.21,
+["time"] = 32.213,
 ["minTime"] = 31.58,
-["maxTime"] = 32.623,
-["sampleCount"] = 10
+["maxTime"] = 32.935,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 10,
-["time"] = 34.232,
+["time"] = 35.413,
 ["minTime"] = 33.559,
-["maxTime"] = 38.615,
-["sampleCount"] = 10
+["maxTime"] = 41.951,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 11,
-["time"] = 37.4715,
+["time"] = 38.637,
 ["minTime"] = 36.811,
-["maxTime"] = 41.853,
-["sampleCount"] = 10
+["maxTime"] = 45.179,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 12,
-["time"] = 40.696,
+["time"] = 41.907,
 ["minTime"] = 40.026,
-["maxTime"] = 45.677,
-["sampleCount"] = 10
+["maxTime"] = 50.011,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 13,
-["time"] = 43.9255,
+["time"] = 45.133,
 ["minTime"] = 43.279,
-["maxTime"] = 50.137,
-["sampleCount"] = 10
+["maxTime"] = 53.244,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 14,
-["time"] = 47.1675,
+["time"] = 48.363,
 ["minTime"] = 46.517,
-["maxTime"] = 53.364,
-["sampleCount"] = 10
+["maxTime"] = 57.699,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64412,
 ["name"] = "Phase Punch",
 ["occurrence"] = 3,
-["time"] = 48.3605,
-["minTime"] = 48.124,
+["time"] = 48.4,
+["minTime"] = 47.582,
 ["maxTime"] = 48.78,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 15,
-["time"] = 50.411,
+["time"] = 51.611,
 ["minTime"] = 49.747,
-["maxTime"] = 56.633,
-["sampleCount"] = 10
+["maxTime"] = 61.357,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64598,
 ["name"] = "Cosmic Smash",
 ["occurrence"] = 2,
-["time"] = 51.706,
-["minTime"] = 51.357,
-["maxTime"] = 52.165,
-["sampleCount"] = 10
+["time"] = 51.647,
+["minTime"] = 51.307,
+["maxTime"] = 53.232,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 16,
-["time"] = 53.6465,
+["time"] = 54.841,
 ["minTime"] = 52.983,
-["maxTime"] = 61.274,
-["sampleCount"] = 10
+["maxTime"] = 65.014,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 17,
-["time"] = 56.866,
+["time"] = 57.4715,
 ["minTime"] = 56.228,
-["maxTime"] = 63.098,
-["sampleCount"] = 9
+["maxTime"] = 69.436,
+["sampleCount"] = 24
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 18,
-["time"] = 59.993,
+["time"] = 60.117,
 ["minTime"] = 59.454,
 ["maxTime"] = 66.535,
-["sampleCount"] = 8
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 19,
-["time"] = 63.025,
+["time"] = 63.0585,
 ["minTime"] = 62.664,
-["maxTime"] = 63.397,
-["sampleCount"] = 6
+["maxTime"] = 69.45,
+["sampleCount"] = 16
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64412,
 ["name"] = "Phase Punch",
 ["occurrence"] = 4,
-["time"] = 64.6495,
-["minTime"] = 64.311,
+["time"] = 64.545,
+["minTime"] = 62.929,
 ["maxTime"] = 65.149,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 20,
-["time"] = 66.154,
+["time"] = 66.268,
 ["minTime"] = 65.894,
-["maxTime"] = 66.598,
-["sampleCount"] = 3
+["maxTime"] = 69.511,
+["sampleCount"] = 11
+},
+{
+["npcId"] = 32871,
+["spellId"] = 64592,
+["name"] = "Quantum Strike",
+["occurrence"] = 21,
+["time"] = 69.4705,
+["minTime"] = 69.45,
+["maxTime"] = 69.491,
+["sampleCount"] = 2
 }
 }
 },
 [2] = {
-["duration"] = 17.676,
+["duration"] = 19.466,
 ["sourcePhaseID"] = 2,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -294,60 +304,60 @@ private.BossTimings[757]["normal"] = function() return {
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 1,
-["time"] = 3.449,
+["time"] = 3.46,
 ["minTime"] = 2.947,
 ["maxTime"] = 5.439,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 2,
-["time"] = 6.8525,
+["time"] = 7.014,
 ["minTime"] = 6.192,
 ["maxTime"] = 9.201,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 3,
-["time"] = 10.092,
+["time"] = 10.243,
 ["minTime"] = 9.421,
 ["maxTime"] = 14.046,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 32871,
-["spellId"] = 64592,
-["name"] = "Quantum Strike",
-["occurrence"] = 4,
-["time"] = 13.096,
-["minTime"] = 12.634,
-["maxTime"] = 15.53,
-["sampleCount"] = 8
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64412,
 ["name"] = "Phase Punch",
 ["occurrence"] = 1,
-["time"] = 13.493,
-["minTime"] = 11.11,
+["time"] = 11.8115,
+["minTime"] = 10.445,
 ["maxTime"] = 14.603,
-["sampleCount"] = 9
+["sampleCount"] = 24
+},
+{
+["npcId"] = 32871,
+["spellId"] = 64592,
+["name"] = "Quantum Strike",
+["occurrence"] = 4,
+["time"] = 13.694,
+["minTime"] = 12.634,
+["maxTime"] = 16.449,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 32871,
 ["spellId"] = 64592,
 ["name"] = "Quantum Strike",
 ["occurrence"] = 5,
-["time"] = 15.961,
-["minTime"] = 15.961,
-["maxTime"] = 15.961,
-["sampleCount"] = 1
+["time"] = 16.144,
+["minTime"] = 15.946,
+["maxTime"] = 17.258,
+["sampleCount"] = 5
 }
 }
 }

@@ -11,95 +11,95 @@ private.BossTimings[645]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 7,
-["captureDigest"] = "49286176c3c4c52936ce0454a1b3f76ac4a372fead9f16390cdd6062013dc7ae",
+["captureDigest"] = "161a075e8c82806c6d6dfc774c5e47f47eb338975912b94937a5d05ff3adedfa",
 ["stages"] = {
 [1] = {
-["duration"] = 81.468,
+["duration"] = 83.955,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
 ["npcId"] = 34564,
+["spellId"] = 66012,
+["name"] = "Freezing Slash",
+["occurrence"] = 1,
+["time"] = 24.164,
+["minTime"] = 20.774,
+["maxTime"] = 38.506,
+["sampleCount"] = 25
+},
+{
+["npcId"] = 34564,
 ["spellId"] = 66013,
 ["name"] = "Penetrating Cold",
 ["occurrence"] = 1,
-["time"] = 21.4795,
+["time"] = 24.286,
 ["minTime"] = 17.712,
 ["maxTime"] = 40.126,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 34564,
 ["spellId"] = 66012,
 ["name"] = "Freezing Slash",
-["occurrence"] = 1,
-["time"] = 23.1415,
-["minTime"] = 20.95,
-["maxTime"] = 38.506,
-["sampleCount"] = 10
+["occurrence"] = 2,
+["time"] = 48.141,
+["minTime"] = 41.782,
+["maxTime"] = 72.511,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 34564,
 ["spellId"] = 66013,
 ["name"] = "Penetrating Cold",
 ["occurrence"] = 2,
-["time"] = 45.697,
-["minTime"] = 37.134,
+["time"] = 48.149,
+["minTime"] = 36.939,
 ["maxTime"] = 75.745,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 34564,
-["spellId"] = 66012,
-["name"] = "Freezing Slash",
-["occurrence"] = 2,
-["time"] = 48.2935,
-["minTime"] = 43.399,
-["maxTime"] = 72.511,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 34564,
 ["spellId"] = 66118,
 ["name"] = "Leeching Swarm",
 ["occurrence"] = 1,
-["time"] = 51.3265,
+["time"] = 52.865,
 ["minTime"] = 49.587,
-["maxTime"] = 53.181,
-["sampleCount"] = 10
+["maxTime"] = 54.911,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 34564,
 ["spellId"] = 66013,
 ["name"] = "Penetrating Cold",
 ["occurrence"] = 3,
-["time"] = 69.3035,
-["minTime"] = 59.75,
-["maxTime"] = 77.188,
-["sampleCount"] = 8
+["time"] = 69.307,
+["minTime"] = 56.604,
+["maxTime"] = 80.535,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 34564,
 ["spellId"] = 66012,
 ["name"] = "Freezing Slash",
 ["occurrence"] = 3,
-["time"] = 74.0605,
-["minTime"] = 66.27,
-["maxTime"] = 80.62,
-["sampleCount"] = 8
+["time"] = 73.996,
+["minTime"] = 64.415,
+["maxTime"] = 80.702,
+["sampleCount"] = 21
 },
 {
 ["npcId"] = 34564,
 ["spellId"] = 66013,
 ["name"] = "Penetrating Cold",
 ["occurrence"] = 4,
-["time"] = 79.158,
-["minTime"] = 79.158,
-["maxTime"] = 79.158,
-["sampleCount"] = 1
+["time"] = 80.592,
+["minTime"] = 77.649,
+["maxTime"] = 82.365,
+["sampleCount"] = 4
 }
 }
 }
