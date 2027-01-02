@@ -162,10 +162,10 @@
     },
     "3176-normal": {
       "version": "31e1abd0e5995b939bb7f0176f060bab35ad0dacdbadc3fe44e333b19912ef38",
-      "sampleCount": 27,
-      "completedAt": 1798162167.162024,
+      "sampleCount": 50,
+      "completedAt": 1798907224.3068962,
       "revision": 1,
-      "status": "partial",
+      "status": "complete",
       "apiHost": "www.warcraftlogs.com"
     },
     "3177-mythic": {
@@ -194,18 +194,18 @@
     },
     "3179-mythic": {
       "version": "d76e400b487ecebaa6494a22db38bed86589bb4f66bcd9b977bc871d74fe3d79",
-      "sampleCount": 25,
-      "completedAt": 1797989360.4474328,
+      "sampleCount": 50,
+      "completedAt": 1798907274.4063802,
       "revision": 1,
-      "status": "partial",
+      "status": "complete",
       "apiHost": "www.warcraftlogs.com"
     },
     "3179-heroic": {
       "version": "137d943f43622906646960548a9fd5247d99d6fce826de4b3f860866379e9809",
-      "sampleCount": 25,
-      "completedAt": 1797989435.8784847,
+      "sampleCount": 50,
+      "completedAt": 1798907324.388143,
       "revision": 1,
-      "status": "partial",
+      "status": "complete",
       "apiHost": "www.warcraftlogs.com"
     },
     "3179-normal": {
@@ -226,23 +226,23 @@
     },
     "3178-heroic": {
       "version": "0a6dca941b2277d60228c92bf47c6015e39ad2c8579482d722628926cbdcfe0a",
-      "sampleCount": 25,
-      "completedAt": 1797989443.9877756,
+      "sampleCount": 50,
+      "completedAt": 1798907374.4654818,
       "revision": 1,
-      "status": "partial",
+      "status": "complete",
       "apiHost": "www.warcraftlogs.com"
     },
     "3178-normal": {
       "version": "2cfc094d2786f077ba8508b6cd0c68749cca863e2b67b3850e19849554009b15",
-      "sampleCount": 25,
-      "completedAt": 1797989522.9333348,
+      "sampleCount": 50,
+      "completedAt": 1798907425.1225438,
       "revision": 1,
-      "status": "partial",
+      "status": "complete",
       "apiHost": "www.warcraftlogs.com"
     },
     "3180-mythic": {
       "version": "02a3d1722730afa95ef66c5ca3c706e5d4136252bcb40d8c32989ccbe32c369c",
-      "sampleCount": 25,
+      "sampleCount": 34,
       "completedAt": 1797989574.6720889,
       "revision": 1,
       "status": "partial",
