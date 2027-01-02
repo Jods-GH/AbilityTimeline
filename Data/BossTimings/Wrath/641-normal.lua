@@ -11,14 +11,14 @@ private.BossTimings[641]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 7,
-["captureDigest"] = "97a826600e913e921e21c379010e866ad488e7f794ed9d3feb71498338444921",
+["captureDigest"] = "5f2241411d1c1e9ae3f25870bc1060042ef37cc8541e0986b3be87c4755aaefd",
 ["stages"] = {
 [1] = {
-["duration"] = 55.786,
+["duration"] = 65.098,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,80 +26,100 @@ private.BossTimings[641]["normal"] = function() return {
 ["spellId"] = 65766,
 ["name"] = "Surge of Light",
 ["occurrence"] = 1,
-["time"] = 0.029,
+["time"] = 0.028,
 ["minTime"] = 0.003,
 ["maxTime"] = 0.04,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 34496,
 ["spellId"] = 66069,
 ["name"] = "Twin Spike",
 ["occurrence"] = 1,
-["time"] = 15.268,
-["minTime"] = 12.43,
-["maxTime"] = 16.112,
-["sampleCount"] = 10
+["time"] = 14.629,
+["minTime"] = 12.354,
+["maxTime"] = 16.141,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 34497,
 ["spellId"] = 66075,
 ["name"] = "Twin Spike",
 ["occurrence"] = 1,
-["time"] = 15.6385,
-["minTime"] = 12.322,
+["time"] = 14.825,
+["minTime"] = 10.653,
 ["maxTime"] = 17.632,
-["sampleCount"] = 10
-},
-{
-["npcId"] = 34496,
-["spellId"] = 66069,
-["name"] = "Twin Spike",
-["occurrence"] = 2,
-["time"] = 36.784,
-["minTime"] = 34.049,
-["maxTime"] = 37.697,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 34497,
 ["spellId"] = 66075,
 ["name"] = "Twin Spike",
 ["occurrence"] = 2,
-["time"] = 37.23,
-["minTime"] = 33.95,
+["time"] = 35.892,
+["minTime"] = 32.241,
 ["maxTime"] = 39.216,
-["sampleCount"] = 10
+["sampleCount"] = 25
+},
+{
+["npcId"] = 34496,
+["spellId"] = 66069,
+["name"] = "Twin Spike",
+["occurrence"] = 2,
+["time"] = 36.089,
+["minTime"] = 33.919,
+["maxTime"] = 37.791,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 34497,
 ["spellId"] = 65858,
 ["name"] = "Shield of Lights",
 ["occurrence"] = 1,
-["time"] = 44.988,
+["time"] = 44.993,
 ["minTime"] = 44.971,
 ["maxTime"] = 45.021,
-["sampleCount"] = 4
+["sampleCount"] = 5
+},
+{
+["npcId"] = 34497,
+["spellId"] = 65916,
+["name"] = "Power of the Twins",
+["occurrence"] = 1,
+["time"] = 45.007,
+["minTime"] = 45.007,
+["maxTime"] = 45.007,
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 34496,
 ["spellId"] = 65879,
 ["name"] = "Power of the Twins",
 ["occurrence"] = 1,
-["time"] = 45.004,
+["time"] = 45.023,
 ["minTime"] = 44.973,
+["maxTime"] = 45.063,
+["sampleCount"] = 5
+},
+{
+["npcId"] = 34496,
+["spellId"] = 65874,
+["name"] = "Shield of Darkness",
+["occurrence"] = 1,
+["time"] = 45.03,
+["minTime"] = 45.03,
 ["maxTime"] = 45.03,
-["sampleCount"] = 4
+["sampleCount"] = 1
 },
 {
 ["npcId"] = 34497,
 ["spellId"] = 66046,
 ["name"] = "Light Vortex",
 ["occurrence"] = 1,
-["time"] = 53.004,
-["minTime"] = 53.004,
-["maxTime"] = 53.004,
-["sampleCount"] = 1
+["time"] = 53.0005,
+["minTime"] = 52.971,
+["maxTime"] = 53.038,
+["sampleCount"] = 14
 },
 {
 ["npcId"] = 34496,
@@ -116,10 +136,20 @@ private.BossTimings[641]["normal"] = function() return {
 ["spellId"] = 66069,
 ["name"] = "Twin Spike",
 ["occurrence"] = 3,
-["time"] = 55.349,
+["time"] = 57.596,
 ["minTime"] = 55.349,
-["maxTime"] = 55.349,
-["sampleCount"] = 1
+["maxTime"] = 59.448,
+["sampleCount"] = 13
+},
+{
+["npcId"] = 34497,
+["spellId"] = 66075,
+["name"] = "Twin Spike",
+["occurrence"] = 3,
+["time"] = 60.19,
+["minTime"] = 58.414,
+["maxTime"] = 60.235,
+["sampleCount"] = 9
 }
 }
 }

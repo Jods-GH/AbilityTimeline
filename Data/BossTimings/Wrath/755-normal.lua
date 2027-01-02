@@ -11,14 +11,14 @@ private.BossTimings[755]["normal"] = function() return {
 ["eventType"] = "cast",
 ["actorFilter"] = "boss",
 ["stageMode"] = "single-stage-fallback",
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["partition"] = 9,
-["captureDigest"] = "7d6d6c8a20218ca7acf0af0ac3805afbeafbef34665529f248a3eff3a25ad669",
+["captureDigest"] = "a3b40e2538871935515cdeb344956b12edf207bf053b93481e02fb4247e525cc",
 ["stages"] = {
 [1] = {
-["duration"] = 278.905,
+["duration"] = 281.372,
 ["sourcePhaseID"] = 1,
-["sampleCount"] = 10,
+["sampleCount"] = 25,
 ["completedSampleCount"] = 0,
 ["casts"] = {
 {
@@ -26,210 +26,210 @@ private.BossTimings[755]["normal"] = function() return {
 ["spellId"] = 62692,
 ["name"] = "Aura of Despair",
 ["occurrence"] = 1,
-["time"] = 5.123,
-["minTime"] = 5.002,
-["maxTime"] = 6.485,
-["sampleCount"] = 10
+["time"] = 6.075,
+["minTime"] = 4.986,
+["maxTime"] = 6.636,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 1,
-["time"] = 9.968,
-["minTime"] = 9.608,
+["time"] = 9.982,
+["minTime"] = 9.341,
 ["maxTime"] = 11.329,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 63276,
 ["name"] = "Mark of the Faceless",
 ["occurrence"] = 1,
-["time"] = 16.391,
+["time"] = 16.319,
 ["minTime"] = 15.763,
-["maxTime"] = 16.494,
-["sampleCount"] = 10
+["maxTime"] = 18.03,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 2,
-["time"] = 22.907,
-["minTime"] = 21.287,
+["time"] = 23.917,
+["minTime"] = 21.202,
 ["maxTime"] = 27.394,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 63276,
 ["name"] = "Mark of the Faceless",
 ["occurrence"] = 2,
-["time"] = 37.4795,
+["time"] = 38.443,
 ["minTime"] = 36.836,
-["maxTime"] = 41.952,
-["sampleCount"] = 10
+["maxTime"] = 42.113,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 3,
-["time"] = 40.181,
-["minTime"] = 35.576,
+["time"] = 40.056,
+["minTime"] = 34.139,
 ["maxTime"] = 42.342,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 4,
-["time"] = 54.761,
-["minTime"] = 48.705,
+["time"] = 52.003,
+["minTime"] = 48.225,
 ["maxTime"] = 59.707,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 63276,
 ["name"] = "Mark of the Faceless",
 ["occurrence"] = 3,
-["time"] = 59.115,
+["time"] = 60.077,
 ["minTime"] = 57.844,
-["maxTime"] = 66.259,
-["sampleCount"] = 10
+["maxTime"] = 69.638,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62662,
 ["name"] = "Surge of Darkness",
 ["occurrence"] = 1,
-["time"] = 65.9565,
+["time"] = 66.358,
 ["minTime"] = 64.356,
-["maxTime"] = 68.947,
-["sampleCount"] = 10
+["maxTime"] = 69.122,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 5,
-["time"] = 70.105,
+["time"] = 69.424,
 ["minTime"] = 61.283,
 ["maxTime"] = 74.244,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 63276,
 ["name"] = "Mark of the Faceless",
 ["occurrence"] = 4,
-["time"] = 80.6105,
+["time"] = 81.221,
 ["minTime"] = 79.103,
-["maxTime"] = 88.903,
-["sampleCount"] = 10
+["maxTime"] = 92.171,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 6,
-["time"] = 84.1695,
+["time"] = 83.962,
 ["minTime"] = 74.221,
 ["maxTime"] = 87.692,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 7,
-["time"] = 97.2055,
+["time"] = 96.994,
 ["minTime"] = 87.174,
 ["maxTime"] = 103.858,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 63276,
 ["name"] = "Mark of the Faceless",
 ["occurrence"] = 5,
-["time"] = 101.9685,
+["time"] = 103.412,
 ["minTime"] = 100.144,
-["maxTime"] = 111.534,
-["sampleCount"] = 10
+["maxTime"] = 114.83,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 8,
-["time"] = 111.186,
+["time"] = 111.23,
 ["minTime"] = 101.752,
 ["maxTime"] = 118.379,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 9,
-["time"] = 123.1035,
+["time"] = 124.31,
 ["minTime"] = 114.702,
-["maxTime"] = 131.288,
-["sampleCount"] = 10
+["maxTime"] = 134.032,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 63276,
 ["name"] = "Mark of the Faceless",
 ["occurrence"] = 6,
-["time"] = 125.034,
+["time"] = 125.745,
 ["minTime"] = 121.181,
-["maxTime"] = 134.202,
-["sampleCount"] = 10
+["maxTime"] = 137.506,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62662,
 ["name"] = "Surge of Darkness",
 ["occurrence"] = 2,
-["time"] = 130.3455,
+["time"] = 129.42,
 ["minTime"] = 126.219,
-["maxTime"] = 130.95,
-["sampleCount"] = 10
+["maxTime"] = 132.202,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 10,
-["time"] = 136.1875,
+["time"] = 140.395,
 ["minTime"] = 130.919,
-["maxTime"] = 144.195,
-["sampleCount"] = 10
+["maxTime"] = 148.586,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 63276,
 ["name"] = "Mark of the Faceless",
 ["occurrence"] = 7,
-["time"] = 146.0665,
+["time"] = 146.769,
 ["minTime"] = 142.203,
-["maxTime"] = 156.886,
-["sampleCount"] = 10
+["maxTime"] = 158.569,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 11,
-["time"] = 151.18,
-["minTime"] = 145.389,
-["maxTime"] = 158.724,
-["sampleCount"] = 10
+["time"] = 153.312,
+["minTime"] = 143.77,
+["maxTime"] = 163.135,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
@@ -246,170 +246,170 @@ private.BossTimings[755]["normal"] = function() return {
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 12,
-["time"] = 164.688,
+["time"] = 166.257,
 ["minTime"] = 159.946,
-["maxTime"] = 174.871,
-["sampleCount"] = 10
+["maxTime"] = 177.67,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 63276,
 ["name"] = "Mark of the Faceless",
 ["occurrence"] = 8,
-["time"] = 168.2345,
+["time"] = 168.191,
 ["minTime"] = 163.228,
-["maxTime"] = 177.95,
-["sampleCount"] = 10
+["maxTime"] = 180.595,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 13,
-["time"] = 180.8825,
+["time"] = 180.788,
 ["minTime"] = 174.508,
 ["maxTime"] = 193.824,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 63276,
 ["name"] = "Mark of the Faceless",
 ["occurrence"] = 9,
-["time"] = 191.2365,
+["time"] = 192.225,
 ["minTime"] = 184.241,
 ["maxTime"] = 202.283,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62662,
 ["name"] = "Surge of Darkness",
 ["occurrence"] = 3,
-["time"] = 194.268,
-["minTime"] = 190.389,
-["maxTime"] = 196.67,
-["sampleCount"] = 10
+["time"] = 193.853,
+["minTime"] = 190.288,
+["maxTime"] = 196.817,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 14,
-["time"] = 196.116,
+["time"] = 195.931,
 ["minTime"] = 185.858,
 ["maxTime"] = 206.763,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 15,
-["time"] = 209.8285,
+["time"] = 211.47,
 ["minTime"] = 200.429,
-["maxTime"] = 218.074,
-["sampleCount"] = 10
+["maxTime"] = 219.922,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 63276,
 ["name"] = "Mark of the Faceless",
 ["occurrence"] = 10,
-["time"] = 212.477,
+["time"] = 213.458,
 ["minTime"] = 206.902,
 ["maxTime"] = 223.346,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 16,
-["time"] = 223.714,
+["time"] = 225.001,
 ["minTime"] = 211.75,
-["maxTime"] = 232.65,
-["sampleCount"] = 10
+["maxTime"] = 236.018,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 63276,
 ["name"] = "Mark of the Faceless",
 ["occurrence"] = 11,
-["time"] = 234.336,
+["time"] = 235.42,
 ["minTime"] = 227.891,
 ["maxTime"] = 246.007,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 17,
-["time"] = 238.156,
+["time"] = 239.042,
 ["minTime"] = 229.503,
 ["maxTime"] = 248.782,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 18,
-["time"] = 252.7205,
+["time"] = 253.459,
 ["minTime"] = 240.825,
 ["maxTime"] = 263.803,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 63364,
 ["name"] = "Saronite Barrier",
 ["occurrence"] = 1,
-["time"] = 254.259,
-["minTime"] = 253.919,
-["maxTime"] = 255.472,
-["sampleCount"] = 10
+["time"] = 254.262,
+["minTime"] = 253.664,
+["maxTime"] = 255.684,
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 63276,
 ["name"] = "Mark of the Faceless",
 ["occurrence"] = 12,
-["time"] = 257.5005,
+["time"] = 258.372,
 ["minTime"] = 251.902,
 ["maxTime"] = 268.697,
-["sampleCount"] = 10
+["sampleCount"] = 25
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62662,
 ["name"] = "Surge of Darkness",
 ["occurrence"] = 4,
-["time"] = 259.841,
+["time"] = 260.107,
 ["minTime"] = 253.411,
-["maxTime"] = 261.407,
-["sampleCount"] = 6
+["maxTime"] = 263.115,
+["sampleCount"] = 13
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 19,
-["time"] = 264.195,
-["minTime"] = 256.947,
-["maxTime"] = 271.919,
-["sampleCount"] = 7
+["time"] = 264.7015,
+["minTime"] = 254.007,
+["maxTime"] = 279.829,
+["sampleCount"] = 22
 },
 {
 ["npcId"] = 33271,
 ["spellId"] = 62660,
 ["name"] = "Shadow Crash",
 ["occurrence"] = 20,
-["time"] = 273.149,
-["minTime"] = 269.99,
-["maxTime"] = 276.522,
-["sampleCount"] = 3
+["time"] = 276.0205,
+["minTime"] = 268.255,
+["maxTime"] = 278.319,
+["sampleCount"] = 10
 },
 {
 ["npcId"] = 33271,
@@ -417,9 +417,9 @@ private.BossTimings[755]["normal"] = function() return {
 ["name"] = "Mark of the Faceless",
 ["occurrence"] = 13,
 ["time"] = 277.74,
-["minTime"] = 277.74,
-["maxTime"] = 277.74,
-["sampleCount"] = 1
+["minTime"] = 273.36,
+["maxTime"] = 281.282,
+["sampleCount"] = 9
 }
 }
 }
